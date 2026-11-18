@@ -20,7 +20,8 @@
     "typecheck": "tsc --noEmit",
     "test": "node --experimental-strip-types tests/foundation.test.ts",
     "lint": "node tooling/check-imports.mjs",
-    "check": "npm run typecheck && npm run lint && npm test"
+    "check": "npm run typecheck && npm run lint && npm test && npm run test:corpus",
+    "test:corpus": "python -m unittest discover -s tests/corpus -v"
   },
   "private": true,
   "type": "module",

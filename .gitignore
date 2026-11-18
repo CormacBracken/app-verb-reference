@@ -14,3 +14,10 @@ node_modules/
 /dist/
 *.tsbuildinfo
 npm-debug.*
+
+# Corpus development inputs and intermediate model artifacts
+/input/
+/corpus/work/
+/corpus/releases/
+__pycache__/
+*.pyc

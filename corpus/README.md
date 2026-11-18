@@ -1,0 +1,7 @@
+# Spanish corpus development artifacts
+
+These are intended inventory and review requirements, **not an accepted corpus**. Use the [pipeline instructions](../docs/corpus-pipeline.md) and [current evidence](../docs/evidence/corpus/README.md).
+
+`inventory.json` derives from the Real Academia Española / ASALE CORPES XXI frequency dictionary, user-downloaded 18 November 2026 from [the RAE source](https://www.rae.es/corpes/assets/rae/files/corpes/diccionario_frecuencias_corpes_alfa.tsv), SHA-256 `16203075050080abd4e5eabe35db5723bc74563707ea62244e48d94ba17d38cb`. Its header declares [Creative Commons Attribution-ShareAlike 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Preserve attribution and that license for this derived frequency inventory. Modifications: selected exact V lemmas, screened single infinitives, quarantined excluded labels, retained native totals, assigned opaque entry IDs and ordered by count then Unicode lemma. No source counts were inferred or reassigned. Corpus annotation may contain mistakes; candidate shape is not linguistic approval. This notice concerns derived source data, not a new license declaration for application code.
+
+The standalone build definition and requirements are generated from `tooling/corpus/inventory.py`; keep them synchronized with that declaration. Prepared pilot requests contain independent coverage requirements and source identities, no credentials, no generated forms and no prior reviews. The request plan is explicitly unapproved.

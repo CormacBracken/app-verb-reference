@@ -1,0 +1,246 @@
+"""Synthetic fixtures test policy mechanics; no linguistic approval is implied."""
+import copy
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+from tooling.corpus.common import canonical, fingerprint, read
+from tooling.corpus.inventory import build_definition, cell_id
+from tooling.corpus.jobs import prepare, run_metadata, receipts_from, extract, send
+from tooling.corpus.reviews import acceptance, empty_ledger
+from tooling.corpus.release import assemble, package, verify
+from tooling.corpus.validation import bindings, validate_candidate
+
+ROOT = Path(__file__).resolve().parents[2]
+ENTRY = {'id': 'es:entry-00001', 'lemma': 'hablar'}
+
+
+def fixture(entry=ENTRY):
+    cells, meanings = [], {}
+    for use in build_definition()['requiredUses']:
+        identity = cell_id(entry['id'], use['useId'])
+        cells.append({'id': identity, **use, 'realization': {'kind': 'forms', 'alternatives': ['synthetic-form']}})
+        meanings[identity] = {'glosses': ['synthetic meaning']}
+    return {'detail': {'schemaVersion': 1, 'entryId': entry['id'], 'cells': cells},
+            'contents': [{'schemaVersion': 1, 'entryId': entry['id'], 'userLanguage': 'en', 'cells': meanings}]}
+
+
+def approved(entry, candidate):
+    ledger = empty_ledger()
+    for job in prepare(entry, 'review', candidate):
+        run = run_metadata(job, {})
+        answer = {'rows': [[t, 'pass', 'pass', 'pass', ''] for t in job['targets'][1:]],
+                  'eligibility': [entry['id'], 'pass', '']}
+        ledger['runs'].append(run)
+        ledger['receipts'] += receipts_from(job, answer, run)
+    return ledger
+
+
+class PipelineTests(unittest.TestCase):
+    def setUp(self):
+        self.candidate = fixture()
+        self.ledger = approved(ENTRY, self.candidate)
+
+    def test_saved_coverage_artifacts_match_tooling(self):
+        from tooling.corpus.inventory import requirements
+        self.assertEqual(build_definition(), read(ROOT / 'corpus/build-definition.json'))
+        self.assertEqual(requirements(), read(ROOT / 'corpus/requirements.json'))
+
+    def test_independent_coverage(self):
+        build = build_definition()
+        self.assertEqual(23, len(build['categories']))
+        self.assertEqual(279, len(build['requiredUses']))
+        self.assertEqual(279, len({u['useId'] for u in build['requiredUses']}))
+        self.assertEqual(16, sum('subjectId' not in u and 'profileId' not in u and u['categoryId'] not in ['es:infinitive', 'es:gerund', 'es:participle', 'es:compound-infinitive', 'es:compound-gerund'] for u in build['requiredUses']))
+        self.assertEqual(8, len(build['presets'][0]['categoryIds']))
+        self.assertEqual(20, len(build['presets'][1]['categoryIds']))
+        self.assertEqual([], validate_candidate(ENTRY, self.candidate))
+
+    def test_two_models_and_generation_is_not_approval(self):
+        self.assertTrue(acceptance(ENTRY, self.candidate, self.ledger)['accepted'])
+        job = prepare(ENTRY, 'generate')[0]
+        run = run_metadata(job, {})
+        self.ledger['runs'].append(run)
+        self.ledger['receipts'][0]['runId'] = run['id']
+        with self.assertRaisesRegex(ValueError, 'Generation'):
+            acceptance(ENTRY, self.candidate, self.ledger)
+
+    def test_missing_cells_and_bad_reference(self):
+        self.candidate['detail']['cells'].pop()
+        self.candidate['detail']['cells'][0]['subjectId'] = 'es:unknown'
+        failures = validate_candidate(ENTRY, self.candidate)
+        self.assertGreaterEqual(len(failures), 3)
+        self.assertFalse(acceptance(ENTRY, self.candidate, self.ledger)['accepted'])
+
+    def test_absence_requires_explanation(self):
+        cell = self.candidate['detail']['cells'][0]
+        cell['realization'] = {'kind': 'absence'}
+        meaning = self.candidate['contents'][0]['cells'][cell['id']]
+        meaning['glosses'] = []
+        self.assertTrue(validate_candidate(ENTRY, self.candidate))
+        meaning['absenceExplanation'] = 'Synthetic impersonal restriction'
+        self.assertEqual([], validate_candidate(ENTRY, self.candidate))
+        self.assertFalse(acceptance(ENTRY, self.candidate, self.ledger)['accepted'])
+
+    def test_alternatives_and_gloss_changes_invalidate_only_changed_cells(self):
+        old = bindings(ENTRY, self.candidate)
+        cell = self.candidate['detail']['cells'][0]
+        cell['realization']['alternatives'].append('another form')
+        new = bindings(ENTRY, self.candidate)
+        self.assertEqual([cell['id']], [t for t in old if old[t] != new[t]])
+        failures = acceptance(ENTRY, self.candidate, self.ledger)['failures']
+        self.assertEqual(2, len(failures))
+        self.assertEqual({cell['id']}, {f['target'] for f in failures})
+        self.candidate['contents'][0]['cells'][self.candidate['detail']['cells'][1]['id']]['glosses'] = ['changed']
+        self.assertEqual(4, len(acceptance(ENTRY, self.candidate, self.ledger)['failures']))
+
+    def test_known_rule_error_invalidates_unchanged_affected_cells(self):
+        receipt = self.ledger['receipts'][0]
+        self.ledger['invalidations'].append({'runId': receipt['runId'], 'target': receipt['target'], 'reason': 'Known shared-rule error'})
+        result = acceptance(ENTRY, self.candidate, self.ledger)
+        self.assertFalse(result['accepted'])
+        self.assertEqual(1, len(result['failures']))
+        jobs = prepare(ENTRY, 'review', self.candidate, [receipt['target']], attempt='known-rule-recheck')
+        self.assertEqual(2, len(jobs))
+        self.assertEqual(2, len(jobs[0]['targets']))
+        for job in jobs:
+            run = run_metadata(job, {})
+            answer = {'rows': [[receipt['target'], 'pass', 'pass', 'pass', '']],
+                      'eligibility': [ENTRY['id'], 'pass', '']}
+            self.ledger['runs'].append(run)
+            self.ledger['receipts'] += receipts_from(job, answer, run)
+        self.assertTrue(acceptance(ENTRY, self.candidate, self.ledger)['accepted'])
+
+    def test_failed_judgment_survives_later_pass(self):
+        failed = self.ledger['receipts'][0]
+        failed['verdicts']['meaning'] = 'fail'; failed['reason'] = 'Wrong meaning'
+        another = copy.deepcopy(failed)
+        run = copy.deepcopy(self.ledger['runs'][0]); run['id'] = 'later-run'
+        another['runId'] = run['id']; another['verdicts']['meaning'] = 'pass'; another['reason'] = ''
+        self.ledger['runs'].append(run); self.ledger['receipts'].append(another)
+        self.assertFalse(acceptance(ENTRY, self.candidate, self.ledger)['accepted'])
+
+    def test_malformed_and_missing_review_rows_fail(self):
+        job = prepare(ENTRY, 'review', self.candidate)[0]
+        run = run_metadata(job, {})
+        for answer in [{'rows': [], 'eligibility': [ENTRY['id'], 'pass', '']},
+                       {'rows': [['bad']], 'eligibility': [ENTRY['id'], 'pass', '']}]:
+            with self.assertRaises(ValueError):
+                receipts_from(job, answer, run)
+        self.ledger['receipts'][0]['verdicts'].pop('forms')
+        with self.assertRaisesRegex(ValueError, 'dimensions'):
+            acceptance(ENTRY, self.candidate, self.ledger)
+
+    def test_missing_checker_and_scoped_oneoff_or_standing_exceptions(self):
+        failed = self.ledger['receipts'][0]
+        failed['verdicts']['meaning'] = 'uncertain'; failed['reason'] = 'Ambiguous'
+        target = failed['target']
+        exception = {'id': 'exception-1', 'approvedBy': 'Cormac Bracken', 'rationale': 'Synthetic policy test',
+                     'targets': [target], 'checks': ['review:openai'], 'standing': False, 'revoked': False,
+                     'fingerprints': {target: failed['fingerprint']}}
+        self.ledger['exceptions'].append(exception)
+        result = acceptance(ENTRY, self.candidate, self.ledger)
+        self.assertTrue(result['accepted']); self.assertEqual('exception', result['mode'])
+        self.assertEqual('uncertain', failed['verdicts']['meaning'])
+        self.candidate['detail']['cells'][0]['realization']['alternatives'] = ['changed']
+        self.assertFalse(acceptance(ENTRY, self.candidate, self.ledger)['accepted'])
+        exception['standing'] = True
+        # The standing exception does not cover the other model's now-stale approval.
+        self.assertFalse(acceptance(ENTRY, self.candidate, self.ledger)['accepted'])
+        exception['checks'].append('review:umans')
+        self.assertTrue(acceptance(ENTRY, self.candidate, self.ledger)['accepted'])
+        exception['revoked'] = True
+        self.assertFalse(acceptance(ENTRY, self.candidate, self.ledger)['accepted'])
+
+    def test_blind_requests_and_pinned_models(self):
+        job = prepare(ENTRY, 'review', self.candidate)[0]
+        serialized = canonical(job).decode()
+        for forbidden in ['generator', 'receipts', 'exceptions', 'invalidations', 'previous_response_id']:
+            self.assertNotIn(forbidden, serialized)
+        self.assertEqual('gpt-6.1-sol', job['body']['model'])
+        self.ledger['runs'][0]['model'] = 'other-model'
+        with self.assertRaisesRegex(ValueError, 'substitution'):
+            acceptance(ENTRY, self.candidate, self.ledger)
+
+    def test_incomplete_provider_response_not_approval(self):
+        job = prepare(ENTRY, 'review', self.candidate)[0]
+        with self.assertRaisesRegex(ValueError, 'Incomplete'):
+            extract(job, {'status': 'incomplete'})
+        job = prepare(ENTRY, 'generate')[0]
+        with self.assertRaisesRegex(ValueError, 'Incomplete'):
+            extract(job, {'model': job['body']['model'], 'choices': [{'finish_reason': 'length'}]})
+
+    def test_paid_send_refuses_unapproved_or_missing_key_before_network(self):
+        job = prepare(ENTRY, 'generate')[0]
+        approval = {'approvedBy': 'Cormac Bracken', 'rationale': 'Synthetic only',
+                    'jobs': {fingerprint(job): job['maxCostUSD']}, 'maxCostUSD': 1}
+        with tempfile.TemporaryDirectory() as temp, patch.dict('os.environ', {}, clear=True):
+            with self.assertRaisesRegex(ValueError, 'missing'):
+                send(job, approval, temp)
+            self.assertEqual([], list(Path(temp).iterdir()))
+            approval['jobs'] = {}
+            with self.assertRaisesRegex(ValueError, 'Unapproved'):
+                send(job, approval, temp)
+
+    def test_budget_validation_and_exclusive_reservation(self):
+        from io import BytesIO
+        job = prepare(ENTRY, 'generate')[0]
+        approval = {'approvedBy': 'Cormac Bracken', 'rationale': 'Synthetic transport test',
+                    'jobs': {fingerprint(job): job['maxCostUSD']}, 'maxCostUSD': 1}
+        with tempfile.TemporaryDirectory() as temp, patch.dict('os.environ', {'UMANS_API_KEY': 'fake-test-key'}, clear=True):
+            with patch('urllib.request.build_opener') as opener:
+                opener.return_value.open.return_value = BytesIO(b'{}')
+                self.assertEqual({}, send(job, approval, temp))
+                with self.assertRaises(FileExistsError):
+                    send(job, approval, temp)
+                self.assertEqual(1, opener.return_value.open.call_count)
+            job['body']['max_completion_tokens'] *= 2
+            with self.assertRaisesRegex(ValueError, 'cost'):
+                send(job, approval, temp)
+
+    def test_incomplete_languages_and_duplicate_cells_are_rejected(self):
+        self.candidate['contents'][0]['userLanguage'] = 'fr'
+        self.assertTrue(validate_candidate(ENTRY, self.candidate))
+        self.candidate = fixture()
+        self.candidate['detail']['cells'].append(copy.deepcopy(self.candidate['detail']['cells'][0]))
+        self.assertTrue(validate_candidate(ENTRY, self.candidate))
+        with self.assertRaisesRegex(ValueError, 'structural'):
+            prepare(ENTRY, 'review', self.candidate)
+
+    def test_changed_review_rule_requires_fresh_reviews(self):
+        self.ledger['runs'][0]['requirementsHash'] = 'old-requirements'
+        with self.assertRaisesRegex(ValueError, 'Requirements changed'):
+            acceptance(ENTRY, self.candidate, self.ledger)
+
+    def test_duplicate_json_keys_are_rejected(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / 'bad.json'; path.write_text('{"a":1,"a":2}')
+            with self.assertRaisesRegex(ValueError, 'Duplicate'):
+                read(path)
+
+    def test_repackaging_accepted_saved_artifacts_and_tamper_detection(self):
+        inventory = read(ROOT / 'corpus/inventory.json')
+        entry = inventory['entries'][0]
+        candidate = fixture(entry); ledger = approved(entry, candidate)
+        candidates = {entry['id']: candidate}
+        with self.assertRaisesRegex(ValueError, 'Reduced coverage'):
+            assemble(inventory, candidates, ledger)
+        ledger['omissions'].append({'approvedBy': 'Cormac Bracken', 'rationale': 'Synthetic test only',
+            'inventoryHash': fingerprint(inventory), 'entryIds': [e['id'] for e in inventory['entries'][1:]], 'revoked': False})
+        first, audit = assemble(inventory, candidates, ledger)
+        second, _ = assemble(inventory, candidates, ledger)
+        self.assertEqual(canonical(first), canonical(second))
+        self.assertNotIn('entries', first['manifest.json'])
+        self.assertNotIn('receipts', canonical(first).decode())
+        with tempfile.TemporaryDirectory() as temp:
+            output = Path(temp) / 'runtime'
+            package(inventory, candidates, ledger, output, Path(temp) / 'audit.json')
+            verify(inventory, candidates, ledger, output)
+            (output / 'catalogue.json').write_text('[]')
+            with self.assertRaisesRegex(ValueError, 'changed'):
+                verify(inventory, candidates, ledger, output)
+
+
+if __name__ == '__main__':
+    unittest.main()

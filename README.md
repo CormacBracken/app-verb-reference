@@ -4,6 +4,8 @@ An offline Spanish verb reference for Android. The Expo/TypeScript foundation is
 
 Run `npm ci` and `npm run check` for strict typechecking, module import checks and interface tests. See [app foundation and build instructions](docs/foundation.md) for module ownership, contracts, native setup and fixture limits, and [foundation evidence](docs/evidence/foundation/README.md) for verification results.
 
+Corpus developer tooling now reproduces the pinned source inventory and prepares independent model reviews. See the [pipeline instructions](docs/corpus-pipeline.md), [corpus artifacts](corpus/README.md) and [tooling evidence](docs/evidence/corpus/README.md). Paid generation/review and accepted full coverage remain pending.
+
 Completed planning and verification artifacts:
 
 - [Specification index and implementation handoff](docs/specification.md) and [acceptance evidence checklist](docs/acceptance.md): confirmed planning handoff.
