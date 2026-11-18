@@ -1,0 +1,1 @@
+{"finishReasons":["length"],"jobHash":"c887e2c332b47e99fd167026fb983b01486102632a2978d6a533cfa0263451b3","lemma":"arrepentirse","model":"umans-deepseek-v4.1-flash-1017","usage":{"completion_tokens":32768,"completion_tokens_details":{"reasoning_tokens":14867},"prompt_tokens":13345,"prompt_tokens_details":{"cached_tokens":0},"total_tokens":46113}}

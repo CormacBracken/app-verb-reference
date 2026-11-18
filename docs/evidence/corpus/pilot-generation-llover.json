@@ -1,0 +1,1 @@
+{"finishReasons":["length"],"jobHash":"cc1186b3f6a13297c01eab1d39bdd818760522ddc529f583b93b75c67fc97b6b","lemma":"llover","model":"umans-deepseek-v4.1-flash-1017","usage":{"completion_tokens":32768,"completion_tokens_details":{"reasoning_tokens":10600},"prompt_tokens":13343,"prompt_tokens_details":{"cached_tokens":0},"total_tokens":46111}}

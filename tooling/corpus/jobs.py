@@ -24,13 +24,15 @@ REVIEW = ('Independently assess the supplied candidate and coverage requirements
 RATES = {'openai': {'input': 0, 'output': 0}, 'umans': {'input': .15, 'output': .60}}
 
 
-def prepare(entry, role, candidate=None, selected=None, attempt='initial'):
+def prepare(entry, role, candidate=None, selected=None, attempt='initial', generation_provider='umans'):
     import re
     require(isinstance(attempt, str) and re.fullmatch(r'[a-zA-Z0-9_-]{1,64}', attempt), 'Invalid attempt ID')
     req = requirements()
     if role == 'generate':
-        chunks = [req['build']['requiredUses']]
-        providers = ['umans']
+        uses = req['build']['requiredUses']
+        chunks = [uses[n:n+64] for n in range(0, len(uses), 64)]
+        require(generation_provider in CHECKERS, 'Unknown generation provider')
+        providers = [generation_provider]
     else:
         require(candidate is not None, 'Candidate required')
         require(not validate_candidate(entry, candidate), 'Repair structural failures before preparing paid reviews')
@@ -92,8 +94,8 @@ def run_metadata(job, response, answer=None):
             'outputHash': fingerprint(answer) if answer is not None else fingerprint(response), 'attempt': job['attempt']}
 
 
-def extract(job, response):
-    """Reject incomplete/truncated answers before interpreting linguistic verdicts."""
+def response_text(job, response):
+    """Reject incomplete/truncated answers before interpreting model content."""
     if job['provider'] == 'openai':
         require(response.get('status') == 'completed', 'Incomplete OpenAI response')
         require(response.get('transport') == 'codex-cli-chatgpt' and response.get('requestedModel') == CHECKERS['openai']['model'], 'Unexpected account route/model')
@@ -106,6 +108,11 @@ def extract(job, response):
         require(choice['finish_reason'] == 'stop', 'Incomplete Umans response')
         text = choice['message']['content']
     require(isinstance(text, str), 'Missing model JSON')
+    return text
+
+
+def extract(job, response):
+    text = response_text(job, response)
     # Apply duplicate-key rejection without retaining full raw model reasoning.
     def unique(pairs):
         result = {}

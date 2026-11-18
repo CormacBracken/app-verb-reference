@@ -18,8 +18,9 @@ def bindings(entry, candidate):
     return result
 
 
-def validate_candidate(entry, candidate):
+def validate_candidate(entry, candidate, required_uses=None):
     """Return named failures rather than concealing them under an exception."""
+    uses = build_definition()['requiredUses'] if required_uses is None else required_uses
     issues = []
     def check(target, name, operation):
         try:
@@ -36,7 +37,7 @@ def validate_candidate(entry, candidate):
         require(isinstance(candidate['contents'], list), 'Expected content packs')
         languages = [p['userLanguage'] for p in candidate['contents']]
         require(languages == build_definition()['availableUserLanguages'], 'Incomplete/duplicate/unexpected languages')
-        expected_ids = set(targets(entry)[1:])
+        expected_ids = {cell_id(entry['id'], use['useId']) for use in uses}
         require({c['id'] for c in detail['cells']} == expected_ids, 'Missing/extra required cells')
         for pack in candidate['contents']:
             keys(pack, ['schemaVersion', 'entryId', 'userLanguage', 'cells'])
@@ -49,7 +50,7 @@ def validate_candidate(entry, candidate):
         packs = candidate['contents']
     except (KeyError, TypeError):
         return issues
-    for use in build_definition()['requiredUses']:
+    for use in uses:
         target = cell_id(entry['id'], use['useId'])
         def cell_check():
             cell = cells[target]

@@ -7,6 +7,9 @@ from .inventory import build_definition, requirements
 from .reviews import empty_ledger, acceptance, review_index
 from .jobs import prepare, send, extract, run_metadata, receipts_from
 from .release import package, verify
+from .generation import assemble_fragments, extract_generation
+from .validation import validate_candidate
+from .inventory import cell_id
 
 
 def candidates_at(directory):
@@ -25,9 +28,10 @@ def main():
     p = sub.add_parser('import'); p.add_argument('source'); p.add_argument('out'); p.add_argument('--previous')
     p = sub.add_parser('init'); p.add_argument('out')
     p = sub.add_parser('prepare'); p.add_argument('inventory'); p.add_argument('out'); p.add_argument('--entry', action='append', required=True)
-    p.add_argument('--attempt', default='initial', help='Explicit new attempt ID for authorized rechecks/retries'); p.add_argument('--candidates'); p.add_argument('--targets', help='JSON array of changed/affected cell IDs')
+    p.add_argument('--provider', choices=['umans', 'openai'], help='Generation provider; review always uses both pinned checkers'); p.add_argument('--attempt', default='initial', help='Explicit new attempt ID for authorized rechecks/retries'); p.add_argument('--candidates'); p.add_argument('--targets', help='JSON array of changed/affected cell IDs')
     p = sub.add_parser('send'); p.add_argument('job'); p.add_argument('approval'); p.add_argument('spool')
     p = sub.add_parser('ingest'); p.add_argument('job'); p.add_argument('response'); p.add_argument('ledger'); p.add_argument('out')
+    p = sub.add_parser('assemble'); p.add_argument('inventory'); p.add_argument('fragments'); p.add_argument('out')
     p = sub.add_parser('validate'); p.add_argument('inventory'); p.add_argument('candidates'); p.add_argument('ledger'); p.add_argument('out')
     for name in ['package', 'verify']:
         p = sub.add_parser(name); p.add_argument('inventory'); p.add_argument('source'); p.add_argument('candidates'); p.add_argument('ledger'); p.add_argument('directory'); p.add_argument('--audit')
@@ -43,12 +47,13 @@ def main():
         inventory = read(args.inventory); validate_inventory(inventory)
         entries = {e['id']: e for e in inventory['entries']}
         candidates = candidates_at(args.candidates) if args.candidates else {}
+        require(not (args.candidates and args.provider), 'Review always uses both checking providers')
         selected = read(args.targets) if args.targets else None
         jobs = []
         for identity in args.entry:
             require(identity in entries, f'Unknown entry ID {identity}')
             candidate = candidates[identity] if args.candidates else None
-            planned = prepare(entries[identity], 'review' if args.candidates else 'generate', candidate, selected, args.attempt)
+            planned = prepare(entries[identity], 'review' if args.candidates else 'generate', candidate, selected, args.attempt, args.provider or 'umans')
             for job in planned:
                 path = Path(args.out) / f'{job["id"]}-{fingerprint(job)[:12]}.json'
                 require(not path.exists(), 'Prepared job exists')
@@ -69,15 +74,31 @@ def main():
         write(spool / f'{fingerprint(job)}.response.json', response)
     elif args.command == 'ingest':
         job, response, ledger = read(args.job), read(args.response), read(args.ledger)
-        answer = extract(job, response); run = run_metadata(job, response, answer)
+        answer, operations = extract_generation(job, response) if job['role'] == 'generate' else (extract(job, response), [])
+        run = run_metadata(job, response, answer)
         require(not any(r['id'] == run['id'] for r in ledger['runs']), 'Run already ingested')
         if job['role'] == 'review':
             ledger['receipts'] += receipts_from(job, answer, run)
         else:
             require(answer['detail']['entryId'] == job['targets'][0], 'Wrong generated identity')
             require(not Path(args.out).exists(), 'Candidate exists; preserve earlier content separately')
-            write(args.out, answer)
+            full_count = len(build_definition()['requiredUses'])
+            write(args.out, {'job': job, 'candidate': answer, 'normalizations': operations} if len(job['targets'])-1 < full_count else answer)
         ledger['runs'].append(run); write(args.ledger, ledger)
+    elif args.command == 'assemble':
+        inventory = read(args.inventory); validate_inventory(inventory)
+        grouped = {}
+        for path in sorted(Path(args.fragments).glob('*.json')):
+            fragment = read(path)
+            grouped.setdefault(fragment['job']['targets'][0], []).append(fragment)
+        entries = {e['id']: e for e in inventory['entries']}
+        require(set(grouped) <= set(entries), 'Unknown fragment entry')
+        for identity, fragments in grouped.items():
+            candidate = assemble_fragments(entries[identity], fragments)
+            path = Path(args.out) / (identity.replace(':', '-') + '.json')
+            require(not path.exists(), 'Candidate exists; preserve earlier version')
+            write(path, candidate)
+        print(f'Assembled {len(grouped)} complete candidates; no linguistic approval implied')
     elif args.command == 'validate':
         inventory = read(args.inventory); validate_inventory(inventory)
         entries = {e['id']: e for e in inventory['entries']}

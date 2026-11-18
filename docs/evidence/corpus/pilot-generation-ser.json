@@ -1,0 +1,1 @@
+{"finishReasons":["length"],"jobHash":"7198789adaf106ec5b0b4c13f36a3c8d8c3b538012aa036535d9d06d27a204e6","lemma":"ser","model":"umans-deepseek-v4.1-flash-1017","usage":{"completion_tokens":32768,"completion_tokens_details":{"reasoning_tokens":14656},"prompt_tokens":13342,"prompt_tokens_details":{"cached_tokens":0},"total_tokens":46110}}

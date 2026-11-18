@@ -1,4 +1,4 @@
-"""Fresh, isolated GPT checks using the user's existing supported Codex login."""
+"""Fresh, isolated GPT generation and checks using the user's existing supported Codex login."""
 import json
 import os
 from pathlib import Path
@@ -36,14 +36,14 @@ def parse_events(stdout):
 
 
 def run(job):
-    require(job['role'] == 'review' and job['body']['model'] == 'gpt-6.1-sol', 'Account route is pinned reviewer only')
+    require(job['role'] in ['generate', 'review'] and job['body']['model'] == 'gpt-6.1-sol', 'Account route requires pinned GPT-6.1 Sol')
     # No key/token extraction or copying: Codex handles its existing supported login.
     environment = dict(os.environ)
     for name in ['OPENAI_API_KEY', 'OPENAI_BASE_URL', 'CODEX_ACCESS_TOKEN', 'UMANS_API_KEY', 'UMANS_AI_API_KEY']:
         environment.pop(name, None)
     with tempfile.TemporaryDirectory(prefix='verbref-blind-check-') as directory:
         result = subprocess.run(command(job, directory), input=job['body']['messages'][1]['content'],
-                                text=True, capture_output=True, timeout=300, env=environment)
+                                text=True, capture_output=True, timeout=900 if job['role'] == 'generate' else 300, env=environment)
         failure = {'status': 'failed', 'transport': 'codex-cli-chatgpt', 'requestedModel': job['body']['model']}
         if result.returncode != 0:
             return {**failure, 'reason': f'Codex exited {result.returncode}; inspect local account access before a retry'}

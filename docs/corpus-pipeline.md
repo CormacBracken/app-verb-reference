@@ -12,6 +12,8 @@ The source inventory contains **10,291 candidates**, not accepted entries, and 1
 - `corpus/work/`: ignored model jobs, candidate JSON, ledgers, final response spools and approval files. Preserve these outside git for reproducible later packaging, or deliberately check reviewed artifacts into a suitable durable data location. Do not delete them as temporary test output.
 - A ledger contains run metadata, per-target review receipts, explicit targeted invalidations, maintainer exceptions and reduced-coverage approvals. Keep it outside runtime output. One ledger per entry is suitable for generation/review; the packaging command currently expects a combined ledger for its input corpus.
 
+Generation requests cover at most 64 required uses. The three initial whole-entry Umans attempts exhausted 32,768 output tokens and were preserved as truncated failures. A fragment is not a complete candidate. `assemble` validates each fragment against its requested scope, rejects overlaps, and requires the full independent use inventory before writing a candidate.
+
 Each candidate has a versioned `detail` plus `contents` language packs, matching the foundation contracts. Cell IDs are derived from assigned entry and use IDs, independent of labels, forms and frequency. Cell fingerprints bind required grammatical context, complete alternatives or absence, and every localized meaning/explanation. Eligibility fingerprints bind the exact entry identity and lemma. Run metadata retains model/provider/endpoint, reasoning setting, prompt/requirements hashes, request/output hashes, settings, tooling version and usage. Saved job files contain the prompts themselves. No full model reasoning is needed.
 
 ## Import and local verification
@@ -29,7 +31,7 @@ Candidate fixtures in `tests/corpus/` are synthetic policy tests, never producti
 
 ## Generation and review
 
-The generator uses pinned Umans DeepSeek V4.1 Flash 1017, high effort; it may share a checker identity under the settled policy. Generation never supplies approval. Reviewers are pinned OpenAI `gpt-6.1-sol` at medium effort and Umans `umans-deepseek-v4.1-flash-1017` at high effort. No fallback/upgrades occur. GPT uses fresh `codex exec` processes authenticated through the existing ChatGPT login; no OpenAI API key or extracted account token is used. Codex runs in a temporary directory with user configuration/project instructions, shell, apps/plugins, browser and other optional tools disabled. Tool activity invalidates the review. Umans uses chat completions. Neither request includes tools or earlier conversation. Every checker receives the common requirements and candidate content, excluding generator identity, reasoning, exceptions and other/earlier reviews. Full entry review uses five chunks per checker, at most 64 cells each, with independent eligibility judgments as well.
+Generation can use pinned Umans DeepSeek V4.1 Flash 1017/high (default), or GPT-6.1 Sol/medium through the existing ChatGPT login with `prepare --provider openai`; it may share a checker identity under the settled policy. Generation never supplies approval. Reviewers are pinned OpenAI `gpt-6.1-sol` at medium effort and Umans `umans-deepseek-v4.1-flash-1017` at high effort. No fallback/upgrades occur. GPT uses fresh `codex exec` processes authenticated through the existing ChatGPT login; no OpenAI API key or extracted account token is used. Codex runs in a temporary directory with user configuration/project instructions, shell, apps/plugins, browser and other optional tools disabled. Tool activity invalidates the review. Umans uses chat completions. Neither request includes tools or earlier conversation. Every checker receives the common requirements and candidate content, excluding generator identity, reasoning, exceptions and other/earlier reviews. Full entry review uses five chunks per checker, at most 64 cells each, with independent eligibility judgments as well.
 
 ```bash
 python -m tooling.corpus init corpus/work/ledger.json
@@ -52,6 +54,14 @@ python -m tooling.corpus validate corpus/inventory.json corpus/work/candidates c
 
 `validate` reports acceptance of **supplied** entries; it does not certify full inventory coverage. Only release packaging checks approved omissions against the complete intended inventory. Model agreement is a release criterion, not proof of linguistic correctness.
 
+Generation ingestion saves scoped outputs as `{job,candidate,normalizations}` fragments. Only the observed lossless flattened/adjacent-detail envelope adapters are supported; original responses/failures and transformation hashes stay in the audit artifacts. These adapters never relax review parsing or change linguistic content. After all fragments for the selected entries exist:
+
+```bash
+python -m tooling.corpus assemble corpus/inventory.json corpus/work/fragments corpus/work/candidates
+# The account can also generate candidates; generation does not count as review:
+python -m tooling.corpus prepare corpus/inventory.json corpus/work/gpt-generation --entry es:entry-09157 --provider openai
+```
+
 ## Corrections and exceptions
 
 Preserve earlier candidate versions and ledgers. Changed content/context automatically makes old fingerprints inapplicable. To recheck only changed/affected cells, give `prepare --targets /path/to/targets.json` a JSON array of the cell IDs for that entry. Use a descriptive new `--attempt known-rule-fix-1` for an explicitly authorized fresh run; its job hash/run ID differs even when the content is unchanged. Unrelated approvals remain valid. A known shared rule mistake also requires an explicit ledger `invalidations` record for each affected earlier receipt: `{runId,target,reason}`. Rechecking unchanged content without invalidating a known defective rule cannot erase an earlier failure. Do not retry unchanged linguistic failures until a lucky pass occurs.
@@ -69,7 +79,7 @@ python -m tooling.corpus verify corpus/inventory.json /path/to/original.tsv corp
 
 Packaging reimports the pinned original, validates identity/ranking and independent coverage, binds included cells to receipts/exceptions, checks English pack/heading availability, and writes deterministic UTF-8 canonical JSON. Output contains only build/catalogue, entry data, English text and lean release identity/file hashes. The separate audit binds omissions, provenance, per-cell fingerprints, actual failures and review/exception references. Assembled verification compares the complete file set and exact content against the validated inputs. Output must be a new directory. No runtime validator or model request is involved.
 
-This is a developer artifact format. On-device chunk/database selection and full-corpus Android 11 loading/size measurements remain in **Implement bundled linguistic lookup and application behavior**. No full-corpus generation, review, packaging or native measurement has happened. Full-scale memory/storage behavior of the combined-ledger packaging implementation still needs measurement with actual saved artifacts; pilot evidence must precede scaling.
+This is a developer artifact format. On-device chunk/database selection and full-corpus Android 11 loading/size measurements remain in **Implement bundled linguistic lookup and application behavior**. No full-corpus generation, review, packaging or native measurement has happened. The retained three-entry generation pilot is a developer artifact, not an accepted production release. Full-scale memory/storage behavior of the combined-ledger packaging implementation still needs measurement with actual saved artifacts; pilot evidence must precede scaling.
 
 ## Verified account routing
 

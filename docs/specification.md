@@ -1,6 +1,6 @@
 # Offline Spanish verb-reference specification
 
-Status: confirmed 18 November 2026. The planning map is complete; production implementation has not started.
+Status: confirmed 18 November 2026. The planning map is complete. The app foundation is implemented; corpus tooling and a three-entry generation/verification pilot are in progress. Full-corpus and product acceptance remain pending.
 
 This index is the implementation entry point. Beads resolution comments hold the canonical decisions; this document points to them rather than copying the specification into another source of truth. Use `bd --sandbox comments <id>` to read a linked decision's consolidated resolution. [The passive issue export](../.beads/issues.jsonl) preserves a reviewable snapshot; use the live tracker for claims and dependencies.
 

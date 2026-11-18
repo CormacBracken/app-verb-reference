@@ -240,6 +240,76 @@ class PipelineTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Tool use'):
             parse_events(events + '\n' + tool_event)
 
+    def test_chunked_generation_assembles_full_independent_coverage(self):
+        from tooling.corpus.generation import assemble_fragments
+        jobs = prepare(ENTRY, 'generate')
+        self.assertEqual(5, len(jobs))
+        fragments = []
+        for job in jobs:
+            ids = set(job['targets'][1:])
+            candidate = copy.deepcopy(self.candidate)
+            candidate['detail']['cells'] = [c for c in candidate['detail']['cells'] if c['id'] in ids]
+            for pack in candidate['contents']:
+                pack['cells'] = {k: v for k, v in pack['cells'].items() if k in ids}
+            fragments.append({'job': job, 'candidate': candidate})
+        result = assemble_fragments(ENTRY, fragments)
+        self.assertEqual(self.candidate, result)
+        with self.assertRaisesRegex(ValueError, 'Missing required'):
+            assemble_fragments(ENTRY, fragments[:-1])
+        with self.assertRaisesRegex(ValueError, 'Overlapping'):
+            assemble_fragments(ENTRY, fragments + [fragments[0]])
+        fragments[0]['candidate']['detail']['cells'][0]['subjectId'] = 'es:wrong'
+        with self.assertRaisesRegex(ValueError, 'Malformed'):
+            assemble_fragments(ENTRY, fragments)
+
+    def test_flat_generation_envelope_repair_is_lossless_and_auditable(self):
+        from tooling.corpus.generation import normalize_envelope
+        flat = {**self.candidate['detail'], 'contents': self.candidate['contents']}
+        original = copy.deepcopy(flat)
+        normalized, operations = normalize_envelope(flat)
+        self.assertEqual(self.candidate, normalized)
+        self.assertEqual(original, flat)
+        self.assertEqual(fingerprint(flat), operations[0]['inputHash'])
+        self.assertEqual(fingerprint(normalized), operations[0]['outputHash'])
+        bad = {**flat, 'unexpected': 'must not be silently dropped'}
+        self.assertEqual((bad, []), normalize_envelope(bad))
+
+    def test_generation_json_envelope_recovery_never_relaxes_review_parsing(self):
+        from tooling.corpus.generation import extract_generation
+        job = prepare(ENTRY, 'generate')[0]
+        detail = json.dumps(self.candidate['detail'])
+        examples = [detail + ',"contents":' + json.dumps(self.candidate['contents']) + '}',
+                    detail + '\n' + json.dumps(self.candidate['contents'][0])]
+        for text in examples:
+            response = {'model': job['body']['model'], 'choices': [{'finish_reason': 'stop', 'message': {'content': text}}]}
+            with self.assertRaises(json.JSONDecodeError):
+                extract(job, response)
+            normalized, operations = extract_generation(job, response)
+            self.assertEqual(self.candidate, normalized)
+            self.assertEqual(fingerprint(text), operations[0]['inputTextHash'])
+            self.assertEqual(fingerprint(normalized), operations[0]['outputHash'])
+        review_job = prepare(ENTRY, 'review', self.candidate)[0]
+        with self.assertRaisesRegex(ValueError, 'cannot interpret reviews'):
+            extract_generation(review_job, {})
+
+    def test_gpt_generation_uses_the_approved_account_and_does_not_supply_reviews(self):
+        from tooling.corpus.account import run
+        job = prepare(ENTRY, 'generate', generation_provider='openai')[0]
+        self.assertEqual('generate', job['role'])
+        self.assertEqual('gpt-6.1-sol', job['body']['model'])
+        self.assertEqual('codex-cli://chatgpt', job['endpoint'])
+        self.assertEqual(0, job['maxCostUSD'])
+        events = '\n'.join(json.dumps(e) for e in [
+            {'type': 'item.completed', 'item': {'type': 'agent_message', 'text': json.dumps(self.candidate)}},
+            {'type': 'turn.completed', 'usage': {'output_tokens': 100}}])
+        with patch('tooling.corpus.account.subprocess.run') as execute:
+            execute.return_value.returncode = 0; execute.return_value.stdout = events
+            response = run(job)
+            self.assertEqual(self.candidate, extract(job, response))
+            self.assertEqual(900, execute.call_args.kwargs['timeout'])
+        metadata = run_metadata(job, response, self.candidate)
+        self.assertEqual('generate', metadata['role'])
+
     def test_umans_local_key_file_is_read_as_data_without_executing_it(self):
         from tooling.corpus.credentials import umans_key
         with tempfile.TemporaryDirectory() as temp, patch.dict('os.environ', {}, clear=True):
