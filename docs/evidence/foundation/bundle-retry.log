@@ -1,0 +1,39 @@
+Starting Metro Bundler
+
+| (node:912234) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:912234) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+Android Bundling failed 17885ms index.ts (608 modules)
+ ERROR  Error: Cannot find module '/home/cormac/Projects/verb-reference/app/node_modules/@expo/metro/metro/DeltaBundler/Serializers/helpers/js.js'
+    at createEsmNotFoundErr (node:internal/modules/cjs/loader:1466:15)
+    at finalizeEsmResolution (node:internal/modules/cjs/loader:1455:15)
+    at resolveExports (node:internal/modules/cjs/loader:664:14)
+    at Function._findPath (node:internal/modules/cjs/loader:731:31)
+    at Function._resolveFilename (node:internal/modules/cjs/loader:1415:27)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+    at Function._load (node:internal/modules/cjs/loader:1216:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Module.require (node:internal/modules/cjs/loader:1527:12)
+
+Error: Cannot find module './utils/env'
+Require stack:
+- /home/cormac/Projects/verb-reference/app/node_modules/expo/node_modules/@expo/cli/build/src/log.js
+- /home/cormac/Projects/verb-reference/app/node_modules/expo/node_modules/@expo/cli/build/src/utils/args.js
+- /home/cormac/Projects/verb-reference/app/node_modules/expo/node_modules/@expo/cli/build/src/export/index.js
+Error: Cannot find module './utils/env'
+Require stack:
+- /home/cormac/Projects/verb-reference/app/node_modules/expo/node_modules/@expo/cli/build/src/log.js
+- /home/cormac/Projects/verb-reference/app/node_modules/expo/node_modules/@expo/cli/build/src/utils/args.js
+- /home/cormac/Projects/verb-reference/app/node_modules/expo/node_modules/@expo/cli/build/src/export/index.js
+    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+    at Function._load (node:internal/modules/cjs/loader:1216:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Module.require (node:internal/modules/cjs/loader:1527:12)
+    at require (node:internal/modules/helpers:147:16)
+    at Object.exception (/home/cormac/Projects/verb-reference/app/node_modules/expo/node_modules/@expo/cli/build/src/log.js:88:21)
+    at /home/cormac/Projects/verb-reference/app/node_modules/expo/node_modules/@expo/cli/build/src/export/exportApp.js:226:30
+    at async Promise.all (index 0)

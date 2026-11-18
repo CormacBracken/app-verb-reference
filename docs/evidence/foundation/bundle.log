@@ -1,0 +1,20 @@
+Starting Metro Bundler
+
+| (node:910660) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:910660) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+Android Bundling failed 28429ms index.ts (600 modules)
+ ERROR  Error: src/linguistic/index.ts:Invalid call at line 6: import('./fixture/hablar.json', {
+  with: {
+    type: 'json'
+  }
+})
+    at transformJS (/home/cormac/Projects/verb-reference/app/node_modules/expo/node_modules/@expo/metro-config/build/transform-worker/metro-transform-worker.js:469:23)
+
+SyntaxError: Error: src/linguistic/index.ts:Invalid call at line 6: import('./fixture/hablar.json', {
+  with: {
+    type: 'json'
+  }
+})
+    at transformJS (/home/cormac/Projects/verb-reference/app/node_modules/expo/node_modules/@expo/metro-config/build/transform-worker/metro-transform-worker.js:469:23)

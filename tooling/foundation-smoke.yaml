@@ -1,0 +1,33 @@
+appId: com.verbref.spanish
+---
+- openLink: "exp+verb-reference://expo-development-client/?url=http%3A%2F%2F127.0.0.1%3A8081"
+- extendedWaitUntil:
+    visible: "Verb Reference"
+    timeout: 120000
+- runFlow:
+    when:
+      visible: "Continue"
+    commands:
+      - tapOn: "Continue"
+- runFlow:
+    when:
+      visible: "Close"
+    commands:
+      - tapOn: "Close"
+- assertVisible: "Development fixture.*"
+- tapOn:
+    id: "entry-es:hablar"
+- assertVisible: "Present indicative"
+- assertVisible: "hablo"
+- assertVisible: "I speak · I am speaking"
+- assertVisible: "he speaks · she speaks · you speak"
+- tapOn:
+    id: "verb-search"
+- inputText: "llover"
+- hideKeyboard
+- assertNotVisible: "hablar"
+- tapOn:
+    id: "entry-es:llover"
+- assertVisible: "llueve"
+- assertVisible: "it rains · it is raining"
+- assertVisible: "Not used in this impersonal weather sense."

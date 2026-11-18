@@ -5,3 +5,12 @@
 .beads-credential-key
 .beads/proxieddb/
 *.gate.lock*
+
+# Installed dependencies, generated native builds and local Expo state
+node_modules/
+.expo/
+/android/
+/ios/
+/dist/
+*.tsbuildinfo
+npm-debug.*

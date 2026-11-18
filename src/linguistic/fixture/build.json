@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "fixture-1",
+  "targetLanguage": "es",
+  "fixture": true,
+  "categories": [
+    {
+      "id": "es:present",
+      "headingKey": "present"
+    },
+    {
+      "id": "es:imperfect-subjunctive",
+      "headingKey": "imperfectSubjunctive"
+    },
+    {
+      "id": "es:infinitive",
+      "headingKey": "infinitive"
+    }
+  ],
+  "subjects": [
+    {
+      "id": "es:yo",
+      "label": "yo"
+    },
+    {
+      "id": "es:tu",
+      "label": "tú"
+    },
+    {
+      "id": "es:el",
+      "label": "él / ella"
+    },
+    {
+      "id": "es:usted",
+      "label": "usted"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "es:european",
+      "headingKey": "european"
+    },
+    {
+      "id": "es:latin-american",
+      "headingKey": "latinAmerican"
+    }
+  ],
+  "requiredUses": [
+    {
+      "categoryId": "es:present",
+      "useId": "es:present-first",
+      "subjectId": "es:yo"
+    },
+    {
+      "categoryId": "es:present",
+      "useId": "es:present-second",
+      "subjectId": "es:tu"
+    },
+    {
+      "categoryId": "es:present",
+      "useId": "es:present-third",
+      "subjectId": "es:el"
+    },
+    {
+      "categoryId": "es:present",
+      "useId": "es:present-formal",
+      "subjectId": "es:usted"
+    },
+    {
+      "categoryId": "es:imperfect-subjunctive",
+      "useId": "es:imperfect-first",
+      "subjectId": "es:yo"
+    },
+    {
+      "categoryId": "es:infinitive",
+      "useId": "es:infinitive-use"
+    }
+  ],
+  "presets": [
+    {
+      "id": "es:common",
+      "categoryIds": [
+        "es:present",
+        "es:infinitive"
+      ]
+    },
+    {
+      "id": "es:all",
+      "categoryIds": [
+        "es:present",
+        "es:imperfect-subjunctive",
+        "es:infinitive"
+      ]
+    }
+  ],
+  "availableUserLanguages": [
+    "en"
+  ],
+  "defaults": {
+    "profileId": "es:european",
+    "categoryIds": [
+      "es:present",
+      "es:infinitive"
+    ],
+    "userLanguage": "en"
+  }
+}

@@ -1,0 +1,14 @@
+--------- beginning of main
+--------- beginning of system
+11-18 20:23:38.508  5025  5025 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-18 20:23:38.519  5025  5025 I AndroidRuntime: Using default boot image
+11-18 20:23:38.519  5025  5025 I AndroidRuntime: Leaving lock profiling enabled
+11-18 20:23:38.855  5025  5025 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+--------- beginning of kernel
+11-18 20:23:48.741  5083  5145 I ReactNativeJS: Running "main" with {"rootTag":1,"initialProps":{},"fabric":true}
+11-18 20:24:03.703  5175  5175 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-18 20:24:03.712  5175  5175 I AndroidRuntime: Using default boot image
+11-18 20:24:03.712  5175  5175 I AndroidRuntime: Leaving lock profiling enabled
+11-18 20:24:04.067  5175  5175 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-18 20:24:04.156  5175  5175 D AndroidRuntime: Shutting down VM
+11-18 20:24:12.868  5025  5025 I AndroidRuntime: VM exiting with result code 0.

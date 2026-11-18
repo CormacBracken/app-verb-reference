@@ -1,0 +1,121 @@
+minimatch@10.2.6
+node_modules/minimatch
+  minimatch@"^10.2.6" from @expo/fingerprint@0.21.10
+  node_modules/@expo/fingerprint
+    @expo/fingerprint@"^0.21.10" from expo@58.0.26
+    node_modules/expo
+      expo@"~58.0.26" from the root project
+      peer expo@"*" from expo-dev-client@58.0.21
+      node_modules/expo-dev-client
+        expo-dev-client@"~58.0.21" from the root project
+      peer expo@"*" from expo-dev-launcher@58.0.21
+      node_modules/expo-dev-launcher
+        expo-dev-launcher@"~58.0.21" from expo-dev-client@58.0.21
+        node_modules/expo-dev-client
+          expo-dev-client@"~58.0.21" from the root project
+      peer expo@"*" from expo-dev-menu@58.0.13
+      node_modules/expo-dev-menu
+        expo-dev-menu@"~58.0.13" from expo-dev-client@58.0.21
+        node_modules/expo-dev-client
+          expo-dev-client@"~58.0.21" from the root project
+        expo-dev-menu@"~58.0.13" from expo-dev-launcher@58.0.21
+        node_modules/expo-dev-launcher
+          expo-dev-launcher@"~58.0.21" from expo-dev-client@58.0.21
+          node_modules/expo-dev-client
+            expo-dev-client@"~58.0.21" from the root project
+      peer expo@"*" from expo-dev-menu-interface@58.0.2
+      node_modules/expo-dev-menu-interface
+        expo-dev-menu-interface@"~58.0.2" from expo-dev-client@58.0.21
+        node_modules/expo-dev-client
+          expo-dev-client@"~58.0.21" from the root project
+        expo-dev-menu-interface@"~58.0.2" from expo-dev-menu@58.0.13
+        node_modules/expo-dev-menu
+          expo-dev-menu@"~58.0.13" from expo-dev-client@58.0.21
+          node_modules/expo-dev-client
+            expo-dev-client@"~58.0.21" from the root project
+          expo-dev-menu@"~58.0.13" from expo-dev-launcher@58.0.21
+          node_modules/expo-dev-launcher
+            expo-dev-launcher@"~58.0.21" from expo-dev-client@58.0.21
+            node_modules/expo-dev-client
+              expo-dev-client@"~58.0.21" from the root project
+      peer expo@"*" from expo-manifests@58.0.1
+      node_modules/expo-manifests
+        expo-manifests@"~58.0.1" from expo-dev-client@58.0.21
+        node_modules/expo-dev-client
+          expo-dev-client@"~58.0.21" from the root project
+        expo-manifests@"~58.0.1" from expo-dev-launcher@58.0.21
+        node_modules/expo-dev-launcher
+          expo-dev-launcher@"~58.0.21" from expo-dev-client@58.0.21
+          node_modules/expo-dev-client
+            expo-dev-client@"~58.0.21" from the root project
+      peer expo@"*" from expo-status-bar@58.0.5
+      node_modules/expo-status-bar
+        expo-status-bar@"~58.0.5" from the root project
+      peer expo@"*" from expo-updates-interface@58.0.1
+      node_modules/expo-updates-interface
+        expo-updates-interface@"~58.0.1" from expo-dev-client@58.0.21
+        node_modules/expo-dev-client
+          expo-dev-client@"~58.0.21" from the root project
+      peerOptional expo@"*" from babel-preset-expo@58.0.26
+      node_modules/expo/node_modules/babel-preset-expo
+        babel-preset-expo@"~58.0.26" from expo@58.0.26
+      peer expo@"*" from expo-asset@58.0.21
+      node_modules/expo/node_modules/expo-asset
+        expo-asset@"~58.0.21" from expo@58.0.26
+      peer expo@"*" from expo-constants@58.0.16
+      node_modules/expo/node_modules/expo-constants
+        expo-constants@"~58.0.16" from expo@58.0.26
+        expo-constants@"~58.0.16" from expo-asset@58.0.21
+        node_modules/expo/node_modules/expo-asset
+          expo-asset@"~58.0.21" from expo@58.0.26
+        peer expo-constants@"^58.0.16" from @expo/router-server@58.0.23
+        node_modules/expo/node_modules/@expo/cli/node_modules/@expo/router-server
+          @expo/router-server@"^58.0.23" from @expo/cli@58.1.21
+          node_modules/expo/node_modules/@expo/cli
+            @expo/cli@"^58.1.21" from expo@58.0.26
+      peer expo@"*" from expo-file-system@58.0.14
+      node_modules/expo/node_modules/expo-file-system
+        expo-file-system@"~58.0.14" from expo@58.0.26
+      peer expo@"*" from expo-font@58.0.12
+      node_modules/expo/node_modules/expo-font
+        expo-font@"~58.0.12" from expo@58.0.26
+        peer expo-font@"^58.0.12" from @expo/router-server@58.0.23
+        node_modules/expo/node_modules/@expo/cli/node_modules/@expo/router-server
+          @expo/router-server@"^58.0.23" from @expo/cli@58.1.21
+          node_modules/expo/node_modules/@expo/cli
+            @expo/cli@"^58.1.21" from expo@58.0.26
+      peer expo@"*" from expo-keep-awake@58.0.4
+      node_modules/expo/node_modules/expo-keep-awake
+        expo-keep-awake@"~58.0.4" from expo@58.0.26
+      peer expo@"*" from @expo/cli@58.1.21
+      node_modules/expo/node_modules/@expo/cli
+        @expo/cli@"^58.1.21" from expo@58.0.26
+      peerOptional expo@"*" from @expo/devtools@58.0.2
+      node_modules/expo/node_modules/@expo/devtools
+        @expo/devtools@"~58.0.2" from expo@58.0.26
+      peer expo@"*" from @expo/dom-webview@58.0.2
+      node_modules/expo/node_modules/@expo/dom-webview
+        @expo/dom-webview@"~58.0.2" from expo@58.0.26
+        @expo/dom-webview@"^58.0.2" from @expo/log-box@58.0.15
+        node_modules/expo/node_modules/@expo/log-box
+          @expo/log-box@"^58.0.15" from expo@58.0.26
+          @expo/log-box@"^58.0.15" from @expo/cli@58.1.21
+          node_modules/expo/node_modules/@expo/cli
+            @expo/cli@"^58.1.21" from expo@58.0.26
+      peerOptional expo@"*" from @expo/log-box@58.0.15
+      node_modules/expo/node_modules/@expo/log-box
+        @expo/log-box@"^58.0.15" from expo@58.0.26
+        @expo/log-box@"^58.0.15" from @expo/cli@58.1.21
+        node_modules/expo/node_modules/@expo/cli
+          @expo/cli@"^58.1.21" from expo@58.0.26
+      peerOptional expo@"*" from @expo/metro-config@58.0.23
+      node_modules/expo/node_modules/@expo/metro-config
+        @expo/metro-config@"~58.0.23" from expo@58.0.26
+        @expo/metro-config@"58.0.23" from @expo/cli@58.1.21
+        node_modules/expo/node_modules/@expo/cli
+          @expo/cli@"^58.1.21" from expo@58.0.26
+      peer expo@"*" from @expo/router-server@58.0.23
+      node_modules/expo/node_modules/@expo/cli/node_modules/@expo/router-server
+        @expo/router-server@"^58.0.23" from @expo/cli@58.1.21
+        node_modules/expo/node_modules/@expo/cli
+          @expo/cli@"^58.1.21" from expo@58.0.26

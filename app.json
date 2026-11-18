@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "Verb Reference",
+    "slug": "verb-reference",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "android": {
+      "package": "com.verbref.spanish",
+      "predictiveBackGestureEnabled": false
+    }
+  }
+}

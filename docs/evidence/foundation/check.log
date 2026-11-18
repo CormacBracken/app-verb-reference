@@ -1,0 +1,87 @@
+
+> verb-reference@0.1.0 check
+> npm run typecheck && npm run lint && npm test
+
+
+> verb-reference@0.1.0 typecheck
+> tsc --noEmit
+
+
+> verb-reference@0.1.0 lint
+> node tooling/check-imports.mjs
+
+Module import checks passed; pure modules have no platform or tooling imports.
+
+> verb-reference@0.1.0 test
+> node --experimental-strip-types tests/foundation.test.ts
+
+TAP version 13
+# Subtest: bundled lookup assembles forms and independent English content; unknown entry rejects
+ok 1 - bundled lookup assembles forms and independent English content; unknown entry rejects
+  ---
+  duration_ms: 8.615734
+  type: 'test'
+  ...
+# Subtest: composition filters in catalogue order and derives groups preserving subject and meanings
+ok 2 - composition filters in catalogue order and derives groups preserving subject and meanings
+  ---
+  duration_ms: 7.457962
+  type: 'test'
+  ...
+# Subtest: grouping retains complete alternatives and never merges partial overlaps or folded forms
+ok 3 - grouping retains complete alternatives and never merges partial overlaps or folded forms
+  ---
+  duration_ms: 1.207617
+  type: 'test'
+  ...
+# Subtest: explicit absence stays distinct from missing content and async failure
+ok 4 - explicit absence stays distinct from missing content and async failure
+  ---
+  duration_ms: 9.32101
+  type: 'test'
+  ...
+# Subtest: saved empty selections survive relaunch; query and expansion reset
+ok 5 - saved empty selections survive relaunch; query and expansion reset
+  ---
+  duration_ms: 3.42047
+  type: 'test'
+  ...
+# Subtest: preference recovery prunes stale IDs, resets invalid records and persists unavailable language fallback
+ok 6 - preference recovery prunes stale IDs, resets invalid records and persists unavailable language fallback
+  ---
+  duration_ms: 2.708587
+  type: 'test'
+  ...
+# Subtest: device locale resolution selects exact, then generic, then English; explicit choice is fixed
+ok 7 - device locale resolution selects exact, then generic, then English; explicit choice is fixed
+  ---
+  duration_ms: 0.734183
+  type: 'test'
+  ...
+# Subtest: storage failures retain session settings with notice
+ok 8 - storage failures retain session settings with notice
+  ---
+  duration_ms: 1.336365
+  type: 'test'
+  ...
+# Subtest: late lookup cannot replace a newer query or selection
+ok 9 - late lookup cannot replace a newer query or selection
+  ---
+  duration_ms: 2.62558
+  type: 'test'
+  ...
+# Subtest: search folds ñ without changing entry identity; settings retain and refresh the expanded entry
+ok 10 - search folds ñ without changing entry identity; settings retain and refresh the expanded entry
+  ---
+  duration_ms: 3.819114
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 88.118113

@@ -1,0 +1,1 @@
+    mResumedActivity: ActivityRecord{2baf4d9 u0 com.verbref.spanish/.MainActivity t20}

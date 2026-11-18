@@ -1,6 +1,8 @@
 # app-verb-reference
 
-An offline Spanish verb reference for Android, currently in specification and toolchain verification. Production app implementation has not started.
+An offline Spanish verb reference for Android. The Expo/TypeScript foundation is implemented with an explicitly unverified development fixture; the accepted production corpus and final learner interface are still to come.
+
+Run `npm ci` and `npm run check` for strict typechecking, module import checks and interface tests. See [app foundation and build instructions](docs/foundation.md) for module ownership, contracts, native setup and fixture limits, and [foundation evidence](docs/evidence/foundation/README.md) for verification results.
 
 Completed planning and verification artifacts:
 

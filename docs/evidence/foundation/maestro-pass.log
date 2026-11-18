@@ -1,0 +1,22 @@
+Running on verb_reference_api30
+ > Flow foundation-smoke
+Open exp+verb-reference://expo-development-client/?url=http%3A%2F%2F127.0.0.1%3A8081... COMPLETED
+Assert that "Verb Reference" is visible... COMPLETED
+Run flow when "Continue" is visible...
+Run flow when "Continue" is visible... SKIPPED
+Run flow when "Close" is visible...
+Run flow when "Close" is visible... SKIPPED
+Assert that "Development fixture.*" is visible... COMPLETED
+Tap on id: entry-es:hablar... COMPLETED
+Assert that "Present indicative" is visible... COMPLETED
+Assert that "hablo" is visible... COMPLETED
+Assert that "I speak · I am speaking" is visible... COMPLETED
+Assert that "he speaks · she speaks · you speak" is visible... COMPLETED
+Tap on id: verb-search... COMPLETED
+Input text llover... COMPLETED
+Hide Keyboard... COMPLETED
+Assert that "hablar" is not visible... COMPLETED
+Tap on id: entry-es:llover... COMPLETED
+Assert that "llueve" is visible... COMPLETED
+Assert that "it rains · it is raining" is visible... COMPLETED
+Assert that "Not used in this impersonal weather sense." is visible... COMPLETED

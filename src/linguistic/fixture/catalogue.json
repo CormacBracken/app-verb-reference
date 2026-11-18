@@ -1,0 +1,18 @@
+[
+  {
+    "id": "es:hablar",
+    "infinitive": "hablar",
+    "source": {
+      "snapshot": "handwritten-unverified-fixture-1",
+      "lemma": "hablar"
+    }
+  },
+  {
+    "id": "es:llover",
+    "infinitive": "llover",
+    "source": {
+      "snapshot": "handwritten-unverified-fixture-1",
+      "lemma": "llover"
+    }
+  }
+]

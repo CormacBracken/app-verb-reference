@@ -1,0 +1,119 @@
+{
+  "detail": {
+    "entryId": "es:hablar",
+    "cells": [
+      {
+        "id": "es:hablar-1",
+        "categoryId": "es:present",
+        "useId": "es:present-first",
+        "subjectId": "es:yo",
+        "realization": {
+          "kind": "forms",
+          "alternatives": [
+            "hablo"
+          ]
+        }
+      },
+      {
+        "id": "es:hablar-2",
+        "categoryId": "es:present",
+        "useId": "es:present-second",
+        "subjectId": "es:tu",
+        "realization": {
+          "kind": "forms",
+          "alternatives": [
+            "hablas"
+          ]
+        }
+      },
+      {
+        "id": "es:hablar-3",
+        "categoryId": "es:present",
+        "useId": "es:present-third",
+        "subjectId": "es:el",
+        "realization": {
+          "kind": "forms",
+          "alternatives": [
+            "habla"
+          ]
+        }
+      },
+      {
+        "id": "es:hablar-4",
+        "categoryId": "es:present",
+        "useId": "es:present-formal",
+        "subjectId": "es:usted",
+        "realization": {
+          "kind": "forms",
+          "alternatives": [
+            "habla"
+          ]
+        }
+      },
+      {
+        "id": "es:hablar-5",
+        "categoryId": "es:imperfect-subjunctive",
+        "useId": "es:imperfect-first",
+        "subjectId": "es:yo",
+        "realization": {
+          "kind": "forms",
+          "alternatives": [
+            "hablara",
+            "hablase"
+          ]
+        }
+      },
+      {
+        "id": "es:hablar-6",
+        "categoryId": "es:infinitive",
+        "useId": "es:infinitive-use",
+        "realization": {
+          "kind": "forms",
+          "alternatives": [
+            "hablar"
+          ]
+        }
+      }
+    ],
+    "schemaVersion": 1
+  },
+  "content": {
+    "entryId": "es:hablar",
+    "userLanguage": "en",
+    "cells": {
+      "es:hablar-1": {
+        "glosses": [
+          "I speak",
+          "I am speaking"
+        ]
+      },
+      "es:hablar-2": {
+        "glosses": [
+          "you speak"
+        ]
+      },
+      "es:hablar-3": {
+        "glosses": [
+          "he speaks",
+          "she speaks"
+        ]
+      },
+      "es:hablar-4": {
+        "glosses": [
+          "you speak"
+        ]
+      },
+      "es:hablar-5": {
+        "glosses": [
+          "I spoke"
+        ]
+      },
+      "es:hablar-6": {
+        "glosses": [
+          "to speak"
+        ]
+      }
+    },
+    "schemaVersion": 1
+  }
+}

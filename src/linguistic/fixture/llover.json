@@ -1,0 +1,101 @@
+{
+  "detail": {
+    "entryId": "es:llover",
+    "cells": [
+      {
+        "id": "es:llover-1",
+        "categoryId": "es:present",
+        "useId": "es:present-first",
+        "subjectId": "es:yo",
+        "realization": {
+          "kind": "absence"
+        }
+      },
+      {
+        "id": "es:llover-2",
+        "categoryId": "es:present",
+        "useId": "es:present-second",
+        "subjectId": "es:tu",
+        "realization": {
+          "kind": "absence"
+        }
+      },
+      {
+        "id": "es:llover-3",
+        "categoryId": "es:present",
+        "useId": "es:present-third",
+        "subjectId": "es:el",
+        "realization": {
+          "kind": "forms",
+          "alternatives": [
+            "llueve"
+          ]
+        }
+      },
+      {
+        "id": "es:llover-4",
+        "categoryId": "es:present",
+        "useId": "es:present-formal",
+        "subjectId": "es:usted",
+        "realization": {
+          "kind": "absence"
+        }
+      },
+      {
+        "id": "es:llover-5",
+        "categoryId": "es:imperfect-subjunctive",
+        "useId": "es:imperfect-first",
+        "subjectId": "es:yo",
+        "realization": {
+          "kind": "absence"
+        }
+      },
+      {
+        "id": "es:llover-6",
+        "categoryId": "es:infinitive",
+        "useId": "es:infinitive-use",
+        "realization": {
+          "kind": "forms",
+          "alternatives": [
+            "llover"
+          ]
+        }
+      }
+    ],
+    "schemaVersion": 1
+  },
+  "content": {
+    "entryId": "es:llover",
+    "userLanguage": "en",
+    "cells": {
+      "es:llover-1": {
+        "glosses": [],
+        "absenceExplanation": "Not used in this impersonal weather sense."
+      },
+      "es:llover-2": {
+        "glosses": [],
+        "absenceExplanation": "Not used in this impersonal weather sense."
+      },
+      "es:llover-3": {
+        "glosses": [
+          "it rains",
+          "it is raining"
+        ]
+      },
+      "es:llover-4": {
+        "glosses": [],
+        "absenceExplanation": "Not used in this impersonal weather sense."
+      },
+      "es:llover-5": {
+        "glosses": [],
+        "absenceExplanation": "Not used in this impersonal weather sense."
+      },
+      "es:llover-6": {
+        "glosses": [
+          "to rain"
+        ]
+      }
+    },
+    "schemaVersion": 1
+  }
+}
