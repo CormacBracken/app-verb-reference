@@ -38,6 +38,18 @@ A selectable verb whose infinitive includes `se`, such as `arrepentirse`, and wh
 **Verb form**:
 A form of a selected verb associated with its grammatical properties. The exact inventory of properties and forms depends on the target language.
 
+**Grammatical cell**:
+A required grammatical use of a verb within a category and, where applicable, regional profile, associated with its subject or address, accepted form alternatives, and gloss meanings. Nonfinite cells need not have a personal subject.
+
+**Form alternatives**:
+The accepted realizations of a grammatical cell, presented together rather than treated as separate grammatical categories.
+
+**Grammatical absence**:
+A grammatical cell for which no form is genuinely used, with an explanation. Missing content is not grammatical absence.
+
+**Display group**:
+Grammatical cells within one category and applicable regional profile that share the same complete list of displayed form alternatives. Their subject identities and distinct grammatical meanings remain associated with the shared forms.
+
 **Grammatical gloss**:
 A concise rendering of a verb form in the user language, including alternatives where needed to express its grammatical meanings.
 _Avoid_: Exact translation
