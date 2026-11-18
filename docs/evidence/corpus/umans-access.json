@@ -1,0 +1,7 @@
+{
+  "keySource": "user-supplied project-root .env",
+  "request": "GET /v1/models",
+  "httpStatus": 200,
+  "pinnedModelListed": true,
+  "generationRequests": 0
+}

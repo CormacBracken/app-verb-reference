@@ -176,8 +176,9 @@ class PipelineTests(unittest.TestCase):
         approval = {'approvedBy': 'Cormac Bracken', 'rationale': 'Synthetic only',
                     'jobs': {fingerprint(job): job['maxCostUSD']}, 'maxCostUSD': 1}
         with tempfile.TemporaryDirectory() as temp, patch.dict('os.environ', {}, clear=True):
-            with self.assertRaisesRegex(ValueError, 'missing'):
-                send(job, approval, temp)
+            with patch('tooling.corpus.credentials.umans_key', side_effect=ValueError('Umans key missing')):
+                with self.assertRaisesRegex(ValueError, 'missing'):
+                    send(job, approval, temp)
             self.assertEqual([], list(Path(temp).iterdir()))
             approval['jobs'] = {}
             with self.assertRaisesRegex(ValueError, 'Unapproved'):
@@ -212,6 +213,47 @@ class PipelineTests(unittest.TestCase):
         self.ledger['runs'][0]['requirementsHash'] = 'old-requirements'
         with self.assertRaisesRegex(ValueError, 'Requirements changed'):
             acceptance(ENTRY, self.candidate, self.ledger)
+
+    def test_existing_account_checker_uses_isolated_codex_login(self):
+        from tooling.corpus.account import command, parse_events, run
+        job = prepare(ENTRY, 'review', self.candidate)[0]
+        self.assertEqual('codex-cli://chatgpt', job['endpoint'])
+        self.assertEqual('existing-account-allowance', job['billingMode'])
+        self.assertEqual(0, job['maxCostUSD'])  # No API-dollar reservation; account quota still applies.
+        with tempfile.TemporaryDirectory() as temp:
+            args = command(job, temp)
+            self.assertIn('--ignore-user-config', args)
+            self.assertIn('--ephemeral', args)
+            self.assertIn('forced_login_method="chatgpt"', args)
+            self.assertIn('shell_tool', args)
+            self.assertNotIn('OPENAI_API_KEY', ' '.join(args))
+        events = '\n'.join(json.dumps(e) for e in [
+            {'type': 'item.completed', 'item': {'type': 'agent_message', 'text': '{"rows":[]}' }},
+            {'type': 'turn.completed', 'usage': {'output_tokens': 10}}])
+        self.assertEqual('{"rows":[]}', parse_events(events)[0])
+        with patch('tooling.corpus.account.subprocess.run') as execute:
+            execute.return_value.returncode = 0; execute.return_value.stdout = events
+            response = run(job)
+            self.assertEqual('codex-cli-chatgpt', response['transport'])
+            self.assertEqual('gpt-6.1-sol', response['requestedModel'])
+        tool_event = json.dumps({'type': 'item.completed', 'item': {'type': 'command_execution'}})
+        with self.assertRaisesRegex(ValueError, 'Tool use'):
+            parse_events(events + '\n' + tool_event)
+
+    def test_umans_local_key_file_is_read_as_data_without_executing_it(self):
+        from tooling.corpus.credentials import umans_key
+        with tempfile.TemporaryDirectory() as temp, patch.dict('os.environ', {}, clear=True):
+            path = Path(temp) / '.env'
+            path.write_text('Umans: sk-synthetic_test_key_12345\n')
+            self.assertEqual('sk-synthetic_test_key_12345', umans_key([path]))
+            path.write_text('UMANS_API_KEY="sk-synthetic_test_key_12345"\n')
+            self.assertEqual('sk-synthetic_test_key_12345', umans_key([path]))
+            path.write_text('UMANS_API_KEY=$(touch /tmp/should-not-run)\n')
+            with self.assertRaisesRegex(ValueError, 'Invalid'):
+                umans_key([path])
+            path.write_text('Two: sk-synthetic_test_key_12345 sk-another_test_key_12345')
+            with self.assertRaisesRegex(ValueError, 'Ambiguous'):
+                umans_key([path])
 
     def test_duplicate_json_keys_are_rejected(self):
         with tempfile.TemporaryDirectory() as temp:

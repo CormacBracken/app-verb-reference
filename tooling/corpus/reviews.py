@@ -3,7 +3,7 @@ from .common import fingerprint, require, keys, strings
 from .inventory import requirements_hash
 from .validation import bindings, validate_candidate
 
-CHECKERS = {'openai': {'model': 'gpt-6.1-sol', 'effort': 'medium', 'endpoint': 'https://api.openai.com/v1/responses'},
+CHECKERS = {'openai': {'model': 'gpt-6.1-sol', 'effort': 'medium', 'endpoint': 'codex-cli://chatgpt'},
             'umans': {'model': 'umans-deepseek-v4.1-flash-1017', 'effort': 'high',
                       'endpoint': 'https://api.code.umans.ai/v1/chat/completions'}}
 DIMENSIONS = ['forms', 'completeness', 'meaning']
@@ -30,7 +30,7 @@ def validate_run(run):
     expected = CHECKERS[run['provider']]
     require(all(run[k] == expected[k] for k in ['model', 'effort', 'endpoint']), 'Model/route/settings substitution')
     cap = 32768 if run['role'] == 'generate' else 8192
-    expected_settings = ({'reasoning': {'effort': expected['effort']}, 'max_output_tokens': cap, 'store': False}
+    expected_settings = ({'reasoning_effort': expected['effort'], 'authentication': 'chatgpt'}
                          if run['provider'] == 'openai' else
                          {'reasoning_effort': expected['effort'], 'max_completion_tokens': cap, 'stream': False})
     require(run['settings'] == expected_settings, 'Unrecognized provider request settings')

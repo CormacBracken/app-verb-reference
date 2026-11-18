@@ -55,8 +55,8 @@ def main():
                 write(path, job)
                 jobs.append({'path': str(path), 'sha256': fingerprint(job), 'maxCostUSD': job['maxCostUSD']})
         write(Path(args.out) / 'plan.json', {'jobs': jobs, 'maxCostUSD': round(sum(j['maxCostUSD'] for j in jobs), 8),
-              'note': 'No requests sent. UTF-8 byte input bound plus framing reserve; full output caps; no cache discount. Approval required.'})
-        print(f"Prepared {len(jobs)} jobs; maximum estimated USD {sum(j['maxCostUSD'] for j in jobs):.4f}; no calls sent")
+              'note': 'No requests sent. USD total reserves Umans API spending only; GPT uses existing account allowances/credits without a dollar/output cap. Approval required.'})
+        print(f"Prepared {len(jobs)} jobs; maximum estimated Umans API USD {sum(j['maxCostUSD'] for j in jobs):.4f}; no calls sent")
     elif args.command == 'send':
         job = read(args.job); spool = Path(args.spool)
         response = send(job, read(args.approval), spool)

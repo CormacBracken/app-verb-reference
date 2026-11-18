@@ -21,3 +21,7 @@ npm-debug.*
 /corpus/releases/
 __pycache__/
 *.pyc
+
+# Local provider credentials
+.env
+.env.*
