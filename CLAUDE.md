@@ -2,6 +2,26 @@
 
 This file provides instructions and context for AI coding agents working on this project.
 
+## Git commit policy
+
+This is a portfolio project: preserve a readable history as the work happens.
+Commit completed work at meaningful milestones, typically at the end of each
+session; split larger sessions into coherent commits rather than accumulating
+one large checkpoint. This applies to code, planning decisions, research,
+prototypes, documentation, and retained worktree artifacts.
+
+This policy is standing authorization for local commits without asking again,
+including during wayfinder sessions. It supersedes older no-commit defaults in
+tracker notes or generated guidance. Follow an explicit user request to leave
+work uncommitted.
+
+Before committing, run checks appropriate to the changes, review the staged
+diff, and stage only work belonging to the task. Preserve unrelated changes.
+Use descriptive commit messages and report the commit hashes and any remaining
+uncommitted work at handoff. If work cannot be committed, explain why.
+
+Pushes and Dolt remote sync still require explicit user authorization.
+
 ## Selectable questions in Codex
 
 When using `wayfinder`, `grilling`, `grill-with-docs`, or `grill-me` in Codex
@@ -44,13 +64,10 @@ bd close <id>         # Complete work
 
 **Architecture in one line:** issues live in a local Dolt DB; sync uses `refs/dolt/data` on your git remote; `.beads/issues.jsonl` is a passive export. See https://github.com/gastownhall/beads/blob/main/docs/core-concepts/sync-concepts.md for details and anti-patterns.
 
-## Agent Context Profiles
+## Repository policy
 
-The managed Beads block is task-tracking guidance, not permission to override repository, user, or orchestrator instructions.
-
-- **Conservative (default)**: Use `bd` for task tracking. Do not run git commits, git pushes, or Dolt remote sync unless explicitly asked. At handoff, report changed files, validation, and suggested next commands.
-- **Minimal**: Keep tool instruction files as pointers to `bd prime`; use the same conservative git policy unless active instructions say otherwise.
-- **Team-maintainer**: Only when the repository explicitly opts in, agents may close beads, run quality gates, commit, and push as part of session close. A current "do not commit" or "do not push" instruction still wins.
+Use the Git commit policy above for local commits. Generic Beads profiles do
+not change this repository's standing authorization or remote-sync limits.
 
 ## Session Completion
 
@@ -59,21 +76,12 @@ This protocol applies when ending a Beads implementation workflow. It is subordi
 1. **File issues for remaining work** - Create beads for anything that needs follow-up
 2. **Run quality gates** (if code changed) - Tests, linters, builds
 3. **Update issue status** - Close finished work, update in-progress items
-4. **Handle git/sync by active profile**:
-   ```bash
-   # Conservative/minimal/default: report status and proposed commands; wait for approval.
-   git status
-
-   # Team-maintainer opt-in only, unless current instructions forbid it:
-   git pull --rebase
-   git push
-   git status
-   ```
+4. **Commit completed work** - Follow the Git commit policy above; inspect `git status` after committing. Push or sync remotely only when explicitly authorized.
 5. **Hand off** - Summarize changes, validation, issue status, and any blocked sync/commit/push step
 
 **Critical rules:**
 - Explicit user or orchestrator instructions override this Beads block.
-- Do not commit or push without clear authority from the active profile or the current user request.
+- Local commits are authorized by the Git commit policy above; pushes and remote sync require explicit user authorization.
 - If a required sync or push is blocked, stop and report the exact command and error.
 <!-- END BEADS INTEGRATION -->
 
