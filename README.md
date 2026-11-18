@@ -4,6 +4,7 @@ An offline Spanish verb reference for Android, currently in specification and to
 
 Completed planning and verification artifacts:
 
+- [Specification index and implementation handoff](docs/specification.md) and [acceptance evidence checklist](docs/acceptance.md): confirmed planning handoff.
 - [Domain glossary](CONTEXT.md)
 - [Interaction prototype](prototypes/verb-reference.html): open directly in a browser; illustrative, unverified fixtures, not the production corpus.
 - [Toolchain research](research/toolchain.md)
