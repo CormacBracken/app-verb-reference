@@ -1,0 +1,1877 @@
+{
+  "schema_version": 1,
+  "scope": "Retained three-verb initial generation, checks, failed responses, retries and corrections only; excludes cohort-1, account probes and implementation/delegation.",
+  "attempted_entries": 3,
+  "accepted_entries": 2,
+  "accepted_lemmas": [
+    "ser",
+    "arrepentirse"
+  ],
+  "unresolved_lemmas": [
+    "llover"
+  ],
+  "provider_attempts_with_usage": 79,
+  "unique_usable_ledger_runs": 62,
+  "duplicate_ledger_copies_not_added": 111,
+  "duplicate_raw_response_paths_not_added": [],
+  "ledger_runs_missing_raw_responses": [],
+  "totals": {
+    "input_tokens": 842673,
+    "output_tokens": 664806,
+    "cached_input_tokens": 92928,
+    "reasoning_output_tokens": 415670,
+    "combined_tokens": 1507479
+  },
+  "combined_tokens_per_accepted_entry": 753739.5,
+  "by": {
+    "provider": {
+      "umans": {
+        "attempts": 47,
+        "input_tokens": 385990,
+        "output_tokens": 583523,
+        "cached_input_tokens": 15744,
+        "reasoning_output_tokens": 411114,
+        "combined_tokens": 969513
+      },
+      "openai": {
+        "attempts": 32,
+        "input_tokens": 456683,
+        "output_tokens": 81283,
+        "cached_input_tokens": 77184,
+        "reasoning_output_tokens": 4556,
+        "combined_tokens": 537966
+      }
+    },
+    "role": {
+      "generate": {
+        "attempts": 21,
+        "input_tokens": 185041,
+        "output_tokens": 223674,
+        "cached_input_tokens": 24704,
+        "reasoning_output_tokens": 110268,
+        "combined_tokens": 408715
+      },
+      "check": {
+        "attempts": 55,
+        "input_tokens": 617602,
+        "output_tokens": 342828,
+        "cached_input_tokens": 68224,
+        "reasoning_output_tokens": 265279,
+        "combined_tokens": 960430
+      },
+      "failed_whole_entry_generation": {
+        "attempts": 3,
+        "input_tokens": 40030,
+        "output_tokens": 98304,
+        "cached_input_tokens": 0,
+        "reasoning_output_tokens": 40123,
+        "combined_tokens": 138334
+      }
+    },
+    "phase": {
+      "initial": {
+        "attempts": 61,
+        "input_tokens": 609360,
+        "output_tokens": 556274,
+        "cached_input_tokens": 65920,
+        "reasoning_output_tokens": 353356,
+        "combined_tokens": 1165634
+      },
+      "correction": {
+        "attempts": 18,
+        "input_tokens": 233313,
+        "output_tokens": 108532,
+        "cached_input_tokens": 27008,
+        "reasoning_output_tokens": 62314,
+        "combined_tokens": 341845
+      }
+    }
+  },
+  "estimated_umans_uncached_list_price_usd": 0.4080123,
+  "price_basis": {
+    "input_per_million_usd": 0.15,
+    "output_per_million_usd": 0.6,
+    "source": "docs/evidence/corpus/paid-pilot-proposal.md",
+    "cache_discount_included": false
+  },
+  "openai_account_cost_usd": null,
+  "provider_invoice_total_usd": null,
+  "elapsed_seconds": null,
+  "notes": [
+    "Cached input and reasoning output are subsets of input/output totals and are not added again.",
+    "Raw responses include truncated/malformed attempts excluded from usable receipt ledgers.",
+    "Raw provider responses are deduplicated by provider and provider response id, or job-file stem for account responses. All ledger IDs have corresponding raw responses.",
+    "Ledger files and accepted per-entry copies are deduplicated by run ID; no ledger usage is added to matching raw usage.",
+    "The historical approximately 1.5 million figure is approximate; this artifact reports exact recoverable scoped usage only. Unknown unretained calls and implementation/account probes are not invented."
+  ],
+  "attempts": [
+    {
+      "attempt_id": "chatcmpl-086013dd-4f33-4dbb-bd76-6d26893a32ce",
+      "provider": "umans",
+      "phase": "initial",
+      "role": "generate",
+      "path": "corpus/generation-pilot/responses/0526c145219167faef626224ef2348c68f488cdbd6147daa3d4bd7566b8f78ca.json",
+      "sha256": "b1817c6b2808b3c665fd425d9dc154113d7d7f5a0414249ed4ba59fa335ae139",
+      "input_tokens": 3883,
+      "output_tokens": 12313,
+      "cached_input_tokens": 512,
+      "reasoning_output_tokens": 4074,
+      "combined_tokens": 16196,
+      "usage_raw": {
+        "completion_tokens": 12313,
+        "completion_tokens_details": {
+          "reasoning_tokens": 4074
+        },
+        "prompt_tokens": 3883,
+        "prompt_tokens_details": {
+          "cached_tokens": 512
+        },
+        "total_tokens": 16196
+      }
+    },
+    {
+      "attempt_id": "0930e40127268f0303480b4eaba1db4f23d30119f5bfb7d7146f851f989eb97e",
+      "provider": "openai",
+      "phase": "initial",
+      "role": "generate",
+      "path": "corpus/generation-pilot/responses/0930e40127268f0303480b4eaba1db4f23d30119f5bfb7d7146f851f989eb97e.json",
+      "sha256": "7858d81fea6b8d49c56d3102672a391b8a35e8a2591f66cc843963e12ef0dd92",
+      "input_tokens": 9978,
+      "output_tokens": 5883,
+      "cached_input_tokens": 3456,
+      "reasoning_output_tokens": 0,
+      "combined_tokens": 15861,
+      "usage_raw": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 3456,
+        "input_tokens": 9978,
+        "output_tokens": 5883,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "attempt_id": "chatcmpl-92fdd64b-cc13-4209-8d28-5b6294216584",
+      "provider": "umans",
+      "phase": "initial",
+      "role": "generate",
+      "path": "corpus/generation-pilot/responses/09799981b2a88981d40572cbd8a7b6058cd7572be26a971fe08844ec0cf1dd0d.json",
+      "sha256": "0eb83185abd5edff7078fad0f32df148d53eb0dfa92de682382a9afcdc0bd8f3",
+      "input_tokens": 3885,
+      "output_tokens": 12415,
+      "cached_input_tokens": 512,
+      "reasoning_output_tokens": 6019,
+      "combined_tokens": 16300,
+      "usage_raw": {
+        "completion_tokens": 12415,
+        "completion_tokens_details": {
+          "reasoning_tokens": 6019
+        },
+        "prompt_tokens": 3885,
+        "prompt_tokens_details": {
+          "cached_tokens": 512
+        },
+        "total_tokens": 16300
+      }
+    },
+    {
+      "attempt_id": "17bfc6efa64e22cfd0929691d8552514919f4abfe6c0faf2fee115be5928fa1a",
+      "provider": "openai",
+      "phase": "initial",
+      "role": "generate",
+      "path": "corpus/generation-pilot/responses/17bfc6efa64e22cfd0929691d8552514919f4abfe6c0faf2fee115be5928fa1a.json",
+      "sha256": "da924fcb8a9de331da7d5cc3b0546db11176d7bb236f7934dbc109b3b8fa5f61",
+      "input_tokens": 9959,
+      "output_tokens": 6111,
+      "cached_input_tokens": 2432,
+      "reasoning_output_tokens": 62,
+      "combined_tokens": 16070,
+      "usage_raw": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 2432,
+        "input_tokens": 9959,
+        "output_tokens": 6111,
+        "reasoning_output_tokens": 62
+      }
+    },
+    {
+      "attempt_id": "chatcmpl-53ba084e-586d-4f48-b411-e9a214bea126",
+      "provider": "umans",
+      "phase": "initial",
+      "role": "generate",
+      "path": "corpus/generation-pilot/responses/1d927bddfc4a4fc560c5fffa7cac0f4d75c71dea92fd22d2f737f17707acb11d.json",
+      "sha256": "0cb651a35fd4c769544082fa51f55143355baabaac2590c454affd4f8ccfee14",
+      "input_tokens": 3995,
+      "output_tokens": 26057,
+      "cached_input_tokens": 512,
+      "reasoning_output_tokens": 19923,
+      "combined_tokens": 30052,
+      "usage_raw": {
+        "completion_tokens": 26057,
+        "completion_tokens_details": {
+          "reasoning_tokens": 19923
+        },
+        "prompt_tokens": 3995,
+        "prompt_tokens_details": {
+          "cached_tokens": 512
+        },
+        "total_tokens": 30052
+      }
+    },
+    {
+      "attempt_id": "chatcmpl-16a3bbfa-73ee-48b7-a284-2be2339a416d",
+      "provider": "umans",
+      "phase": "initial",
+      "role": "generate",
+      "path": "corpus/generation-pilot/responses/21d0ae66036019da694a74c6f00f5d3a5aff6b940542c84126d81b6ef3e69a7d.json",
+      "sha256": "66caec6c8b80e181e0f466777dbf68d3bf5a6f7379bac789b4af9aa2b4029684",
+      "input_tokens": 3803,
+      "output_tokens": 16423,
+      "cached_input_tokens": 512,
+      "reasoning_output_tokens": 10121,
+      "combined_tokens": 20226,
+      "usage_raw": {
+        "completion_tokens": 16423,
+        "completion_tokens_details": {
+          "reasoning_tokens": 10121
+        },
+        "prompt_tokens": 3803,
+        "prompt_tokens_details": {
+          "cached_tokens": 512
+        },
+        "total_tokens": 20226
+      }
+    },
+    {
+      "attempt_id": "chatcmpl-0fe073d2-4583-4b35-b971-80d76f319298",
+      "provider": "umans",
+      "phase": "initial",
+      "role": "generate",
+      "path": "corpus/generation-pilot/responses/4fc87882a313e21153f08f13f8aa163dea20177c556f97ebb93ff32c27bd8876.json",
+      "sha256": "6644dac78ad654a47d715e8cf44245760eda78339caf6ae92aa1b83dd73de613",
+      "input_tokens": 3805,
+      "output_tokens": 14892,
+      "cached_input_tokens": 512,
+      "reasoning_output_tokens": 8568,
+      "combined_tokens": 18697,
+      "usage_raw": {
+        "completion_tokens": 14892,
+        "completion_tokens_details": {
+          "reasoning_tokens": 8568
+        },
+        "prompt_tokens": 3805,
+        "prompt_tokens_details": {
+          "cached_tokens": 512
+        },
+        "total_tokens": 18697
+      }
+    },
+    {
+      "attempt_id": "chatcmpl-30b5895f-7684-4f8e-99fd-ef492a04622e",
+      "provider": "umans",
+      "phase": "initial",
+      "role": "generate",
+      "path": "corpus/generation-pilot/responses/558db1f029fce13b4c47244be4f60ab4b2eac049286e9d30341e36aa25ccd18e.json",
+      "sha256": "49bc864a9b1eca9485559231b6de299cb7876b7fc99c88f66c08b8738a39db4d",
+      "input_tokens": 3963,
+      "output_tokens": 16895,
+      "cached_input_tokens": 512,
+      "reasoning_output_tokens": 9341,
+      "combined_tokens": 20858,
+      "usage_raw": {
+        "completion_tokens": 16895,
+        "completion_tokens_details": {
+          "reasoning_tokens": 9341
+        },
+        "prompt_tokens": 3963,
+        "prompt_tokens_details": {
+          "cached_tokens": 512
+        },
+        "total_tokens": 20858
+      }
+    },
+    {
+      "attempt_id": "chatcmpl-6dc0fac7-5f1d-4d8b-aa25-fa9c54bfe9f2",
+      "provider": "umans",
+      "phase": "initial",
+      "role": "generate",
+      "path": "corpus/generation-pilot/responses/625e082e182ce9fa11607a9709e2790d821d6ca00536fbaa427054b60cdf22c2.json",
+      "sha256": "b652b890752923b10c70fd0510d046214092f996f526f3c2b9ad02dbcb7c47cc",
+      "input_tokens": 3965,
+      "output_tokens": 17562,
+      "cached_input_tokens": 0,
+      "reasoning_output_tokens": 11022,
+      "combined_tokens": 21527,
+      "usage_raw": {
+        "completion_tokens": 17562,
+        "completion_tokens_details": {
+          "reasoning_tokens": 11022
+        },
+        "prompt_tokens": 3965,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 21527
+      }
+    },
+    {
+      "attempt_id": "818979708c1b01a7e86aa78120c796973f2a82aac3ba410c6434041da30a439c",
+      "provider": "openai",
+      "phase": "initial",
+      "role": "generate",
+      "path": "corpus/generation-pilot/responses/818979708c1b01a7e86aa78120c796973f2a82aac3ba410c6434041da30a439c.json",
+      "sha256": "52f68367b3ed74850636adbe31f60d8a6d9a7de1f3eddae058de0c94aeba1731",
+      "input_tokens": 9777,
+      "output_tokens": 5363,
+      "cached_input_tokens": 0,
+      "reasoning_output_tokens": 0,
+      "combined_tokens": 15140,
+      "usage_raw": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 9777,
+        "output_tokens": 5363,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "attempt_id": "b2dad136d1170fe8388ae910eb8d06643d65b2a64f554516266c92bef1bb83e6",
+      "provider": "openai",
+      "phase": "initial",
+      "role": "generate",
+      "path": "corpus/generation-pilot/responses/b2dad136d1170fe8388ae910eb8d06643d65b2a64f554516266c92bef1bb83e6.json",
+      "sha256": "9c889900141547114080c66f92c9a0ba8a208ed67aa501e118e61172ab5d2b85",
+      "input_tokens": 7715,
+      "output_tokens": 2125,
+      "cached_input_tokens": 2432,
+      "reasoning_output_tokens": 197,
+      "combined_tokens": 9840,
+      "usage_raw": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 2432,
+        "input_tokens": 7715,
+        "output_tokens": 2125,
+        "reasoning_output_tokens": 197
+      }
+    },
+    {
+      "attempt_id": "chatcmpl-ec2122d9-8806-42ae-be1a-44ad7f77e405",
+      "provider": "umans",
+      "phase": "initial",
+      "role": "generate",
+      "path": "corpus/generation-pilot/responses/c534d5c0c49f8548db3d67c1ac06cb4b254ed7c267770bae8e7144fbac60154c.json",
+      "sha256": "7f505f5d9642554b2a3d83a6c7f5bb617232d5accbac18fa2aea3bde1a0f5d91",
+      "input_tokens": 1705,
+      "output_tokens": 8883,
+      "cached_input_tokens": 512,
+      "reasoning_output_tokens": 7096,
+      "combined_tokens": 10588,
+      "usage_raw": {
+        "completion_tokens": 8883,
+        "completion_tokens_details": {
+          "reasoning_tokens": 7096
+        },
+        "prompt_tokens": 1705,
+        "prompt_tokens_details": {
+          "cached_tokens": 512
+        },
+        "total_tokens": 10588
+      }
+    },
+    {
+      "attempt_id": "chatcmpl-d9a842dd-247b-4b81-981a-a812061e3607",
+      "provider": "umans",
+      "phase": "initial",
+      "role": "generate",
+      "path": "corpus/generation-pilot/responses/ccf98eb4495ed126db2a6feb5d4ad2b3f3f2d679f835363577e64a19532ab3bb.json",
+      "sha256": "fc730beec37a6cfb972b780320f5a15dccb0cce4c2b1494086240da2d3e4e5e9",
+      "input_tokens": 3993,
+      "output_tokens": 21360,
+      "cached_input_tokens": 512,
+      "reasoning_output_tokens": 14758,
+      "combined_tokens": 25353,
+      "usage_raw": {
+        "completion_tokens": 21360,
+        "completion_tokens_details": {
+          "reasoning_tokens": 14758
+        },
+        "prompt_tokens": 3993,
+        "prompt_tokens_details": {
+          "cached_tokens": 512
+        },
+        "total_tokens": 25353
+      }
+    },
+    {
+      "attempt_id": "chatcmpl-a2e3d777-e815-4682-a435-3817f2a43b90",
+      "provider": "umans",
+      "phase": "initial",
+      "role": "generate",
+      "path": "corpus/generation-pilot/responses/e267c4437a5b0e043381afc3ceff717f74f22bace8ad55157e1aae194e480a8b.json",
+      "sha256": "57e82422a69bc17f11e11104418f16df4a16bc642f9ec220d6daabdad0bf0d99",
+      "input_tokens": 1707,
+      "output_tokens": 22066,
+      "cached_input_tokens": 512,
+      "reasoning_output_tokens": 17894,
+      "combined_tokens": 23773,
+      "usage_raw": {
+        "completion_tokens": 22066,
+        "completion_tokens_details": {
+          "reasoning_tokens": 17894
+        },
+        "prompt_tokens": 1707,
+        "prompt_tokens_details": {
+          "cached_tokens": 512
+        },
+        "total_tokens": 23773
+      }
+    },
+    {
+      "attempt_id": "ed93c41f71e8b8104db3f65a92e9193f3d5ba43716e0260f1c79dc7bffd94b41",
+      "provider": "openai",
+      "phase": "initial",
+      "role": "generate",
+      "path": "corpus/generation-pilot/responses/ed93c41f71e8b8104db3f65a92e9193f3d5ba43716e0260f1c79dc7bffd94b41.json",
+      "sha256": "fde35b8199e81546a28c8cb44b30faf322f299bf00fdabe5059844cffa3ca49c",
+      "input_tokens": 9734,
+      "output_tokens": 5276,
+      "cached_input_tokens": 0,
+      "reasoning_output_tokens": 0,
+      "combined_tokens": 15010,
+      "usage_raw": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 9734,
+        "output_tokens": 5276,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "attempt_id": "chatcmpl-245f2b95-85a9-4460-9c6c-837c19303a8c",
+      "provider": "umans",
+      "phase": "initial",
+      "role": "check",
+      "path": "corpus/generation-pilot/review-responses/08c049d1951588a06ec9bb5263cb9441fed7aab9a05dfa5bf8472714f34ce205.json",
+      "sha256": "2ccf5efc3c12b4d2f036b44dff65b74fd6ea8b05ee205e1eae36a1bf380239e7",
+      "input_tokens": 10257,
+      "output_tokens": 8738,
+      "cached_input_tokens": 0,
+      "reasoning_output_tokens": 6694,
+      "combined_tokens": 18995,
+      "usage_raw": {
+        "completion_tokens": 8738,
+        "completion_tokens_details": {
+          "reasoning_tokens": 6694
+        },
+        "prompt_tokens": 10257,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 18995
+      }
+    },
+    {
+      "attempt_id": "chatcmpl-1b722537-e1a0-4317-b375-ea7025453b9c",
+      "provider": "umans",
+      "phase": "initial",
+      "role": "check",
+      "path": "corpus/generation-pilot/review-responses/09ff2c35a4a6fefaa03adcaf0f8bd33fd0324b74ee758d6efd31921d0223359a.json",
+      "sha256": "579ac36540f93c045ba7d64f01e8830c04d28e621cd89db1c3b3bc615b6fd417",
+      "input_tokens": 3513,
+      "output_tokens": 7151,
+      "cached_input_tokens": 0,
+      "reasoning_output_tokens": 6300,
+      "combined_tokens": 10664,
+      "usage_raw": {
+        "completion_tokens": 7151,
+        "completion_tokens_details": {
+          "reasoning_tokens": 6300
+        },
+        "prompt_tokens": 3513,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 10664
+      }
+    },
+    {
+      "attempt_id": "0d18f9f3141cce92eb9d6efc8612e15a808215ee95a383ed516af16cb77a0eb0",
+      "provider": "openai",
+      "phase": "initial",
+      "role": "check",
+      "path": "corpus/generation-pilot/review-responses/0d18f9f3141cce92eb9d6efc8612e15a808215ee95a383ed516af16cb77a0eb0.json",
+      "sha256": "53360cec504b4d8550e344f23f4cf178744609a3b26a3110f1148b4b730da75f",
+      "input_tokens": 15838,
+      "output_tokens": 1279,
+      "cached_input_tokens": 3456,
+      "reasoning_output_tokens": 85,
+      "combined_tokens": 17117,
+      "usage_raw": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 3456,
+        "input_tokens": 15838,
+        "output_tokens": 1279,
+        "reasoning_output_tokens": 85
+      }
+    },
+    {
+      "attempt_id": "chatcmpl-b54d2c86-7a36-4f67-bd5c-18172664454c",
+      "provider": "umans",
+      "phase": "initial",
+      "role": "check",
+      "path": "corpus/generation-pilot/review-responses/0f3b92f25373b86bf938f16301715caa89f899427e34e7e7798b15fe07884653.json",
+      "sha256": "cec90bd39e30eaa17ea98b6b409ecb6d597f9b6eb79375cce204ccf3a93b379b",
+      "input_tokens": 9411,
+      "output_tokens": 6332,
+      "cached_input_tokens": 0,
+      "reasoning_output_tokens": 3972,
+      "combined_tokens": 15743,
+      "usage_raw": {
+        "completion_tokens": 6332,
+        "completion_tokens_details": {
+          "reasoning_tokens": 3972
+        },
+        "prompt_tokens": 9411,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 15743
+      }
+    },
+    {
+      "attempt_id": "chatcmpl-ccb03036-364c-441c-9917-b060ccc6e2f6",
+      "provider": "umans",
+      "phase": "initial",
+      "role": "check",
+      "path": "corpus/generation-pilot/review-responses/0fa6817971740f8d232175dc9c306b51aeab0bc92414d9d5278d62c52614ac8e.json",
+      "sha256": "43f8caf1703ce88fde6aa3ff74dd02bf06aeab33c297b0c7c44245c66172678f",
+      "input_tokens": 10190,
+      "output_tokens": 8192,
+      "cached_input_tokens": 0,
+      "reasoning_output_tokens": 8192,
+      "combined_tokens": 18382,
+      "usage_raw": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 8192
+        },
+        "prompt_tokens": 10190,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 18382
+      }
+    },
+    {
+      "attempt_id": "chatcmpl-4ef70c64-4b44-4edd-9325-33361c7afb9b",
+      "provider": "umans",
+      "phase": "initial",
+      "role": "check",
+      "path": "corpus/generation-pilot/review-responses/0fbfc575f8d74c165e1a12f3456644abe3512f5c096ffbfa3365fb4088d5b394.json",
+      "sha256": "60adff582b3e30fbc59d58d5267ee8584ac7c6c9cf4c09f0901c01161e17dcab",
+      "input_tokens": 10637,
+      "output_tokens": 8755,
+      "cached_input_tokens": 0,
+      "reasoning_output_tokens": 6721,
+      "combined_tokens": 19392,
+      "usage_raw": {
+        "completion_tokens": 8755,
+        "completion_tokens_details": {
+          "reasoning_tokens": 6721
+        },
+        "prompt_tokens": 10637,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 19392
+      }
+    },
+    {
+      "attempt_id": "10702d1815b855b1fff2b9b81f1f3d24b4c0fe428cc0f5849bc54d2cdf33d48d",
+      "provider": "openai",
+      "phase": "initial",
+      "role": "check",
+      "path": "corpus/generation-pilot/review-responses/10702d1815b855b1fff2b9b81f1f3d24b4c0fe428cc0f5849bc54d2cdf33d48d.json",
+      "sha256": "e1f9d940140473f76f3c05300056941673281127e475a1f4eeb2ab178ebffa56",
+      "input_tokens": 15004,
+      "output_tokens": 1207,
+      "cached_input_tokens": 3456,
+      "reasoning_output_tokens": 23,
+      "combined_tokens": 16211,
+      "usage_raw": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 3456,
+        "input_tokens": 15004,
+        "output_tokens": 1207,
+        "reasoning_output_tokens": 23
+      }
+    },
+    {
+      "attempt_id": "chatcmpl-8ff13edd-e0ec-4807-862d-766d30ed9988",
+      "provider": "umans",
+      "phase": "initial",
+      "role": "check",
+      "path": "corpus/generation-pilot/review-responses/1785b4344c3a4262fed39ebd826555f64c8ec720a2782aaf668b3b68c52080a6.json",
+      "sha256": "314a490bfe1e48a1dda70dc5f6ed7df75a41f627d69bb93d61d78b290f254dbb",
+      "input_tokens": 10131,
+      "output_tokens": 7455,
+      "cached_input_tokens": 0,
+      "reasoning_output_tokens": 5753,
+      "combined_tokens": 17586,
+      "usage_raw": {
+        "completion_tokens": 7455,
+        "completion_tokens_details": {
+          "reasoning_tokens": 5753
+        },
+        "prompt_tokens": 10131,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 17586
+      }
+    },
+    {
+      "attempt_id": "18d44ebaf10340012e49ce06e14edb2c747b9cc235395d01eb69b3d3ebfa83b5",
+      "provider": "openai",
+      "phase": "initial",
+      "role": "check",
+      "path": "corpus/generation-pilot/review-responses/18d44ebaf10340012e49ce06e14edb2c747b9cc235395d01eb69b3d3ebfa83b5.json",
+      "sha256": "eb1171da5ba1c5d696fc31d673fb7da97c11d378f7dea123357d5e6833aabc1d",
+      "input_tokens": 17469,
+      "output_tokens": 1342,
+      "cached_input_tokens": 0,
+      "reasoning_output_tokens": 155,
+      "combined_tokens": 18811,
+      "usage_raw": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 17469,
+        "output_tokens": 1342,
+        "reasoning_output_tokens": 155
+      }
+    },
+    {
+      "attempt_id": "chatcmpl-b9662288-6004-42fb-a126-0e7790f8b9a7",
+      "provider": "umans",
+      "phase": "initial",
+      "role": "check",
+      "path": "corpus/generation-pilot/review-responses/194ff5256d20269adf65fc198709730228b9123c367db18a9b4db19687119bd0.json",
+      "sha256": "2fc44d67b8a31ab3fb02daa9320bcbddd0bb83454143647c8014a55a06cb0b8c",
+      "input_tokens": 5974,
+      "output_tokens": 11740,
+      "cached_input_tokens": 0,
+      "reasoning_output_tokens": 10871,
+      "combined_tokens": 17714,
+      "usage_raw": {
+        "completion_tokens": 11740,
+        "completion_tokens_details": {
+          "reasoning_tokens": 10871
+        },
+        "prompt_tokens": 5974,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 17714
+      }
+    },
+    {
+      "attempt_id": "1d5693a831db81cb47580adb0f19f53d2d0f6479ba8cfab71e39a4f88d226a91",
+      "provider": "openai",
+      "phase": "initial",
+      "role": "check",
+      "path": "corpus/generation-pilot/review-responses/1d5693a831db81cb47580adb0f19f53d2d0f6479ba8cfab71e39a4f88d226a91.json",
+      "sha256": "108a458dca1a1a4747089c8c1e18ba2e307daf46115229f5c913892b9162602e",
+      "input_tokens": 16279,
+      "output_tokens": 1234,
+      "cached_input_tokens": 3456,
+      "reasoning_output_tokens": 40,
+      "combined_tokens": 17513,
+      "usage_raw": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 3456,
+        "input_tokens": 16279,
+        "output_tokens": 1234,
+        "reasoning_output_tokens": 40
+      }
+    },
+    {
+      "attempt_id": "2cb7880ad91e2a55e75461a9f4408e936c88af8ac2859ca5b691b4594e5cd9da",
+      "provider": "openai",
+      "phase": "initial",
+      "role": "check",
+      "path": "corpus/generation-pilot/review-responses/2cb7880ad91e2a55e75461a9f4408e936c88af8ac2859ca5b691b4594e5cd9da.json",
+      "sha256": "5a6cf1259e17655046e56917fe44ee88bb58d1da165cbfbf94a101183900eacf",
+      "input_tokens": 11548,
+      "output_tokens": 1024,
+      "cached_input_tokens": 3456,
+      "reasoning_output_tokens": 156,
+      "combined_tokens": 12572,
+      "usage_raw": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 3456,
+        "input_tokens": 11548,
+        "output_tokens": 1024,
+        "reasoning_output_tokens": 156
+      }
+    },
+    {
+      "attempt_id": "3d3527557cedee6b312a695c1a942cf95d05bb94c423f97f9a5b6a46d6787ef0",
+      "provider": "openai",
+      "phase": "initial",
+      "role": "check",
+      "path": "corpus/generation-pilot/review-responses/3d3527557cedee6b312a695c1a942cf95d05bb94c423f97f9a5b6a46d6787ef0.json",
+      "sha256": "716d071320aee9ae90a90647c62877cf0c112687fb9ef45ed76ca549d1d6481f",
+      "input_tokens": 17749,
+      "output_tokens": 2170,
+      "cached_input_tokens": 3456,
+      "reasoning_output_tokens": 478,
+      "combined_tokens": 19919,
+      "usage_raw": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 3456,
+        "input_tokens": 17749,
+        "output_tokens": 2170,
+        "reasoning_output_tokens": 478
+      }
+    },
+    {
+      "attempt_id": "chatcmpl-ea75ce23-a88d-4ac2-b2e4-452b57f5b938",
+      "provider": "umans",
+      "phase": "initial",
+      "role": "check",
+      "path": "corpus/generation-pilot/review-responses/4d0ccbd8968257e8b1013cf97be83b9537a5364337d37efbd63ea7f793c40f0d.json",
+      "sha256": "ff0cd9cf7909381a5a5e6b4bbc94a39f97953dee8ee4bd9dc9cb89d2a4fcaebf",
+      "input_tokens": 11583,
+      "output_tokens": 6546,
+      "cached_input_tokens": 0,
+      "reasoning_output_tokens": 3257,
+      "combined_tokens": 18129,
+      "usage_raw": {
+        "completion_tokens": 6546,
+        "completion_tokens_details": {
+          "reasoning_tokens": 3257
+        },
+        "prompt_tokens": 11583,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 18129
+      }
+    },
+    {
+      "attempt_id": "4deb0a4c47d332bf9399fb3261da6c31ff1e9c7ba74e44cecb5d9f84c4514a47",
+      "provider": "openai",
+      "phase": "initial",
+      "role": "check",
+      "path": "corpus/generation-pilot/review-responses/4deb0a4c47d332bf9399fb3261da6c31ff1e9c7ba74e44cecb5d9f84c4514a47.json",
+      "sha256": "2c277b2d65e90895e3d149a5e31c27168c8f3c7fe8554e304772b439d9f2d059",
+      "input_tokens": 15885,
+      "output_tokens": 1227,
+      "cached_input_tokens": 0,
+      "reasoning_output_tokens": 33,
+      "combined_tokens": 17112,
+      "usage_raw": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 15885,
+        "output_tokens": 1227,
+        "reasoning_output_tokens": 33
+      }
+    },
+    {
+      "attempt_id": "chatcmpl-7fb5767b-9287-430c-8a8a-bc3050f7be07",
+      "provider": "umans",
+      "phase": "initial",
+      "role": "check",
+      "path": "corpus/generation-pilot/review-responses/527ef3e0e6405891dcc2476320e57d9431f8202c1e72da9f0af19b6eed2ca85a.json",
+      "sha256": "15faa7bbdceac5d73711be3f03153a016eff8a61e733ea53cda1c45c7795fc6f",
+      "input_tokens": 10342,
+      "output_tokens": 8192,
+      "cached_input_tokens": 0,
+      "reasoning_output_tokens": 8192,
+      "combined_tokens": 18534,
+      "usage_raw": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 8192
+        },
+        "prompt_tokens": 10342,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 18534
+      }
+    },
+    {
+      "attempt_id": "chatcmpl-09c3c11e-fb40-4e32-9da9-2cdafdddf3ce",
+      "provider": "umans",
+      "phase": "initial",
+      "role": "check",
+      "path": "corpus/generation-pilot/review-responses/572cd4c53f462afaa877bcb9e8523e3524e8d4df06ce46bbe9545b41d5b62bba.json",
+      "sha256": "4179990b09c7a6a327c041a6c9e116a577620902eb2a15f84c6c19b0b46cb4ed",
+      "input_tokens": 12191,
+      "output_tokens": 9929,
+      "cached_input_tokens": 0,
+      "reasoning_output_tokens": 6241,
+      "combined_tokens": 22120,
+      "usage_raw": {
+        "completion_tokens": 9929,
+        "completion_tokens_details": {
+          "reasoning_tokens": 6241
+        },
+        "prompt_tokens": 12191,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 22120
+      }
+    },
+    {
+      "attempt_id": "chatcmpl-495b6295-5888-4b98-bef7-659a5c23e90e",
+      "provider": "umans",
+      "phase": "initial",
+      "role": "check",
+      "path": "corpus/generation-pilot/review-responses/68adea71aa56ef8af178347312c1de2939f11915db7b3469cbe534a37d72b44d.json",
+      "sha256": "debd6cc14c4974272fcf19b07b77d319c94d72278b9c74249d68fbe433459b7b",
+      "input_tokens": 10230,
+      "output_tokens": 9880,
+      "cached_input_tokens": 0,
+      "reasoning_output_tokens": 7820,
+      "combined_tokens": 20110,
+      "usage_raw": {
+        "completion_tokens": 9880,
+        "completion_tokens_details": {
+          "reasoning_tokens": 7820
+        },
+        "prompt_tokens": 10230,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 20110
+      }
+    },
+    {
+      "attempt_id": "chatcmpl-621b213f-ddd1-4458-bf09-785f94463467",
+      "provider": "umans",
+      "phase": "initial",
+      "role": "check",
+      "path": "corpus/generation-pilot/review-responses/6aacfc024ceecec1e07156d3ab7e6be0cd942599c63cf15093490573c2f7e02b.json",
+      "sha256": "5920e7f25486deeed802e81614393bbb6e84ea8b4229e371f6c9ed19299ae3ed",
+      "input_tokens": 9342,
+      "output_tokens": 8192,
+      "cached_input_tokens": 0,
+      "reasoning_output_tokens": 5749,
+      "combined_tokens": 17534,
+      "usage_raw": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 5749
+        },
+        "prompt_tokens": 9342,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 17534
+      }
+    },
+    {
+      "attempt_id": "6ea0f1f9c80c99f5344baf790c8523d4487b5942ad476703f26915bda76dc5bf",
+      "provider": "openai",
+      "phase": "initial",
+      "role": "check",
+      "path": "corpus/generation-pilot/review-responses/6ea0f1f9c80c99f5344baf790c8523d4487b5942ad476703f26915bda76dc5bf.json",
+      "sha256": "591764b75ea8319e9f39be61ea46d58b9adb3a3836fb7c5aa6728da5cc487d2c",
+      "input_tokens": 15869,
+      "output_tokens": 3129,
+      "cached_input_tokens": 3456,
+      "reasoning_output_tokens": 504,
+      "combined_tokens": 18998,
+      "usage_raw": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 3456,
+        "input_tokens": 15869,
+        "output_tokens": 3129,
+        "reasoning_output_tokens": 504
+      }
+    },
+    {
+      "attempt_id": "chatcmpl-f3204902-5a62-424b-9ce1-e31d49fca9d0",
+      "provider": "umans",
+      "phase": "initial",
+      "role": "check",
+      "path": "corpus/generation-pilot/review-responses/6f0f7447f2ddbce8aff1a600361a075271ad7888bf5d9988209c9a23966098cc.json",
+      "sha256": "5059d0b74747c12b60f7fde0aa728baf409b235f4cf8137657bbfe08cbf5ee33",
+      "input_tokens": 9552,
+      "output_tokens": 7660,
+      "cached_input_tokens": 0,
+      "reasoning_output_tokens": 5770,
+      "combined_tokens": 17212,
+      "usage_raw": {
+        "completion_tokens": 7660,
+        "completion_tokens_details": {
+          "reasoning_tokens": 5770
+        },
+        "prompt_tokens": 9552,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 17212
+      }
+    },
+    {
+      "attempt_id": "73f4e42a35c4bf4ac1f5ec813c928e8e2e261bb8230167ebd038dc66d1e12ebd",
+      "provider": "openai",
+      "phase": "initial",
+      "role": "check",
+      "path": "corpus/generation-pilot/review-responses/73f4e42a35c4bf4ac1f5ec813c928e8e2e261bb8230167ebd038dc66d1e12ebd.json",
+      "sha256": "c247904372d8e75df9846899658e4fee171950fa4c3988e50077d12ec7fb0cb7",
+      "input_tokens": 15994,
+      "output_tokens": 1247,
+      "cached_input_tokens": 3456,
+      "reasoning_output_tokens": 59,
+      "combined_tokens": 17241,
+      "usage_raw": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 3456,
+        "input_tokens": 15994,
+        "output_tokens": 1247,
+        "reasoning_output_tokens": 59
+      }
+    },
+    {
+      "attempt_id": "chatcmpl-5a3fe169-a34a-447b-94b6-4513a5c43266",
+      "provider": "umans",
+      "phase": "initial",
+      "role": "check",
+      "path": "corpus/generation-pilot/review-responses/8115e3a9452d6d01eab50b351e65c9d44700c9fcf06bee954f8d5eb42f1bc9ae.json",
+      "sha256": "fbf78c436a0c855201a381fb7824f5b9fce9f81c40b6db8a621e7bf31986433c",
+      "input_tokens": 11514,
+      "output_tokens": 8042,
+      "cached_input_tokens": 0,
+      "reasoning_output_tokens": 4984,
+      "combined_tokens": 19556,
+      "usage_raw": {
+        "completion_tokens": 8042,
+        "completion_tokens_details": {
+          "reasoning_tokens": 4984
+        },
+        "prompt_tokens": 11514,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 19556
+      }
+    },
+    {
+      "attempt_id": "chatcmpl-7503bef4-be42-4b6e-96e0-5fb5d6ca9a40",
+      "provider": "umans",
+      "phase": "initial",
+      "role": "check",
+      "path": "corpus/generation-pilot/review-responses/816914a58136b5b54659d5a4be1388c53e1f1293be3714729fc30fb70d48fa7a.json",
+      "sha256": "8c1f44d208ab7ba22fc18f2a34e4e23fb09fac9446da182752393325472be6e1",
+      "input_tokens": 12122,
+      "output_tokens": 8192,
+      "cached_input_tokens": 0,
+      "reasoning_output_tokens": 8192,
+      "combined_tokens": 20314,
+      "usage_raw": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 8192
+        },
+        "prompt_tokens": 12122,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 20314
+      }
+    },
+    {
+      "attempt_id": "chatcmpl-bc5b1af1-5eb3-44c3-96a5-e83cf8031e0e",
+      "provider": "umans",
+      "phase": "initial",
+      "role": "check",
+      "path": "corpus/generation-pilot/review-responses/88443302f79da6ba27123cf6aeb540be305990f43f05d7e27420a9dd0a418b82.json",
+      "sha256": "9d6ca434c781f175bc8369198fba4fb609780f7ef3622aeea6b8e7b08844bfa5",
+      "input_tokens": 10592,
+      "output_tokens": 8192,
+      "cached_input_tokens": 0,
+      "reasoning_output_tokens": 5801,
+      "combined_tokens": 18784,
+      "usage_raw": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 5801
+        },
+        "prompt_tokens": 10592,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 18784
+      }
+    },
+    {
+      "attempt_id": "chatcmpl-ff7a3c9a-6438-4f5b-962f-74e1b5ae6827",
+      "provider": "umans",
+      "phase": "initial",
+      "role": "check",
+      "path": "corpus/generation-pilot/review-responses/91e4c2b3125ba0f91441be0ba9afb7e5042757042f056110cfc86e8a814c0124.json",
+      "sha256": "bfa3e659941edb20985659c8fe10c75826d3b33204a34305461b35cf1fba186a",
+      "input_tokens": 10188,
+      "output_tokens": 8192,
+      "cached_input_tokens": 0,
+      "reasoning_output_tokens": 8192,
+      "combined_tokens": 18380,
+      "usage_raw": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 8192
+        },
+        "prompt_tokens": 10188,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 18380
+      }
+    },
+    {
+      "attempt_id": "99e6df6794eaeea1b0fd2015dd6ecd33d32c849cc2859ade1fc6227e23196788",
+      "provider": "openai",
+      "phase": "initial",
+      "role": "check",
+      "path": "corpus/generation-pilot/review-responses/99e6df6794eaeea1b0fd2015dd6ecd33d32c849cc2859ade1fc6227e23196788.json",
+      "sha256": "396727d3e18432d139446e7d7b573fb535f45fcf80815b7e3a7b9dd3da9ccd7e",
+      "input_tokens": 15765,
+      "output_tokens": 1355,
+      "cached_input_tokens": 3456,
+      "reasoning_output_tokens": 77,
+      "combined_tokens": 17120,
+      "usage_raw": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 3456,
+        "input_tokens": 15765,
+        "output_tokens": 1355,
+        "reasoning_output_tokens": 77
+      }
+    },
+    {
+      "attempt_id": "a1d0b861db2380cd4c15dc3a7c56ff5a7343a897e34f66b9f005a6a87d9d853e",
+      "provider": "openai",
+      "phase": "initial",
+      "role": "check",
+      "path": "corpus/generation-pilot/review-responses/a1d0b861db2380cd4c15dc3a7c56ff5a7343a897e34f66b9f005a6a87d9d853e.json",
+      "sha256": "0a73735c7a3849004cba58256a79bfd9a3c15fa4a341aa55a34f07f655dc3100",
+      "input_tokens": 15855,
+      "output_tokens": 1241,
+      "cached_input_tokens": 2432,
+      "reasoning_output_tokens": 57,
+      "combined_tokens": 17096,
+      "usage_raw": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 2432,
+        "input_tokens": 15855,
+        "output_tokens": 1241,
+        "reasoning_output_tokens": 57
+      }
+    },
+    {
+      "attempt_id": "chatcmpl-c1335203-ee8c-4e63-89b5-5725829f1b9c",
+      "provider": "umans",
+      "phase": "initial",
+      "role": "check",
+      "path": "corpus/generation-pilot/review-responses/a2ecfae0893aad380df0f1444714f4bdc3f07ab2896adf6254672fbf9dd36b5c.json",
+      "sha256": "5d92723e5ba7dd14c6566a762cc563f0ca14964912f30bcee0ac0264639eee24",
+      "input_tokens": 10568,
+      "output_tokens": 8192,
+      "cached_input_tokens": 0,
+      "reasoning_output_tokens": 7818,
+      "combined_tokens": 18760,
+      "usage_raw": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 7818
+        },
+        "prompt_tokens": 10568,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 18760
+      }
+    },
+    {
+      "attempt_id": "chatcmpl-141ce114-27fc-4933-b001-0da85e35bbbc",
+      "provider": "umans",
+      "phase": "initial",
+      "role": "check",
+      "path": "corpus/generation-pilot/review-responses/a33a9bae72914ebf9b6e22b149a733be9bec4b98faa67d0a1a790b23e0d12298.json",
+      "sha256": "c6fa963dac77ef234b98bc41ac3d4818cfecf3bede6debc987eba8bf90ce4d21",
+      "input_tokens": 10190,
+      "output_tokens": 12560,
+      "cached_input_tokens": 10112,
+      "reasoning_output_tokens": 10233,
+      "combined_tokens": 22750,
+      "usage_raw": {
+        "completion_tokens": 12560,
+        "completion_tokens_details": {
+          "reasoning_tokens": 10233
+        },
+        "prompt_tokens": 10190,
+        "prompt_tokens_details": {
+          "cached_tokens": 10112
+        },
+        "total_tokens": 22750
+      }
+    },
+    {
+      "attempt_id": "chatcmpl-45736eb3-d2f2-496c-9b55-cc641fce058b",
+      "provider": "umans",
+      "phase": "initial",
+      "role": "check",
+      "path": "corpus/generation-pilot/review-responses/a3b3735d39060d2e89d3a5c2c1a048b99b05e15ecb12be3171b6ad6939dfa9ea.json",
+      "sha256": "9bad4f55a7ec46103e4d0ebf8748f6eaf2675d3f7cd5124e9e1699b136efcb28",
+      "input_tokens": 3694,
+      "output_tokens": 8192,
+      "cached_input_tokens": 0,
+      "reasoning_output_tokens": 8012,
+      "combined_tokens": 11886,
+      "usage_raw": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 8012
+        },
+        "prompt_tokens": 3694,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 11886
+      }
+    },
+    {
+      "attempt_id": "chatcmpl-40d20524-a66f-4fca-b0a4-f38674765379",
+      "provider": "umans",
+      "phase": "initial",
+      "role": "check",
+      "path": "corpus/generation-pilot/review-responses/a41fad5c968e5ce8470fe399f30838c8697aff1ecff08d632e707ab85e0268c6.json",
+      "sha256": "bed973f64d11f7ffb55d30c35a8754e36c411c17dea426545f96e1dfe1d039cf",
+      "input_tokens": 10161,
+      "output_tokens": 8192,
+      "cached_input_tokens": 0,
+      "reasoning_output_tokens": 8034,
+      "combined_tokens": 18353,
+      "usage_raw": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 8034
+        },
+        "prompt_tokens": 10161,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 18353
+      }
+    },
+    {
+      "attempt_id": "a52a792c383b0b36ca104aa4d86507916630a608c05ee53532aa6c698b570ca0",
+      "provider": "openai",
+      "phase": "initial",
+      "role": "check",
+      "path": "corpus/generation-pilot/review-responses/a52a792c383b0b36ca104aa4d86507916630a608c05ee53532aa6c698b570ca0.json",
+      "sha256": "c08802cd0f8060b21dc80358735801298c9504e11d771d4d7a798de65559311b",
+      "input_tokens": 9635,
+      "output_tokens": 542,
+      "cached_input_tokens": 3456,
+      "reasoning_output_tokens": 89,
+      "combined_tokens": 10177,
+      "usage_raw": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 3456,
+        "input_tokens": 9635,
+        "output_tokens": 542,
+        "reasoning_output_tokens": 89
+      }
+    },
+    {
+      "attempt_id": "chatcmpl-426a91fa-9071-4e3a-87b3-1aff4460b6e5",
+      "provider": "umans",
+      "phase": "initial",
+      "role": "check",
+      "path": "corpus/generation-pilot/review-responses/badc8c2c8af14e40a1ebfd04d97eb8b565c76f9b75167731603f7443fed01807.json",
+      "sha256": "1217f494b09a67470a48793bbb82a40b16c33b4e150b271017d8707a70573eed",
+      "input_tokens": 10259,
+      "output_tokens": 13035,
+      "cached_input_tokens": 0,
+      "reasoning_output_tokens": 10738,
+      "combined_tokens": 23294,
+      "usage_raw": {
+        "completion_tokens": 13035,
+        "completion_tokens_details": {
+          "reasoning_tokens": 10738
+        },
+        "prompt_tokens": 10259,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 23294
+      }
+    },
+    {
+      "attempt_id": "cf8395bf92008347a439ca2cbdc6867cef5fa7597642eddf24b1c84d41dddd11",
+      "provider": "openai",
+      "phase": "initial",
+      "role": "check",
+      "path": "corpus/generation-pilot/review-responses/cf8395bf92008347a439ca2cbdc6867cef5fa7597642eddf24b1c84d41dddd11.json",
+      "sha256": "12b9c48feaa1a296a42f24ebcc79502806ffaa8f2d8dae356abe3c15838b338e",
+      "input_tokens": 15130,
+      "output_tokens": 1222,
+      "cached_input_tokens": 3456,
+      "reasoning_output_tokens": 34,
+      "combined_tokens": 16352,
+      "usage_raw": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 3456,
+        "input_tokens": 15130,
+        "output_tokens": 1222,
+        "reasoning_output_tokens": 34
+      }
+    },
+    {
+      "attempt_id": "d20ebee6bc016adb39a08e7a5cd43141258c2d1ac402102f02be25a54ba5e972",
+      "provider": "openai",
+      "phase": "initial",
+      "role": "check",
+      "path": "corpus/generation-pilot/review-responses/d20ebee6bc016adb39a08e7a5cd43141258c2d1ac402102f02be25a54ba5e972.json",
+      "sha256": "f82e4a137d64826c88f60af0641877d476eea3ec262d408b7783e86bae0677b6",
+      "input_tokens": 9447,
+      "output_tokens": 551,
+      "cached_input_tokens": 2432,
+      "reasoning_output_tokens": 101,
+      "combined_tokens": 9998,
+      "usage_raw": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 2432,
+        "input_tokens": 9447,
+        "output_tokens": 551,
+        "reasoning_output_tokens": 101
+      }
+    },
+    {
+      "attempt_id": "chatcmpl-e7430094-47bb-49ad-aa89-ef2f652942bb",
+      "provider": "umans",
+      "phase": "initial",
+      "role": "check",
+      "path": "corpus/generation-pilot/review-responses/d449a668cadf41493554a2702a14fe1983e478148ffd0070ead7565a69c29d9e.json",
+      "sha256": "0fbcbb23aaaf56bf4093729649eb912060946c22a1af066aec192a78c5bcb718",
+      "input_tokens": 10062,
+      "output_tokens": 8192,
+      "cached_input_tokens": 0,
+      "reasoning_output_tokens": 8192,
+      "combined_tokens": 18254,
+      "usage_raw": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 8192
+        },
+        "prompt_tokens": 10062,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 18254
+      }
+    },
+    {
+      "attempt_id": "chatcmpl-ef37b8b7-3410-40fa-8184-2c69d4f0d6b2",
+      "provider": "umans",
+      "phase": "initial",
+      "role": "check",
+      "path": "corpus/generation-pilot/review-responses/d948d3982e0cf8bdb455e72be862f9cced1ab6a7f9256982299031ad25aafc8c.json",
+      "sha256": "e02384015f43767a600f5602446fab6065d93b4c1a9766eba802b54e88bac60d",
+      "input_tokens": 3763,
+      "output_tokens": 11368,
+      "cached_input_tokens": 0,
+      "reasoning_output_tokens": 10428,
+      "combined_tokens": 15131,
+      "usage_raw": {
+        "completion_tokens": 11368,
+        "completion_tokens_details": {
+          "reasoning_tokens": 10428
+        },
+        "prompt_tokens": 3763,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 15131
+      }
+    },
+    {
+      "attempt_id": "chatcmpl-1934e9e7-b71a-496b-b60a-a933aa9fa128",
+      "provider": "umans",
+      "phase": "initial",
+      "role": "check",
+      "path": "corpus/generation-pilot/review-responses/dc5fc4fbe977700f239d3d90b1a119986586b1ed393d6bd9a767c311531ae4f8.json",
+      "sha256": "c32321f7fb99f501c033df2169585fcbff60e0bc3047707d0130c645368f3066",
+      "input_tokens": 10411,
+      "output_tokens": 7574,
+      "cached_input_tokens": 0,
+      "reasoning_output_tokens": 5881,
+      "combined_tokens": 17985,
+      "usage_raw": {
+        "completion_tokens": 7574,
+        "completion_tokens_details": {
+          "reasoning_tokens": 5881
+        },
+        "prompt_tokens": 10411,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 17985
+      }
+    },
+    {
+      "attempt_id": "chatcmpl-c5771286-45db-4c67-9ecb-521f365a8044",
+      "provider": "umans",
+      "phase": "initial",
+      "role": "check",
+      "path": "corpus/generation-pilot/review-responses/de5a3b315a1a920ef7c5002d7e35034218eb0dc271cbe94e62f20e5cfa5ebdc2.json",
+      "sha256": "8e85b43f97a4f978c9477285efbd40c58d8a417e8105dc11414c3ce76531231f",
+      "input_tokens": 10103,
+      "output_tokens": 8178,
+      "cached_input_tokens": 0,
+      "reasoning_output_tokens": 5346,
+      "combined_tokens": 18281,
+      "usage_raw": {
+        "completion_tokens": 8178,
+        "completion_tokens_details": {
+          "reasoning_tokens": 5346
+        },
+        "prompt_tokens": 10103,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 18281
+      }
+    },
+    {
+      "attempt_id": "ee0582301e9bae9b8e54f0f61e3d176c21449478e4770160a2b13aa9dd4be7f6",
+      "provider": "openai",
+      "phase": "initial",
+      "role": "check",
+      "path": "corpus/generation-pilot/review-responses/ee0582301e9bae9b8e54f0f61e3d176c21449478e4770160a2b13aa9dd4be7f6.json",
+      "sha256": "657ffaff1a372be6e029c37d866a2f44c20450cc035a01491941a50c17694cac",
+      "input_tokens": 16450,
+      "output_tokens": 1277,
+      "cached_input_tokens": 3456,
+      "reasoning_output_tokens": 89,
+      "combined_tokens": 17727,
+      "usage_raw": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 3456,
+        "input_tokens": 16450,
+        "output_tokens": 1277,
+        "reasoning_output_tokens": 89
+      }
+    },
+    {
+      "attempt_id": "chatcmpl-58f8d412-7a13-4fb4-820d-0c1603367263",
+      "provider": "umans",
+      "phase": "initial",
+      "role": "check",
+      "path": "corpus/generation-pilot/review-responses/f66ef5621cdaefd5e31af11f0418bee2f092e9b0fdbe1054f0b5cc22970cad02.json",
+      "sha256": "85a351e2de3fa20e4d47a41d76535339d510bd161857988ea074cc5f5fb9899f",
+      "input_tokens": 5905,
+      "output_tokens": 8192,
+      "cached_input_tokens": 0,
+      "reasoning_output_tokens": 8192,
+      "combined_tokens": 14097,
+      "usage_raw": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 8192
+        },
+        "prompt_tokens": 5905,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 14097
+      }
+    },
+    {
+      "attempt_id": "chatcmpl-67676431-9dbd-4aec-87b8-dc74717b008e",
+      "provider": "umans",
+      "phase": "initial",
+      "role": "check",
+      "path": "corpus/generation-pilot/review-responses/f7d2e069db742ddd3f64cf6b2b139694352081a2c31d49e373699aecf3b67c3f.json",
+      "sha256": "ae7a89374ce7353a793461f8144e0c8d7a5605f5cd0999582b62f604b88431b0",
+      "input_tokens": 10661,
+      "output_tokens": 9244,
+      "cached_input_tokens": 0,
+      "reasoning_output_tokens": 6603,
+      "combined_tokens": 19905,
+      "usage_raw": {
+        "completion_tokens": 9244,
+        "completion_tokens_details": {
+          "reasoning_tokens": 6603
+        },
+        "prompt_tokens": 10661,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 19905
+      }
+    },
+    {
+      "attempt_id": "128fc7a42ad79b4a27997196fead7af8cffb383e9ebc4e51cbce1f2c89d25a1c",
+      "provider": "openai",
+      "phase": "correction",
+      "role": "generate",
+      "path": "corpus/correction-pilot/responses/128fc7a42ad79b4a27997196fead7af8cffb383e9ebc4e51cbce1f2c89d25a1c.json",
+      "sha256": "c9b95fd2f5fcacbf922cb599866e46492f8c12bfe6e9e385d976e8c0d591175a",
+      "input_tokens": 10257,
+      "output_tokens": 2049,
+      "cached_input_tokens": 2432,
+      "reasoning_output_tokens": 296,
+      "combined_tokens": 12306,
+      "usage_raw": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 2432,
+        "input_tokens": 10257,
+        "output_tokens": 2049,
+        "reasoning_output_tokens": 296
+      }
+    },
+    {
+      "attempt_id": "2b39b9574acdbc7ef9727b6b0366ce1a09ad8cfea1961004563875192b72a089",
+      "provider": "openai",
+      "phase": "correction",
+      "role": "generate",
+      "path": "corpus/correction-pilot/responses/2b39b9574acdbc7ef9727b6b0366ce1a09ad8cfea1961004563875192b72a089.json",
+      "sha256": "e2d6acae7c676871d63490edf7ae6b741ee13557b10cc0fa684d9589a4b8c434",
+      "input_tokens": 21196,
+      "output_tokens": 6587,
+      "cached_input_tokens": 3456,
+      "reasoning_output_tokens": 104,
+      "combined_tokens": 27783,
+      "usage_raw": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 3456,
+        "input_tokens": 21196,
+        "output_tokens": 6587,
+        "reasoning_output_tokens": 104
+      }
+    },
+    {
+      "attempt_id": "3eb434a8d1202512943727342e6149d3c3754b87b2fc0aed8ce4a8533698cec7",
+      "provider": "openai",
+      "phase": "correction",
+      "role": "generate",
+      "path": "corpus/correction-pilot/responses/3eb434a8d1202512943727342e6149d3c3754b87b2fc0aed8ce4a8533698cec7.json",
+      "sha256": "914c26c1aa2c3e9004b3da31b96c06bb1c479affde785f684ac084c2387f3997",
+      "input_tokens": 20062,
+      "output_tokens": 6675,
+      "cached_input_tokens": 3456,
+      "reasoning_output_tokens": 267,
+      "combined_tokens": 26737,
+      "usage_raw": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 3456,
+        "input_tokens": 20062,
+        "output_tokens": 6675,
+        "reasoning_output_tokens": 267
+      }
+    },
+    {
+      "attempt_id": "456cfac8d7c8ebdd45520cb17953aa75d2eb173b3c33cb53815f211e8c2d8c44",
+      "provider": "openai",
+      "phase": "correction",
+      "role": "generate",
+      "path": "corpus/correction-pilot/responses/456cfac8d7c8ebdd45520cb17953aa75d2eb173b3c33cb53815f211e8c2d8c44.json",
+      "sha256": "71f2bab9e5f419781cb36ccddf08a5d42076bbf7c597dc2b0fef79c2d3d30199",
+      "input_tokens": 21079,
+      "output_tokens": 7119,
+      "cached_input_tokens": 2432,
+      "reasoning_output_tokens": 500,
+      "combined_tokens": 28198,
+      "usage_raw": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 2432,
+        "input_tokens": 21079,
+        "output_tokens": 7119,
+        "reasoning_output_tokens": 500
+      }
+    },
+    {
+      "attempt_id": "8095ca2844b68c7706dbd984ba53569da3a268d13753674fa00cf51f4c516618",
+      "provider": "openai",
+      "phase": "correction",
+      "role": "generate",
+      "path": "corpus/correction-pilot/responses/8095ca2844b68c7706dbd984ba53569da3a268d13753674fa00cf51f4c516618.json",
+      "sha256": "7a9dbdd601a468f4868cb4f09438f7d304fb6c91a84a2a970451971aa4fb95ae",
+      "input_tokens": 18368,
+      "output_tokens": 5854,
+      "cached_input_tokens": 0,
+      "reasoning_output_tokens": 26,
+      "combined_tokens": 24222,
+      "usage_raw": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 18368,
+        "output_tokens": 5854,
+        "reasoning_output_tokens": 26
+      }
+    },
+    {
+      "attempt_id": "9d69c0d2f2d311e760575ab660ca019004d4d68badfe6a29ed0acdf39cf3dd9a",
+      "provider": "openai",
+      "phase": "correction",
+      "role": "generate",
+      "path": "corpus/correction-pilot/responses/9d69c0d2f2d311e760575ab660ca019004d4d68badfe6a29ed0acdf39cf3dd9a.json",
+      "sha256": "9e4896c182f0e3b6772ae48cbcfc55cd32d11cc1a03523ebcd67ffc3df915eb8",
+      "input_tokens": 12212,
+      "output_tokens": 1766,
+      "cached_input_tokens": 0,
+      "reasoning_output_tokens": 0,
+      "combined_tokens": 13978,
+      "usage_raw": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 12212,
+        "output_tokens": 1766,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "attempt_id": "0ada8bc78eba57117d554839e5f40a28aa80951b296f02d2e71c31de106ba08a",
+      "provider": "openai",
+      "phase": "correction",
+      "role": "check",
+      "path": "corpus/correction-pilot/review-responses/0ada8bc78eba57117d554839e5f40a28aa80951b296f02d2e71c31de106ba08a.json",
+      "sha256": "f48b1863776e508a4f17abb02ede5c1d8deabf7c1e32437a6ec22dc7bf511108",
+      "input_tokens": 16317,
+      "output_tokens": 1288,
+      "cached_input_tokens": 0,
+      "reasoning_output_tokens": 107,
+      "combined_tokens": 17605,
+      "usage_raw": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 16317,
+        "output_tokens": 1288,
+        "reasoning_output_tokens": 107
+      }
+    },
+    {
+      "attempt_id": "0d669672d3def39a5c6c992b666a9d7a51eace55ecde6ffe5f4d127a0a1e9f47",
+      "provider": "openai",
+      "phase": "correction",
+      "role": "check",
+      "path": "corpus/correction-pilot/review-responses/0d669672d3def39a5c6c992b666a9d7a51eace55ecde6ffe5f4d127a0a1e9f47.json",
+      "sha256": "ca1a31e9699f3d667ca443f774fed7ead8c9bc0b08886c5e05a6f85091b25d31",
+      "input_tokens": 16442,
+      "output_tokens": 1440,
+      "cached_input_tokens": 3456,
+      "reasoning_output_tokens": 248,
+      "combined_tokens": 17882,
+      "usage_raw": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 3456,
+        "input_tokens": 16442,
+        "output_tokens": 1440,
+        "reasoning_output_tokens": 248
+      }
+    },
+    {
+      "attempt_id": "0e76f699eea5e2356adb89e65275af9a8aeb855c80f869cd3082a4892ea8f746",
+      "provider": "openai",
+      "phase": "correction",
+      "role": "check",
+      "path": "corpus/correction-pilot/review-responses/0e76f699eea5e2356adb89e65275af9a8aeb855c80f869cd3082a4892ea8f746.json",
+      "sha256": "a31997978233950124d5605036c0eefc4e781d16f6a8b518d3354e85abd44c03",
+      "input_tokens": 9488,
+      "output_tokens": 435,
+      "cached_input_tokens": 2432,
+      "reasoning_output_tokens": 43,
+      "combined_tokens": 9923,
+      "usage_raw": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 2432,
+        "input_tokens": 9488,
+        "output_tokens": 435,
+        "reasoning_output_tokens": 43
+      }
+    },
+    {
+      "attempt_id": "chatcmpl-a709dad2-c216-4cb1-87e7-fd4ed402e86f",
+      "provider": "umans",
+      "phase": "correction",
+      "role": "check",
+      "path": "corpus/correction-pilot/review-responses/3a1528d9a9628a517517fe734b43caf657b9dfe0f794a37abbc669405b548375.json",
+      "sha256": "a1089a9f54116b7a058c0b2bece7af1cad8e591c1888456c3a4ac579a92fb96f",
+      "input_tokens": 10079,
+      "output_tokens": 10056,
+      "cached_input_tokens": 256,
+      "reasoning_output_tokens": 6698,
+      "combined_tokens": 20135,
+      "usage_raw": {
+        "completion_tokens": 10056,
+        "completion_tokens_details": {
+          "reasoning_tokens": 6698
+        },
+        "prompt_tokens": 10079,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "total_tokens": 20135
+      }
+    },
+    {
+      "attempt_id": "43d0689befc18be8787c30b9b818f70be94b2a0f55f671219e97ccd52b80bdfa",
+      "provider": "openai",
+      "phase": "correction",
+      "role": "check",
+      "path": "corpus/correction-pilot/review-responses/43d0689befc18be8787c30b9b818f70be94b2a0f55f671219e97ccd52b80bdfa.json",
+      "sha256": "c4b7cf0b83db2eae752b68268c0031204cb4cb54190e0ffb618f786573a18c01",
+      "input_tokens": 15626,
+      "output_tokens": 1377,
+      "cached_input_tokens": 2432,
+      "reasoning_output_tokens": 183,
+      "combined_tokens": 17003,
+      "usage_raw": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 2432,
+        "input_tokens": 15626,
+        "output_tokens": 1377,
+        "reasoning_output_tokens": 183
+      }
+    },
+    {
+      "attempt_id": "4d0314e88a14b4a86f6544225104ff4567a00e4a7f30cc916cee09604bbf40b4",
+      "provider": "openai",
+      "phase": "correction",
+      "role": "check",
+      "path": "corpus/correction-pilot/review-responses/4d0314e88a14b4a86f6544225104ff4567a00e4a7f30cc916cee09604bbf40b4.json",
+      "sha256": "eb4006943a606177450220d13051b30f8c7d0ceb659872800cd32659d3040415",
+      "input_tokens": 16631,
+      "output_tokens": 1318,
+      "cached_input_tokens": 3456,
+      "reasoning_output_tokens": 137,
+      "combined_tokens": 17949,
+      "usage_raw": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 3456,
+        "input_tokens": 16631,
+        "output_tokens": 1318,
+        "reasoning_output_tokens": 137
+      }
+    },
+    {
+      "attempt_id": "chatcmpl-65e8a40c-a4dc-44ef-9f8a-4a997f1fb510",
+      "provider": "umans",
+      "phase": "correction",
+      "role": "check",
+      "path": "corpus/correction-pilot/review-responses/5451473cbdd24176bb3170e13281561bd27a667601279abe7996bbb2b48eacc8.json",
+      "sha256": "04d4a9aef3a64e11d9b914966739d1c521b15c2a2f8946f6c2dc286b78e8e0ec",
+      "input_tokens": 3518,
+      "output_tokens": 5453,
+      "cached_input_tokens": 256,
+      "reasoning_output_tokens": 4394,
+      "combined_tokens": 8971,
+      "usage_raw": {
+        "completion_tokens": 5453,
+        "completion_tokens_details": {
+          "reasoning_tokens": 4394
+        },
+        "prompt_tokens": 3518,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "total_tokens": 8971
+      }
+    },
+    {
+      "attempt_id": "5a6e52d419f189f7cfdd85e463d6425d5bcf032606846463a0e2b17db749d6a5",
+      "provider": "openai",
+      "phase": "correction",
+      "role": "check",
+      "path": "corpus/correction-pilot/review-responses/5a6e52d419f189f7cfdd85e463d6425d5bcf032606846463a0e2b17db749d6a5.json",
+      "sha256": "b8bd3bc10f9b9ea49a54140bc775122afaf69dd6c310a6a826503a6a51e35041",
+      "input_tokens": 7925,
+      "output_tokens": 570,
+      "cached_input_tokens": 2432,
+      "reasoning_output_tokens": 406,
+      "combined_tokens": 8495,
+      "usage_raw": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 2432,
+        "input_tokens": 7925,
+        "output_tokens": 570,
+        "reasoning_output_tokens": 406
+      }
+    },
+    {
+      "attempt_id": "chatcmpl-f81d7830-1b64-435f-81f4-a6e0e5132aa4",
+      "provider": "umans",
+      "phase": "correction",
+      "role": "check",
+      "path": "corpus/correction-pilot/review-responses/5de0c1360a9117d1202b5f45e84414aa1c13edea5f0d5e155dd8ea47ea9fcf6c.json",
+      "sha256": "332f56388615463da23e89d6f666d4f45082950022a394da349837b466c723eb",
+      "input_tokens": 10684,
+      "output_tokens": 13196,
+      "cached_input_tokens": 0,
+      "reasoning_output_tokens": 10819,
+      "combined_tokens": 23880,
+      "usage_raw": {
+        "completion_tokens": 13196,
+        "completion_tokens_details": {
+          "reasoning_tokens": 10819
+        },
+        "prompt_tokens": 10684,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 23880
+      }
+    },
+    {
+      "attempt_id": "chatcmpl-11a9b67c-3856-4dd2-9516-1b2b4f799a51",
+      "provider": "umans",
+      "phase": "correction",
+      "role": "check",
+      "path": "corpus/correction-pilot/review-responses/a8b502e12701f233defbcc959fc303e34544176add7fa1d9e950d261c1eeb5af.json",
+      "sha256": "8e67dba01d85f22fe6209091e5bf07d585fcc13098952337c1ccb7c964a52301",
+      "input_tokens": 10665,
+      "output_tokens": 21925,
+      "cached_input_tokens": 256,
+      "reasoning_output_tokens": 19367,
+      "combined_tokens": 32590,
+      "usage_raw": {
+        "completion_tokens": 21925,
+        "completion_tokens_details": {
+          "reasoning_tokens": 19367
+        },
+        "prompt_tokens": 10665,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "total_tokens": 32590
+      }
+    },
+    {
+      "attempt_id": "chatcmpl-df7957ab-efbf-49ab-8704-677574a79715",
+      "provider": "umans",
+      "phase": "correction",
+      "role": "check",
+      "path": "corpus/correction-pilot/review-responses/c8f63c9320c2d341b88008ae4c91a6abc8c9f8c487510f894c68044938e71bb3.json",
+      "sha256": "c18a3f210650728ce68a832997b8e5cfb23b93453bb4091e146b0e9cc2fa21c9",
+      "input_tokens": 10825,
+      "output_tokens": 15197,
+      "cached_input_tokens": 256,
+      "reasoning_output_tokens": 12790,
+      "combined_tokens": 26022,
+      "usage_raw": {
+        "completion_tokens": 15197,
+        "completion_tokens_details": {
+          "reasoning_tokens": 12790
+        },
+        "prompt_tokens": 10825,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "total_tokens": 26022
+      }
+    },
+    {
+      "attempt_id": "chatcmpl-7430f496-349f-40c1-887c-de54e8d50336",
+      "provider": "umans",
+      "phase": "correction",
+      "role": "check",
+      "path": "corpus/correction-pilot/review-responses/fc4b82741cdcf37f46a51ad607e4b962cb72a5cbee6bf619ddbb6954739d9486.json",
+      "sha256": "8293c8ac01156d7cbd8ab5314a01a34537016bed11f74ef27361a653c8f0c849",
+      "input_tokens": 1939,
+      "output_tokens": 6227,
+      "cached_input_tokens": 0,
+      "reasoning_output_tokens": 5929,
+      "combined_tokens": 8166,
+      "usage_raw": {
+        "completion_tokens": 6227,
+        "completion_tokens_details": {
+          "reasoning_tokens": 5929
+        },
+        "prompt_tokens": 1939,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 8166
+      }
+    },
+    {
+      "attempt_id": "chatcmpl-ded44696-5041-431e-8bb0-a042cd6c60e6",
+      "provider": "umans",
+      "phase": "initial",
+      "role": "failed_whole_entry_generation",
+      "path": "corpus/generation-pilot/failed-whole-entry/arrepentirse.response.json",
+      "sha256": "120ca3e785bb1d633075b4135508a76ed72075d4e03b441320a7d2ba8317bb36",
+      "input_tokens": 13345,
+      "output_tokens": 32768,
+      "cached_input_tokens": 0,
+      "reasoning_output_tokens": 14867,
+      "combined_tokens": 46113,
+      "usage_raw": {
+        "completion_tokens": 32768,
+        "completion_tokens_details": {
+          "reasoning_tokens": 14867
+        },
+        "prompt_tokens": 13345,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 46113
+      }
+    },
+    {
+      "attempt_id": "chatcmpl-edd7229f-545e-40b5-a1d9-5d5ba2b4e59e",
+      "provider": "umans",
+      "phase": "initial",
+      "role": "failed_whole_entry_generation",
+      "path": "corpus/generation-pilot/failed-whole-entry/llover.response.json",
+      "sha256": "6bbd309e8ae6509b76cd698220eb17a600d6464e203dc51c65df5a99c61891ea",
+      "input_tokens": 13343,
+      "output_tokens": 32768,
+      "cached_input_tokens": 0,
+      "reasoning_output_tokens": 10600,
+      "combined_tokens": 46111,
+      "usage_raw": {
+        "completion_tokens": 32768,
+        "completion_tokens_details": {
+          "reasoning_tokens": 10600
+        },
+        "prompt_tokens": 13343,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 46111
+      }
+    },
+    {
+      "attempt_id": "chatcmpl-86772795-0d16-41b6-b525-4eff1c0051ff",
+      "provider": "umans",
+      "phase": "initial",
+      "role": "failed_whole_entry_generation",
+      "path": "corpus/generation-pilot/failed-whole-entry/ser.response.json",
+      "sha256": "2df415e7e45cd424162f88b608955f247569d6069cca585dc39eb73b4c17e5fb",
+      "input_tokens": 13342,
+      "output_tokens": 32768,
+      "cached_input_tokens": 0,
+      "reasoning_output_tokens": 14656,
+      "combined_tokens": 46110,
+      "usage_raw": {
+        "completion_tokens": 32768,
+        "completion_tokens_details": {
+          "reasoning_tokens": 14656
+        },
+        "prompt_tokens": 13342,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 46110
+      }
+    }
+  ]
+}

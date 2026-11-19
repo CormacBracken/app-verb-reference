@@ -1,0 +1,415 @@
+{
+  "version": "benchmark-rules-1",
+  "review_status": "unreviewed",
+  "authorship": "Locally authored deterministic morphology; no imported conjugation dataset. Linguistic approval pending.",
+  "sources": [
+    "https://www.rae.es/diccionario-estudiante/docs/conjugaciones-verbales.pdf",
+    "https://temporalweb.asale.org/dpd/ayuda/modelos-de-conjugacion-verbal"
+  ],
+  "subjects": [
+    "yo",
+    "tu",
+    "el",
+    "nosotros",
+    "vosotros",
+    "ellos",
+    "vos"
+  ],
+  "regular": {
+    "regular-ar": {
+      "present": [
+        "o",
+        "as",
+        "a",
+        "amos",
+        "áis",
+        "an",
+        "ás"
+      ],
+      "preterite": [
+        "é",
+        "aste",
+        "ó",
+        "amos",
+        "asteis",
+        "aron",
+        "aste"
+      ],
+      "imperfect": [
+        "aba",
+        "abas",
+        "aba",
+        "ábamos",
+        "abais",
+        "aban",
+        "abas"
+      ],
+      "present-subjunctive": [
+        "e",
+        "es",
+        "e",
+        "emos",
+        "éis",
+        "en",
+        "es"
+      ],
+      "imperfect-subjunctive": [
+        [
+          "ara",
+          "ase"
+        ],
+        [
+          "aras",
+          "ases"
+        ],
+        [
+          "ara",
+          "ase"
+        ],
+        [
+          "áramos",
+          "ásemos"
+        ],
+        [
+          "arais",
+          "aseis"
+        ],
+        [
+          "aran",
+          "asen"
+        ],
+        [
+          "aras",
+          "ases"
+        ]
+      ],
+      "future-subjunctive": [
+        "are",
+        "ares",
+        "are",
+        "áremos",
+        "areis",
+        "aren",
+        "ares"
+      ],
+      "gerund": "ando",
+      "participle": "ado",
+      "affirmative-command": {
+        "tu": "a",
+        "vos": "á",
+        "usted": "e",
+        "nosotros": "emos",
+        "vosotros": "ad",
+        "ustedes": "en"
+      }
+    },
+    "regular-er": {
+      "present": [
+        "o",
+        "es",
+        "e",
+        "emos",
+        "éis",
+        "en",
+        "és"
+      ],
+      "preterite": [
+        "í",
+        "iste",
+        "ió",
+        "imos",
+        "isteis",
+        "ieron",
+        "iste"
+      ],
+      "imperfect": [
+        "ía",
+        "ías",
+        "ía",
+        "íamos",
+        "íais",
+        "ían",
+        "ías"
+      ],
+      "present-subjunctive": [
+        "a",
+        "as",
+        "a",
+        "amos",
+        "áis",
+        "an",
+        "as"
+      ],
+      "imperfect-subjunctive": [
+        [
+          "iera",
+          "iese"
+        ],
+        [
+          "ieras",
+          "ieses"
+        ],
+        [
+          "iera",
+          "iese"
+        ],
+        [
+          "iéramos",
+          "iésemos"
+        ],
+        [
+          "ierais",
+          "ieseis"
+        ],
+        [
+          "ieran",
+          "iesen"
+        ],
+        [
+          "ieras",
+          "ieses"
+        ]
+      ],
+      "future-subjunctive": [
+        "iere",
+        "ieres",
+        "iere",
+        "iéremos",
+        "iereis",
+        "ieren",
+        "ieres"
+      ],
+      "gerund": "iendo",
+      "participle": "ido",
+      "affirmative-command": {
+        "tu": "e",
+        "vos": "é",
+        "usted": "a",
+        "nosotros": "amos",
+        "vosotros": "ed",
+        "ustedes": "an"
+      }
+    },
+    "regular-ir": {
+      "present": [
+        "o",
+        "es",
+        "e",
+        "imos",
+        "ís",
+        "en",
+        "ís"
+      ],
+      "preterite": [
+        "í",
+        "iste",
+        "ió",
+        "imos",
+        "isteis",
+        "ieron",
+        "iste"
+      ],
+      "imperfect": [
+        "ía",
+        "ías",
+        "ía",
+        "íamos",
+        "íais",
+        "ían",
+        "ías"
+      ],
+      "present-subjunctive": [
+        "a",
+        "as",
+        "a",
+        "amos",
+        "áis",
+        "an",
+        "as"
+      ],
+      "imperfect-subjunctive": [
+        [
+          "iera",
+          "iese"
+        ],
+        [
+          "ieras",
+          "ieses"
+        ],
+        [
+          "iera",
+          "iese"
+        ],
+        [
+          "iéramos",
+          "iésemos"
+        ],
+        [
+          "ierais",
+          "ieseis"
+        ],
+        [
+          "ieran",
+          "iesen"
+        ],
+        [
+          "ieras",
+          "ieses"
+        ]
+      ],
+      "future-subjunctive": [
+        "iere",
+        "ieres",
+        "iere",
+        "iéremos",
+        "iereis",
+        "ieren",
+        "ieres"
+      ],
+      "gerund": "iendo",
+      "participle": "ido",
+      "affirmative-command": {
+        "tu": "e",
+        "vos": "í",
+        "usted": "a",
+        "nosotros": "amos",
+        "vosotros": "id",
+        "ustedes": "an"
+      }
+    }
+  },
+  "future": [
+    "é",
+    "ás",
+    "á",
+    "emos",
+    "éis",
+    "án",
+    "ás"
+  ],
+  "conditional": [
+    "ía",
+    "ías",
+    "ía",
+    "íamos",
+    "íais",
+    "ían",
+    "ías"
+  ],
+  "haber": {
+    "present-perfect": [
+      "he",
+      "has",
+      "ha",
+      "hemos",
+      "habéis",
+      "han",
+      "has"
+    ],
+    "pluperfect": [
+      "había",
+      "habías",
+      "había",
+      "habíamos",
+      "habíais",
+      "habían",
+      "habías"
+    ],
+    "future-perfect": [
+      "habré",
+      "habrás",
+      "habrá",
+      "habremos",
+      "habréis",
+      "habrán",
+      "habrás"
+    ],
+    "conditional-perfect": [
+      "habría",
+      "habrías",
+      "habría",
+      "habríamos",
+      "habríais",
+      "habrían",
+      "habrías"
+    ],
+    "preterite-anterior": [
+      "hube",
+      "hubiste",
+      "hubo",
+      "hubimos",
+      "hubisteis",
+      "hubieron",
+      "hubiste"
+    ],
+    "present-perfect-subjunctive": [
+      "haya",
+      "hayas",
+      "haya",
+      "hayamos",
+      "hayáis",
+      "hayan",
+      "hayas"
+    ],
+    "pluperfect-subjunctive": [
+      [
+        "hubiera",
+        "hubiese"
+      ],
+      [
+        "hubieras",
+        "hubieses"
+      ],
+      [
+        "hubiera",
+        "hubiese"
+      ],
+      [
+        "hubiéramos",
+        "hubiésemos"
+      ],
+      [
+        "hubierais",
+        "hubieseis"
+      ],
+      [
+        "hubieran",
+        "hubiesen"
+      ],
+      [
+        "hubieras",
+        "hubieses"
+      ]
+    ],
+    "future-perfect-subjunctive": [
+      "hubiere",
+      "hubieres",
+      "hubiere",
+      "hubiéremos",
+      "hubiereis",
+      "hubieren",
+      "hubieres"
+    ]
+  },
+  "clitics": {
+    "yo": "me",
+    "tu": "te",
+    "vos": "te",
+    "el": "se",
+    "usted": "se",
+    "nosotros": "nos",
+    "vosotros": "os",
+    "ellos": "se",
+    "ustedes": "se"
+  },
+  "subject_agreement": {
+    "usted": "el",
+    "ustedes": "ellos"
+  },
+  "nonfinite_auxiliaries": {
+    "compound-infinitive": "haber",
+    "compound-gerund": "habiendo"
+  },
+  "negative-command": "no + present subjunctive; reflexive clitic precedes finite verb",
+  "clitic-accentuation": "preserve stress with normal Spanish accentuation; nosotros drops s and vosotros drops d before reflexive clitic"
+}

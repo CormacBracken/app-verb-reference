@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "category": "one-time-independent-answer-key-and-comparator",
+  "model": "gpt-6.1-sol requested; served identity not separately reported",
+  "effort": "medium requested",
+  "inputTokens": null,
+  "outputTokens": null,
+  "cachedInputTokens": null,
+  "estimatedSpend": null,
+  "elapsedBillingSeconds": null,
+  "usageStatus": "unavailable to worker; do not substitute zero or count twice in delegation total",
+  "paidCorpusCalls": 0,
+  "primaryReferenceTool": "web.run",
+  "shellReferenceRetrieval": "failed: DNS unavailable",
+  "linguisticApprovals": 0,
+  "maintainerAdjudications": 0,
+  "validation": "5 local comparator isolation tests passed; synthetic fixture only",
+  "actualRunnerOutputInspectedBeforeFreeze": false,
+  "actualRunnerOutputScoredByWorker": false,
+  "referenceComplete": false
+}

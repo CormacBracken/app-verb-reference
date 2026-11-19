@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "id": "rae-models",
+      "url": "https://www.rae.es/dpd/ayuda/modelos-de-conjugacion-verbal",
+      "edition": "DPD second edition",
+      "note": "RAE/ASALE distinguishes regular amar, temer and partir; its full regular tables include compounds. Its warnings select Rioplatense present and command voseo and third-person agreement for ustedes. Independently authored endings and auxiliary rows implement those facts. Imperfect subjunctive has ra/se alternatives.",
+      "accessedDate": "2026-11-19",
+      "evidenceKind": "authored factual research note; not a verbatim snapshot",
+      "noteSha256": "005fbb983541e8e88253525106b3e3784fa847cb3dee03cfeaf87a52a174d6ab"
+    },
+    {
+      "id": "rae-llover",
+      "url": "https://www.rae.es/dpd/llover",
+      "edition": "DPD second edition",
+      "note": "Weather llover normally occurs in third singular and nonfinite uses. Personal uses exist, including figurative falling and arriving abundantly; unrestricted literal you rain is not a sound learner gloss. Blanket grammatical absence across all personal uses is also unsound.",
+      "accessedDate": "2026-11-19",
+      "evidenceKind": "authored factual research note; not a verbatim snapshot",
+      "noteSha256": "52f060f8f9f1135e666a93513530ba2097c95ad067d067c69441ea761166e4bf"
+    },
+    {
+      "id": "rae-arrepentir",
+      "url": "https://www.rae.es/dpd/arrepentir",
+      "edition": "DPD second edition",
+      "note": "Pronominal arrepentirse expresses regretting or reversing a decision; the irregular morphology follows sentir. Clitic placement and accent assertions are evaluator-authored applications, still subject to independent review.",
+      "accessedDate": "2026-11-19",
+      "evidenceKind": "authored factual research note; not a verbatim snapshot",
+      "noteSha256": "31180ef7ac757210f05e5890c9d2c133948dae4d37a0b23f02939dff9625ff22"
+    },
+    {
+      "id": "rae-voseo",
+      "url": "https://www.rae.es/dpd/voseo",
+      "edition": "DPD second edition",
+      "note": "Rioplatense present uses accented final-vowel endings, vos takes te with pronominal verbs, and its affirmative commands lose final d from plural forms. Attached clitics follow ordinary accentuation rules. Present subjunctive has regional variation; the benchmark requirements select tuteo subjunctive forms.",
+      "accessedDate": "2026-11-19",
+      "evidenceKind": "authored factual research note; not a verbatim snapshot",
+      "noteSha256": "c24ab65b654a515f78bbb45adb6eee0c02add799f1da0efbae26c83b3db8b3c6"
+    },
+    {
+      "id": "dle-hablar",
+      "url": "https://dle.rae.es/hablar",
+      "edition": "DLE edition displayed as 24th by tool",
+      "note": "Speaking or producing words supports evaluator-authored English speak/talk lexical meaning predicates.",
+      "accessedDate": "2026-11-19",
+      "evidenceKind": "authored factual research note; not a verbatim snapshot",
+      "noteSha256": "5a716c5cf2805dded9887cdfd283f51299779d560562a31528330c28259974b1"
+    },
+    {
+      "id": "dle-comer",
+      "url": "https://dle.rae.es/comer",
+      "edition": "DLE edition displayed as 24th by tool",
+      "note": "Ingesting food supports evaluator-authored English eat lexical meaning predicates.",
+      "accessedDate": "2026-11-19",
+      "evidenceKind": "authored factual research note; not a verbatim snapshot",
+      "noteSha256": "f1e3cf569d90a08cd76e606d86b2e724722810b77ba48d8bb1069aac553f5db9"
+    },
+    {
+      "id": "dle-vivir",
+      "url": "https://dle.rae.es/vivir",
+      "edition": "DLE edition displayed as 24th by tool",
+      "note": "Having life supports evaluator-authored English live lexical meaning predicates.",
+      "accessedDate": "2026-11-19",
+      "evidenceKind": "authored factual research note; not a verbatim snapshot",
+      "noteSha256": "9c7abae991fde2ce1671102bb6b9453409a0982885a99c02e5eebb161fd9f181"
+    },
+    {
+      "id": "dem-hablar",
+      "url": "https://dem.colmex.mx/ver/hablar",
+      "edition": "online DEM consulted",
+      "note": "El Colegio de Mexico own dictionary explicitly assigns hablar to amar conjugation model.",
+      "accessedDate": "2026-11-19",
+      "evidenceKind": "authored factual research note; not a verbatim snapshot",
+      "noteSha256": "51783d75dc1bcfb3ee3c2b1fe970a0cd88c34af0501227db070932dc44a0c8b6"
+    },
+    {
+      "id": "tip-models",
+      "url": "https://tulengua.iatext.ulpgc.es/es/modelos-de-conjugacion.html",
+      "edition": "online university conjugator documentation",
+      "note": "University of Las Palmas IATEXT documentation identifies comer as a regular second-conjugation example. Its lexical assignments were not imported.",
+      "accessedDate": "2026-11-19",
+      "evidenceKind": "authored factual research note; not a verbatim snapshot",
+      "noteSha256": "b79edb1655da4cf0f25704c4c6eb3a373a870c090a58ed5e8471b4e0d74ce02f"
+    },
+    {
+      "id": "rae-command-grammar",
+      "url": "https://ifdcvm-slu.infd.edu.ar/sitio/upload/RAEManualdelaNuevaGramaticadelaLenguaEspanola.pdf",
+      "edition": "RAE/ASALE Manual NGLE 2010 section 42.2.1",
+      "note": "Primary RAE/ASALE grammar hosted by an educational institute describes affirmative enclisis and negative-command subjunctive with proclisis. No PDF table or code was imported.",
+      "accessedDate": "2026-11-19",
+      "evidenceKind": "authored factual research note; not a verbatim snapshot",
+      "noteSha256": "e385293312272b4a768bc6bca66d751a1eba44c6f84d132d60e59ed8c5315aef"
+    },
+    {
+      "id": "corpes-identity",
+      "url": "https://www.rae.es/banco-de-datos/corpes-xxi",
+      "edition": "locally pinned inventory used by frozen sample",
+      "note": "Frozen sample preserves primary CORPES lemma identities. Identity is insufficient to establish lexical eligibility or independent form/gloss correctness.",
+      "accessedDate": "2026-11-19",
+      "evidenceKind": "authored factual research note; not a verbatim snapshot",
+      "noteSha256": "3fa510cb579f2a1aeece31ab09685da57bfad55579e936c11e2f2bb68b5fd3b1"
+    }
+  ],
+  "license": "No upstream code/data imported; no redistribution permission claimed for RAE content.",
+  "remoteRevision": "Unavailable; edition/access date and retained note hashes pin consulted evidence scope."
+}

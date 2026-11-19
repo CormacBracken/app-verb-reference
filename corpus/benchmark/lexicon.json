@@ -1,0 +1,2783 @@
+{
+  "schema_version": 1,
+  "status": "unreviewed_candidates",
+  "records": [
+    {
+      "entry_id": "es:entry-07371",
+      "lemma": "pivotar",
+      "paradigm": "regular-ar",
+      "pronominal": false,
+      "base_lemma": "pivotar",
+      "english": {
+        "base": "pivot",
+        "third": "pivots",
+        "past": "pivoted",
+        "participle": "pivoted",
+        "gerund": "pivoting"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-05160",
+      "lemma": "estigmatizar",
+      "paradigm": "unresolved",
+      "pronominal": false,
+      "base_lemma": "estigmatizar",
+      "english": {
+        "base": "stigmatize",
+        "third": "stigmatizes",
+        "past": "stigmatized",
+        "participle": "stigmatized",
+        "gerund": "stigmatizing"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "paradigm"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-01035",
+      "lemma": "atrofiar",
+      "paradigm": "regular-ar",
+      "pronominal": false,
+      "base_lemma": "atrofiar",
+      "english": {
+        "base": "atrophy",
+        "third": "atrophies",
+        "past": "atrophied",
+        "participle": "atrophied",
+        "gerund": "atrophying"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-03030",
+      "lemma": "desanimar",
+      "paradigm": "regular-ar",
+      "pronominal": false,
+      "base_lemma": "desanimar",
+      "english": {
+        "base": "discourage",
+        "third": "discourages",
+        "past": "discouraged",
+        "participle": "discouraged",
+        "gerund": "discouraging"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-01501",
+      "lemma": "ayunar",
+      "paradigm": "regular-ar",
+      "pronominal": false,
+      "base_lemma": "ayunar",
+      "english": {
+        "base": "fast",
+        "third": "fasts",
+        "past": "fasted",
+        "participle": "fasted",
+        "gerund": "fasting"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-07242",
+      "lemma": "percutir",
+      "paradigm": "regular-ir",
+      "pronominal": false,
+      "base_lemma": "percutir",
+      "english": {
+        "base": "strike",
+        "third": "strikes",
+        "past": "struck",
+        "participle": "struck",
+        "gerund": "striking"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-04772",
+      "lemma": "ensañar",
+      "paradigm": "regular-ar",
+      "pronominal": false,
+      "base_lemma": "ensañar",
+      "english": null,
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "english"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-09592",
+      "lemma": "supervisar",
+      "paradigm": "regular-ar",
+      "pronominal": false,
+      "base_lemma": "supervisar",
+      "english": {
+        "base": "supervise",
+        "third": "supervises",
+        "past": "supervised",
+        "participle": "supervised",
+        "gerund": "supervising"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-09549",
+      "lemma": "sumar",
+      "paradigm": "regular-ar",
+      "pronominal": false,
+      "base_lemma": "sumar",
+      "english": {
+        "base": "add",
+        "third": "adds",
+        "past": "added",
+        "participle": "added",
+        "gerund": "adding"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-00797",
+      "lemma": "apropiar",
+      "paradigm": "regular-ar",
+      "pronominal": false,
+      "base_lemma": "apropiar",
+      "english": {
+        "base": "appropriate",
+        "third": "appropriates",
+        "past": "appropriated",
+        "participle": "appropriated",
+        "gerund": "appropriating"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-05175",
+      "lemma": "estorbar",
+      "paradigm": "regular-ar",
+      "pronominal": false,
+      "base_lemma": "estorbar",
+      "english": {
+        "base": "hinder",
+        "third": "hinders",
+        "past": "hindered",
+        "participle": "hindered",
+        "gerund": "hindering"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-06443",
+      "lemma": "litigar",
+      "paradigm": "unresolved",
+      "pronominal": false,
+      "base_lemma": "litigar",
+      "english": {
+        "base": "litigate",
+        "third": "litigates",
+        "past": "litigated",
+        "participle": "litigated",
+        "gerund": "litigating"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "paradigm"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-04022",
+      "lemma": "discernir",
+      "paradigm": "unresolved",
+      "pronominal": false,
+      "base_lemma": "discernir",
+      "english": {
+        "base": "discern",
+        "third": "discerns",
+        "past": "discerned",
+        "participle": "discerned",
+        "gerund": "discerning"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "paradigm"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-07339",
+      "lemma": "pinchar",
+      "paradigm": "regular-ar",
+      "pronominal": false,
+      "base_lemma": "pinchar",
+      "english": {
+        "base": "prick",
+        "third": "pricks",
+        "past": "pricked",
+        "participle": "pricked",
+        "gerund": "pricking"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-02191",
+      "lemma": "coincidir",
+      "paradigm": "regular-ir",
+      "pronominal": false,
+      "base_lemma": "coincidir",
+      "english": {
+        "base": "coincide",
+        "third": "coincides",
+        "past": "coincided",
+        "participle": "coincided",
+        "gerund": "coinciding"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-02857",
+      "lemma": "delimitar",
+      "paradigm": "regular-ar",
+      "pronominal": false,
+      "base_lemma": "delimitar",
+      "english": {
+        "base": "delimit",
+        "third": "delimits",
+        "past": "delimited",
+        "participle": "delimited",
+        "gerund": "delimiting"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-10000",
+      "lemma": "tronar",
+      "paradigm": "unresolved",
+      "pronominal": false,
+      "base_lemma": "tronar",
+      "english": {
+        "base": "thunder",
+        "third": "thunders",
+        "past": "thundered",
+        "participle": "thundered",
+        "gerund": "thundering"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "paradigm"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-00213",
+      "lemma": "acudir",
+      "paradigm": "regular-ir",
+      "pronominal": false,
+      "base_lemma": "acudir",
+      "english": {
+        "base": "attend",
+        "third": "attends",
+        "past": "attended",
+        "participle": "attended",
+        "gerund": "attending"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-06145",
+      "lemma": "instrumentalizar",
+      "paradigm": "unresolved",
+      "pronominal": false,
+      "base_lemma": "instrumentalizar",
+      "english": {
+        "base": "instrumentalize",
+        "third": "instrumentalizes",
+        "past": "instrumentalized",
+        "participle": "instrumentalized",
+        "gerund": "instrumentalizing"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "paradigm"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-07511",
+      "lemma": "precalentar",
+      "paradigm": "unresolved",
+      "pronominal": false,
+      "base_lemma": "precalentar",
+      "english": {
+        "base": "preheat",
+        "third": "preheats",
+        "past": "preheated",
+        "participle": "preheated",
+        "gerund": "preheating"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "paradigm"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-00078",
+      "lemma": "abundar",
+      "paradigm": "regular-ar",
+      "pronominal": false,
+      "base_lemma": "abundar",
+      "english": {
+        "base": "abound",
+        "third": "abounds",
+        "past": "abounded",
+        "participle": "abounded",
+        "gerund": "abounding"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-07660",
+      "lemma": "preseleccionar",
+      "paradigm": "regular-ar",
+      "pronominal": false,
+      "base_lemma": "preseleccionar",
+      "english": {
+        "base": "shortlist",
+        "third": "shortlists",
+        "past": "shortlisted",
+        "participle": "shortlisted",
+        "gerund": "shortlisting"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-02549",
+      "lemma": "cooperar",
+      "paradigm": "regular-ar",
+      "pronominal": false,
+      "base_lemma": "cooperar",
+      "english": {
+        "base": "cooperate",
+        "third": "cooperates",
+        "past": "cooperated",
+        "participle": "cooperated",
+        "gerund": "cooperating"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-04846",
+      "lemma": "entregar",
+      "paradigm": "unresolved",
+      "pronominal": false,
+      "base_lemma": "entregar",
+      "english": {
+        "base": "deliver",
+        "third": "delivers",
+        "past": "delivered",
+        "participle": "delivered",
+        "gerund": "delivering"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "paradigm"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-08991",
+      "lemma": "rumorear",
+      "paradigm": "regular-ar",
+      "pronominal": false,
+      "base_lemma": "rumorear",
+      "english": {
+        "base": "rumor",
+        "third": "rumors",
+        "past": "rumored",
+        "participle": "rumored",
+        "gerund": "rumoring"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-03791",
+      "lemma": "desprecintar",
+      "paradigm": "regular-ar",
+      "pronominal": false,
+      "base_lemma": "desprecintar",
+      "english": {
+        "base": "unseal",
+        "third": "unseals",
+        "past": "unsealed",
+        "participle": "unsealed",
+        "gerund": "unsealing"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-09777",
+      "lemma": "timbear",
+      "paradigm": "regular-ar",
+      "pronominal": false,
+      "base_lemma": "timbear",
+      "english": null,
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "english"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-00911",
+      "lemma": "asaetear",
+      "paradigm": "regular-ar",
+      "pronominal": false,
+      "base_lemma": "asaetear",
+      "english": {
+        "base": "shoot arrows at",
+        "third": "shoots arrows at",
+        "past": "shot arrows at",
+        "participle": "shot arrows at",
+        "gerund": "shooting arrows at"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-01328",
+      "lemma": "automarginar",
+      "paradigm": "regular-ar",
+      "pronominal": false,
+      "base_lemma": "automarginar",
+      "english": {
+        "base": "marginalize",
+        "third": "marginalizes",
+        "past": "marginalized",
+        "participle": "marginalized",
+        "gerund": "marginalizing"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-01596",
+      "lemma": "bestializarse",
+      "paradigm": "unresolved",
+      "pronominal": true,
+      "base_lemma": "bestializar",
+      "english": null,
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "paradigm",
+        "english"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-04553",
+      "lemma": "endiñar",
+      "paradigm": "regular-ar",
+      "pronominal": false,
+      "base_lemma": "endiñar",
+      "english": null,
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "english"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-02027",
+      "lemma": "chisporrotear",
+      "paradigm": "regular-ar",
+      "pronominal": false,
+      "base_lemma": "chisporrotear",
+      "english": {
+        "base": "spark",
+        "third": "sparks",
+        "past": "sparked",
+        "participle": "sparked",
+        "gerund": "sparking"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-05050",
+      "lemma": "eslabonar",
+      "paradigm": "regular-ar",
+      "pronominal": false,
+      "base_lemma": "eslabonar",
+      "english": {
+        "base": "link",
+        "third": "links",
+        "past": "linked",
+        "participle": "linked",
+        "gerund": "linking"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-06284",
+      "lemma": "itinerar",
+      "paradigm": "regular-ar",
+      "pronominal": false,
+      "base_lemma": "itinerar",
+      "english": {
+        "base": "travel",
+        "third": "travels",
+        "past": "traveled",
+        "participle": "traveled",
+        "gerund": "traveling"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-09509",
+      "lemma": "subrogar",
+      "paradigm": "unresolved",
+      "pronominal": false,
+      "base_lemma": "subrogar",
+      "english": {
+        "base": "substitute",
+        "third": "substitutes",
+        "past": "substituted",
+        "participle": "substituted",
+        "gerund": "substituting"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "paradigm"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-00064",
+      "lemma": "abroquelar",
+      "paradigm": "regular-ar",
+      "pronominal": false,
+      "base_lemma": "abroquelar",
+      "english": {
+        "base": "shield",
+        "third": "shields",
+        "past": "shielded",
+        "participle": "shielded",
+        "gerund": "shielding"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-04149",
+      "lemma": "editorializar",
+      "paradigm": "unresolved",
+      "pronominal": false,
+      "base_lemma": "editorializar",
+      "english": {
+        "base": "editorialize",
+        "third": "editorializes",
+        "past": "editorialized",
+        "participle": "editorialized",
+        "gerund": "editorializing"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "paradigm"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-01260",
+      "lemma": "autofecundar",
+      "paradigm": "regular-ar",
+      "pronominal": false,
+      "base_lemma": "autofecundar",
+      "english": {
+        "base": "self-fertilize",
+        "third": "self-fertilizes",
+        "past": "self-fertilized",
+        "participle": "self-fertilized",
+        "gerund": "self-fertilizing"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-04716",
+      "lemma": "ennegrecer",
+      "paradigm": "unresolved",
+      "pronominal": false,
+      "base_lemma": "ennegrecer",
+      "english": {
+        "base": "blacken",
+        "third": "blackens",
+        "past": "blackened",
+        "participle": "blackened",
+        "gerund": "blackening"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "paradigm"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-01823",
+      "lemma": "canibalizar",
+      "paradigm": "unresolved",
+      "pronominal": false,
+      "base_lemma": "canibalizar",
+      "english": {
+        "base": "cannibalize",
+        "third": "cannibalizes",
+        "past": "cannibalized",
+        "participle": "cannibalized",
+        "gerund": "cannibalizing"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "paradigm"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-02989",
+      "lemma": "desagraviar",
+      "paradigm": "regular-ar",
+      "pronominal": false,
+      "base_lemma": "desagraviar",
+      "english": {
+        "base": "make amends to",
+        "third": "makes amends to",
+        "past": "made amends to",
+        "participle": "made amends to",
+        "gerund": "making amends to"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-02721",
+      "lemma": "curilear",
+      "paradigm": "regular-ar",
+      "pronominal": false,
+      "base_lemma": "curilear",
+      "english": null,
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "english"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-07927",
+      "lemma": "reabsorber",
+      "paradigm": "regular-er",
+      "pronominal": false,
+      "base_lemma": "reabsorber",
+      "english": {
+        "base": "reabsorb",
+        "third": "reabsorbs",
+        "past": "reabsorbed",
+        "participle": "reabsorbed",
+        "gerund": "reabsorbing"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-08959",
+      "lemma": "romanar",
+      "paradigm": "regular-ar",
+      "pronominal": false,
+      "base_lemma": "romanar",
+      "english": null,
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "english"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-01089",
+      "lemma": "autoatentar",
+      "paradigm": "regular-ar",
+      "pronominal": false,
+      "base_lemma": "autoatentar",
+      "english": null,
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "english"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-08287",
+      "lemma": "reenganchar",
+      "paradigm": "regular-ar",
+      "pronominal": false,
+      "base_lemma": "reenganchar",
+      "english": {
+        "base": "rehire",
+        "third": "rehires",
+        "past": "rehired",
+        "participle": "rehired",
+        "gerund": "rehiring"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-01120",
+      "lemma": "autocompletar",
+      "paradigm": "regular-ar",
+      "pronominal": false,
+      "base_lemma": "autocompletar",
+      "english": {
+        "base": "autocomplete",
+        "third": "autocompletes",
+        "past": "autocompleted",
+        "participle": "autocompleted",
+        "gerund": "autocompleting"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-07796",
+      "lemma": "protruir",
+      "paradigm": "unresolved",
+      "pronominal": false,
+      "base_lemma": "protruir",
+      "english": {
+        "base": "protrude",
+        "third": "protrudes",
+        "past": "protruded",
+        "participle": "protruded",
+        "gerund": "protruding"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "paradigm"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-01276",
+      "lemma": "autogobernar",
+      "paradigm": "unresolved",
+      "pronominal": false,
+      "base_lemma": "autogobernar",
+      "english": {
+        "base": "govern oneself",
+        "third": "governs oneself",
+        "past": "governed oneself",
+        "participle": "governed oneself",
+        "gerund": "governing oneself"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "paradigm"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-09182",
+      "lemma": "señorear",
+      "paradigm": "regular-ar",
+      "pronominal": false,
+      "base_lemma": "señorear",
+      "english": {
+        "base": "dominate",
+        "third": "dominates",
+        "past": "dominated",
+        "participle": "dominated",
+        "gerund": "dominating"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-06205",
+      "lemma": "interpenetrar",
+      "paradigm": "regular-ar",
+      "pronominal": false,
+      "base_lemma": "interpenetrar",
+      "english": {
+        "base": "interpenetrate",
+        "third": "interpenetrates",
+        "past": "interpenetrated",
+        "participle": "interpenetrated",
+        "gerund": "interpenetrating"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-05092",
+      "lemma": "espiritar",
+      "paradigm": "regular-ar",
+      "pronominal": false,
+      "base_lemma": "espiritar",
+      "english": null,
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "english"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-08997",
+      "lemma": "rutilar",
+      "paradigm": "regular-ar",
+      "pronominal": false,
+      "base_lemma": "rutilar",
+      "english": {
+        "base": "gleam",
+        "third": "gleams",
+        "past": "gleamed",
+        "participle": "gleamed",
+        "gerund": "gleaming"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-00638",
+      "lemma": "anser",
+      "paradigm": "unresolved",
+      "pronominal": false,
+      "base_lemma": "anser",
+      "english": null,
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "paradigm",
+        "english"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-02485",
+      "lemma": "contraevidenciar",
+      "paradigm": "regular-ar",
+      "pronominal": false,
+      "base_lemma": "contraevidenciar",
+      "english": null,
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "english"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-09376",
+      "lemma": "sobrexceder",
+      "paradigm": "unresolved",
+      "pronominal": false,
+      "base_lemma": "sobrexceder",
+      "english": null,
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "paradigm",
+        "english"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-02727",
+      "lemma": "curucutear",
+      "paradigm": "regular-ar",
+      "pronominal": false,
+      "base_lemma": "curucutear",
+      "english": null,
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "english"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-05950",
+      "lemma": "incobrar",
+      "paradigm": "regular-ar",
+      "pronominal": false,
+      "base_lemma": "incobrar",
+      "english": null,
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "english"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-06969",
+      "lemma": "ociar",
+      "paradigm": "regular-ar",
+      "pronominal": false,
+      "base_lemma": "ociar",
+      "english": null,
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "english"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-04085",
+      "lemma": "distrinar",
+      "paradigm": "regular-ar",
+      "pronominal": false,
+      "base_lemma": "distrinar",
+      "english": null,
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "english"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-00414",
+      "lemma": "alagartarse",
+      "paradigm": "regular-ar",
+      "pronominal": true,
+      "base_lemma": "alagartar",
+      "english": null,
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "english"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-07024",
+      "lemma": "orificar",
+      "paradigm": "unresolved",
+      "pronominal": false,
+      "base_lemma": "orificar",
+      "english": {
+        "base": "fill with gold",
+        "third": "fills with gold",
+        "past": "filled with gold",
+        "participle": "filled with gold",
+        "gerund": "filling with gold"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "paradigm"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-08306",
+      "lemma": "reescolarizar",
+      "paradigm": "unresolved",
+      "pronominal": false,
+      "base_lemma": "reescolarizar",
+      "english": {
+        "base": "reschool",
+        "third": "reschools",
+        "past": "reschooled",
+        "participle": "reschooled",
+        "gerund": "reschooling"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "paradigm"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-07135",
+      "lemma": "paramitigar",
+      "paradigm": "unresolved",
+      "pronominal": false,
+      "base_lemma": "paramitigar",
+      "english": null,
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "paradigm",
+        "english"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-05957",
+      "lemma": "inconar",
+      "paradigm": "regular-ar",
+      "pronominal": false,
+      "base_lemma": "inconar",
+      "english": null,
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "english"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-08833",
+      "lemma": "retostar",
+      "paradigm": "unresolved",
+      "pronominal": false,
+      "base_lemma": "retostar",
+      "english": null,
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "paradigm",
+        "english"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-06889",
+      "lemma": "nasalizar",
+      "paradigm": "unresolved",
+      "pronominal": false,
+      "base_lemma": "nasalizar",
+      "english": {
+        "base": "nasalize",
+        "third": "nasalizes",
+        "past": "nasalized",
+        "participle": "nasalized",
+        "gerund": "nasalizing"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "paradigm"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-01281",
+      "lemma": "autoheredar",
+      "paradigm": "regular-ar",
+      "pronominal": false,
+      "base_lemma": "autoheredar",
+      "english": null,
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "english"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-05385",
+      "lemma": "fantasmear",
+      "paradigm": "regular-ar",
+      "pronominal": false,
+      "base_lemma": "fantasmear",
+      "english": {
+        "base": "boast",
+        "third": "boasts",
+        "past": "boasted",
+        "participle": "boasted",
+        "gerund": "boasting"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-00415",
+      "lemma": "alambicar",
+      "paradigm": "unresolved",
+      "pronominal": false,
+      "base_lemma": "alambicar",
+      "english": {
+        "base": "distill",
+        "third": "distills",
+        "past": "distilled",
+        "participle": "distilled",
+        "gerund": "distilling"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "paradigm"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-01083",
+      "lemma": "autoarbitrar",
+      "paradigm": "regular-ar",
+      "pronominal": false,
+      "base_lemma": "autoarbitrar",
+      "english": {
+        "base": "self-arbitrate",
+        "third": "self-arbitrates",
+        "past": "self-arbitrated",
+        "participle": "self-arbitrated",
+        "gerund": "self-arbitrating"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-03180",
+      "lemma": "descolectivizar",
+      "paradigm": "unresolved",
+      "pronominal": false,
+      "base_lemma": "descolectivizar",
+      "english": {
+        "base": "decollectivize",
+        "third": "decollectivizes",
+        "past": "decollectivized",
+        "participle": "decollectivized",
+        "gerund": "decollectivizing"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "paradigm"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-04656",
+      "lemma": "enjaezar",
+      "paradigm": "unresolved",
+      "pronominal": false,
+      "base_lemma": "enjaezar",
+      "english": {
+        "base": "harness",
+        "third": "harnesses",
+        "past": "harnessed",
+        "participle": "harnessed",
+        "gerund": "harnessing"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "paradigm"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-02166",
+      "lemma": "coextruir",
+      "paradigm": "unresolved",
+      "pronominal": false,
+      "base_lemma": "coextruir",
+      "english": {
+        "base": "coextrude",
+        "third": "coextrudes",
+        "past": "coextruded",
+        "participle": "coextruded",
+        "gerund": "coextruding"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "paradigm"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-06440",
+      "lemma": "listonar",
+      "paradigm": "regular-ar",
+      "pronominal": false,
+      "base_lemma": "listonar",
+      "english": {
+        "base": "fit with slats",
+        "third": "fits with slats",
+        "past": "fitted with slats",
+        "participle": "fitted with slats",
+        "gerund": "fitting with slats"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-09157",
+      "lemma": "ser",
+      "paradigm": "unresolved",
+      "pronominal": false,
+      "base_lemma": "ser",
+      "english": {
+        "base": "be",
+        "third": "is",
+        "past": "was",
+        "participle": "been",
+        "gerund": "being"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "paradigm"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-00879",
+      "lemma": "arrepentirse",
+      "paradigm": "unresolved",
+      "pronominal": true,
+      "base_lemma": "arrepentir",
+      "english": {
+        "base": "repent",
+        "third": "repents",
+        "past": "repented",
+        "participle": "repented",
+        "gerund": "repenting"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "paradigm"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-06457",
+      "lemma": "llover",
+      "paradigm": "unresolved",
+      "pronominal": false,
+      "base_lemma": "llover",
+      "english": {
+        "base": "rain",
+        "third": "rains",
+        "past": "rained",
+        "participle": "rained",
+        "gerund": "raining"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [
+        {
+          "id": "weather",
+          "english": {
+            "base": "rain",
+            "third": "rains",
+            "past": "rained",
+            "participle": "rained",
+            "gerund": "raining"
+          },
+          "subjectless": true
+        },
+        {
+          "id": "abundance",
+          "english": null,
+          "subjectless": false,
+          "status": "unresolved"
+        }
+      ],
+      "usage_restrictions": [
+        "Ordinary weather sense is impersonal; figurative personal uses exist. Morphology alone does not license an unrestricted personal rain gloss."
+      ],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "paradigm",
+        "sense_specific_cell_glosses"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-05698",
+      "lemma": "hablar",
+      "paradigm": "regular-ar",
+      "pronominal": false,
+      "base_lemma": "hablar",
+      "english": {
+        "base": "speak",
+        "third": "speaks",
+        "past": "spoke",
+        "participle": "spoken",
+        "gerund": "speaking"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-02253",
+      "lemma": "comer",
+      "paradigm": "regular-er",
+      "pronominal": false,
+      "base_lemma": "comer",
+      "english": {
+        "base": "eat",
+        "third": "eats",
+        "past": "ate",
+        "participle": "eaten",
+        "gerund": "eating"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-10225",
+      "lemma": "vivir",
+      "paradigm": "regular-ir",
+      "pronominal": false,
+      "base_lemma": "vivir",
+      "english": {
+        "base": "live",
+        "third": "lives",
+        "past": "lived",
+        "participle": "lived",
+        "gerund": "living"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-09734",
+      "lemma": "tener",
+      "paradigm": "unresolved",
+      "pronominal": false,
+      "base_lemma": "tener",
+      "english": {
+        "base": "have",
+        "third": "has",
+        "past": "had",
+        "participle": "had",
+        "gerund": "having"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "paradigm"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-05139",
+      "lemma": "estar",
+      "paradigm": "unresolved",
+      "pronominal": false,
+      "base_lemma": "estar",
+      "english": {
+        "base": "be",
+        "third": "is",
+        "past": "was",
+        "participle": "been",
+        "gerund": "being"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "paradigm"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-07412",
+      "lemma": "poder",
+      "paradigm": "unresolved",
+      "pronominal": false,
+      "base_lemma": "poder",
+      "english": {
+        "base": "be able to",
+        "third": "is able to",
+        "past": "was able to",
+        "participle": "been able to",
+        "gerund": "being able to"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "paradigm"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-05700",
+      "lemma": "hacer",
+      "paradigm": "unresolved",
+      "pronominal": false,
+      "base_lemma": "hacer",
+      "english": {
+        "base": "do",
+        "third": "does",
+        "past": "did",
+        "participle": "done",
+        "gerund": "doing"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "paradigm"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-05694",
+      "lemma": "haber",
+      "paradigm": "unresolved",
+      "pronominal": false,
+      "base_lemma": "haber",
+      "english": {
+        "base": "have",
+        "third": "has",
+        "past": "had",
+        "participle": "had",
+        "gerund": "having"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "paradigm"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-02771",
+      "lemma": "decir",
+      "paradigm": "unresolved",
+      "pronominal": false,
+      "base_lemma": "decir",
+      "english": {
+        "base": "say",
+        "third": "says",
+        "past": "said",
+        "participle": "said",
+        "gerund": "saying"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "paradigm"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-02737",
+      "lemma": "dar",
+      "paradigm": "unresolved",
+      "pronominal": false,
+      "base_lemma": "dar",
+      "english": {
+        "base": "give",
+        "third": "gives",
+        "past": "gave",
+        "participle": "given",
+        "gerund": "giving"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "paradigm"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-06269",
+      "lemma": "ir",
+      "paradigm": "unresolved",
+      "pronominal": false,
+      "base_lemma": "ir",
+      "english": {
+        "base": "go",
+        "third": "goes",
+        "past": "went",
+        "participle": "gone",
+        "gerund": "going"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "paradigm"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-10138",
+      "lemma": "ver",
+      "paradigm": "unresolved",
+      "pronominal": false,
+      "base_lemma": "ver",
+      "english": {
+        "base": "see",
+        "third": "sees",
+        "past": "saw",
+        "participle": "seen",
+        "gerund": "seeing"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "paradigm"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-07860",
+      "lemma": "querer",
+      "paradigm": "unresolved",
+      "pronominal": false,
+      "base_lemma": "querer",
+      "english": {
+        "base": "want",
+        "third": "wants",
+        "past": "wanted",
+        "participle": "wanted",
+        "gerund": "wanting"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "paradigm"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-09070",
+      "lemma": "seguir",
+      "paradigm": "unresolved",
+      "pronominal": false,
+      "base_lemma": "seguir",
+      "english": {
+        "base": "follow",
+        "third": "follows",
+        "past": "followed",
+        "participle": "followed",
+        "gerund": "following"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "paradigm"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-08999",
+      "lemma": "saber",
+      "paradigm": "unresolved",
+      "pronominal": false,
+      "base_lemma": "saber",
+      "english": {
+        "base": "know",
+        "third": "knows",
+        "past": "knew",
+        "participle": "known",
+        "gerund": "knowing"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "paradigm"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-07441",
+      "lemma": "poner",
+      "paradigm": "unresolved",
+      "pronominal": false,
+      "base_lemma": "poner",
+      "english": {
+        "base": "put",
+        "third": "puts",
+        "past": "put",
+        "participle": "put",
+        "gerund": "putting"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "paradigm"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-02416",
+      "lemma": "conocer",
+      "paradigm": "unresolved",
+      "pronominal": false,
+      "base_lemma": "conocer",
+      "english": {
+        "base": "know",
+        "third": "knows",
+        "past": "knew",
+        "participle": "known",
+        "gerund": "knowing"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "paradigm"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-04120",
+      "lemma": "dormir",
+      "paradigm": "unresolved",
+      "pronominal": false,
+      "base_lemma": "dormir",
+      "english": {
+        "base": "sleep",
+        "third": "sleeps",
+        "past": "slept",
+        "participle": "slept",
+        "gerund": "sleeping"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "paradigm"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-07205",
+      "lemma": "pedir",
+      "paradigm": "unresolved",
+      "pronominal": false,
+      "base_lemma": "pedir",
+      "english": {
+        "base": "request",
+        "third": "requests",
+        "past": "requested",
+        "participle": "requested",
+        "gerund": "requesting"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "paradigm"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-06323",
+      "lemma": "jugar",
+      "paradigm": "unresolved",
+      "pronominal": false,
+      "base_lemma": "jugar",
+      "english": {
+        "base": "play",
+        "third": "plays",
+        "past": "played",
+        "participle": "played",
+        "gerund": "playing"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "paradigm"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-01740",
+      "lemma": "buscar",
+      "paradigm": "unresolved",
+      "pronominal": false,
+      "base_lemma": "buscar",
+      "english": {
+        "base": "seek",
+        "third": "seeks",
+        "past": "sought",
+        "participle": "sought",
+        "gerund": "seeking"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "paradigm"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    },
+    {
+      "entry_id": "es:entry-06388",
+      "lemma": "leer",
+      "paradigm": "unresolved",
+      "pronominal": false,
+      "base_lemma": "leer",
+      "english": {
+        "base": "read",
+        "third": "reads",
+        "past": "read",
+        "participle": "read",
+        "gerund": "reading"
+      },
+      "principal_parts": {},
+      "overrides": {},
+      "senses": [],
+      "usage_restrictions": [],
+      "status": "draft",
+      "unresolved": [
+        "independent_lexical_review",
+        "senses_and_usage_restrictions",
+        "paradigm"
+      ],
+      "provenance": {
+        "kind": "model_candidate",
+        "source_assignments_imported": false,
+        "independent_evidence": []
+      }
+    }
+  ],
+  "usage": {
+    "work_kind": "delegated_implementation_and_lexical_candidates",
+    "model": "gpt-6.1-sol",
+    "requested_effort": "low",
+    "actual_provider_usage": null,
+    "provider_usage_status": "not exposed by agent tools",
+    "paid_corpus_calls": 0,
+    "source_imports": 0
+  }
+}

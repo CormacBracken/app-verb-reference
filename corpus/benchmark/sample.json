@@ -1,0 +1,936 @@
+{
+  "schema_version": 1,
+  "seed": 20261119,
+  "inventory_size": 10291,
+  "procedure": "Split pinned frequency order at floor(N/3), floor(2N/3); exclude 25 declared challenges before random.Random(seed).sample of 25 per third; append challenges in declared order.",
+  "challenge_lemmas": [
+    "ser",
+    "arrepentirse",
+    "llover",
+    "hablar",
+    "comer",
+    "vivir",
+    "tener",
+    "estar",
+    "poder",
+    "hacer",
+    "haber",
+    "decir",
+    "dar",
+    "ir",
+    "ver",
+    "querer",
+    "seguir",
+    "saber",
+    "poner",
+    "conocer",
+    "dormir",
+    "pedir",
+    "jugar",
+    "buscar",
+    "leer"
+  ],
+  "entries": [
+    {
+      "count": 94,
+      "id": "es:entry-07371",
+      "lemma": "pivotar",
+      "line": 448590,
+      "stratum": "top",
+      "cohort": "sampled",
+      "rank": 3278
+    },
+    {
+      "count": 459,
+      "id": "es:entry-05160",
+      "lemma": "estigmatizar",
+      "line": 242447,
+      "stratum": "top",
+      "cohort": "sampled",
+      "rank": 1996
+    },
+    {
+      "count": 150,
+      "id": "es:entry-01035",
+      "lemma": "atrofiar",
+      "line": 60832,
+      "stratum": "top",
+      "cohort": "sampled",
+      "rank": 2914
+    },
+    {
+      "count": 387,
+      "id": "es:entry-03030",
+      "lemma": "desanimar",
+      "line": 174218,
+      "stratum": "top",
+      "cohort": "sampled",
+      "rank": 2141
+    },
+    {
+      "count": 143,
+      "id": "es:entry-01501",
+      "lemma": "ayunar",
+      "line": 70712,
+      "stratum": "top",
+      "cohort": "sampled",
+      "rank": 2952
+    },
+    {
+      "count": 106,
+      "id": "es:entry-07242",
+      "lemma": "percutir",
+      "line": 439320,
+      "stratum": "top",
+      "cohort": "sampled",
+      "rank": 3179
+    },
+    {
+      "count": 238,
+      "id": "es:entry-04772",
+      "lemma": "ensañar",
+      "line": 226335,
+      "stratum": "top",
+      "cohort": "sampled",
+      "rank": 2525
+    },
+    {
+      "count": 2507,
+      "id": "es:entry-09592",
+      "lemma": "supervisar",
+      "line": 565214,
+      "stratum": "top",
+      "cohort": "sampled",
+      "rank": 911
+    },
+    {
+      "count": 38653,
+      "id": "es:entry-09549",
+      "lemma": "sumar",
+      "line": 560747,
+      "stratum": "top",
+      "cohort": "sampled",
+      "rank": 105
+    },
+    {
+      "count": 1859,
+      "id": "es:entry-00797",
+      "lemma": "apropiar",
+      "line": 48278,
+      "stratum": "top",
+      "cohort": "sampled",
+      "rank": 1065
+    },
+    {
+      "count": 303,
+      "id": "es:entry-05175",
+      "lemma": "estorbar",
+      "line": 243235,
+      "stratum": "top",
+      "cohort": "sampled",
+      "rank": 2343
+    },
+    {
+      "count": 160,
+      "id": "es:entry-06443",
+      "lemma": "litigar",
+      "line": 350195,
+      "stratum": "top",
+      "cohort": "sampled",
+      "rank": 2863
+    },
+    {
+      "count": 573,
+      "id": "es:entry-04022",
+      "lemma": "discernir",
+      "line": 197967,
+      "stratum": "top",
+      "cohort": "sampled",
+      "rank": 1843
+    },
+    {
+      "count": 895,
+      "id": "es:entry-07339",
+      "lemma": "pinchar",
+      "line": 446317,
+      "stratum": "top",
+      "cohort": "sampled",
+      "rank": 1508
+    },
+    {
+      "count": 17666,
+      "id": "es:entry-02191",
+      "lemma": "coincidir",
+      "line": 127011,
+      "stratum": "top",
+      "cohort": "sampled",
+      "rank": 248
+    },
+    {
+      "count": 1588,
+      "id": "es:entry-02857",
+      "lemma": "delimitar",
+      "line": 168677,
+      "stratum": "top",
+      "cohort": "sampled",
+      "rank": 1150
+    },
+    {
+      "count": 242,
+      "id": "es:entry-10000",
+      "lemma": "tronar",
+      "line": 595105,
+      "stratum": "top",
+      "cohort": "sampled",
+      "rank": 2517
+    },
+    {
+      "count": 19262,
+      "id": "es:entry-00213",
+      "lemma": "acudir",
+      "line": 9034,
+      "stratum": "top",
+      "cohort": "sampled",
+      "rank": 229
+    },
+    {
+      "count": 171,
+      "id": "es:entry-06145",
+      "lemma": "instrumentalizar",
+      "line": 324239,
+      "stratum": "top",
+      "cohort": "sampled",
+      "rank": 2803
+    },
+    {
+      "count": 184,
+      "id": "es:entry-07511",
+      "lemma": "precalentar",
+      "line": 462927,
+      "stratum": "top",
+      "cohort": "sampled",
+      "rank": 2753
+    },
+    {
+      "count": 3558,
+      "id": "es:entry-00078",
+      "lemma": "abundar",
+      "line": 3322,
+      "stratum": "top",
+      "cohort": "sampled",
+      "rank": 770
+    },
+    {
+      "count": 138,
+      "id": "es:entry-07660",
+      "lemma": "preseleccionar",
+      "line": 469414,
+      "stratum": "top",
+      "cohort": "sampled",
+      "rank": 2993
+    },
+    {
+      "count": 1479,
+      "id": "es:entry-02549",
+      "lemma": "cooperar",
+      "line": 147840,
+      "stratum": "top",
+      "cohort": "sampled",
+      "rank": 1184
+    },
+    {
+      "count": 31852,
+      "id": "es:entry-04846",
+      "lemma": "entregar",
+      "line": 228553,
+      "stratum": "top",
+      "cohort": "sampled",
+      "rank": 134
+    },
+    {
+      "count": 245,
+      "id": "es:entry-08991",
+      "lemma": "rumorear",
+      "line": 525864,
+      "stratum": "top",
+      "cohort": "sampled",
+      "rank": 2509
+    },
+    {
+      "count": 9,
+      "id": "es:entry-03791",
+      "lemma": "desprecintar",
+      "line": 189346,
+      "stratum": "middle",
+      "cohort": "sampled",
+      "rank": 5423
+    },
+    {
+      "count": 9,
+      "id": "es:entry-09777",
+      "lemma": "timbear",
+      "line": 580128,
+      "stratum": "middle",
+      "cohort": "sampled",
+      "rank": 5508
+    },
+    {
+      "count": 16,
+      "id": "es:entry-00911",
+      "lemma": "asaetear",
+      "line": 54851,
+      "stratum": "middle",
+      "cohort": "sampled",
+      "rank": 4784
+    },
+    {
+      "count": 18,
+      "id": "es:entry-01328",
+      "lemma": "automarginar",
+      "line": 66550,
+      "stratum": "middle",
+      "cohort": "sampled",
+      "rank": 4658
+    },
+    {
+      "count": 3,
+      "id": "es:entry-01596",
+      "lemma": "bestializarse",
+      "line": 78530,
+      "stratum": "middle",
+      "cohort": "sampled",
+      "rank": 6750
+    },
+    {
+      "count": 7,
+      "id": "es:entry-04553",
+      "lemma": "endiñar",
+      "line": 221442,
+      "stratum": "middle",
+      "cohort": "sampled",
+      "rank": 5730
+    },
+    {
+      "count": 7,
+      "id": "es:entry-02027",
+      "lemma": "chisporrotear",
+      "line": 115203,
+      "stratum": "middle",
+      "cohort": "sampled",
+      "rank": 5690
+    },
+    {
+      "count": 26,
+      "id": "es:entry-05050",
+      "lemma": "eslabonar",
+      "line": 236677,
+      "stratum": "middle",
+      "cohort": "sampled",
+      "rank": 4318
+    },
+    {
+      "count": 57,
+      "id": "es:entry-06284",
+      "lemma": "itinerar",
+      "line": 335187,
+      "stratum": "middle",
+      "cohort": "sampled",
+      "rank": 3670
+    },
+    {
+      "count": 75,
+      "id": "es:entry-09509",
+      "lemma": "subrogar",
+      "line": 558164,
+      "stratum": "middle",
+      "cohort": "sampled",
+      "rank": 3456
+    },
+    {
+      "count": 24,
+      "id": "es:entry-00064",
+      "lemma": "abroquelar",
+      "line": 2670,
+      "stratum": "middle",
+      "cohort": "sampled",
+      "rank": 4380
+    },
+    {
+      "count": 25,
+      "id": "es:entry-04149",
+      "lemma": "editorializar",
+      "line": 209348,
+      "stratum": "middle",
+      "cohort": "sampled",
+      "rank": 4355
+    },
+    {
+      "count": 9,
+      "id": "es:entry-01260",
+      "lemma": "autofecundar",
+      "line": 65380,
+      "stratum": "middle",
+      "cohort": "sampled",
+      "rank": 5389
+    },
+    {
+      "count": 56,
+      "id": "es:entry-04716",
+      "lemma": "ennegrecer",
+      "line": 225279,
+      "stratum": "middle",
+      "cohort": "sampled",
+      "rank": 3682
+    },
+    {
+      "count": 33,
+      "id": "es:entry-01823",
+      "lemma": "canibalizar",
+      "line": 98266,
+      "stratum": "middle",
+      "cohort": "sampled",
+      "rank": 4114
+    },
+    {
+      "count": 17,
+      "id": "es:entry-02989",
+      "lemma": "desagraviar",
+      "line": 173511,
+      "stratum": "middle",
+      "cohort": "sampled",
+      "rank": 4725
+    },
+    {
+      "count": 13,
+      "id": "es:entry-02721",
+      "lemma": "curilear",
+      "line": 161929,
+      "stratum": "middle",
+      "cohort": "sampled",
+      "rank": 5018
+    },
+    {
+      "count": 76,
+      "id": "es:entry-07927",
+      "lemma": "reabsorber",
+      "line": 491968,
+      "stratum": "middle",
+      "cohort": "sampled",
+      "rank": 3443
+    },
+    {
+      "count": 5,
+      "id": "es:entry-08959",
+      "lemma": "romanar",
+      "line": 523706,
+      "stratum": "middle",
+      "cohort": "sampled",
+      "rank": 6277
+    },
+    {
+      "count": 3,
+      "id": "es:entry-01089",
+      "lemma": "autoatentar",
+      "line": 62809,
+      "stratum": "middle",
+      "cohort": "sampled",
+      "rank": 6718
+    },
+    {
+      "count": 58,
+      "id": "es:entry-08287",
+      "lemma": "reenganchar",
+      "line": 501339,
+      "stratum": "middle",
+      "cohort": "sampled",
+      "rank": 3660
+    },
+    {
+      "count": 37,
+      "id": "es:entry-01120",
+      "lemma": "autocompletar",
+      "line": 63363,
+      "stratum": "middle",
+      "cohort": "sampled",
+      "rank": 4002
+    },
+    {
+      "count": 8,
+      "id": "es:entry-07796",
+      "lemma": "protruir",
+      "line": 479609,
+      "stratum": "middle",
+      "cohort": "sampled",
+      "rank": 5622
+    },
+    {
+      "count": 17,
+      "id": "es:entry-01276",
+      "lemma": "autogobernar",
+      "line": 65694,
+      "stratum": "middle",
+      "cohort": "sampled",
+      "rank": 4717
+    },
+    {
+      "count": 27,
+      "id": "es:entry-09182",
+      "lemma": "señorear",
+      "line": 537978,
+      "stratum": "middle",
+      "cohort": "sampled",
+      "rank": 4298
+    },
+    {
+      "count": 2,
+      "id": "es:entry-06205",
+      "lemma": "interpenetrar",
+      "line": 328275,
+      "stratum": "bottom",
+      "cohort": "sampled",
+      "rank": 7708
+    },
+    {
+      "count": 1,
+      "id": "es:entry-05092",
+      "lemma": "espiritar",
+      "line": 239088,
+      "stratum": "bottom",
+      "cohort": "sampled",
+      "rank": 9213
+    },
+    {
+      "count": 2,
+      "id": "es:entry-08997",
+      "lemma": "rutilar",
+      "line": 526169,
+      "stratum": "bottom",
+      "cohort": "sampled",
+      "rank": 7942
+    },
+    {
+      "count": 2,
+      "id": "es:entry-00638",
+      "lemma": "anser",
+      "line": 34335,
+      "stratum": "bottom",
+      "cohort": "sampled",
+      "rank": 7222
+    },
+    {
+      "count": 1,
+      "id": "es:entry-02485",
+      "lemma": "contraevidenciar",
+      "line": 144658,
+      "stratum": "bottom",
+      "cohort": "sampled",
+      "rank": 8615
+    },
+    {
+      "count": 1,
+      "id": "es:entry-09376",
+      "lemma": "sobrexceder",
+      "line": 549256,
+      "stratum": "bottom",
+      "cohort": "sampled",
+      "rank": 10098
+    },
+    {
+      "count": 1,
+      "id": "es:entry-02727",
+      "lemma": "curucutear",
+      "line": 162299,
+      "stratum": "bottom",
+      "cohort": "sampled",
+      "rank": 8663
+    },
+    {
+      "count": 1,
+      "id": "es:entry-05950",
+      "lemma": "incobrar",
+      "line": 312732,
+      "stratum": "bottom",
+      "cohort": "sampled",
+      "rank": 9358
+    },
+    {
+      "count": 2,
+      "id": "es:entry-06969",
+      "lemma": "ociar",
+      "line": 415281,
+      "stratum": "bottom",
+      "cohort": "sampled",
+      "rank": 7775
+    },
+    {
+      "count": 1,
+      "id": "es:entry-04085",
+      "lemma": "distrinar",
+      "line": 201305,
+      "stratum": "bottom",
+      "cohort": "sampled",
+      "rank": 9007
+    },
+    {
+      "count": 1,
+      "id": "es:entry-00414",
+      "lemma": "alagartarse",
+      "line": 20537,
+      "stratum": "bottom",
+      "cohort": "sampled",
+      "rank": 8099
+    },
+    {
+      "count": 3,
+      "id": "es:entry-07024",
+      "lemma": "orificar",
+      "line": 420910,
+      "stratum": "bottom",
+      "cohort": "sampled",
+      "rank": 7037
+    },
+    {
+      "count": 1,
+      "id": "es:entry-08306",
+      "lemma": "reescolarizar",
+      "line": 501583,
+      "stratum": "bottom",
+      "cohort": "sampled",
+      "rank": 9841
+    },
+    {
+      "count": 1,
+      "id": "es:entry-07135",
+      "lemma": "paramitigar",
+      "line": 429690,
+      "stratum": "bottom",
+      "cohort": "sampled",
+      "rank": 9570
+    },
+    {
+      "count": 1,
+      "id": "es:entry-05957",
+      "lemma": "inconar",
+      "line": 313086,
+      "stratum": "bottom",
+      "cohort": "sampled",
+      "rank": 9361
+    },
+    {
+      "count": 1,
+      "id": "es:entry-08833",
+      "lemma": "retostar",
+      "line": 517796,
+      "stratum": "bottom",
+      "cohort": "sampled",
+      "rank": 9962
+    },
+    {
+      "count": 2,
+      "id": "es:entry-06889",
+      "lemma": "nasalizar",
+      "line": 402780,
+      "stratum": "bottom",
+      "cohort": "sampled",
+      "rank": 7770
+    },
+    {
+      "count": 1,
+      "id": "es:entry-01281",
+      "lemma": "autoheredar",
+      "line": 65793,
+      "stratum": "bottom",
+      "cohort": "sampled",
+      "rank": 8303
+    },
+    {
+      "count": 3,
+      "id": "es:entry-05385",
+      "lemma": "fantasmear",
+      "line": 259543,
+      "stratum": "bottom",
+      "cohort": "sampled",
+      "rank": 6957
+    },
+    {
+      "count": 2,
+      "id": "es:entry-00415",
+      "lemma": "alambicar",
+      "line": 20578,
+      "stratum": "bottom",
+      "cohort": "sampled",
+      "rank": 7212
+    },
+    {
+      "count": 2,
+      "id": "es:entry-01083",
+      "lemma": "autoarbitrar",
+      "line": 62737,
+      "stratum": "bottom",
+      "cohort": "sampled",
+      "rank": 7259
+    },
+    {
+      "count": 1,
+      "id": "es:entry-03180",
+      "lemma": "descolectivizar",
+      "line": 177355,
+      "stratum": "bottom",
+      "cohort": "sampled",
+      "rank": 8780
+    },
+    {
+      "count": 2,
+      "id": "es:entry-04656",
+      "lemma": "enjaezar",
+      "line": 224365,
+      "stratum": "bottom",
+      "cohort": "sampled",
+      "rank": 7585
+    },
+    {
+      "count": 1,
+      "id": "es:entry-02166",
+      "lemma": "coextruir",
+      "line": 126186,
+      "stratum": "bottom",
+      "cohort": "sampled",
+      "rank": 8552
+    },
+    {
+      "count": 1,
+      "id": "es:entry-06440",
+      "lemma": "listonar",
+      "line": 350019,
+      "stratum": "bottom",
+      "cohort": "sampled",
+      "rank": 9454
+    },
+    {
+      "count": 3152747,
+      "id": "es:entry-09157",
+      "lemma": "ser",
+      "line": 539045,
+      "stratum": "top",
+      "cohort": "challenge",
+      "rank": 1
+    },
+    {
+      "count": 1451,
+      "id": "es:entry-00879",
+      "lemma": "arrepentirse",
+      "line": 53006,
+      "stratum": "top",
+      "cohort": "challenge",
+      "rank": 1192
+    },
+    {
+      "count": 2358,
+      "id": "es:entry-06457",
+      "lemma": "llover",
+      "line": 351421,
+      "stratum": "top",
+      "cohort": "challenge",
+      "rank": 942
+    },
+    {
+      "count": 91789,
+      "id": "es:entry-05698",
+      "lemma": "hablar",
+      "line": 290583,
+      "stratum": "top",
+      "cohort": "challenge",
+      "rank": 33
+    },
+    {
+      "count": 20149,
+      "id": "es:entry-02253",
+      "lemma": "comer",
+      "line": 130587,
+      "stratum": "top",
+      "cohort": "challenge",
+      "rank": 216
+    },
+    {
+      "count": 84149,
+      "id": "es:entry-10225",
+      "lemma": "vivir",
+      "line": 615195,
+      "stratum": "top",
+      "cohort": "challenge",
+      "rank": 41
+    },
+    {
+      "count": 819315,
+      "id": "es:entry-09734",
+      "lemma": "tener",
+      "line": 575945,
+      "stratum": "top",
+      "cohort": "challenge",
+      "rank": 2
+    },
+    {
+      "count": 812249,
+      "id": "es:entry-05139",
+      "lemma": "estar",
+      "line": 241352,
+      "stratum": "top",
+      "cohort": "challenge",
+      "rank": 3
+    },
+    {
+      "count": 655175,
+      "id": "es:entry-07412",
+      "lemma": "poder",
+      "line": 451997,
+      "stratum": "top",
+      "cohort": "challenge",
+      "rank": 4
+    },
+    {
+      "count": 607743,
+      "id": "es:entry-05700",
+      "lemma": "hacer",
+      "line": 290749,
+      "stratum": "top",
+      "cohort": "challenge",
+      "rank": 5
+    },
+    {
+      "count": 445382,
+      "id": "es:entry-05694",
+      "lemma": "haber",
+      "line": 290111,
+      "stratum": "top",
+      "cohort": "challenge",
+      "rank": 6
+    },
+    {
+      "count": 366015,
+      "id": "es:entry-02771",
+      "lemma": "decir",
+      "line": 165332,
+      "stratum": "top",
+      "cohort": "challenge",
+      "rank": 7
+    },
+    {
+      "count": 272358,
+      "id": "es:entry-02737",
+      "lemma": "dar",
+      "line": 163356,
+      "stratum": "top",
+      "cohort": "challenge",
+      "rank": 8
+    },
+    {
+      "count": 264124,
+      "id": "es:entry-06269",
+      "lemma": "ir",
+      "line": 333120,
+      "stratum": "top",
+      "cohort": "challenge",
+      "rank": 9
+    },
+    {
+      "count": 212510,
+      "id": "es:entry-10138",
+      "lemma": "ver",
+      "line": 608203,
+      "stratum": "top",
+      "cohort": "challenge",
+      "rank": 11
+    },
+    {
+      "count": 150419,
+      "id": "es:entry-07860",
+      "lemma": "querer",
+      "line": 486195,
+      "stratum": "top",
+      "cohort": "challenge",
+      "rank": 14
+    },
+    {
+      "count": 147952,
+      "id": "es:entry-09070",
+      "lemma": "seguir",
+      "line": 533392,
+      "stratum": "top",
+      "cohort": "challenge",
+      "rank": 16
+    },
+    {
+      "count": 133511,
+      "id": "es:entry-08999",
+      "lemma": "saber",
+      "line": 526434,
+      "stratum": "top",
+      "cohort": "challenge",
+      "rank": 19
+    },
+    {
+      "count": 112778,
+      "id": "es:entry-07441",
+      "lemma": "poner",
+      "line": 454893,
+      "stratum": "top",
+      "cohort": "challenge",
+      "rank": 25
+    },
+    {
+      "count": 111317,
+      "id": "es:entry-02416",
+      "lemma": "conocer",
+      "line": 139988,
+      "stratum": "top",
+      "cohort": "challenge",
+      "rank": 26
+    },
+    {
+      "count": 11099,
+      "id": "es:entry-04120",
+      "lemma": "dormir",
+      "line": 204024,
+      "stratum": "top",
+      "cohort": "challenge",
+      "rank": 381
+    },
+    {
+      "count": 59354,
+      "id": "es:entry-07205",
+      "lemma": "pedir",
+      "line": 436006,
+      "stratum": "top",
+      "cohort": "challenge",
+      "rank": 65
+    },
+    {
+      "count": 71856,
+      "id": "es:entry-06323",
+      "lemma": "jugar",
+      "line": 338304,
+      "stratum": "top",
+      "cohort": "challenge",
+      "rank": 53
+    },
+    {
+      "count": 85939,
+      "id": "es:entry-01740",
+      "lemma": "buscar",
+      "line": 90837,
+      "stratum": "top",
+      "cohort": "challenge",
+      "rank": 39
+    },
+    {
+      "count": 33456,
+      "id": "es:entry-06388",
+      "lemma": "leer",
+      "line": 344513,
+      "stratum": "top",
+      "cohort": "challenge",
+      "rank": 127
+    }
+  ],
+  "inventory_sha256": "c10c6c8fea2cd6f8be38ba12c53c7cc54f6bd12a8e41bc00d60cfc2933cd285a"
+}
