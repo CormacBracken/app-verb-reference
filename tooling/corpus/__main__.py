@@ -28,7 +28,7 @@ def main():
     p = sub.add_parser('import'); p.add_argument('source'); p.add_argument('out'); p.add_argument('--previous')
     p = sub.add_parser('init'); p.add_argument('out')
     p = sub.add_parser('prepare'); p.add_argument('inventory'); p.add_argument('out'); p.add_argument('--entry', action='append', required=True)
-    p.add_argument('--provider', choices=['umans', 'openai'], help='Generation provider; review always uses both pinned checkers'); p.add_argument('--attempt', default='initial', help='Explicit new attempt ID for authorized rechecks/retries'); p.add_argument('--candidates'); p.add_argument('--targets', help='JSON array of changed/affected cell IDs')
+    p.add_argument('--review-output-tokens', type=int, choices=[8192, 16384, 32768], default=32768, help='Umans review output cap including reasoning'); p.add_argument('--feedback', help='JSON target-to-reasons mapping for correction generation only'); p.add_argument('--provider', choices=['umans', 'openai'], help='Generation provider; review always uses both pinned checkers'); p.add_argument('--attempt', default='initial', help='Explicit new attempt ID for authorized rechecks/retries'); p.add_argument('--candidates'); p.add_argument('--targets', help='JSON array of changed/affected cell IDs')
     p = sub.add_parser('send'); p.add_argument('job'); p.add_argument('approval'); p.add_argument('spool')
     p = sub.add_parser('ingest'); p.add_argument('job'); p.add_argument('response'); p.add_argument('ledger'); p.add_argument('out')
     p = sub.add_parser('assemble'); p.add_argument('inventory'); p.add_argument('fragments'); p.add_argument('out')
@@ -47,13 +47,15 @@ def main():
         inventory = read(args.inventory); validate_inventory(inventory)
         entries = {e['id']: e for e in inventory['entries']}
         candidates = candidates_at(args.candidates) if args.candidates else {}
-        require(not (args.candidates and args.provider), 'Review always uses both checking providers')
+        require(not (args.candidates and args.provider and not args.feedback), 'Review always uses both checking providers')
         selected = read(args.targets) if args.targets else None
+        feedback = read(args.feedback) if args.feedback else None
+        require(feedback is None or (args.candidates and selected), 'Correction feedback requires a candidate and explicit targets')
         jobs = []
         for identity in args.entry:
             require(identity in entries, f'Unknown entry ID {identity}')
             candidate = candidates[identity] if args.candidates else None
-            planned = prepare(entries[identity], 'review' if args.candidates else 'generate', candidate, selected, args.attempt, args.provider or 'umans')
+            planned = prepare(entries[identity], 'generate' if feedback is not None or not args.candidates else 'review', candidate, selected, args.attempt, args.provider or 'umans', feedback, args.review_output_tokens)
             for job in planned:
                 path = Path(args.out) / f'{job["id"]}-{fingerprint(job)[:12]}.json'
                 require(not path.exists(), 'Prepared job exists')

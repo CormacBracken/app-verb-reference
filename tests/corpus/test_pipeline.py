@@ -28,7 +28,7 @@ def fixture(entry=ENTRY):
 
 def approved(entry, candidate):
     ledger = empty_ledger()
-    for job in prepare(entry, 'review', candidate):
+    for job in prepare(entry, 'review', candidate, review_output_tokens=8192):
         run = run_metadata(job, {})
         answer = {'rows': [[t, 'pass', 'pass', 'pass', ''] for t in job['targets'][1:]],
                   'eligibility': [entry['id'], 'pass', '']}
@@ -291,6 +291,34 @@ class PipelineTests(unittest.TestCase):
         review_job = prepare(ENTRY, 'review', self.candidate)[0]
         with self.assertRaisesRegex(ValueError, 'cannot interpret reviews'):
             extract_generation(review_job, {})
+
+    def test_scoped_correction_generation_keeps_feedback_out_of_reviews(self):
+        from tooling.corpus.common import canonical
+        targets = [cell['id'] for cell in self.candidate['detail']['cells'][:2]]
+        feedback = {targets[0]: ['Synthetic failed grammatical meaning']}
+        jobs = prepare(ENTRY, 'generate', self.candidate, selected=targets,
+                       generation_provider='openai', feedback=feedback)
+        self.assertEqual(1, len(jobs))
+        payload = json.loads(jobs[0]['body']['messages'][1]['content'])
+        self.assertEqual(targets, payload['cellIds'])
+        self.assertEqual(feedback, payload['correctionFeedback'])
+        self.assertEqual({}, jobs[0]['fingerprints'])
+        with self.assertRaisesRegex(ValueError, 'cannot see'):
+            prepare(ENTRY, 'review', self.candidate, selected=targets, feedback=feedback)
+        with self.assertRaisesRegex(ValueError, 'Unknown changed'):
+            prepare(ENTRY, 'generate', selected=['es:unknown'])
+
+    def test_larger_output_budget_preserves_earlier_approved_review_runs(self):
+        from tooling.corpus.reviews import validate_run
+        jobs = prepare(ENTRY, 'review', self.candidate, review_output_tokens=32768)
+        umans = next(j for j in jobs if j['provider'] == 'umans')
+        self.assertEqual(32768, umans['body']['max_completion_tokens'])
+        validate_run(run_metadata(umans, {}))
+        default = next(j for j in prepare(ENTRY, 'review', self.candidate) if j['provider'] == 'umans')
+        self.assertEqual(32768, default['body']['max_completion_tokens'])
+        self.assertTrue(acceptance(ENTRY, self.candidate, self.ledger)['accepted'])
+        with self.assertRaisesRegex(ValueError, 'cap'):
+            prepare(ENTRY, 'review', self.candidate, review_output_tokens=100)
 
     def test_gpt_generation_uses_the_approved_account_and_does_not_supply_reviews(self):
         from tooling.corpus.account import run

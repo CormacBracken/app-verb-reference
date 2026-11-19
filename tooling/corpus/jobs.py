@@ -24,28 +24,32 @@ REVIEW = ('Independently assess the supplied candidate and coverage requirements
 RATES = {'openai': {'input': 0, 'output': 0}, 'umans': {'input': .15, 'output': .60}}
 
 
-def prepare(entry, role, candidate=None, selected=None, attempt='initial', generation_provider='umans'):
+def prepare(entry, role, candidate=None, selected=None, attempt='initial', generation_provider='umans', feedback=None, review_output_tokens=32768):
     import re
     require(isinstance(attempt, str) and re.fullmatch(r'[a-zA-Z0-9_-]{1,64}', attempt), 'Invalid attempt ID')
+    require(role in ['generate', 'review'], 'Unknown model role')
+    require(feedback is None or role == 'generate', 'Review cannot see earlier checker feedback')
+    require(type(review_output_tokens) is int and review_output_tokens in [8192, 16384, 32768], 'Unknown review output cap')
+    require(feedback is None or (candidate is not None and selected), 'Correction feedback requires a baseline and explicit targets')
+    if candidate is not None:
+        require(not validate_candidate(entry, candidate), 'Repair structural failures before model requests')
     req = requirements()
+    uses = req['build']['requiredUses']
+    if selected is not None:
+        require(isinstance(selected, list) and selected and len(set(selected)) == len(selected), 'Invalid recheck targets')
+        known = {cell_id(entry['id'], u['useId']) for u in uses}
+        require(set(selected) <= known, 'Unknown changed/affected cells')
+        uses = [u for u in uses if cell_id(entry['id'], u['useId']) in selected]
     if role == 'generate':
-        uses = req['build']['requiredUses']
         chunks = [uses[n:n+64] for n in range(0, len(uses), 64)]
         require(generation_provider in CHECKERS, 'Unknown generation provider')
         providers = [generation_provider]
     else:
         require(candidate is not None, 'Candidate required')
-        require(not validate_candidate(entry, candidate), 'Repair structural failures before preparing paid reviews')
-        uses = req['build']['requiredUses']
-        if selected is not None:
-            require(isinstance(selected, list) and selected and len(set(selected)) == len(selected), 'Invalid recheck targets')
-            known = {cell_id(entry['id'], u['useId']) for u in uses}
-            require(set(selected) <= known, 'Unknown changed/affected cells')
-            uses = [u for u in uses if cell_id(entry['id'], u['useId']) in selected]
         chunks = [uses[n:n+64] for n in range(0, len(uses), 64)]
         providers = list(CHECKERS)
     jobs = []
-    bound = bindings(entry, candidate) if candidate else {}
+    bound = bindings(entry, candidate) if candidate and role == 'review' else {}
     for provider in providers:
         config = CHECKERS[provider]
         for index, uses in enumerate(chunks):
@@ -60,9 +64,13 @@ def prepare(entry, role, candidate=None, selected=None, attempt='initial', gener
                     'cells': [c for c in candidate['detail']['cells'] if c['id'] in ids],
                     'contents': [{**p, 'cells': {k: v for k, v in p['cells'].items() if k in ids}}
                                  for p in candidate['contents']]}
+            if feedback is not None:
+                require(isinstance(feedback, dict), 'Correction feedback must map target IDs to reasons')
+                payload['correctionFeedback'] = {key: value for key, value in feedback.items() if key in ids}
+                payload['task'] = 'Correct the supplied candidate for the listed required uses. Evaluate the feedback, preserve correct content, and return the requested complete candidate fragment. Generation is not verification.'
             prompt = GENERATION if role == 'generate' else REVIEW
             messages = [{'role': 'system', 'content': prompt}, {'role': 'user', 'content': canonical(payload).decode()}]
-            cap = 32768 if role == 'generate' else 8192
+            cap = 32768 if role == 'generate' else review_output_tokens
             if provider == 'openai':
                 body = {'model': config['model'], 'reasoning_effort': config['effort'],
                         'messages': messages, 'authentication': 'chatgpt'}
@@ -77,7 +85,7 @@ def prepare(entry, role, candidate=None, selected=None, attempt='initial', gener
             jobs.append({'id': f'{role}-{provider}-{entry["id"].replace(":", "-")}-{index}-{attempt}', 'attempt': attempt,
                          'role': role, 'provider': provider, 'endpoint': config['endpoint'], 'body': body,
                          'requirementsHash': fingerprint(req), 'promptHash': fingerprint(prompt),
-                         'targets': targets, 'fingerprints': {k: bound[k] for k in targets} if candidate else {},
+                         'targets': targets, 'fingerprints': {k: bound[k] for k in targets} if role == 'review' else {},
                          'inputTokenBound': None if provider == 'openai' else input_bound, 'maxCostUSD': round(max_cost, 8),
                          'ratesUSDPerMillion': None if provider == 'openai' else RATES[provider],
                          'billingMode': 'existing-account-allowance' if provider == 'openai' else 'api-list-price'})
@@ -153,6 +161,8 @@ def send(job, approval, spool):
     effort = job['body']['reasoning_effort']
     require(effort == config['effort'], 'Unpinned paid reasoning setting')
     cap = 0 if provider == 'openai' else job['body']['max_completion_tokens']
+    require(provider == 'openai' or (job['role'] == 'generate' and cap == 32768)
+            or (job['role'] == 'review' and cap in [8192, 16384, 32768]), 'Invalid output token cost/cap')
     bound = len(canonical(job['body'])) + 4096
     cost = round((bound * RATES[provider]['input'] + cap * RATES[provider]['output']) / 1e6, 8)
     require(bound < 272000 and job['maxCostUSD'] == cost and job['inputTokenBound'] == (None if provider == 'openai' else bound), 'Stale cost estimate')

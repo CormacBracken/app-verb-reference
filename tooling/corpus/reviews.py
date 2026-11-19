@@ -29,7 +29,8 @@ def validate_run(run):
     require(run['promptHash'] == fingerprint(GENERATION if run['role'] == 'generate' else REVIEW), 'Unrecognized review prompt')
     expected = CHECKERS[run['provider']]
     require(all(run[k] == expected[k] for k in ['model', 'effort', 'endpoint']), 'Model/route/settings substitution')
-    cap = 32768 if run['role'] == 'generate' else 8192
+    cap = 32768 if run['role'] == 'generate' else run['settings'].get('max_completion_tokens', 8192)
+    require(run['provider'] == 'openai' or cap in [8192, 16384, 32768], 'Unknown review output cap')
     expected_settings = ({'reasoning_effort': expected['effort'], 'authentication': 'chatgpt'}
                          if run['provider'] == 'openai' else
                          {'reasoning_effort': expected['effort'], 'max_completion_tokens': cap, 'stream': False})

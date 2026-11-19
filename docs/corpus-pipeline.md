@@ -84,3 +84,9 @@ This is a developer artifact format. On-device chunk/database selection and full
 ## Verified account routing
 
 On 18 November 2026, a tiny GPT-6.1 Sol/medium probe succeeded through the existing ChatGPT login, and a read-only authenticated Umans model-list request returned HTTP 200 with the pinned 1017 ID. See the [probe evidence](evidence/corpus/account-probe.json) and [Umans access evidence](evidence/corpus/umans-access.json). The GPT probe used account allowance and was not a corpus review. Native Codex account state and provider networking require the execution environment to permit their normal access; the initial restricted execution could not initialize Codex account state. No credentials were copied or printed.
+
+## Review output budgets and scoped corrections
+
+New Umans review requests default to 32,768 output tokens including reasoning. The initial 8,192-token setting caused eleven truncations in the fifteen-request pilot. `prepare --review-output-tokens 8192|16384|32768` records the chosen budget in each request/run; increasing it changes the job hash and cost reservation, requiring applicable authorization. Historical runs with the smaller cap remain valid, so unrelated approvals are preserved. GPT account usage remains uncapped by this API parameter.
+
+For correction generation, combine `--provider openai`, `--candidates <directory>`, `--targets <target-array.json>` and `--feedback <target-to-reasons.json>`. Only the selected required uses and corresponding baseline cells enter the generation request. Feedback is accepted only for generation; the review path rejects it to preserve blindness. Scope merging and independent validation still apply, and generation never supplies checker approval. The pilot candidates have not been changed in this checkpoint.

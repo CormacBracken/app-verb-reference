@@ -22,7 +22,7 @@ After retaining the three responses, inspect structural completeness and prepare
 
 GPT runs in fresh ephemeral Codex processes with repository context, user configuration and optional tools disabled. No OpenAI API key is needed or used. GPT usage consumes the existing account's allowances/credits; a zero API-dollar reservation in the job plan is not a promise of free or unlimited account usage. Codex CLI does not provide an explicit per-request output-token cap here. See [official account authentication](https://learn.chatgpt.com/docs/auth) and [Codex configuration](https://learn.chatgpt.com/docs/config-file/config-reference).
 
-Each Umans checking chunk caps output including reasoning at 8,192 tokens and reserves $0.0049152 for output plus its actual input bound. Exact Umans checking costs will be available once candidate content exists. Malformed, uncertain or incomplete reviews cannot pass.
+The initial Umans checking plan capped output including reasoning at 8,192 tokens and reserved $0.0049152 for output plus input. Its authorized 19 November execution demonstrated that cap was too small; new reviews default to 32,768 tokens. See [the concrete retry proposal](umans-review-results.md). Exact Umans checking costs will be available once candidate content exists. Malformed, uncertain or incomplete reviews cannot pass.
 
 ## Scaling after pilot
 
