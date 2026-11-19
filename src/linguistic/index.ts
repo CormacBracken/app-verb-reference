@@ -1,16 +1,14 @@
-import build from './fixture/build.json' with { type: 'json' };
-import catalogue from './fixture/catalogue.json' with { type: 'json' };
 import type { BuildDefinition, CatalogueEntry, ContentPack, LinguisticData, VerbDetail } from './contracts.ts';
-// These assertions cross the packaged-JSON seam. Validation belongs to build tooling.
-const loaders = {
-  'es:hablar': () => import('./fixture/hablar.ts'),
-  'es:llover': () => import('./fixture/llover.ts'),
-};
-export const fixtureData: LinguisticData = {
-  build: build as BuildDefinition,
-  catalogue: catalogue as CatalogueEntry[],
+import productionBuild from './production/build.json' with { type: 'json' };
+import productionCatalogue from './production/catalogue.json' with { type: 'json' };
+import { loaders as productionLoaders } from './production/loaders.ts';
+
+/** Partial development corpus, bundled offline from reviewed production inputs. */
+export const bundledData: LinguisticData = {
+  build: productionBuild as BuildDefinition,
+  catalogue: productionCatalogue as CatalogueEntry[],
   async loadEntry(entryId, userLanguage) {
-    const load = loaders[entryId as keyof typeof loaders];
+    const load = productionLoaders[entryId as keyof typeof productionLoaders];
     if (!load || userLanguage !== 'en') throw new Error('Bundled entry or language unavailable');
     const { default: entry } = await load();
     return { detail: entry.detail as VerbDetail, content: entry.content as ContentPack };

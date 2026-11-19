@@ -11,3 +11,5 @@ The [three-entry generation pilot](generation-pilot/) retains complete candidate
 [Corrected candidates](correction-pilot/) preserve the original generation artifacts and history. Fresh GPT checks pass all 283 changed cells; completed Umans checks accept corrected arrepentirse while llover remains blocked. See [correction evidence](../docs/evidence/corpus/correction-results.md).
 
 [Accepted pilot snapshots](accepted-pilot/index.json) preserve ser and corrected arrepentirse, 558 cells with both-model approval and scoped historical provenance. They are not a production release. [The next-cohort proposal](cohort-1/plan.json) remains unapproved.
+
+The current imported-data checkpoint is documented in [production/README.md](production/README.md). It bundles five complete reviewed entries and explicitly retains the full 10,291-entry target.

@@ -1,0 +1,100 @@
+# Imported Spanish corpus: first development checkpoint
+
+This is **partial development data**, not a reduced-inventory release. Ticket
+`app-5u1.2.2.1` delivers five reviewed entries: tener, hacer, hablar, vivir and
+comer, in their original CORPES frequency order. All 10,291 intended identities
+remain in the progress denominator. The remaining 10,286 lack compact lexical
+inputs and are explicitly unresolved; the parent corpus milestone stays open.
+
+| Measure | Result |
+| --- | ---: |
+| Exact conjugator matches / source gaps | 7,073 / 3,218 |
+| Morphologically complete entries | 5 |
+| English-content complete entries | 5 |
+| Entries with current independent compact review | 5 |
+| Complete usable bundled entries | 5 |
+| Required uses in these entries | 1,395 |
+| Remaining unresolved inventory entries | 10,286 |
+
+Each entry has all 279 declared uses, both regional profiles, commands,
+nonfinite and compound forms, accepted alternatives and English content. Hacer
+retains genuine subjectless weather uses; its weather glosses exemplify the
+necessary complement, as in *hace frío*. Tener's possession sense uses habitual
+imperfect English instead of an unsuitable progressive. Other contextual senses
+are documented in compact records. Source matches alone establish no correctness.
+
+## Saved inputs and evidence
+
+- `sources.json`, `matches.json` and `notices/` retain content identities,
+  attribution, license notices, the complete ordered inventory and quarantine.
+- `lexical-evidence.json` records exact dictionary sense quotations, article
+  attribution and original archive/line hashes. Local Kaikki dump revisions are
+  unknown; the exact compressed archive bytes are pinned instead.
+- `lexicon.json`, `rules.json` and `templates.json` are the saved offline expansion
+  inputs. `source-tables.json` preserves the conjugator's unmodified output.
+- `review-evidence/` contains actual independent GPT-6.1 Sol medium-effort account
+  subagent judgments bound to exact input hashes. The initial negative nosotros
+  command-gloss dispute is preserved. Separate correction judgments approve
+  changed lexical inputs and the scoped template contract. The runner enforces
+  mandatory hortative overrides rather than relying on a review claim alone.
+- `mechanical-verification.json` records a separate mechanical snapshot and 600
+  exact compound-form comparisons. Its fingerprints intentionally retain the
+  pre-correction snapshot. Current complete coverage/review status is in
+  `output/report.json`; mechanical coverage is not linguistic certification.
+- `generation-notes.md` documents generation separately from independent review.
+  The fresh final reviewer did not receive generator reasoning or other verdicts.
+
+This production path implements the parent's revised compact-decision policy.
+It does not reuse, relabel or change historical pilot approvals, benchmark
+results, or the benchmark's pinned two-provider checker identities. It performs
+no model calls or separately billed API work. Host token/cost measurements for
+account subagents are unavailable and are not reported as zero.
+
+## Rebuild and inspect
+
+From `app/`, with Python installed:
+
+```sh
+python -m tooling.production corpus/production /tmp/verb-rebuild --bundle /tmp/verb-bundle
+npm run check
+```
+
+Rebuilding requires only saved JSON and local tooling, with no model service,
+compiler, network or source archives. The runner saves each attempted entry's
+candidate and explicit state before advancing, and accounts for every remaining
+inventory entry in its full report. It isolates malformed local lexical inputs.
+Shared or lexical input changes invalidate dependent reviews. Bundling rechecks
+current input/review bindings and mechanical completeness before writing files.
+The separate continuation ticket owns optimized interrupted-run recovery,
+transport retries and failed-batch repair; this checkpoint has no transport work.
+
+To refresh the checked-in app data after an approved linguistic correction:
+
+```sh
+python -m tooling.production corpus/production corpus/production/output --bundle src/linguistic/production
+```
+
+The app imports this generated bundle through its existing async linguistic-data
+interface. Catalogue order comes from the full inventory, not lexical input
+order. Runtime imports contain no reviews, generator, validation or source
+archives. Existing foundation fixtures remain solely test inputs.
+
+Source import, when the pinned development downloads and installed conjugator
+build dependencies are available, is separately reproducible:
+
+```sh
+python -m tooling.production.sources
+python -m tooling.production.importer
+```
+
+The source adapter compiles upstream TypeScript in a temporary directory and
+saves outputs before expansion. The original archives are development inputs;
+the 98 MB Kaikki archive is not needed for offline rebuild or bundled lookup.
+The pinned upstream source files are retained with their MIT notice.
+
+Validation exercises the production runner and actual bundled lookup. It covers
+all 279 uses and English records for each bundled entry, representative irregular
+forms, voseo, rare categories, alternatives, hortatives, possession aspect,
+weather usage, malformed input isolation and stale-review rejection. An offline
+Android Metro export establishes packaging, not installed-device or release
+certification. The broader corpus and release milestones remain separate.

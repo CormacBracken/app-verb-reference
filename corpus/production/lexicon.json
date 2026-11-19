@@ -1,0 +1,1730 @@
+{
+  "schema_version": 1,
+  "version": "production-lexicon-1",
+  "status": "pending_independent_review",
+  "records": [
+    {
+      "entry_id": "es:entry-09734",
+      "lemma": "tener",
+      "version": "production-lexical-1",
+      "base_lemma": "tener",
+      "pronominal": false,
+      "paradigm": "regular-er",
+      "english": {
+        "base": "have",
+        "third": "has",
+        "past": "had",
+        "participle": "had",
+        "gerund": "having"
+      },
+      "principal_parts": {
+        "gerund": "teniendo",
+        "participle": "tenido",
+        "future_stem": "tendr"
+      },
+      "forms": {
+        "present": {
+          "yo": [
+            "tengo"
+          ],
+          "tu": [
+            "tienes"
+          ],
+          "el": [
+            "tiene"
+          ],
+          "nosotros": [
+            "tenemos"
+          ],
+          "vosotros": [
+            "tenéis"
+          ],
+          "ellos": [
+            "tienen"
+          ],
+          "vos": [
+            "tenés"
+          ]
+        },
+        "preterite": {
+          "yo": [
+            "tuve"
+          ],
+          "tu": [
+            "tuviste"
+          ],
+          "el": [
+            "tuvo"
+          ],
+          "nosotros": [
+            "tuvimos"
+          ],
+          "vosotros": [
+            "tuvisteis"
+          ],
+          "ellos": [
+            "tuvieron"
+          ],
+          "vos": [
+            "tuviste"
+          ]
+        },
+        "imperfect": {
+          "yo": [
+            "tenía"
+          ],
+          "tu": [
+            "tenías"
+          ],
+          "el": [
+            "tenía"
+          ],
+          "nosotros": [
+            "teníamos"
+          ],
+          "vosotros": [
+            "teníais"
+          ],
+          "ellos": [
+            "tenían"
+          ],
+          "vos": [
+            "tenías"
+          ]
+        },
+        "future": {
+          "yo": [
+            "tendré"
+          ],
+          "tu": [
+            "tendrás"
+          ],
+          "el": [
+            "tendrá"
+          ],
+          "nosotros": [
+            "tendremos"
+          ],
+          "vosotros": [
+            "tendréis"
+          ],
+          "ellos": [
+            "tendrán"
+          ],
+          "vos": [
+            "tendrás"
+          ]
+        },
+        "conditional": {
+          "yo": [
+            "tendría"
+          ],
+          "tu": [
+            "tendrías"
+          ],
+          "el": [
+            "tendría"
+          ],
+          "nosotros": [
+            "tendríamos"
+          ],
+          "vosotros": [
+            "tendríais"
+          ],
+          "ellos": [
+            "tendrían"
+          ],
+          "vos": [
+            "tendrías"
+          ]
+        },
+        "present-subjunctive": {
+          "yo": [
+            "tenga"
+          ],
+          "tu": [
+            "tengas"
+          ],
+          "el": [
+            "tenga"
+          ],
+          "nosotros": [
+            "tengamos"
+          ],
+          "vosotros": [
+            "tengáis"
+          ],
+          "ellos": [
+            "tengan"
+          ],
+          "vos": [
+            "tengas"
+          ]
+        },
+        "imperfect-subjunctive": {
+          "yo": [
+            "tuviera",
+            "tuviese"
+          ],
+          "tu": [
+            "tuvieras",
+            "tuvieses"
+          ],
+          "el": [
+            "tuviera",
+            "tuviese"
+          ],
+          "nosotros": [
+            "tuviéramos",
+            "tuviésemos"
+          ],
+          "vosotros": [
+            "tuvierais",
+            "tuvieseis"
+          ],
+          "ellos": [
+            "tuvieran",
+            "tuviesen"
+          ],
+          "vos": [
+            "tuvieras",
+            "tuvieses"
+          ]
+        },
+        "future-subjunctive": {
+          "yo": [
+            "tuviere"
+          ],
+          "tu": [
+            "tuvieres"
+          ],
+          "el": [
+            "tuviere"
+          ],
+          "nosotros": [
+            "tuviéremos"
+          ],
+          "vosotros": [
+            "tuviereis"
+          ],
+          "ellos": [
+            "tuvieren"
+          ],
+          "vos": [
+            "tuvieres"
+          ]
+        },
+        "affirmative-command": {
+          "tu": [
+            "ten"
+          ],
+          "vos": [
+            "tené"
+          ],
+          "usted": [
+            "tenga"
+          ],
+          "nosotros": [
+            "tengamos"
+          ],
+          "vosotros": [
+            "tened"
+          ],
+          "ustedes": [
+            "tengan"
+          ]
+        },
+        "negative-command": {
+          "tu": [
+            "no tengas"
+          ],
+          "vos": [
+            "no tengas"
+          ],
+          "usted": [
+            "no tenga"
+          ],
+          "nosotros": [
+            "no tengamos"
+          ],
+          "vosotros": [
+            "no tengáis"
+          ],
+          "ustedes": [
+            "no tengan"
+          ]
+        },
+        "infinitive": [
+          "tener"
+        ],
+        "gerund": [
+          "teniendo"
+        ],
+        "participle": [
+          "tenido"
+        ]
+      },
+      "overrides": {},
+      "gloss_overrides": {
+        "es:use-243": [
+          "let us have!"
+        ],
+        "es:use-248": [
+          "let us have!"
+        ],
+        "es:use-252": [
+          "let us not have!"
+        ],
+        "es:use-257": [
+          "let us not have!"
+        ],
+        "es:use-031": [
+          "I used to have"
+        ],
+        "es:use-032": [
+          "you (informal singular) used to have"
+        ],
+        "es:use-033": [
+          "he/she used to have"
+        ],
+        "es:use-034": [
+          "you (formal singular) used to have"
+        ],
+        "es:use-035": [
+          "we used to have"
+        ],
+        "es:use-036": [
+          "you (plural, Spain) used to have"
+        ],
+        "es:use-037": [
+          "they used to have"
+        ],
+        "es:use-038": [
+          "you (plural) used to have"
+        ],
+        "es:use-039": [
+          "I used to have"
+        ],
+        "es:use-040": [
+          "you (Rioplatense voseo) used to have"
+        ],
+        "es:use-041": [
+          "he/she used to have"
+        ],
+        "es:use-042": [
+          "you (formal singular) used to have"
+        ],
+        "es:use-043": [
+          "we used to have"
+        ],
+        "es:use-044": [
+          "they used to have"
+        ],
+        "es:use-045": [
+          "you (plural) used to have"
+        ]
+      },
+      "impersonal": {
+        "kind": "absence",
+        "explanation": "In this lexical use the verb has a grammatical subject; no dedicated subjectless impersonal form applies. An omitted or generic subject is still a subject."
+      },
+      "senses": [
+        {
+          "id": "core",
+          "meaning": "to have; to possess"
+        }
+      ],
+      "usage_restrictions": [
+        "Possession uses have/had; age, sensations and tener que + infinitive need context-specific English constructions."
+      ],
+      "status": "ready_for_independent_review",
+      "unresolved": [],
+      "provenance": {
+        "kind": "source_attested",
+        "source_assignments_imported": true,
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "assignment": "tener",
+        "assignment_key": "tener",
+        "definitions_sha256": "a25476d1bcb416561c913a6fe6628ef62db80cc14582df32578d734865be917e",
+        "lexical_evidence": "corpus/production/lexical-evidence.json#tener",
+        "orthography": "2010",
+        "regions": [
+          "castellano",
+          "voseo",
+          "formal"
+        ],
+        "evidence": "corpus/production/source-tables.json#tener",
+        "lexical_decisions": "Locally authored learner English lexical forms and sense scope; independent review required."
+      }
+    },
+    {
+      "entry_id": "es:entry-05700",
+      "lemma": "hacer",
+      "version": "production-lexical-1",
+      "base_lemma": "hacer",
+      "pronominal": false,
+      "paradigm": "regular-er",
+      "english": {
+        "base": "do",
+        "third": "does",
+        "past": "did",
+        "participle": "done",
+        "gerund": "doing"
+      },
+      "principal_parts": {
+        "gerund": "haciendo",
+        "participle": "hecho",
+        "future_stem": "har"
+      },
+      "forms": {
+        "present": {
+          "yo": [
+            "hago"
+          ],
+          "tu": [
+            "haces"
+          ],
+          "el": [
+            "hace"
+          ],
+          "nosotros": [
+            "hacemos"
+          ],
+          "vosotros": [
+            "hacéis"
+          ],
+          "ellos": [
+            "hacen"
+          ],
+          "vos": [
+            "hacés"
+          ]
+        },
+        "preterite": {
+          "yo": [
+            "hice"
+          ],
+          "tu": [
+            "hiciste"
+          ],
+          "el": [
+            "hizo"
+          ],
+          "nosotros": [
+            "hicimos"
+          ],
+          "vosotros": [
+            "hicisteis"
+          ],
+          "ellos": [
+            "hicieron"
+          ],
+          "vos": [
+            "hiciste"
+          ]
+        },
+        "imperfect": {
+          "yo": [
+            "hacía"
+          ],
+          "tu": [
+            "hacías"
+          ],
+          "el": [
+            "hacía"
+          ],
+          "nosotros": [
+            "hacíamos"
+          ],
+          "vosotros": [
+            "hacíais"
+          ],
+          "ellos": [
+            "hacían"
+          ],
+          "vos": [
+            "hacías"
+          ]
+        },
+        "future": {
+          "yo": [
+            "haré"
+          ],
+          "tu": [
+            "harás"
+          ],
+          "el": [
+            "hará"
+          ],
+          "nosotros": [
+            "haremos"
+          ],
+          "vosotros": [
+            "haréis"
+          ],
+          "ellos": [
+            "harán"
+          ],
+          "vos": [
+            "harás"
+          ]
+        },
+        "conditional": {
+          "yo": [
+            "haría"
+          ],
+          "tu": [
+            "harías"
+          ],
+          "el": [
+            "haría"
+          ],
+          "nosotros": [
+            "haríamos"
+          ],
+          "vosotros": [
+            "haríais"
+          ],
+          "ellos": [
+            "harían"
+          ],
+          "vos": [
+            "harías"
+          ]
+        },
+        "present-subjunctive": {
+          "yo": [
+            "haga"
+          ],
+          "tu": [
+            "hagas"
+          ],
+          "el": [
+            "haga"
+          ],
+          "nosotros": [
+            "hagamos"
+          ],
+          "vosotros": [
+            "hagáis"
+          ],
+          "ellos": [
+            "hagan"
+          ],
+          "vos": [
+            "hagas"
+          ]
+        },
+        "imperfect-subjunctive": {
+          "yo": [
+            "hiciera",
+            "hiciese"
+          ],
+          "tu": [
+            "hicieras",
+            "hicieses"
+          ],
+          "el": [
+            "hiciera",
+            "hiciese"
+          ],
+          "nosotros": [
+            "hiciéramos",
+            "hiciésemos"
+          ],
+          "vosotros": [
+            "hicierais",
+            "hicieseis"
+          ],
+          "ellos": [
+            "hicieran",
+            "hiciesen"
+          ],
+          "vos": [
+            "hicieras",
+            "hicieses"
+          ]
+        },
+        "future-subjunctive": {
+          "yo": [
+            "hiciere"
+          ],
+          "tu": [
+            "hicieres"
+          ],
+          "el": [
+            "hiciere"
+          ],
+          "nosotros": [
+            "hiciéremos"
+          ],
+          "vosotros": [
+            "hiciereis"
+          ],
+          "ellos": [
+            "hicieren"
+          ],
+          "vos": [
+            "hicieres"
+          ]
+        },
+        "affirmative-command": {
+          "tu": [
+            "haz"
+          ],
+          "vos": [
+            "hacé"
+          ],
+          "usted": [
+            "haga"
+          ],
+          "nosotros": [
+            "hagamos"
+          ],
+          "vosotros": [
+            "haced"
+          ],
+          "ustedes": [
+            "hagan"
+          ]
+        },
+        "negative-command": {
+          "tu": [
+            "no hagas"
+          ],
+          "vos": [
+            "no hagas"
+          ],
+          "usted": [
+            "no haga"
+          ],
+          "nosotros": [
+            "no hagamos"
+          ],
+          "vosotros": [
+            "no hagáis"
+          ],
+          "ustedes": [
+            "no hagan"
+          ]
+        },
+        "infinitive": [
+          "hacer"
+        ],
+        "gerund": [
+          "haciendo"
+        ],
+        "participle": [
+          "hecho"
+        ]
+      },
+      "overrides": {
+        "es:use-264": {
+          "forms": [
+            "hace"
+          ],
+          "glosses": [
+            "it is cold"
+          ]
+        },
+        "es:use-265": {
+          "forms": [
+            "hizo"
+          ],
+          "glosses": [
+            "it was cold"
+          ]
+        },
+        "es:use-266": {
+          "forms": [
+            "hacía"
+          ],
+          "glosses": [
+            "it was cold (ongoing or habitual)"
+          ]
+        },
+        "es:use-267": {
+          "forms": [
+            "hará"
+          ],
+          "glosses": [
+            "it will be cold"
+          ]
+        },
+        "es:use-268": {
+          "forms": [
+            "haría"
+          ],
+          "glosses": [
+            "it would be cold"
+          ]
+        },
+        "es:use-269": {
+          "forms": [
+            "ha hecho"
+          ],
+          "glosses": [
+            "it has been cold"
+          ]
+        },
+        "es:use-270": {
+          "forms": [
+            "había hecho"
+          ],
+          "glosses": [
+            "it had been cold"
+          ]
+        },
+        "es:use-271": {
+          "forms": [
+            "habrá hecho"
+          ],
+          "glosses": [
+            "it will have been cold"
+          ]
+        },
+        "es:use-272": {
+          "forms": [
+            "habría hecho"
+          ],
+          "glosses": [
+            "it would have been cold"
+          ]
+        },
+        "es:use-273": {
+          "forms": [
+            "hubo hecho"
+          ],
+          "glosses": [
+            "it had been cold (immediately before another past event)"
+          ]
+        },
+        "es:use-274": {
+          "forms": [
+            "haga"
+          ],
+          "glosses": [
+            "that it be cold"
+          ]
+        },
+        "es:use-275": {
+          "forms": [
+            "hiciera",
+            "hiciese"
+          ],
+          "glosses": [
+            "if it were cold; that it was cold"
+          ]
+        },
+        "es:use-276": {
+          "forms": [
+            "haya hecho"
+          ],
+          "glosses": [
+            "that it has been cold"
+          ]
+        },
+        "es:use-277": {
+          "forms": [
+            "hubiera hecho",
+            "hubiese hecho"
+          ],
+          "glosses": [
+            "if it had been cold"
+          ]
+        },
+        "es:use-278": {
+          "forms": [
+            "hiciere"
+          ],
+          "glosses": [
+            "if/when it should be cold (rare)"
+          ]
+        },
+        "es:use-279": {
+          "forms": [
+            "hubiere hecho"
+          ],
+          "glosses": [
+            "if/when it should have been cold (rare)"
+          ]
+        }
+      },
+      "gloss_overrides": {
+        "es:use-243": [
+          "let us do!"
+        ],
+        "es:use-248": [
+          "let us do!"
+        ],
+        "es:use-252": [
+          "let us not do!"
+        ],
+        "es:use-257": [
+          "let us not do!"
+        ]
+      },
+      "senses": [
+        {
+          "id": "core",
+          "meaning": "to do; to make"
+        }
+      ],
+      "usage_restrictions": [
+        "Personal uses: do or make, according to context. Impersonal weather and elapsed-time constructions take third-person singular. The subjectless glosses exemplify hace frío (it is cold)."
+      ],
+      "status": "ready_for_independent_review",
+      "unresolved": [],
+      "provenance": {
+        "kind": "source_attested",
+        "source_assignments_imported": true,
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "assignment": [
+          "hacer",
+          {
+            "hacer": {
+              "D": "imper"
+            }
+          }
+        ],
+        "assignment_key": "hacer",
+        "definitions_sha256": "a25476d1bcb416561c913a6fe6628ef62db80cc14582df32578d734865be917e",
+        "lexical_evidence": "corpus/production/lexical-evidence.json#hacer",
+        "orthography": "2010",
+        "regions": [
+          "castellano",
+          "voseo",
+          "formal"
+        ],
+        "evidence": "corpus/production/source-tables.json#hacer",
+        "lexical_decisions": "Locally authored learner English lexical forms and sense scope; independent review required."
+      }
+    },
+    {
+      "entry_id": "es:entry-05698",
+      "lemma": "hablar",
+      "version": "production-lexical-1",
+      "base_lemma": "hablar",
+      "pronominal": false,
+      "paradigm": "regular-ar",
+      "english": {
+        "base": "speak",
+        "third": "speaks",
+        "past": "spoke",
+        "participle": "spoken",
+        "gerund": "speaking"
+      },
+      "principal_parts": {
+        "gerund": "hablando",
+        "participle": "hablado",
+        "future_stem": "hablar"
+      },
+      "forms": {
+        "present": {
+          "yo": [
+            "hablo"
+          ],
+          "tu": [
+            "hablas"
+          ],
+          "el": [
+            "habla"
+          ],
+          "nosotros": [
+            "hablamos"
+          ],
+          "vosotros": [
+            "habláis"
+          ],
+          "ellos": [
+            "hablan"
+          ],
+          "vos": [
+            "hablás"
+          ]
+        },
+        "preterite": {
+          "yo": [
+            "hablé"
+          ],
+          "tu": [
+            "hablaste"
+          ],
+          "el": [
+            "habló"
+          ],
+          "nosotros": [
+            "hablamos"
+          ],
+          "vosotros": [
+            "hablasteis"
+          ],
+          "ellos": [
+            "hablaron"
+          ],
+          "vos": [
+            "hablaste"
+          ]
+        },
+        "imperfect": {
+          "yo": [
+            "hablaba"
+          ],
+          "tu": [
+            "hablabas"
+          ],
+          "el": [
+            "hablaba"
+          ],
+          "nosotros": [
+            "hablábamos"
+          ],
+          "vosotros": [
+            "hablabais"
+          ],
+          "ellos": [
+            "hablaban"
+          ],
+          "vos": [
+            "hablabas"
+          ]
+        },
+        "future": {
+          "yo": [
+            "hablaré"
+          ],
+          "tu": [
+            "hablarás"
+          ],
+          "el": [
+            "hablará"
+          ],
+          "nosotros": [
+            "hablaremos"
+          ],
+          "vosotros": [
+            "hablaréis"
+          ],
+          "ellos": [
+            "hablarán"
+          ],
+          "vos": [
+            "hablarás"
+          ]
+        },
+        "conditional": {
+          "yo": [
+            "hablaría"
+          ],
+          "tu": [
+            "hablarías"
+          ],
+          "el": [
+            "hablaría"
+          ],
+          "nosotros": [
+            "hablaríamos"
+          ],
+          "vosotros": [
+            "hablaríais"
+          ],
+          "ellos": [
+            "hablarían"
+          ],
+          "vos": [
+            "hablarías"
+          ]
+        },
+        "present-subjunctive": {
+          "yo": [
+            "hable"
+          ],
+          "tu": [
+            "hables"
+          ],
+          "el": [
+            "hable"
+          ],
+          "nosotros": [
+            "hablemos"
+          ],
+          "vosotros": [
+            "habléis"
+          ],
+          "ellos": [
+            "hablen"
+          ],
+          "vos": [
+            "hables"
+          ]
+        },
+        "imperfect-subjunctive": {
+          "yo": [
+            "hablara",
+            "hablase"
+          ],
+          "tu": [
+            "hablaras",
+            "hablases"
+          ],
+          "el": [
+            "hablara",
+            "hablase"
+          ],
+          "nosotros": [
+            "habláramos",
+            "hablásemos"
+          ],
+          "vosotros": [
+            "hablarais",
+            "hablaseis"
+          ],
+          "ellos": [
+            "hablaran",
+            "hablasen"
+          ],
+          "vos": [
+            "hablaras",
+            "hablases"
+          ]
+        },
+        "future-subjunctive": {
+          "yo": [
+            "hablare"
+          ],
+          "tu": [
+            "hablares"
+          ],
+          "el": [
+            "hablare"
+          ],
+          "nosotros": [
+            "habláremos"
+          ],
+          "vosotros": [
+            "hablareis"
+          ],
+          "ellos": [
+            "hablaren"
+          ],
+          "vos": [
+            "hablares"
+          ]
+        },
+        "affirmative-command": {
+          "tu": [
+            "habla"
+          ],
+          "vos": [
+            "hablá"
+          ],
+          "usted": [
+            "hable"
+          ],
+          "nosotros": [
+            "hablemos"
+          ],
+          "vosotros": [
+            "hablad"
+          ],
+          "ustedes": [
+            "hablen"
+          ]
+        },
+        "negative-command": {
+          "tu": [
+            "no hables"
+          ],
+          "vos": [
+            "no hables"
+          ],
+          "usted": [
+            "no hable"
+          ],
+          "nosotros": [
+            "no hablemos"
+          ],
+          "vosotros": [
+            "no habléis"
+          ],
+          "ustedes": [
+            "no hablen"
+          ]
+        },
+        "infinitive": [
+          "hablar"
+        ],
+        "gerund": [
+          "hablando"
+        ],
+        "participle": [
+          "hablado"
+        ]
+      },
+      "overrides": {},
+      "gloss_overrides": {
+        "es:use-243": [
+          "let us speak!"
+        ],
+        "es:use-248": [
+          "let us speak!"
+        ],
+        "es:use-252": [
+          "let us not speak!"
+        ],
+        "es:use-257": [
+          "let us not speak!"
+        ]
+      },
+      "impersonal": {
+        "kind": "absence",
+        "explanation": "In this lexical use the verb has a grammatical subject; no dedicated subjectless impersonal form applies. An omitted or generic subject is still a subject."
+      },
+      "senses": [
+        {
+          "id": "core",
+          "meaning": "to speak; to talk"
+        }
+      ],
+      "usage_restrictions": [],
+      "status": "ready_for_independent_review",
+      "unresolved": [],
+      "provenance": {
+        "kind": "source_attested",
+        "source_assignments_imported": true,
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "assignment": "hablar",
+        "assignment_key": "hablar",
+        "definitions_sha256": "a25476d1bcb416561c913a6fe6628ef62db80cc14582df32578d734865be917e",
+        "lexical_evidence": "corpus/production/lexical-evidence.json#hablar",
+        "orthography": "2010",
+        "regions": [
+          "castellano",
+          "voseo",
+          "formal"
+        ],
+        "evidence": "corpus/production/source-tables.json#hablar",
+        "lexical_decisions": "Locally authored learner English lexical forms and sense scope; independent review required."
+      }
+    },
+    {
+      "entry_id": "es:entry-10225",
+      "lemma": "vivir",
+      "version": "production-lexical-1",
+      "base_lemma": "vivir",
+      "pronominal": false,
+      "paradigm": "regular-ir",
+      "english": {
+        "base": "live",
+        "third": "lives",
+        "past": "lived",
+        "participle": "lived",
+        "gerund": "living"
+      },
+      "principal_parts": {
+        "gerund": "viviendo",
+        "participle": "vivido",
+        "future_stem": "vivir"
+      },
+      "forms": {
+        "present": {
+          "yo": [
+            "vivo"
+          ],
+          "tu": [
+            "vives"
+          ],
+          "el": [
+            "vive"
+          ],
+          "nosotros": [
+            "vivimos"
+          ],
+          "vosotros": [
+            "vivís"
+          ],
+          "ellos": [
+            "viven"
+          ],
+          "vos": [
+            "vivís"
+          ]
+        },
+        "preterite": {
+          "yo": [
+            "viví"
+          ],
+          "tu": [
+            "viviste"
+          ],
+          "el": [
+            "vivió"
+          ],
+          "nosotros": [
+            "vivimos"
+          ],
+          "vosotros": [
+            "vivisteis"
+          ],
+          "ellos": [
+            "vivieron"
+          ],
+          "vos": [
+            "viviste"
+          ]
+        },
+        "imperfect": {
+          "yo": [
+            "vivía"
+          ],
+          "tu": [
+            "vivías"
+          ],
+          "el": [
+            "vivía"
+          ],
+          "nosotros": [
+            "vivíamos"
+          ],
+          "vosotros": [
+            "vivíais"
+          ],
+          "ellos": [
+            "vivían"
+          ],
+          "vos": [
+            "vivías"
+          ]
+        },
+        "future": {
+          "yo": [
+            "viviré"
+          ],
+          "tu": [
+            "vivirás"
+          ],
+          "el": [
+            "vivirá"
+          ],
+          "nosotros": [
+            "viviremos"
+          ],
+          "vosotros": [
+            "viviréis"
+          ],
+          "ellos": [
+            "vivirán"
+          ],
+          "vos": [
+            "vivirás"
+          ]
+        },
+        "conditional": {
+          "yo": [
+            "viviría"
+          ],
+          "tu": [
+            "vivirías"
+          ],
+          "el": [
+            "viviría"
+          ],
+          "nosotros": [
+            "viviríamos"
+          ],
+          "vosotros": [
+            "viviríais"
+          ],
+          "ellos": [
+            "vivirían"
+          ],
+          "vos": [
+            "vivirías"
+          ]
+        },
+        "present-subjunctive": {
+          "yo": [
+            "viva"
+          ],
+          "tu": [
+            "vivas"
+          ],
+          "el": [
+            "viva"
+          ],
+          "nosotros": [
+            "vivamos"
+          ],
+          "vosotros": [
+            "viváis"
+          ],
+          "ellos": [
+            "vivan"
+          ],
+          "vos": [
+            "vivas"
+          ]
+        },
+        "imperfect-subjunctive": {
+          "yo": [
+            "viviera",
+            "viviese"
+          ],
+          "tu": [
+            "vivieras",
+            "vivieses"
+          ],
+          "el": [
+            "viviera",
+            "viviese"
+          ],
+          "nosotros": [
+            "viviéramos",
+            "viviésemos"
+          ],
+          "vosotros": [
+            "vivierais",
+            "vivieseis"
+          ],
+          "ellos": [
+            "vivieran",
+            "viviesen"
+          ],
+          "vos": [
+            "vivieras",
+            "vivieses"
+          ]
+        },
+        "future-subjunctive": {
+          "yo": [
+            "viviere"
+          ],
+          "tu": [
+            "vivieres"
+          ],
+          "el": [
+            "viviere"
+          ],
+          "nosotros": [
+            "viviéremos"
+          ],
+          "vosotros": [
+            "viviereis"
+          ],
+          "ellos": [
+            "vivieren"
+          ],
+          "vos": [
+            "vivieres"
+          ]
+        },
+        "affirmative-command": {
+          "tu": [
+            "vive"
+          ],
+          "vos": [
+            "viví"
+          ],
+          "usted": [
+            "viva"
+          ],
+          "nosotros": [
+            "vivamos"
+          ],
+          "vosotros": [
+            "vivid"
+          ],
+          "ustedes": [
+            "vivan"
+          ]
+        },
+        "negative-command": {
+          "tu": [
+            "no vivas"
+          ],
+          "vos": [
+            "no vivas"
+          ],
+          "usted": [
+            "no viva"
+          ],
+          "nosotros": [
+            "no vivamos"
+          ],
+          "vosotros": [
+            "no viváis"
+          ],
+          "ustedes": [
+            "no vivan"
+          ]
+        },
+        "infinitive": [
+          "vivir"
+        ],
+        "gerund": [
+          "viviendo"
+        ],
+        "participle": [
+          "vivido"
+        ]
+      },
+      "overrides": {},
+      "gloss_overrides": {
+        "es:use-243": [
+          "let us live!"
+        ],
+        "es:use-248": [
+          "let us live!"
+        ],
+        "es:use-252": [
+          "let us not live!"
+        ],
+        "es:use-257": [
+          "let us not live!"
+        ]
+      },
+      "impersonal": {
+        "kind": "absence",
+        "explanation": "In this lexical use the verb has a grammatical subject; no dedicated subjectless impersonal form applies. An omitted or generic subject is still a subject."
+      },
+      "senses": [
+        {
+          "id": "core",
+          "meaning": "to live (be alive or reside)"
+        }
+      ],
+      "usage_restrictions": [],
+      "status": "ready_for_independent_review",
+      "unresolved": [],
+      "provenance": {
+        "kind": "source_attested",
+        "source_assignments_imported": true,
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "assignment": "partir",
+        "assignment_key": "vivir",
+        "definitions_sha256": "a25476d1bcb416561c913a6fe6628ef62db80cc14582df32578d734865be917e",
+        "lexical_evidence": "corpus/production/lexical-evidence.json#vivir",
+        "orthography": "2010",
+        "regions": [
+          "castellano",
+          "voseo",
+          "formal"
+        ],
+        "evidence": "corpus/production/source-tables.json#vivir",
+        "lexical_decisions": "Locally authored learner English lexical forms and sense scope; independent review required."
+      }
+    },
+    {
+      "entry_id": "es:entry-02253",
+      "lemma": "comer",
+      "version": "production-lexical-1",
+      "base_lemma": "comer",
+      "pronominal": false,
+      "paradigm": "regular-er",
+      "english": {
+        "base": "eat",
+        "third": "eats",
+        "past": "ate",
+        "participle": "eaten",
+        "gerund": "eating"
+      },
+      "principal_parts": {
+        "gerund": "comiendo",
+        "participle": "comido",
+        "future_stem": "comer"
+      },
+      "forms": {
+        "present": {
+          "yo": [
+            "como"
+          ],
+          "tu": [
+            "comes"
+          ],
+          "el": [
+            "come"
+          ],
+          "nosotros": [
+            "comemos"
+          ],
+          "vosotros": [
+            "coméis"
+          ],
+          "ellos": [
+            "comen"
+          ],
+          "vos": [
+            "comés"
+          ]
+        },
+        "preterite": {
+          "yo": [
+            "comí"
+          ],
+          "tu": [
+            "comiste"
+          ],
+          "el": [
+            "comió"
+          ],
+          "nosotros": [
+            "comimos"
+          ],
+          "vosotros": [
+            "comisteis"
+          ],
+          "ellos": [
+            "comieron"
+          ],
+          "vos": [
+            "comiste"
+          ]
+        },
+        "imperfect": {
+          "yo": [
+            "comía"
+          ],
+          "tu": [
+            "comías"
+          ],
+          "el": [
+            "comía"
+          ],
+          "nosotros": [
+            "comíamos"
+          ],
+          "vosotros": [
+            "comíais"
+          ],
+          "ellos": [
+            "comían"
+          ],
+          "vos": [
+            "comías"
+          ]
+        },
+        "future": {
+          "yo": [
+            "comeré"
+          ],
+          "tu": [
+            "comerás"
+          ],
+          "el": [
+            "comerá"
+          ],
+          "nosotros": [
+            "comeremos"
+          ],
+          "vosotros": [
+            "comeréis"
+          ],
+          "ellos": [
+            "comerán"
+          ],
+          "vos": [
+            "comerás"
+          ]
+        },
+        "conditional": {
+          "yo": [
+            "comería"
+          ],
+          "tu": [
+            "comerías"
+          ],
+          "el": [
+            "comería"
+          ],
+          "nosotros": [
+            "comeríamos"
+          ],
+          "vosotros": [
+            "comeríais"
+          ],
+          "ellos": [
+            "comerían"
+          ],
+          "vos": [
+            "comerías"
+          ]
+        },
+        "present-subjunctive": {
+          "yo": [
+            "coma"
+          ],
+          "tu": [
+            "comas"
+          ],
+          "el": [
+            "coma"
+          ],
+          "nosotros": [
+            "comamos"
+          ],
+          "vosotros": [
+            "comáis"
+          ],
+          "ellos": [
+            "coman"
+          ],
+          "vos": [
+            "comas"
+          ]
+        },
+        "imperfect-subjunctive": {
+          "yo": [
+            "comiera",
+            "comiese"
+          ],
+          "tu": [
+            "comieras",
+            "comieses"
+          ],
+          "el": [
+            "comiera",
+            "comiese"
+          ],
+          "nosotros": [
+            "comiéramos",
+            "comiésemos"
+          ],
+          "vosotros": [
+            "comierais",
+            "comieseis"
+          ],
+          "ellos": [
+            "comieran",
+            "comiesen"
+          ],
+          "vos": [
+            "comieras",
+            "comieses"
+          ]
+        },
+        "future-subjunctive": {
+          "yo": [
+            "comiere"
+          ],
+          "tu": [
+            "comieres"
+          ],
+          "el": [
+            "comiere"
+          ],
+          "nosotros": [
+            "comiéremos"
+          ],
+          "vosotros": [
+            "comiereis"
+          ],
+          "ellos": [
+            "comieren"
+          ],
+          "vos": [
+            "comieres"
+          ]
+        },
+        "affirmative-command": {
+          "tu": [
+            "come"
+          ],
+          "vos": [
+            "comé"
+          ],
+          "usted": [
+            "coma"
+          ],
+          "nosotros": [
+            "comamos"
+          ],
+          "vosotros": [
+            "comed"
+          ],
+          "ustedes": [
+            "coman"
+          ]
+        },
+        "negative-command": {
+          "tu": [
+            "no comas"
+          ],
+          "vos": [
+            "no comas"
+          ],
+          "usted": [
+            "no coma"
+          ],
+          "nosotros": [
+            "no comamos"
+          ],
+          "vosotros": [
+            "no comáis"
+          ],
+          "ustedes": [
+            "no coman"
+          ]
+        },
+        "infinitive": [
+          "comer"
+        ],
+        "gerund": [
+          "comiendo"
+        ],
+        "participle": [
+          "comido"
+        ]
+      },
+      "overrides": {},
+      "gloss_overrides": {
+        "es:use-243": [
+          "let us eat!"
+        ],
+        "es:use-248": [
+          "let us eat!"
+        ],
+        "es:use-252": [
+          "let us not eat!"
+        ],
+        "es:use-257": [
+          "let us not eat!"
+        ]
+      },
+      "impersonal": {
+        "kind": "absence",
+        "explanation": "In this lexical use the verb has a grammatical subject; no dedicated subjectless impersonal form applies. An omitted or generic subject is still a subject."
+      },
+      "senses": [
+        {
+          "id": "core",
+          "meaning": "to eat"
+        }
+      ],
+      "usage_restrictions": [],
+      "status": "ready_for_independent_review",
+      "unresolved": [],
+      "provenance": {
+        "kind": "source_attested",
+        "source_assignments_imported": true,
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "assignment": "temer",
+        "assignment_key": "comer",
+        "definitions_sha256": "a25476d1bcb416561c913a6fe6628ef62db80cc14582df32578d734865be917e",
+        "lexical_evidence": "corpus/production/lexical-evidence.json#comer",
+        "orthography": "2010",
+        "regions": [
+          "castellano",
+          "voseo",
+          "formal"
+        ],
+        "evidence": "corpus/production/source-tables.json#comer",
+        "lexical_decisions": "Locally authored learner English lexical forms and sense scope; independent review required."
+      }
+    }
+  ]
+}

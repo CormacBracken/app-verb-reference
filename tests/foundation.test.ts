@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { fixtureData } from '../src/linguistic/index.ts';
+import { fixtureData } from '../src/linguistic/fixture/index.ts';
 import type { LinguisticData } from '../src/linguistic/contracts.ts';
 import { createApplication, groupCells } from '../src/application/index.ts';
 import { defaults, recoverPreferences, resolveLanguage, type DeviceAdapter } from '../src/application/preferences.ts';

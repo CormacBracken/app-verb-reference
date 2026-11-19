@@ -1,0 +1,97 @@
+"""Production runner seam: saved inputs become complete or visibly unresolved entries."""
+from pathlib import Path
+import shutil
+import tempfile
+import unittest
+
+from tooling.corpus.common import read, write
+from tooling.production.runner import run
+from tooling.benchmark.runner import input_units
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+class ProductionTests(unittest.TestCase):
+    def inputs(self, path):
+        path.mkdir()
+        for name in ('rules', 'templates'):
+            shutil.copyfile(ROOT / 'corpus/benchmark' / (name + '.json'), path / (name + '.json'))
+        record = next(r for r in read(ROOT / 'corpus/benchmark/lexicon.json')['records'] if r['lemma'] == 'hablar')
+        record['unresolved'] = []
+        record['impersonal'] = {'kind': 'absence', 'explanation': 'Synthetic personal-use decision.'}
+        write(path / 'lexicon.json', {'records': [record]})
+        return record
+
+    def test_saved_batch_accounts_for_full_inventory_without_claiming_missing_review(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            record = self.inputs(base / 'inputs')
+            report = run(base / 'inputs', base / 'output')
+            self.assertEqual(10291, report['expectedEntries'])
+            self.assertEqual(2871189, report['expectedCells'])
+            self.assertEqual(10291, len(report['entries']))
+            row = next(r for r in report['entries'] if r['id'] == record['entry_id'])
+            self.assertEqual(279, row['renderedCells'])
+            self.assertEqual([], row['mechanicalErrors'])
+            self.assertEqual('review-required', row['status'])
+            self.assertEqual(0, report['usableEntries'])
+            self.assertEqual(10290, report['missingLexicalInputs'])
+            candidate = read(base / 'output/entries' / (record['entry_id'].replace(':', '-') + '.json'))
+            cell = next(c for c in candidate['detail']['cells'] if c['categoryId'] == 'es:present' and c.get('subjectId') == 'es:vos')
+            self.assertEqual(['hablás'], cell['realization']['alternatives'])
+            self.assertEqual(['you (Rioplatense voseo) speak'], candidate['contents'][0]['cells'][cell['id']]['glosses'])
+            again = run(base / 'inputs', base / 'output')
+            self.assertEqual(report, again)
+            run(base / 'inputs', base / 'rebuilt')
+            for artifact in (base / 'output').rglob('*.json'):
+                self.assertEqual(artifact.read_bytes(), (base / 'rebuilt' / artifact.relative_to(base / 'output')).read_bytes())
+
+    def test_changed_shared_input_invalidates_reviews_and_bad_entry_does_not_block_others(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            record = self.inputs(base / 'inputs')
+            units = input_units(record, read(base / 'inputs/rules.json'), read(base / 'inputs/templates.json'), read(ROOT / 'corpus/requirements.json'))
+            write(base / 'inputs/review-evidence/synthetic.json', {
+                'reviewer': {'kind': 'account-subagent', 'model': 'synthetic-test', 'effort': 'synthetic'},
+                'decisions': [{'unit': unit, 'inputHash': digest, 'verdict': 'pass', 'reason': 'Synthetic test decision only', 'evidence': ['synthetic fixture']}
+                              for unit, digest in units.items()]})
+            before = run(base / 'inputs', base / 'output')
+            self.assertEqual(1, before['usableEntries'])
+            rules = read(base / 'inputs/rules.json')
+            rules['regular']['regular-ar']['present'][0] = 'BAD'
+            write(base / 'inputs/rules.json', rules)
+            broken = {'entry_id': 'es:entry-09734', 'lemma': 'wrong identity'}
+            write(base / 'inputs/lexicon.json', {'records': [broken, record]})
+            after = run(base / 'inputs', base / 'output')
+            self.assertEqual(0, after['usableEntries'])
+            row = next(r for r in after['entries'] if r['id'] == record['entry_id'])
+            self.assertEqual('review-required', row['status'])
+            self.assertTrue(row['review']['stale'])
+            candidate = read(base / 'output/entries' / (record['entry_id'].replace(':', '-') + '.json'))
+            cell = next(c for c in candidate['detail']['cells'] if c['categoryId'] == 'es:present' and c.get('subjectId') == 'es:yo')
+            self.assertEqual(['hablBAD'], cell['realization']['alternatives'])
+            self.assertEqual('input-error', next(r for r in after['entries'] if r['id'] == broken['entry_id'])['status'])
+
+    def test_production_hortative_scope_cannot_be_accepted_without_required_lexical_gloss(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            inputs = base / 'inputs'
+            inputs.mkdir()
+            for name in ('lexicon', 'rules', 'templates'):
+                shutil.copyfile(ROOT / 'corpus/production' / (name + '.json'), inputs / (name + '.json'))
+            shutil.copytree(ROOT / 'corpus/production/review-evidence', inputs / 'review-evidence')
+            before = run(inputs, base / 'output')
+            self.assertEqual(5, before['usableEntries'])
+            lexicon = read(inputs / 'lexicon.json')
+            record = next(r for r in lexicon['records'] if r['lemma'] == 'hablar')
+            del record['gloss_overrides']['es:use-252']
+            write(inputs / 'lexicon.json', lexicon)
+            after = run(inputs, base / 'output')
+            self.assertEqual(4, after['usableEntries'])
+            row = next(r for r in after['entries'] if r['id'] == record['entry_id'])
+            self.assertEqual('incomplete', row['status'])
+            self.assertIn('es:use-252: required scoped English gloss missing', row['lexicalUnresolved'])
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -1,0 +1,99 @@
+{
+  "version": "production-templates-2",
+  "review_status": "pending_independent_review",
+  "subjects": {
+    "yo": "I",
+    "tu": "you (informal singular)",
+    "vos": "you (Rioplatense voseo)",
+    "el": "he/she",
+    "usted": "you (formal singular)",
+    "nosotros": "we",
+    "vosotros": "you (plural, Spain)",
+    "ellos": "they",
+    "ustedes": "you (plural)"
+  },
+  "categories": {
+    "present": [
+      "{subject} {present}"
+    ],
+    "preterite": [
+      "{subject} {past}"
+    ],
+    "imperfect": [
+      "{subject} {was} {gerund}",
+      "{subject} used to {base}"
+    ],
+    "future": [
+      "{subject} will {base}"
+    ],
+    "conditional": [
+      "{subject} would {base}"
+    ],
+    "present-perfect": [
+      "{subject} {have} {participle}"
+    ],
+    "pluperfect": [
+      "{subject} had {participle}"
+    ],
+    "future-perfect": [
+      "{subject} will have {participle}"
+    ],
+    "conditional-perfect": [
+      "{subject} would have {participle}"
+    ],
+    "preterite-anterior": [
+      "{subject} had {participle} (immediately before another past event)"
+    ],
+    "present-subjunctive": [
+      "that {subject} {base}"
+    ],
+    "imperfect-subjunctive": [
+      "that {subject} {past}",
+      "if {subject} {past}"
+    ],
+    "present-perfect-subjunctive": [
+      "that {subject} {have} {participle}"
+    ],
+    "pluperfect-subjunctive": [
+      "that {subject} had {participle}",
+      "if {subject} had {participle}"
+    ],
+    "future-subjunctive": [
+      "if/when {subject} should {base} (rare)"
+    ],
+    "future-perfect-subjunctive": [
+      "if/when {subject} should have {participle} (rare)"
+    ],
+    "affirmative-command": [
+      "{base}! ({subject})"
+    ],
+    "negative-command": [
+      "do not {base}! ({subject})"
+    ],
+    "infinitive": [
+      "to {base}"
+    ],
+    "gerund": [
+      "{gerund}"
+    ],
+    "participle": [
+      "{participle}"
+    ],
+    "compound-infinitive": [
+      "to have {participle}"
+    ],
+    "compound-gerund": [
+      "having {participle}"
+    ]
+  },
+  "required_lexical_gloss_overrides": [
+    {
+      "category": "affirmative-command",
+      "subject": "nosotros"
+    },
+    {
+      "category": "negative-command",
+      "subject": "nosotros"
+    }
+  ]
+}

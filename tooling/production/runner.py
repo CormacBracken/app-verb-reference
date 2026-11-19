@@ -1,0 +1,138 @@
+"""Saved compact decisions to offline app data; no provider calls or benchmark gates."""
+from pathlib import Path
+
+from tooling.benchmark.expand import expand_entry
+from tooling.benchmark.runner import input_units, mechanical
+from tooling.corpus.common import fingerprint, read, require, write
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def reviews_for(inputs, units):
+    """Keep original independent judgments; a changed dependency requires fresh review."""
+    decisions, invalid = [], []
+    for path in sorted((inputs / 'review-evidence').glob('*.json')):
+        try:
+            review = read(path)
+            reviewer = review['reviewer']
+            require(reviewer['kind'] == 'account-subagent' and reviewer['model'] and reviewer['effort'], 'Unidentified reviewer')
+            require(isinstance(review['decisions'], list), 'Missing decisions')
+            for decision in review['decisions']:
+                require(decision['verdict'] in ('pass', 'dispute') and decision['reason'] and decision['evidence'], 'Incomplete review')
+                require(isinstance(decision['inputHash'], str) and len(decision['inputHash']) == 64, 'Missing input binding')
+            decisions.extend({**d, 'artifact': path.name, 'reviewer': reviewer} for d in review['decisions'])
+        except (ValueError, KeyError, TypeError) as error:
+            invalid.append({'artifact': path.name, 'reason': str(error)})
+    missing, stale, disputes = [], [], []
+    for unit, digest in units.items():
+        related = [d for d in decisions if d['unit'] == unit]
+        current = [d for d in related if d['inputHash'] == digest]
+        stale.extend(d for d in related if d['inputHash'] != digest)
+        if not current:
+            missing.append(unit)
+        disputes.extend(d for d in current if d['verdict'] != 'pass')
+    return {'passed': not (missing or disputes or invalid), 'missing': missing,
+            'stale': stale, 'disputes': disputes, 'invalid': invalid}
+
+
+def run(inputs, output, inventory_path=None, requirements_path=None):
+    """Persist each entry before moving on, with all intended identities in the report."""
+    inputs, output = Path(inputs), Path(output)
+    inventory = read(inventory_path or ROOT / 'corpus/inventory.json')
+    requirements = read(requirements_path or ROOT / 'corpus/requirements.json')
+    entries, uses = inventory['entries'], requirements['build']['requiredUses']
+    require(len(entries) == 10291 and len({e['id'] for e in entries}) == 10291, 'Expected complete pinned inventory')
+    require(len(uses) == 279 and len({u['useId'] for u in uses}) == 279, 'Expected 279 independent required uses')
+    require(entries == sorted(entries, key=lambda e: (-e['count'], e['lemma'])), 'Inventory frequency order changed')
+    records = read(inputs / 'lexicon.json')['records']
+    require(len({r['entry_id'] for r in records}) == len(records), 'Duplicate lexical identity')
+    registry, lexicon = {e['id']: e for e in entries}, {r['entry_id']: r for r in records}
+    require(set(lexicon) <= set(registry), 'Unknown lexical identity')
+    rules, templates = read(inputs / 'rules.json'), read(inputs / 'templates.json')
+    output.mkdir(parents=True, exist_ok=True)
+    rows = []
+    for entry in entries:
+        identity = entry['id']
+        row = {**entry, 'requiredCells': len(uses), 'renderedCells': 0,
+               'morphologyComplete': False, 'englishComplete': False, 'usable': False,
+               'status': 'lexical-input-missing'}
+        if identity not in lexicon:
+            rows.append(row)
+            continue
+        record = lexicon[identity]
+        try:
+            require(record['lemma'] == entry['lemma'], 'Lexical lemma differs from source identity')
+            units = input_units(record, rules, templates, requirements)
+            result = expand_entry(record, requirements, rules, templates)
+            candidate = result['candidate']
+            errors = mechanical(entry, candidate, uses)
+            review = reviews_for(inputs, units)
+            lexical_unresolved = list(record.get('unresolved', []))
+            for scope in templates.get('required_lexical_gloss_overrides', []):
+                for use in uses:
+                    if (use['categoryId'] == 'es:' + scope['category'] and
+                            use.get('subjectId') == 'es:' + scope['subject'] and
+                            not record.get('gloss_overrides', {}).get(use['useId'])):
+                        lexical_unresolved.append(use['useId'] + ': required scoped English gloss missing')
+            complete = not (errors or result['unresolved'] or lexical_unresolved)
+            usable = complete and review['passed']
+            row.update(renderedCells=len(candidate['detail']['cells']),
+                       morphologyComplete=len(candidate['detail']['cells']) == len(uses),
+                       englishComplete=not errors and len(candidate['contents'][0]['cells']) == len(uses),
+                       usable=usable, status='usable' if usable else 'review-required' if complete else 'incomplete',
+                       inputs=units, candidateHash=fingerprint(candidate), mechanicalErrors=errors,
+                       unresolved=result['unresolved'], lexicalUnresolved=lexical_unresolved,
+                       review=review)
+            write(output / 'entries' / (identity.replace(':', '-') + '.json'), candidate)
+            write(output / 'states' / (identity.replace(':', '-') + '.json'), row)
+        except (ValueError, KeyError, TypeError, IndexError) as error:
+            row.update(status='input-error', unresolved=[str(error)])
+            write(output / 'states' / (identity.replace(':', '-') + '.json'), row)
+        rows.append(row)
+    report = {'schemaVersion': 1, 'partialDevelopmentData': True, 'releaseAuthorized': False,
+              'inventoryHash': fingerprint(inventory), 'requirementsHash': fingerprint(requirements),
+              'expectedEntries': len(entries), 'expectedCells': len(entries) * len(uses),
+              'morphologyCompleteEntries': sum(r['morphologyComplete'] for r in rows),
+              'englishCompleteEntries': sum(r['englishComplete'] for r in rows),
+              'reviewReadyEntries': sum(r.get('review', {}).get('passed', False) for r in rows),
+              'usableEntries': sum(r['usable'] for r in rows),
+              'missingLexicalInputs': sum(r['status'] == 'lexical-input-missing' for r in rows),
+              'unresolvedEntries': sum(not r['usable'] for r in rows), 'entries': rows}
+    write(output / 'report.json', report)
+    return report
+
+
+def bundle(output, destination, requirements_path=None, inputs=None):
+    """Package only complete reviewed entries. Runtime imports no validation/tooling."""
+    output, destination = Path(output), Path(destination)
+    report = read(output / 'report.json')
+    requirements = read(requirements_path or ROOT / 'corpus/requirements.json')
+    require(report['requirementsHash'] == fingerprint(requirements), 'Rebuild required: requirements changed')
+    inputs = Path(inputs or ROOT / 'corpus/production')
+    records = {r['entry_id']: r for r in read(inputs / 'lexicon.json')['records']}
+    rules, templates = read(inputs / 'rules.json'), read(inputs / 'templates.json')
+    rows = [r for r in report['entries'] if r['usable']]
+    require(bool(rows), 'No complete reviewed entries to bundle')
+    build = {**requirements['build'], 'contentVersion': 'production-partial-' + fingerprint([r['candidateHash'] for r in rows])[:12]}
+    validated = []
+    for row in rows:
+        require(row['id'] in records, 'Rebuild required: lexical input removed')
+        units = input_units(records[row['id']], rules, templates, requirements)
+        require(units == row['inputs'], 'Rebuild required: compact inputs changed')
+        require(reviews_for(inputs, units)['passed'], 'Rebuild required: independent review changed')
+        candidate = read(output / 'entries' / (row['id'].replace(':', '-') + '.json'))
+        require(fingerprint(candidate) == row['candidateHash'], 'Changed candidate; rebuild required')
+        require(not mechanical(row, candidate, build['requiredUses']), 'Invalid candidate')
+        validated.append((row, candidate))
+    write(destination / 'build.json', build)
+    catalogue, loaders = [], []
+    for row, candidate in validated:
+        name = row['id'].replace(':', '-')
+        write(destination / (name + '.json'), {'detail': candidate['detail'], 'content': candidate['contents'][0]})
+        (destination / (name + '.ts')).write_text("import entry from './" + name + ".json' with { type: 'json' };\nexport default entry;\n")
+        loaders.append("  '" + row['id'] + "': () => import('./" + name + ".ts'),")
+        catalogue.append({'id': row['id'], 'infinitive': row['lemma'], 'source': {'snapshot': report['inventoryHash'], 'lemma': row['lemma']}})
+    write(destination / 'catalogue.json', catalogue)
+    (destination / 'loaders.ts').write_text('export const loaders = {\n' + '\n'.join(loaders) + '\n};\n')
+    write(destination / 'checkpoint.json', {k: report[k] for k in ('partialDevelopmentData', 'releaseAuthorized', 'expectedEntries', 'usableEntries', 'unresolvedEntries')})
+    return catalogue

@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "reviewer": {
+    "kind": "account-subagent",
+    "model": "gpt-6.1-sol",
+    "effort": "medium"
+  },
+  "decisions": [
+    {
+      "unit": "shared:rules",
+      "inputHash": "e4d8e0066822c098fdc23de8bff55f3cb4a2da5d970881d61418c3ab80cbc34e",
+      "verdict": "pass",
+      "reason": "Regular ar/er/ir endings, accent marks, haber auxiliaries (including both hubiera/hubiese series), nonfinite auxiliaries and usted/ustedes agreement agree with RAE models. Vos follows the explicitly requested Rioplatense present/affirmative-command forms and tuteante present subjunctive, not every regional voseo variety. Clitic rules describe the supported general pattern; exceptional commands require final lexical overrides.",
+      "evidence": [
+        "https://www.rae.es/diccionario-estudiante/docs/conjugaciones-verbales.pdf",
+        "https://temporalweb.asale.org/dpd/voseo"
+      ]
+    },
+    {
+      "unit": "shared:templates",
+      "inputHash": "a43614c83666d36b907466c0c7366e6cfa91740ca2606940f4e8bdcdd013c30f",
+      "verdict": "dispute",
+      "reason": "First-person plural commands require English let us/let us not (or let's/let's not). Generic affirmative {base}! ({subject}) and negative do not {base}! ({subject}) give second-person commands with a contradictory '(we)' label. Current lexical overrides correct affirmative uses 243/248, but negative uses 252/257 remain wrong for all five entries: e.g. no hablemos -> do not speak! (we), instead of let us not speak! Other shared tense/nonfinite glosses are reasonable concise grammatical paraphrases when lexical aspect overrides are supplied.",
+      "evidence": [
+        "https://dictionary.cambridge.org/grammar/british-grammar/let"
+      ]
+    },
+    {
+      "unit": "shared:requirements",
+      "inputHash": "ee0969e8fbd343cb547b01078c8b4b2b7896756e5a563ad61cbe6ca5bceecc32",
+      "verdict": "pass",
+      "reason": "The 23-category, 279-use declaration retains both requested profiles, separate second-person address with third-person agreement, 16 subjectless finite uses distinct from personal cells, commands and simple/compound nonfinite forms. It preserves rare future subjunctive and preterite anterior uses and both ra/se alternatives. Excluding se-impersonals here makes dedicated subjectless absence for ordinary personal lexical uses legitimate within this inventory.",
+      "evidence": [
+        "https://www.rae.es/diccionario-estudiante/docs/conjugaciones-verbales.pdf",
+        "https://temporalweb.asale.org/dpd/voseo",
+        "corpus/requirements.json"
+      ]
+    },
+    {
+      "unit": "shared:expander",
+      "inputHash": "691aea044557304aaf22871c06b87438d49674f3be9e27f4f4e2190854381ed3",
+      "verdict": "pass",
+      "reason": "For this five-entry scope the expander correctly uses explicitly supplied irregular simple forms, agrees usted/ustedes with third person while glossing second person, forms haber compounds with invariant participles, preserves ra/se alternatives and scoped subjectless overrides/absences. Every current entry expands to 279 uses without unresolved cells. English lexical overrides are honored. The negative nosotros defect is in the shared template decision; expansion faithfully exposes it. This judgment does not certify unprovided irregular/pronominal lexical records or all possible Spanish accent patterns.",
+      "evidence": [
+        "https://www.rae.es/diccionario-estudiante/docs/conjugaciones-verbales.pdf",
+        "tooling/benchmark/expand.py"
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-09734",
+      "inputHash": "012d6ce2c97d59fe80d4226324d871a5ad18a7bbcb6d4eb468d19d248900f7c9",
+      "verdict": "pass",
+      "reason": "Explicit tengo/tienes/tenes-accented tenés, tuve, tendr-, tenga, tuviera/tuviese and ten/tené forms and tenido/teniendo are accurate; source assignment is tener. English have/has/had/having is correct for possession. The imperfect overrides deliberately avoid progressive having for the stative possessive sense; age, sensations and tener que are appropriately excluded from the core gloss construction. Dedicated subjectless absence is appropriate for this scope. Affirmative nosotros gloss overrides correctly use let us. The remaining negative nosotros gloss defect is attributed to shared:templates, not to these lexical morphology/meaning decisions.",
+      "evidence": [
+        "https://www.rae.es/diccionario-estudiante/docs/conjugaciones-verbales.pdf",
+        "corpus/sources/conjugate-esp/upstream/src/data/definitions.json",
+        "https://dictionary.cambridge.org/grammar/british-grammar/have-and-have-got",
+        "https://dictionary.cambridge.org/grammar/british-grammar/let"
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-05700",
+      "inputHash": "38c7a0063db3dde99df759350ca5b90c9886f02cb48a4fc8985e1dcb6a1eaf3d",
+      "verdict": "pass",
+      "reason": "Explicit hago, hice/hizo, har-, haga, hiciera/hiciese, haz/hacé and hecho/haciendo are accurate. English do/does/did/done/doing is a valid core construction; make is retained in the learner meaning with a context distinction. All 16 subjectless forms are third singular, explicitly scoped to hace frío, with weather English glosses confined to subjectless cells. Bare hace is an elliptical construction component and the lexical usage note supplies frío, avoiding an invented personal weather meaning. Affirmative nosotros gloss overrides correctly use let us. The remaining negative nosotros gloss defect is attributed to shared:templates, not to these lexical morphology/meaning decisions.",
+      "evidence": [
+        "https://www.rae.es/diccionario-estudiante/docs/conjugaciones-verbales.pdf",
+        "corpus/sources/conjugate-esp/upstream/src/data/definitions.json",
+        "https://temporalweb.asale.org/dpd/ayuda/terminos-linguisticos",
+        "https://dictionary.cambridge.org/grammar/british-grammar/let"
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-05698",
+      "inputHash": "beb138b44ff87b3a4c90a4d998eac5de65bb9ff4f5e73cc74de86c278edd6aac",
+      "verdict": "pass",
+      "reason": "The regular ar paradigm, hablaré future stem, accented nosotros forms, voseo hablás/hablá and tuteante subjunctive hables match the required regional pattern. Both hablara/hablase alternatives are supplied. English speak/speaks/spoke/spoken/speaking accurately supports the concise speak/talk meaning and tense constructions. No dedicated subjectless lexical use is needed in this inventory. Affirmative nosotros gloss overrides correctly use let us. The remaining negative nosotros gloss defect is attributed to shared:templates, not to these lexical morphology/meaning decisions.",
+      "evidence": [
+        "https://www.rae.es/diccionario-estudiante/docs/conjugaciones-verbales.pdf",
+        "https://temporalweb.asale.org/dpd/voseo",
+        "corpus/sources/conjugate-esp/upstream/src/data/definitions.json",
+        "https://dictionary.cambridge.org/grammar/british-grammar/let"
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-10225",
+      "inputHash": "071bb99478890eb173294e7ba55a5bf1a30d5bf209f38da9643677b8c45000e1",
+      "verdict": "pass",
+      "reason": "The source partir assignment correctly gives the regular ir paradigm, including vivís/viví voseo, vivió, vivíamos, vivamos, viviera/viviese and vivido/viviendo. English live/lives/lived/living naturally covers be alive or reside; progressive imperfect is available for the reside sense and habitual used to live is also supplied. Dedicated subjectless absence does not exclude se vive, which is outside this inventory. Affirmative nosotros gloss overrides correctly use let us. The remaining negative nosotros gloss defect is attributed to shared:templates, not to these lexical morphology/meaning decisions.",
+      "evidence": [
+        "https://www.rae.es/diccionario-estudiante/docs/conjugaciones-verbales.pdf",
+        "https://temporalweb.asale.org/dpd/voseo",
+        "corpus/sources/conjugate-esp/upstream/src/data/definitions.json",
+        "https://dictionary.cambridge.org/grammar/british-grammar/let"
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-02253",
+      "inputHash": "2ecf8ad48e3ce84bacdbccafa523dc536577ad163cd98189cee2e709daa450dc",
+      "verdict": "pass",
+      "reason": "The source temer assignment correctly gives regular er forms including comés/comé voseo, comió, comíamos, comamos, comiera/comiese and comido/comiendo. English eat/eats/ate/eaten/eating is accurate, including perfect and nonfinite constructions. Dedicated subjectless absence is appropriate for the ordinary lexical eat sense under the declared exclusion of se-impersonal tables. Affirmative nosotros gloss overrides correctly use let us. The remaining negative nosotros gloss defect is attributed to shared:templates, not to these lexical morphology/meaning decisions.",
+      "evidence": [
+        "https://www.rae.es/diccionario-estudiante/docs/conjugaciones-verbales.pdf",
+        "https://temporalweb.asale.org/dpd/voseo",
+        "corpus/sources/conjugate-esp/upstream/src/data/definitions.json",
+        "https://dictionary.cambridge.org/grammar/british-grammar/let"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+    "env": {
+        "jest": true,
+        "jasmine": true
+    },
+    "rules": {
+        "no-debugger":"off"
+        
+/* eslint-disable no-debugger */
+        // "no-use-before-define":"off",
+        // "@typescript-eslint/no-use-before-define": "off"
+    }
+}

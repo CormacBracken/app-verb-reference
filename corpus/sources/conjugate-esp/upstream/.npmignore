@@ -1,0 +1,14 @@
+docs/
+*/__tests__/*
+coverage/
+src/
+bin/
+.vscode/
+.github/
+*.code-workspace
+*.tgz
+.eslint*
+.markdown*
+.travis*
+*.map
+jest.config.json
