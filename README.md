@@ -27,3 +27,5 @@ Installed tools, caches, dependencies, generated native projects/builds, screens
 ```bash
 python research/inspect_corpes.py /path/to/diccionario_frecuencias_corpes_alfa.tsv
 ```
+
+[Corrected pilot candidates](docs/evidence/corpus/correction-results.md) pass fresh GPT checks; six independent Umans checks await amended scope authorization within the existing retry budget.
