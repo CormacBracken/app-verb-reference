@@ -1,6 +1,6 @@
 # Corpus tooling evidence
 
-[The corrected pilot results](correction-results.md) record twenty changed arrepentirse cells, 263 changed llover cells and six fresh GPT reviews with no flags. Six blind Umans checks await amended scope authorization to use $0.15 of the existing retry budget. Original candidates and judgments remain retained.
+[The corrected pilot results](correction-results.md#approved-umans-checks-completed) record the completed six-check Umans batch. **Ser and arrepentirse are accepted: 558 cells**, with [saved snapshots](../../../corpus/accepted-pilot/index.json). Llover remains blocked by 123 failed cells and 64 missing usable reviews; [the disagreement packet](llover-disagreement.md) preserves exact evidence and primary-source context. A ten-entry cohort is prepared for a $4.50 cap and awaits authorization. No production release exists.
 
 [The latest checking results](umans-review-results.md#replacement-batch-completed--19-november-2026) record all twelve authorized replacement reviews, estimated retry spend of $0.09274830 and the first accepted pilot entry: **ser, 279 cells**. Arrepentirse has twenty unresolved GPT flags and llover has eighty-one; all original judgments and failed responses are retained. No full-corpus release exists. [The summary](umans-schema-retry-summary.json) binds the current counts and usage.
 

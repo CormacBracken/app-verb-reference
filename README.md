@@ -28,4 +28,4 @@ Installed tools, caches, dependencies, generated native projects/builds, screens
 python research/inspect_corpes.py /path/to/diccionario_frecuencias_corpes_alfa.tsv
 ```
 
-[Corrected pilot candidates](docs/evidence/corpus/correction-results.md) pass fresh GPT checks; six independent Umans checks await amended scope authorization within the existing retry budget.
+[The completed pilot checks](docs/evidence/corpus/correction-results.md#approved-umans-checks-completed) accept ser and arrepentirse; llover remains blocked. A ten-entry expansion is prepared for cost approval.

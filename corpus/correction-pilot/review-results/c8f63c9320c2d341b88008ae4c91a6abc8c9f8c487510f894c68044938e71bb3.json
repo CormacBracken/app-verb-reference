@@ -1,0 +1,1 @@
+{"errorType":"ValueError","jobHash":"c8f63c9320c2d341b88008ae4c91a6abc8c9f8c487510f894c68044938e71bb3","lemma":"llover","provider":"umans","reason":"Malformed verdict row","usage":{"completion_tokens":15197,"completion_tokens_details":{"reasoning_tokens":12790},"prompt_tokens":10825,"prompt_tokens_details":{"cached_tokens":256},"total_tokens":26022}}
