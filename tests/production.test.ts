@@ -60,5 +60,15 @@ test('bundled glosses retain hortatives, stative possession and genuine imperson
   const weather = hacer.detail.cells.find(c => c.categoryId === 'es:present' && c.subjectId === undefined);
   assert.ok(weather);
   assert.deepEqual(weather.realization, { kind: 'forms', alternatives: ['hace'] });
-  assert.deepEqual(hacer.content.cells[weather.id]?.glosses, ['it is cold']);
+  assert.deepEqual(hacer.content.cells[weather.id]?.glosses, ['it is … (weather)']);
+});
+
+test('bundled subjectless hacer glosses identify weather usage without inventing a complement', async () => {
+  const { detail, content } = await bundledData.loadEntry('es:entry-05700', 'en');
+  const weather = detail.cells.filter(c => !c.subjectId && !['es:infinitive', 'es:gerund', 'es:participle', 'es:compound-infinitive', 'es:compound-gerund'].includes(c.categoryId));
+  assert.equal(weather.length, 16);
+  for (const cell of weather) {
+    assert.equal(cell.realization.kind, 'forms');
+    for (const gloss of content.cells[cell.id]!.glosses) assert.ok(gloss.includes('(weather)'));
+  }
 });

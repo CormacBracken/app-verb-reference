@@ -18,8 +18,8 @@ inputs and are explicitly unresolved; the parent corpus milestone stays open.
 
 Each entry has all 279 declared uses, both regional profiles, commands,
 nonfinite and compound forms, accepted alternatives and English content. Hacer
-retains genuine subjectless weather uses; its weather glosses exemplify the
-necessary complement, as in *hace frío*. Tener's possession sense uses habitual
+retains genuine subjectless weather uses with concise open-complement glosses
+such as “it is … (weather)”. Tener's possession sense uses habitual
 imperfect English instead of an unsuitable progressive. Other contextual senses
 are documented in compact records. Source matches alone establish no correctness.
 
@@ -62,7 +62,7 @@ npm run check
 Rebuilding requires only saved JSON and local tooling, with no model service,
 compiler, network or source archives. The runner saves each attempted entry's
 candidate and explicit state before advancing, and accounts for every remaining
-inventory entry in its full report. It isolates malformed local lexical inputs.
+inventory entry in its full report. It isolates malformed local lexical inputs and lexical review failures, retaining unrelated usable entries. Invalid identities remain in an explicit exception list.
 Shared or lexical input changes invalidate dependent reviews. Bundling rechecks
 current input/review bindings and mechanical completeness before writing files.
 The separate continuation ticket owns optimized interrupted-run recovery,

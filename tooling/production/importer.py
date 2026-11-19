@@ -121,26 +121,26 @@ def import_records(root: Path, tables: dict | None = None) -> list[dict]:
                     record['gloss_overrides'][use['useId']] = [f"{{subject}} used to have".format(subject={'yo':'I','tu':'you (informal singular)','vos':'you (Rioplatense voseo)','el':'he/she','usted':'you (formal singular)','nosotros':'we','vosotros':'you (plural, Spain)','ellos':'they','ustedes':'you (plural)'}[subject])]
         if lemma == 'hacer':
             record['usage_restrictions'] = ['Personal uses: do or make, according to context. Impersonal weather and elapsed-time constructions take third-person singular. The subjectless glosses exemplify hace frío (it is cold).']
-            weather = {'present':'it is cold','preterite':'it was cold','imperfect':'it was cold (ongoing or habitual)',
-                'future':'it will be cold','conditional':'it would be cold','present-perfect':'it has been cold',
-                'pluperfect':'it had been cold','future-perfect':'it will have been cold','conditional-perfect':'it would have been cold',
-                'preterite-anterior':'it had been cold (immediately before another past event)',
-                'present-subjunctive':'that it be cold','imperfect-subjunctive':'if it were cold; that it was cold',
-                'present-perfect-subjunctive':'that it has been cold','pluperfect-subjunctive':'if it had been cold',
-                'future-subjunctive':'if/when it should be cold (rare)',
-                'future-perfect-subjunctive':'if/when it should have been cold (rare)'}
+            weather = {'present':'it is …','preterite':'it was …','imperfect':'it was … (ongoing or habitual)',
+                'future':'it will be …','conditional':'it would be …','present-perfect':'it has been …',
+                'pluperfect':'it had been …','future-perfect':'it will have been …','conditional-perfect':'it would have been …',
+                'preterite-anterior':'it had been … (immediately before another past event)',
+                'present-subjunctive':'that it be …','imperfect-subjunctive':'if it were …; that it was …',
+                'present-perfect-subjunctive':'that it has been …','pluperfect-subjunctive':'if it had been …',
+                'future-subjunctive':'if/when it should be … (rare)',
+                'future-perfect-subjunctive':'if/when it should have been … (rare)'}
             record.pop('impersonal')
             for use in requirements:
                 cat = use['categoryId'].split(':')[-1]
                 if 'subjectId' not in use and cat in weather:
-                    # Third-singular morphology; cold is a lexical complement, not part of the conjugated verb.
+                    # Third-singular weather construction; the lexical complement remains open.
                     if cat in forms:
                         variants = forms[cat]['el']
                     else:
                         compound_keys = {'present-perfect':('Indicativo','PreteritoPerfecto'), 'pluperfect':('Indicativo','PreteritoPluscuamperfecto'), 'future-perfect':('Indicativo','FuturoPerfecto'), 'conditional-perfect':('Indicativo','CondicionalCompuesto'), 'preterite-anterior':('Indicativo','PreteritoAnterior'), 'present-perfect-subjunctive':('Subjuntivo','PreteritoPerfecto'), 'pluperfect-subjunctive':('Subjuntivo','PreteritoPluscuamperfectoRa','PreteritoPluscuamperfectoSe'), 'future-perfect-subjunctive':('Subjuntivo','FuturoPerfecto')}
                         mood,*keys = compound_keys[cat]
                         variants = [table[mood][key][2] for key in keys]
-                    record['overrides'][use['useId']] = {'forms':variants, 'glosses':[weather[cat]]}
+                    record['overrides'][use['useId']] = {'forms':variants, 'glosses':[weather[cat]+' (weather)']}
         records.append(record)
     return records
 

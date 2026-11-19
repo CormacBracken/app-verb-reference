@@ -92,6 +92,30 @@ class ProductionTests(unittest.TestCase):
             self.assertEqual('incomplete', row['status'])
             self.assertIn('es:use-252: required scoped English gloss missing', row['lexicalUnresolved'])
 
+    def test_malformed_lexical_record_does_not_discard_valid_tables(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            shutil.copytree(ROOT / 'corpus/production', base / 'inputs', ignore=shutil.ignore_patterns('output'))
+            lexicon = read(base / 'inputs/lexicon.json')
+            lexicon['records'].append({'lemma': 'malformed identity'})
+            write(base / 'inputs/lexicon.json', lexicon)
+            report = run(base / 'inputs', base / 'output')
+            self.assertEqual(5, report['usableEntries'])
+            self.assertEqual(1, len(report['inputExceptions']))
+            self.assertEqual(10291, len(report['entries']))
+
+    def test_malformed_lexical_review_isolated_to_its_entry(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            shutil.copytree(ROOT / 'corpus/production', base / 'inputs', ignore=shutil.ignore_patterns('output'))
+            write(base / 'inputs/review-evidence/bad-comer.json', {
+                'reviewer': {'kind': 'account-subagent', 'model': 'synthetic-test', 'effort': 'synthetic'},
+                'decisions': [{'unit': 'lexical:es:entry-02253', 'verdict': 'pass'}]})
+            report = run(base / 'inputs', base / 'output')
+            self.assertEqual(4, report['usableEntries'])
+            self.assertEqual('review-required', next(r for r in report['entries'] if r['lemma'] == 'comer')['status'])
+            self.assertEqual('usable', next(r for r in report['entries'] if r['lemma'] == 'tener')['status'])
+
 
 if __name__ == '__main__':
     unittest.main()

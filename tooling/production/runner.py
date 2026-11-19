@@ -18,11 +18,18 @@ def reviews_for(inputs, units):
             require(reviewer['kind'] == 'account-subagent' and reviewer['model'] and reviewer['effort'], 'Unidentified reviewer')
             require(isinstance(review['decisions'], list), 'Missing decisions')
             for decision in review['decisions']:
-                require(decision['verdict'] in ('pass', 'dispute') and decision['reason'] and decision['evidence'], 'Incomplete review')
-                require(isinstance(decision['inputHash'], str) and len(decision['inputHash']) == 64, 'Missing input binding')
-            decisions.extend({**d, 'artifact': path.name, 'reviewer': reviewer} for d in review['decisions'])
+                unit = decision.get('unit') if isinstance(decision, dict) else None
+                try:
+                    require(isinstance(unit, str) and unit, 'Missing review scope')
+                    require(decision['verdict'] in ('pass', 'dispute') and decision['reason'] and decision['evidence'], 'Incomplete review')
+                    require(isinstance(decision['inputHash'], str) and len(decision['inputHash']) == 64, 'Missing input binding')
+                    decisions.append({**decision, 'artifact': path.name, 'reviewer': reviewer})
+                except (ValueError, KeyError, TypeError) as error:
+                    scope = unit if isinstance(unit, str) and unit else None
+                    invalid.append({'artifact': path.name, 'unit': scope, 'reason': str(error)})
         except (ValueError, KeyError, TypeError) as error:
-            invalid.append({'artifact': path.name, 'reason': str(error)})
+            invalid.append({'artifact': path.name, 'unit': None, 'reason': str(error)})
+    invalid = [item for item in invalid if item['unit'] is None or item['unit'] in units]
     missing, stale, disputes = [], [], []
     for unit, digest in units.items():
         related = [d for d in decisions if d['unit'] == unit]
@@ -35,6 +42,26 @@ def reviews_for(inputs, units):
             'stale': stale, 'disputes': disputes, 'invalid': invalid}
 
 
+def lexical_inputs(records, registry):
+    """Quarantine invalid identities without discarding unrelated lexical work."""
+    require(isinstance(records, list), 'Expected lexical record array')
+    lexicon, exceptions, duplicates = {}, [], set()
+    for index, record in enumerate(records):
+        identity = record.get('entry_id') if isinstance(record, dict) else None
+        if not isinstance(identity, str) or identity not in registry:
+            exceptions.append({'recordIndex': index, 'entryId': identity,
+                               'reason': 'Missing or unknown lexical identity'})
+        elif identity in lexicon:
+            duplicates.add(identity)
+            exceptions.append({'recordIndex': index, 'entryId': identity,
+                               'reason': 'Duplicate lexical identity'})
+        else:
+            lexicon[identity] = record
+    for identity in duplicates:
+        del lexicon[identity]
+    return lexicon, exceptions, duplicates
+
+
 def run(inputs, output, inventory_path=None, requirements_path=None):
     """Persist each entry before moving on, with all intended identities in the report."""
     inputs, output = Path(inputs), Path(output)
@@ -45,9 +72,8 @@ def run(inputs, output, inventory_path=None, requirements_path=None):
     require(len(uses) == 279 and len({u['useId'] for u in uses}) == 279, 'Expected 279 independent required uses')
     require(entries == sorted(entries, key=lambda e: (-e['count'], e['lemma'])), 'Inventory frequency order changed')
     records = read(inputs / 'lexicon.json')['records']
-    require(len({r['entry_id'] for r in records}) == len(records), 'Duplicate lexical identity')
-    registry, lexicon = {e['id']: e for e in entries}, {r['entry_id']: r for r in records}
-    require(set(lexicon) <= set(registry), 'Unknown lexical identity')
+    registry = {e['id']: e for e in entries}
+    lexicon, exceptions, duplicates = lexical_inputs(records, registry)
     rules, templates = read(inputs / 'rules.json'), read(inputs / 'templates.json')
     output.mkdir(parents=True, exist_ok=True)
     rows = []
@@ -56,6 +82,11 @@ def run(inputs, output, inventory_path=None, requirements_path=None):
         row = {**entry, 'requiredCells': len(uses), 'renderedCells': 0,
                'morphologyComplete': False, 'englishComplete': False, 'usable': False,
                'status': 'lexical-input-missing'}
+        if identity in duplicates:
+            row.update(status='input-error', unresolved=['Duplicate lexical identity'])
+            write(output / 'states' / (identity.replace(':', '-') + '.json'), row)
+            rows.append(row)
+            continue
         if identity not in lexicon:
             rows.append(row)
             continue
@@ -97,7 +128,8 @@ def run(inputs, output, inventory_path=None, requirements_path=None):
               'reviewReadyEntries': sum(r.get('review', {}).get('passed', False) for r in rows),
               'usableEntries': sum(r['usable'] for r in rows),
               'missingLexicalInputs': sum(r['status'] == 'lexical-input-missing' for r in rows),
-              'unresolvedEntries': sum(not r['usable'] for r in rows), 'entries': rows}
+              'unresolvedEntries': sum(not r['usable'] for r in rows),
+              'inputExceptions': exceptions, 'entries': rows}
     write(output / 'report.json', report)
     return report
 
@@ -109,7 +141,9 @@ def bundle(output, destination, requirements_path=None, inputs=None):
     requirements = read(requirements_path or ROOT / 'corpus/requirements.json')
     require(report['requirementsHash'] == fingerprint(requirements), 'Rebuild required: requirements changed')
     inputs = Path(inputs or ROOT / 'corpus/production')
-    records = {r['entry_id']: r for r in read(inputs / 'lexicon.json')['records']}
+    inventory = read(ROOT / 'corpus/inventory.json')
+    records, _, _ = lexical_inputs(read(inputs / 'lexicon.json')['records'],
+                                   {e['id']: e for e in inventory['entries']})
     rules, templates = read(inputs / 'rules.json'), read(inputs / 'templates.json')
     rows = [r for r in report['entries'] if r['usable']]
     require(bool(rows), 'No complete reviewed entries to bundle')

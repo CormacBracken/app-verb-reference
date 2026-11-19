@@ -13,3 +13,7 @@ Learner meanings are attested by the separate `lexical-evidence.json`; its archi
 No models, external paid APIs or network access are used by the importer. The installed global TypeScript compiler requires Node16 module resolution in place of the source's deprecated node10 setting; compilation is into a temporary directory. Installed upstream fast-diff is resolved using NODE_PATH. The source tree is not modified. After import, production expansion requires saved JSON only and no compiler, Node or model service.
 
 Initial local mechanical check: all five records expand with all 279 required uses, English contents present and no unresolved uses. This establishes mechanical completeness only. Review, acceptance and packaging are owned by the production runner and independent review work.
+
+## Impersonal gloss wording correction
+
+The 16 subjectless hacer glosses use an open complement, such as “it is … (weather)”, rather than supplying “cold” as though it were part of the bare verb's meaning. Spanish forms and the other four records remain unchanged. The weather construction is attested in the pinned Kaikki hacer entry, original JSONL line 2204, sense `en-hacer-es-verb-CxOq6Oeu`; its example hacer frío illustrates the construction without limiting the delivered gloss to that complement. Independent correction review is retained separately.
