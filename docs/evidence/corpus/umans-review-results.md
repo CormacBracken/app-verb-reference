@@ -35,3 +35,19 @@ The tooling now defaults new reviews to the larger cap and explicitly records it
 ## Checks and remaining work
 
 [The latest check log](umans-schema-check.log) records strict TypeScript checking, architecture lint, ten foundation tests and twenty-seven corpus tests. The CLI help check also passed. Existing source inventory and runtime UI/fixture are unchanged. The corpus milestone remains in progress: missing checks, disagreement/correction handling and full-corpus scale-up are unresolved.
+
+## Replacement batch completed — 19 November 2026
+
+The user approved the revised **$0.32 total retry cap**, including the spent malformed probe. The [amended authorization](umans-schema-retry-approval.json) binds the twelve replacement job hashes and reserves the remaining $0.31093550. A single replacement probe passed strict validation before the remaining eleven were sent. All twelve replacement responses were complete, structurally valid and reported passing verdicts. Raw replies, usage and result records remain alongside the original failures; no prior evidence was replaced.
+
+[The replacement summary](umans-schema-retry-summary.json) records **115,508 prompt / 110,596 completion tokens**, estimated at **$0.08368380** at uncached list prices. Including the earlier malformed probe, retry estimates total **$0.09274830**, below the $0.32 cap. Total estimated paid pilot usage across generation and checking is **$0.35762340**, not an invoice. GPT account usage remains separate.
+
+| Candidate | Both-model passing cells | Unresolved disagreements | Entry accepted |
+| --- | ---: | ---: | --- |
+| ser | 279 | 0 | Yes, saved pilot candidate |
+| arrepentirse | 259 | 20 | No |
+| llover | 198 | 81 | No |
+
+All 837 pilot cells now have usable judgments from both models. The ledger retains every previous admissible receipt, including failures; no invalidation or exception was granted. Ser is the first accepted pilot entry. The other candidates remain blocked by the original GPT judgments. The intended inventory is still 10,291 entries, and no full-corpus release or reduced-coverage approval exists.
+
+Targeted correction generation now uses the already authorized GPT account. Arrepentirse targets the twenty flagged cells. Llover includes the entire candidate because the disputed categorical restriction also appears in related personal cells outside the original flagged scopes. Generator-only feedback is marked as earlier model judgment to assess critically; it will not be shown to independent checkers. Original candidates remain immutable. These new generations are candidates and need fresh checking wherever their content changes.
