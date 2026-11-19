@@ -1,0 +1,71 @@
+
+> verb-reference@0.1.0 check
+> npm run typecheck && npm run lint && npm test && npm run test:corpus
+
+
+> verb-reference@0.1.0 typecheck
+> tsc --noEmit
+
+
+> verb-reference@0.1.0 lint
+> node tooling/check-imports.mjs
+
+Module import checks passed; pure modules have no platform or tooling imports.
+
+> verb-reference@0.1.0 test
+> node --experimental-strip-types tests/foundation.test.ts
+
+✔ bundled lookup assembles forms and independent English content; unknown entry rejects (12.413786ms)
+✔ composition filters in catalogue order and derives groups preserving subject and meanings (10.306169ms)
+✔ grouping retains complete alternatives and never merges partial overlaps or folded forms (1.272499ms)
+✔ explicit absence stays distinct from missing content and async failure (6.326082ms)
+✔ saved empty selections survive relaunch; query and expansion reset (2.891621ms)
+✔ preference recovery prunes stale IDs, resets invalid records and persists unavailable language fallback (2.262744ms)
+✔ device locale resolution selects exact, then generic, then English; explicit choice is fixed (0.773897ms)
+✔ storage failures retain session settings with notice (1.370249ms)
+✔ late lookup cannot replace a newer query or selection (1.523774ms)
+✔ search folds ñ without changing entry identity; settings retain and refresh the expanded entry (2.312808ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 73.756821
+
+> verb-reference@0.1.0 test:corpus
+> python -m unittest discover -s tests/corpus -v
+
+test_absence_requires_explanation (test_pipeline.PipelineTests.test_absence_requires_explanation) ... ok
+test_alternatives_and_gloss_changes_invalidate_only_changed_cells (test_pipeline.PipelineTests.test_alternatives_and_gloss_changes_invalidate_only_changed_cells) ... ok
+test_blind_requests_and_pinned_models (test_pipeline.PipelineTests.test_blind_requests_and_pinned_models) ... ok
+test_budget_validation_and_exclusive_reservation (test_pipeline.PipelineTests.test_budget_validation_and_exclusive_reservation) ... ok
+test_changed_review_rule_requires_fresh_reviews (test_pipeline.PipelineTests.test_changed_review_rule_requires_fresh_reviews) ... ok
+test_chunked_generation_assembles_full_independent_coverage (test_pipeline.PipelineTests.test_chunked_generation_assembles_full_independent_coverage) ... ok
+test_duplicate_json_keys_are_rejected (test_pipeline.PipelineTests.test_duplicate_json_keys_are_rejected) ... ok
+test_eligibility_prompt_version_preserves_strict_historical_reviews (test_pipeline.PipelineTests.test_eligibility_prompt_version_preserves_strict_historical_reviews) ... ok
+test_existing_account_checker_uses_isolated_codex_login (test_pipeline.PipelineTests.test_existing_account_checker_uses_isolated_codex_login) ... ok
+test_failed_judgment_survives_later_pass (test_pipeline.PipelineTests.test_failed_judgment_survives_later_pass) ... ok
+test_flat_generation_envelope_repair_is_lossless_and_auditable (test_pipeline.PipelineTests.test_flat_generation_envelope_repair_is_lossless_and_auditable) ... ok
+test_generation_json_envelope_recovery_never_relaxes_review_parsing (test_pipeline.PipelineTests.test_generation_json_envelope_recovery_never_relaxes_review_parsing) ... ok
+test_gpt_generation_uses_the_approved_account_and_does_not_supply_reviews (test_pipeline.PipelineTests.test_gpt_generation_uses_the_approved_account_and_does_not_supply_reviews) ... ok
+test_incomplete_languages_and_duplicate_cells_are_rejected (test_pipeline.PipelineTests.test_incomplete_languages_and_duplicate_cells_are_rejected) ... ok
+test_incomplete_provider_response_not_approval (test_pipeline.PipelineTests.test_incomplete_provider_response_not_approval) ... ok
+test_independent_coverage (test_pipeline.PipelineTests.test_independent_coverage) ... ok
+test_known_rule_error_invalidates_unchanged_affected_cells (test_pipeline.PipelineTests.test_known_rule_error_invalidates_unchanged_affected_cells) ... ok
+test_larger_output_budget_preserves_earlier_approved_review_runs (test_pipeline.PipelineTests.test_larger_output_budget_preserves_earlier_approved_review_runs) ... ok
+test_malformed_and_missing_review_rows_fail (test_pipeline.PipelineTests.test_malformed_and_missing_review_rows_fail) ... ok
+test_missing_cells_and_bad_reference (test_pipeline.PipelineTests.test_missing_cells_and_bad_reference) ... ok
+test_missing_checker_and_scoped_oneoff_or_standing_exceptions (test_pipeline.PipelineTests.test_missing_checker_and_scoped_oneoff_or_standing_exceptions) ... ok
+test_paid_send_refuses_unapproved_or_missing_key_before_network (test_pipeline.PipelineTests.test_paid_send_refuses_unapproved_or_missing_key_before_network) ... ok
+test_repackaging_accepted_saved_artifacts_and_tamper_detection (test_pipeline.PipelineTests.test_repackaging_accepted_saved_artifacts_and_tamper_detection) ... ok
+test_saved_coverage_artifacts_match_tooling (test_pipeline.PipelineTests.test_saved_coverage_artifacts_match_tooling) ... ok
+test_scoped_correction_generation_keeps_feedback_out_of_reviews (test_pipeline.PipelineTests.test_scoped_correction_generation_keeps_feedback_out_of_reviews) ... ok
+test_two_models_and_generation_is_not_approval (test_pipeline.PipelineTests.test_two_models_and_generation_is_not_approval) ... ok
+test_umans_local_key_file_is_read_as_data_without_executing_it (test_pipeline.PipelineTests.test_umans_local_key_file_is_read_as_data_without_executing_it) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 8.271s
+
+OK

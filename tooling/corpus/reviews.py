@@ -25,8 +25,9 @@ def validate_run(run):
                'promptHash', 'toolVersion', 'settings', 'requestHash', 'targets', 'usage', 'outputHash', 'attempt'])
     require(run['role'] in ['generate', 'review'], 'Invalid run role')
     require(run['requirementsHash'] == requirements_hash(), 'Requirements changed: fresh review required')
-    from .jobs import GENERATION, REVIEW
-    require(run['promptHash'] == fingerprint(GENERATION if run['role'] == 'generate' else REVIEW), 'Unrecognized review prompt')
+    from .jobs import GENERATION, REVIEW, LEGACY_REVIEW
+    known_prompts = [GENERATION] if run['role'] == 'generate' else [REVIEW, LEGACY_REVIEW]
+    require(run['promptHash'] in [fingerprint(p) for p in known_prompts], 'Unrecognized review prompt')
     expected = CHECKERS[run['provider']]
     require(all(run[k] == expected[k] for k in ['model', 'effort', 'endpoint']), 'Model/route/settings substitution')
     cap = 32768 if run['role'] == 'generate' else run['settings'].get('max_completion_tokens', 8192)

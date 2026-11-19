@@ -42,6 +42,23 @@ class PipelineTests(unittest.TestCase):
         self.candidate = fixture()
         self.ledger = approved(ENTRY, self.candidate)
 
+    def test_eligibility_prompt_version_preserves_strict_historical_reviews(self):
+        from tooling.corpus.jobs import LEGACY_REVIEW, REVIEW
+        self.assertNotEqual(fingerprint(LEGACY_REVIEW), fingerprint(REVIEW))
+        historical = copy.deepcopy(self.ledger)
+        for run in historical['runs']:
+            run['promptHash'] = fingerprint(LEGACY_REVIEW)
+        self.assertTrue(acceptance(ENTRY, self.candidate, historical)['accepted'])
+        job = prepare(ENTRY, 'review', self.candidate)[0]
+        run = run_metadata(job, {})
+        answer = {'rows': [[t, 'pass', 'pass', 'pass', ''] for t in job['targets'][1:]],
+                  'eligibility': [ENTRY['id'], 'eligible', 'Valid lemma']}
+        with self.assertRaisesRegex(ValueError, 'Invalid verdict'):
+            receipts_from(job, answer, run)
+        historical['runs'][0]['promptHash'] = fingerprint('unrecognized')
+        with self.assertRaisesRegex(ValueError, 'Unrecognized review prompt'):
+            acceptance(ENTRY, self.candidate, historical)
+
     def test_saved_coverage_artifacts_match_tooling(self):
         from tooling.corpus.inventory import requirements
         self.assertEqual(build_definition(), read(ROOT / 'corpus/build-definition.json'))
