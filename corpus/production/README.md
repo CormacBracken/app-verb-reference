@@ -128,4 +128,7 @@ scope construction has its own hash-bound review unit for llover; prior lexical
 and shared-construction approvals remain bound to their original inputs.
 `restricted-mechanical-verification.json` records source comparisons separately
 from linguistic review. See `restricted-generation.md` for generation provenance
-and the adjudication rationale.
+and `restricted-adjudication.json` for the final source-informed disposition.
+`restricted-code-review.md` records the independent two-axis code review and
+final checks; `restricted-offline-verification.json` pins this checkpoint’s
+rebuild and offline Android packaging evidence.
