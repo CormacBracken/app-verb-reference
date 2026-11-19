@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "reviewer": {
+    "kind": "account-subagent",
+    "model": "gpt-6.1-sol",
+    "effort": "medium"
+  },
+  "decisions": [
+    {
+      "unit": "lexical:es:entry-00879",
+      "inputHash": "da7651dc488229e420c0559f74a4a8a69ace48bfc9b0e789628fb7686332f743",
+      "verdict": "pass",
+      "reason": "The compact bare normalization reproduces the attested pronominal surfaces, and the selected repent/regret lexical sense has appropriate English person/tense/address glosses. The 16 subjectless finite absences are justified by the selected personal pronominal sense, not inferred from source dashes. This approves the recorded selected sense rather than claiming exhaustive dictionary-sense coverage.",
+      "evidence": [
+        "Offline production run saved at /tmp/restricted-independent-review; both scoped entries render 279 required cells with no mechanical errors, unresolved expansion or lexical unresolved items.",
+        "Independent comparison against restricted-source-tables.json: 258 supplied personal cells per entry across European and Latin American profiles match source surfaces, including formal address; no mismatches.",
+        "Reviewed required policy, shared rules/templates and benchmark expand.py for lexical dependencies; earlier shared benchmark units and five existing lexical records are outside this decision.",
+        "restricted-source-evidence.json#arrepentirse sourceForms and restricted-source-tables.json#arrepentirse attest arrepiéntete, arrepentite, arrepiéntase, arrepintámonos, arrepentíos and arrepiéntanse. Bare arrepiente/arrepentí/arrepienta/arrepintamos/arrepentid/arrepientan plus clitic attachment regenerate these; nosotros drops s, vosotros drops d and preserves í hiatus. Gerund normalization arrepintiéndose -> arrepintiendo regenerates the accented enclitic surface.",
+        "Reviewed alternation arrepiento/arrepentimos/arrepintió/arrepintamos, -ra/-se alternatives, haber compounds, haberse arrepentido and habiéndose arrepentido. Latin American policy selects te arrepientas rather than every geographically possible voseo subjunctive alternative.",
+        "https://www.rae.es/dpd/arrepentir (independently opened 2026-11-20), paragraph 1, confirms sentir irregularity and regret/change-of-decision senses. Repent is a valid selected regret sense; change one’s mind is not separately represented by this record."
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-06457",
+      "inputHash": "8f6c5a7bd2bce7b1f008171f1c98c4952885a22ded073b16b44a84e844ff3af3",
+      "verdict": "pass",
+      "reason": "The full inflection is source-attested and supports the explicitly scoped figurative/literary transitive personal meaning. Every personal gloss visibly restricts the selected shower-something-down sense; weather glosses occur only in subjectless finite cells and sense-inclusive nonfinite glosses. No personal absence is invented from the defective-weather source result.",
+      "evidence": [
+        "Offline production run saved at /tmp/restricted-independent-review; both scoped entries render 279 required cells with no mechanical errors, unresolved expansion or lexical unresolved items.",
+        "Independent comparison against restricted-source-tables.json: 258 supplied personal cells per entry across European and Latin American profiles match source surfaces, including formal address; no mismatches.",
+        "Reviewed required policy, shared rules/templates and benchmark expand.py for lexical dependencies; earlier shared benchmark units and five existing lexical records are outside this decision.",
+        "https://www.rae.es/dpd/llover (independently opened 2026-11-20), paragraph 2, distinguishes usual subjectless weather from personal falling/abundant arrival and literary transitive uses. Its literary transitive example has days raining misery, pain and solitude; first/second-person personal tables here require the displayed personification/literary qualification.",
+        "https://dle.rae.es/llover (independently opened 2026-11-20), senses 1.a/1.b and conjugation, corroborates less frequent personal/transitive uses and the nondefective inflection. Rare quantified personal rainfall exists; the saved instruction describes ordinary weather usage and is not treated as a categorical ban on that construction.",
+        "Reviewed lluevo/llovemos/llovés, llueva/llovamos, llové/lloved, accepted -ra/-se alternatives, invariant llovido with haber and both profiles. Five nonfinite glosses cover weather and figurative/literary meanings. The selected personal gloss is a suitable transitive subset, not an exhaustive account of every intransitive or pronominal dictionary sense."
+      ]
+    },
+    {
+      "unit": "shared:production-expansion",
+      "inputHash": "3c99013438082f011188a42a7e875e1711cef2736181c87cd319ceeb3f60bded",
+      "verdict": "pass",
+      "reason": "The production wrapper appends the lexical meaning restriction to each realized personal llover gloss, including each alternative and commands in both profiles, without changing morphology, subjectless weather meanings or nonfinite sense glosses. Its content and dependent llover lexical review are bound to the current runner source hash.",
+      "evidence": [
+        "Read tooling/production/runner.py input_units and expand_production_entry independently. The new shared unit is limited to llover and is included in its lexical context hash.",
+        "Compared wrapper selection (subjectId present and forms realization) with rendered llover cells: all 258 personal cells carry personal_usage.explanation, the 16 subjectless finite cells retain weather English, and the five nonfinite cells retain scoped lexical gloss overrides.",
+        "Verified representative rendered formal, voseo, nosotros affirmative/negative commands and -ra/-se compound gloss alternatives in /tmp/restricted-independent-review/entries/es-entry-06457.json. Existing entries and shared benchmark expansion are outside this new unit."
+      ]
+    }
+  ]
+}

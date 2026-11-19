@@ -1,0 +1,2720 @@
+{
+  "arrepentirse": {
+    "castellano": [
+      {
+        "info": {
+          "model": "sentir",
+          "region": "castellano"
+        },
+        "conjugation": {
+          "Impersonal": {
+            "Infinitivo": "arrepentirse",
+            "Gerundio": "arrepintiéndose",
+            "Participio": "arrepentido"
+          },
+          "Indicativo": {
+            "Presente": [
+              "me arrepiento",
+              "te arrepientes",
+              "se arrepiente",
+              "nos arrepentimos",
+              "os arrepentís",
+              "se arrepienten"
+            ],
+            "PreteritoImperfecto": [
+              "me arrepentía",
+              "te arrepentías",
+              "se arrepentía",
+              "nos arrepentíamos",
+              "os arrepentíais",
+              "se arrepentían"
+            ],
+            "PreteritoIndefinido": [
+              "me arrepentí",
+              "te arrepentiste",
+              "se arrepintió",
+              "nos arrepentimos",
+              "os arrepentisteis",
+              "se arrepintieron"
+            ],
+            "FuturoImperfecto": [
+              "me arrepentiré",
+              "te arrepentirás",
+              "se arrepentirá",
+              "nos arrepentiremos",
+              "os arrepentiréis",
+              "se arrepentirán"
+            ],
+            "CondicionalSimple": [
+              "me arrepentiría",
+              "te arrepentirías",
+              "se arrepentiría",
+              "nos arrepentiríamos",
+              "os arrepentiríais",
+              "se arrepentirían"
+            ],
+            "PreteritoPerfecto": [
+              "me he arrepentido",
+              "te has arrepentido",
+              "se ha arrepentido",
+              "nos hemos arrepentido",
+              "os habéis arrepentido",
+              "se han arrepentido"
+            ],
+            "PreteritoPluscuamperfecto": [
+              "me había arrepentido",
+              "te habías arrepentido",
+              "se había arrepentido",
+              "nos habíamos arrepentido",
+              "os habíais arrepentido",
+              "se habían arrepentido"
+            ],
+            "PreteritoAnterior": [
+              "me hube arrepentido",
+              "te hubiste arrepentido",
+              "se hubo arrepentido",
+              "nos hubimos arrepentido",
+              "os hubisteis arrepentido",
+              "se hubieron arrepentido"
+            ],
+            "FuturoPerfecto": [
+              "me habré arrepentido",
+              "te habrás arrepentido",
+              "se habrá arrepentido",
+              "nos habremos arrepentido",
+              "os habréis arrepentido",
+              "se habrán arrepentido"
+            ],
+            "CondicionalCompuesto": [
+              "me habría arrepentido",
+              "te habrías arrepentido",
+              "se habría arrepentido",
+              "nos habríamos arrepentido",
+              "os habríais arrepentido",
+              "se habrían arrepentido"
+            ]
+          },
+          "Subjuntivo": {
+            "Presente": [
+              "me arrepienta",
+              "te arrepientas",
+              "se arrepienta",
+              "nos arrepintamos",
+              "os arrepintáis",
+              "se arrepientan"
+            ],
+            "PreteritoImperfectoRa": [
+              "me arrepintiera",
+              "te arrepintieras",
+              "se arrepintiera",
+              "nos arrepintiéramos",
+              "os arrepintierais",
+              "se arrepintieran"
+            ],
+            "PreteritoImperfectoSe": [
+              "me arrepintiese",
+              "te arrepintieses",
+              "se arrepintiese",
+              "nos arrepintiésemos",
+              "os arrepintieseis",
+              "se arrepintiesen"
+            ],
+            "FuturoImperfecto": [
+              "me arrepintiere",
+              "te arrepintieres",
+              "se arrepintiere",
+              "nos arrepintiéremos",
+              "os arrepintiereis",
+              "se arrepintieren"
+            ],
+            "PreteritoPerfecto": [
+              "me haya arrepentido",
+              "te hayas arrepentido",
+              "se haya arrepentido",
+              "nos hayamos arrepentido",
+              "os hayáis arrepentido",
+              "se hayan arrepentido"
+            ],
+            "PreteritoPluscuamperfectoRa": [
+              "me hubiera arrepentido",
+              "te hubieras arrepentido",
+              "se hubiera arrepentido",
+              "nos hubiéramos arrepentido",
+              "os hubierais arrepentido",
+              "se hubieran arrepentido"
+            ],
+            "PreteritoPluscuamperfectoSe": [
+              "me hubiese arrepentido",
+              "te hubieses arrepentido",
+              "se hubiese arrepentido",
+              "nos hubiésemos arrepentido",
+              "os hubieseis arrepentido",
+              "se hubiesen arrepentido"
+            ],
+            "FuturoPerfecto": [
+              "me hubiere arrepentido",
+              "te hubieres arrepentido",
+              "se hubiere arrepentido",
+              "nos hubiéremos arrepentido",
+              "os hubiereis arrepentido",
+              "se hubieren arrepentido"
+            ]
+          },
+          "Imperativo": {
+            "Afirmativo": [
+              "-",
+              "arrepiéntete",
+              "-",
+              "arrepintámonos",
+              "arrepentíos",
+              "-"
+            ],
+            "Negativo": [
+              "-",
+              "no te arrepientas",
+              "-",
+              "no nos arrepintamos",
+              "no os arrepintáis",
+              "-"
+            ]
+          }
+        }
+      }
+    ],
+    "voseo": [
+      {
+        "info": {
+          "model": "sentir",
+          "region": "voseo"
+        },
+        "conjugation": {
+          "Impersonal": {
+            "Infinitivo": "arrepentirse",
+            "Gerundio": "arrepintiéndose",
+            "Participio": "arrepentido"
+          },
+          "Indicativo": {
+            "Presente": [
+              "me arrepiento",
+              "te arrepentís",
+              "se arrepiente",
+              "nos arrepentimos",
+              "se arrepienten",
+              "se arrepienten"
+            ],
+            "PreteritoImperfecto": [
+              "me arrepentía",
+              "te arrepentías",
+              "se arrepentía",
+              "nos arrepentíamos",
+              "se arrepentían",
+              "se arrepentían"
+            ],
+            "PreteritoIndefinido": [
+              "me arrepentí",
+              "te arrepentiste",
+              "se arrepintió",
+              "nos arrepentimos",
+              "se arrepintieron",
+              "se arrepintieron"
+            ],
+            "FuturoImperfecto": [
+              "me arrepentiré",
+              "te arrepentirás",
+              "se arrepentirá",
+              "nos arrepentiremos",
+              "se arrepentirán",
+              "se arrepentirán"
+            ],
+            "CondicionalSimple": [
+              "me arrepentiría",
+              "te arrepentirías",
+              "se arrepentiría",
+              "nos arrepentiríamos",
+              "se arrepentirían",
+              "se arrepentirían"
+            ],
+            "PreteritoPerfecto": [
+              "me he arrepentido",
+              "te has arrepentido",
+              "se ha arrepentido",
+              "nos hemos arrepentido",
+              "se han arrepentido",
+              "se han arrepentido"
+            ],
+            "PreteritoPluscuamperfecto": [
+              "me había arrepentido",
+              "te habías arrepentido",
+              "se había arrepentido",
+              "nos habíamos arrepentido",
+              "se habían arrepentido",
+              "se habían arrepentido"
+            ],
+            "PreteritoAnterior": [
+              "me hube arrepentido",
+              "te hubiste arrepentido",
+              "se hubo arrepentido",
+              "nos hubimos arrepentido",
+              "se hubieron arrepentido",
+              "se hubieron arrepentido"
+            ],
+            "FuturoPerfecto": [
+              "me habré arrepentido",
+              "te habrás arrepentido",
+              "se habrá arrepentido",
+              "nos habremos arrepentido",
+              "se habrán arrepentido",
+              "se habrán arrepentido"
+            ],
+            "CondicionalCompuesto": [
+              "me habría arrepentido",
+              "te habrías arrepentido",
+              "se habría arrepentido",
+              "nos habríamos arrepentido",
+              "se habrían arrepentido",
+              "se habrían arrepentido"
+            ]
+          },
+          "Subjuntivo": {
+            "Presente": [
+              "me arrepienta",
+              "te arrepientas",
+              "se arrepienta",
+              "nos arrepintamos",
+              "se arrepientan",
+              "se arrepientan"
+            ],
+            "PreteritoImperfectoRa": [
+              "me arrepintiera",
+              "te arrepintieras",
+              "se arrepintiera",
+              "nos arrepintiéramos",
+              "se arrepintieran",
+              "se arrepintieran"
+            ],
+            "PreteritoImperfectoSe": [
+              "me arrepintiese",
+              "te arrepintieses",
+              "se arrepintiese",
+              "nos arrepintiésemos",
+              "se arrepintiesen",
+              "se arrepintiesen"
+            ],
+            "FuturoImperfecto": [
+              "me arrepintiere",
+              "te arrepintieres",
+              "se arrepintiere",
+              "nos arrepintiéremos",
+              "se arrepintieren",
+              "se arrepintieren"
+            ],
+            "PreteritoPerfecto": [
+              "me haya arrepentido",
+              "te hayas arrepentido",
+              "se haya arrepentido",
+              "nos hayamos arrepentido",
+              "se hayan arrepentido",
+              "se hayan arrepentido"
+            ],
+            "PreteritoPluscuamperfectoRa": [
+              "me hubiera arrepentido",
+              "te hubieras arrepentido",
+              "se hubiera arrepentido",
+              "nos hubiéramos arrepentido",
+              "se hubieran arrepentido",
+              "se hubieran arrepentido"
+            ],
+            "PreteritoPluscuamperfectoSe": [
+              "me hubiese arrepentido",
+              "te hubieses arrepentido",
+              "se hubiese arrepentido",
+              "nos hubiésemos arrepentido",
+              "se hubiesen arrepentido",
+              "se hubiesen arrepentido"
+            ],
+            "FuturoPerfecto": [
+              "me hubiere arrepentido",
+              "te hubieres arrepentido",
+              "se hubiere arrepentido",
+              "nos hubiéremos arrepentido",
+              "se hubieren arrepentido",
+              "se hubieren arrepentido"
+            ]
+          },
+          "Imperativo": {
+            "Afirmativo": [
+              "-",
+              "arrepentite",
+              "-",
+              "arrepintámonos",
+              "arrepiéntanse",
+              "-"
+            ],
+            "Negativo": [
+              "-",
+              "no te arrepientas",
+              "-",
+              "no nos arrepintamos",
+              "no se arrepientan",
+              "-"
+            ]
+          }
+        }
+      }
+    ],
+    "formal": [
+      {
+        "info": {
+          "model": "sentir",
+          "region": "formal"
+        },
+        "conjugation": {
+          "Impersonal": {
+            "Infinitivo": "arrepentirse",
+            "Gerundio": "arrepintiéndose",
+            "Participio": "arrepentido"
+          },
+          "Indicativo": {
+            "Presente": [
+              "me arrepiento",
+              "se arrepiente",
+              "se arrepiente",
+              "nos arrepentimos",
+              "se arrepienten",
+              "se arrepienten"
+            ],
+            "PreteritoImperfecto": [
+              "me arrepentía",
+              "se arrepentía",
+              "se arrepentía",
+              "nos arrepentíamos",
+              "se arrepentían",
+              "se arrepentían"
+            ],
+            "PreteritoIndefinido": [
+              "me arrepentí",
+              "se arrepintió",
+              "se arrepintió",
+              "nos arrepentimos",
+              "se arrepintieron",
+              "se arrepintieron"
+            ],
+            "FuturoImperfecto": [
+              "me arrepentiré",
+              "se arrepentirá",
+              "se arrepentirá",
+              "nos arrepentiremos",
+              "se arrepentirán",
+              "se arrepentirán"
+            ],
+            "CondicionalSimple": [
+              "me arrepentiría",
+              "se arrepentiría",
+              "se arrepentiría",
+              "nos arrepentiríamos",
+              "se arrepentirían",
+              "se arrepentirían"
+            ],
+            "PreteritoPerfecto": [
+              "me he arrepentido",
+              "se ha arrepentido",
+              "se ha arrepentido",
+              "nos hemos arrepentido",
+              "se han arrepentido",
+              "se han arrepentido"
+            ],
+            "PreteritoPluscuamperfecto": [
+              "me había arrepentido",
+              "se había arrepentido",
+              "se había arrepentido",
+              "nos habíamos arrepentido",
+              "se habían arrepentido",
+              "se habían arrepentido"
+            ],
+            "PreteritoAnterior": [
+              "me hube arrepentido",
+              "se hubo arrepentido",
+              "se hubo arrepentido",
+              "nos hubimos arrepentido",
+              "se hubieron arrepentido",
+              "se hubieron arrepentido"
+            ],
+            "FuturoPerfecto": [
+              "me habré arrepentido",
+              "se habrá arrepentido",
+              "se habrá arrepentido",
+              "nos habremos arrepentido",
+              "se habrán arrepentido",
+              "se habrán arrepentido"
+            ],
+            "CondicionalCompuesto": [
+              "me habría arrepentido",
+              "se habría arrepentido",
+              "se habría arrepentido",
+              "nos habríamos arrepentido",
+              "se habrían arrepentido",
+              "se habrían arrepentido"
+            ]
+          },
+          "Subjuntivo": {
+            "Presente": [
+              "me arrepienta",
+              "se arrepienta",
+              "se arrepienta",
+              "nos arrepintamos",
+              "se arrepientan",
+              "se arrepientan"
+            ],
+            "PreteritoImperfectoRa": [
+              "me arrepintiera",
+              "se arrepintiera",
+              "se arrepintiera",
+              "nos arrepintiéramos",
+              "se arrepintieran",
+              "se arrepintieran"
+            ],
+            "PreteritoImperfectoSe": [
+              "me arrepintiese",
+              "se arrepintiese",
+              "se arrepintiese",
+              "nos arrepintiésemos",
+              "se arrepintiesen",
+              "se arrepintiesen"
+            ],
+            "FuturoImperfecto": [
+              "me arrepintiere",
+              "se arrepintiere",
+              "se arrepintiere",
+              "nos arrepintiéremos",
+              "se arrepintieren",
+              "se arrepintieren"
+            ],
+            "PreteritoPerfecto": [
+              "me haya arrepentido",
+              "se haya arrepentido",
+              "se haya arrepentido",
+              "nos hayamos arrepentido",
+              "se hayan arrepentido",
+              "se hayan arrepentido"
+            ],
+            "PreteritoPluscuamperfectoRa": [
+              "me hubiera arrepentido",
+              "se hubiera arrepentido",
+              "se hubiera arrepentido",
+              "nos hubiéramos arrepentido",
+              "se hubieran arrepentido",
+              "se hubieran arrepentido"
+            ],
+            "PreteritoPluscuamperfectoSe": [
+              "me hubiese arrepentido",
+              "se hubiese arrepentido",
+              "se hubiese arrepentido",
+              "nos hubiésemos arrepentido",
+              "se hubiesen arrepentido",
+              "se hubiesen arrepentido"
+            ],
+            "FuturoPerfecto": [
+              "me hubiere arrepentido",
+              "se hubiere arrepentido",
+              "se hubiere arrepentido",
+              "nos hubiéremos arrepentido",
+              "se hubieren arrepentido",
+              "se hubieren arrepentido"
+            ]
+          },
+          "Imperativo": {
+            "Afirmativo": [
+              "-",
+              "arrepiéntase",
+              "-",
+              "arrepintámonos",
+              "arrepiéntanse",
+              "-"
+            ],
+            "Negativo": [
+              "-",
+              "no se arrepienta",
+              "-",
+              "no nos arrepintamos",
+              "no se arrepientan",
+              "-"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "llover": {
+    "castellano": [
+      {
+        "info": {
+          "model": "mover",
+          "region": "castellano"
+        },
+        "conjugation": {
+          "Impersonal": {
+            "Infinitivo": "llover",
+            "Gerundio": "lloviendo",
+            "Participio": "llovido"
+          },
+          "Indicativo": {
+            "Presente": [
+              "lluevo",
+              "llueves",
+              "llueve",
+              "llovemos",
+              "llovéis",
+              "llueven"
+            ],
+            "PreteritoImperfecto": [
+              "llovía",
+              "llovías",
+              "llovía",
+              "llovíamos",
+              "llovíais",
+              "llovían"
+            ],
+            "PreteritoIndefinido": [
+              "lloví",
+              "lloviste",
+              "llovió",
+              "llovimos",
+              "llovisteis",
+              "llovieron"
+            ],
+            "FuturoImperfecto": [
+              "lloveré",
+              "lloverás",
+              "lloverá",
+              "lloveremos",
+              "lloveréis",
+              "lloverán"
+            ],
+            "CondicionalSimple": [
+              "llovería",
+              "lloverías",
+              "llovería",
+              "lloveríamos",
+              "lloveríais",
+              "lloverían"
+            ],
+            "PreteritoPerfecto": [
+              "he llovido",
+              "has llovido",
+              "ha llovido",
+              "hemos llovido",
+              "habéis llovido",
+              "han llovido"
+            ],
+            "PreteritoPluscuamperfecto": [
+              "había llovido",
+              "habías llovido",
+              "había llovido",
+              "habíamos llovido",
+              "habíais llovido",
+              "habían llovido"
+            ],
+            "PreteritoAnterior": [
+              "hube llovido",
+              "hubiste llovido",
+              "hubo llovido",
+              "hubimos llovido",
+              "hubisteis llovido",
+              "hubieron llovido"
+            ],
+            "FuturoPerfecto": [
+              "habré llovido",
+              "habrás llovido",
+              "habrá llovido",
+              "habremos llovido",
+              "habréis llovido",
+              "habrán llovido"
+            ],
+            "CondicionalCompuesto": [
+              "habría llovido",
+              "habrías llovido",
+              "habría llovido",
+              "habríamos llovido",
+              "habríais llovido",
+              "habrían llovido"
+            ]
+          },
+          "Subjuntivo": {
+            "Presente": [
+              "llueva",
+              "lluevas",
+              "llueva",
+              "llovamos",
+              "llováis",
+              "lluevan"
+            ],
+            "PreteritoImperfectoRa": [
+              "lloviera",
+              "llovieras",
+              "lloviera",
+              "lloviéramos",
+              "llovierais",
+              "llovieran"
+            ],
+            "PreteritoImperfectoSe": [
+              "lloviese",
+              "llovieses",
+              "lloviese",
+              "lloviésemos",
+              "llovieseis",
+              "lloviesen"
+            ],
+            "FuturoImperfecto": [
+              "lloviere",
+              "llovieres",
+              "lloviere",
+              "lloviéremos",
+              "lloviereis",
+              "llovieren"
+            ],
+            "PreteritoPerfecto": [
+              "haya llovido",
+              "hayas llovido",
+              "haya llovido",
+              "hayamos llovido",
+              "hayáis llovido",
+              "hayan llovido"
+            ],
+            "PreteritoPluscuamperfectoRa": [
+              "hubiera llovido",
+              "hubieras llovido",
+              "hubiera llovido",
+              "hubiéramos llovido",
+              "hubierais llovido",
+              "hubieran llovido"
+            ],
+            "PreteritoPluscuamperfectoSe": [
+              "hubiese llovido",
+              "hubieses llovido",
+              "hubiese llovido",
+              "hubiésemos llovido",
+              "hubieseis llovido",
+              "hubiesen llovido"
+            ],
+            "FuturoPerfecto": [
+              "hubiere llovido",
+              "hubieres llovido",
+              "hubiere llovido",
+              "hubiéremos llovido",
+              "hubiereis llovido",
+              "hubieren llovido"
+            ]
+          },
+          "Imperativo": {
+            "Afirmativo": [
+              "-",
+              "llueve",
+              "-",
+              "llovamos",
+              "lloved",
+              "-"
+            ],
+            "Negativo": [
+              "-",
+              "no lluevas",
+              "-",
+              "no llovamos",
+              "no llováis",
+              "-"
+            ]
+          }
+        }
+      },
+      {
+        "info": {
+          "model": "mover",
+          "region": "castellano",
+          "defective": true
+        },
+        "conjugation": {
+          "Impersonal": {
+            "Infinitivo": "llover",
+            "Gerundio": "lloviendo",
+            "Participio": "llovido"
+          },
+          "Indicativo": {
+            "Presente": [
+              "-",
+              "-",
+              "llueve",
+              "-",
+              "-",
+              "-"
+            ],
+            "PreteritoImperfecto": [
+              "-",
+              "-",
+              "llovía",
+              "-",
+              "-",
+              "-"
+            ],
+            "PreteritoIndefinido": [
+              "-",
+              "-",
+              "llovió",
+              "-",
+              "-",
+              "-"
+            ],
+            "FuturoImperfecto": [
+              "-",
+              "-",
+              "lloverá",
+              "-",
+              "-",
+              "-"
+            ],
+            "CondicionalSimple": [
+              "-",
+              "-",
+              "llovería",
+              "-",
+              "-",
+              "-"
+            ],
+            "PreteritoPerfecto": [
+              "-",
+              "-",
+              "ha llovido",
+              "-",
+              "-",
+              "-"
+            ],
+            "PreteritoPluscuamperfecto": [
+              "-",
+              "-",
+              "había llovido",
+              "-",
+              "-",
+              "-"
+            ],
+            "PreteritoAnterior": [
+              "-",
+              "-",
+              "hubo llovido",
+              "-",
+              "-",
+              "-"
+            ],
+            "FuturoPerfecto": [
+              "-",
+              "-",
+              "habrá llovido",
+              "-",
+              "-",
+              "-"
+            ],
+            "CondicionalCompuesto": [
+              "-",
+              "-",
+              "habría llovido",
+              "-",
+              "-",
+              "-"
+            ]
+          },
+          "Subjuntivo": {
+            "Presente": [
+              "-",
+              "-",
+              "llueva",
+              "-",
+              "-",
+              "-"
+            ],
+            "PreteritoImperfectoRa": [
+              "-",
+              "-",
+              "lloviera",
+              "-",
+              "-",
+              "-"
+            ],
+            "PreteritoImperfectoSe": [
+              "-",
+              "-",
+              "lloviese",
+              "-",
+              "-",
+              "-"
+            ],
+            "FuturoImperfecto": [
+              "-",
+              "-",
+              "lloviere",
+              "-",
+              "-",
+              "-"
+            ],
+            "PreteritoPerfecto": [
+              "-",
+              "-",
+              "haya llovido",
+              "-",
+              "-",
+              "-"
+            ],
+            "PreteritoPluscuamperfectoRa": [
+              "-",
+              "-",
+              "hubiera llovido",
+              "-",
+              "-",
+              "-"
+            ],
+            "PreteritoPluscuamperfectoSe": [
+              "-",
+              "-",
+              "hubiese llovido",
+              "-",
+              "-",
+              "-"
+            ],
+            "FuturoPerfecto": [
+              "-",
+              "-",
+              "hubiere llovido",
+              "-",
+              "-",
+              "-"
+            ]
+          },
+          "Imperativo": {
+            "Afirmativo": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "Negativo": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ]
+          }
+        }
+      }
+    ],
+    "voseo": [
+      {
+        "info": {
+          "model": "mover",
+          "region": "voseo"
+        },
+        "conjugation": {
+          "Impersonal": {
+            "Infinitivo": "llover",
+            "Gerundio": "lloviendo",
+            "Participio": "llovido"
+          },
+          "Indicativo": {
+            "Presente": [
+              "lluevo",
+              "llovés",
+              "llueve",
+              "llovemos",
+              "llueven",
+              "llueven"
+            ],
+            "PreteritoImperfecto": [
+              "llovía",
+              "llovías",
+              "llovía",
+              "llovíamos",
+              "llovían",
+              "llovían"
+            ],
+            "PreteritoIndefinido": [
+              "lloví",
+              "lloviste",
+              "llovió",
+              "llovimos",
+              "llovieron",
+              "llovieron"
+            ],
+            "FuturoImperfecto": [
+              "lloveré",
+              "lloverás",
+              "lloverá",
+              "lloveremos",
+              "lloverán",
+              "lloverán"
+            ],
+            "CondicionalSimple": [
+              "llovería",
+              "lloverías",
+              "llovería",
+              "lloveríamos",
+              "lloverían",
+              "lloverían"
+            ],
+            "PreteritoPerfecto": [
+              "he llovido",
+              "has llovido",
+              "ha llovido",
+              "hemos llovido",
+              "han llovido",
+              "han llovido"
+            ],
+            "PreteritoPluscuamperfecto": [
+              "había llovido",
+              "habías llovido",
+              "había llovido",
+              "habíamos llovido",
+              "habían llovido",
+              "habían llovido"
+            ],
+            "PreteritoAnterior": [
+              "hube llovido",
+              "hubiste llovido",
+              "hubo llovido",
+              "hubimos llovido",
+              "hubieron llovido",
+              "hubieron llovido"
+            ],
+            "FuturoPerfecto": [
+              "habré llovido",
+              "habrás llovido",
+              "habrá llovido",
+              "habremos llovido",
+              "habrán llovido",
+              "habrán llovido"
+            ],
+            "CondicionalCompuesto": [
+              "habría llovido",
+              "habrías llovido",
+              "habría llovido",
+              "habríamos llovido",
+              "habrían llovido",
+              "habrían llovido"
+            ]
+          },
+          "Subjuntivo": {
+            "Presente": [
+              "llueva",
+              "lluevas",
+              "llueva",
+              "llovamos",
+              "lluevan",
+              "lluevan"
+            ],
+            "PreteritoImperfectoRa": [
+              "lloviera",
+              "llovieras",
+              "lloviera",
+              "lloviéramos",
+              "llovieran",
+              "llovieran"
+            ],
+            "PreteritoImperfectoSe": [
+              "lloviese",
+              "llovieses",
+              "lloviese",
+              "lloviésemos",
+              "lloviesen",
+              "lloviesen"
+            ],
+            "FuturoImperfecto": [
+              "lloviere",
+              "llovieres",
+              "lloviere",
+              "lloviéremos",
+              "llovieren",
+              "llovieren"
+            ],
+            "PreteritoPerfecto": [
+              "haya llovido",
+              "hayas llovido",
+              "haya llovido",
+              "hayamos llovido",
+              "hayan llovido",
+              "hayan llovido"
+            ],
+            "PreteritoPluscuamperfectoRa": [
+              "hubiera llovido",
+              "hubieras llovido",
+              "hubiera llovido",
+              "hubiéramos llovido",
+              "hubieran llovido",
+              "hubieran llovido"
+            ],
+            "PreteritoPluscuamperfectoSe": [
+              "hubiese llovido",
+              "hubieses llovido",
+              "hubiese llovido",
+              "hubiésemos llovido",
+              "hubiesen llovido",
+              "hubiesen llovido"
+            ],
+            "FuturoPerfecto": [
+              "hubiere llovido",
+              "hubieres llovido",
+              "hubiere llovido",
+              "hubiéremos llovido",
+              "hubieren llovido",
+              "hubieren llovido"
+            ]
+          },
+          "Imperativo": {
+            "Afirmativo": [
+              "-",
+              "llové",
+              "-",
+              "llovamos",
+              "lluevan",
+              "-"
+            ],
+            "Negativo": [
+              "-",
+              "no lluevas",
+              "-",
+              "no llovamos",
+              "no lluevan",
+              "-"
+            ]
+          }
+        }
+      },
+      {
+        "info": {
+          "model": "mover",
+          "region": "voseo",
+          "defective": true
+        },
+        "conjugation": {
+          "Impersonal": {
+            "Infinitivo": "llover",
+            "Gerundio": "lloviendo",
+            "Participio": "llovido"
+          },
+          "Indicativo": {
+            "Presente": [
+              "-",
+              "-",
+              "llueve",
+              "-",
+              "-",
+              "-"
+            ],
+            "PreteritoImperfecto": [
+              "-",
+              "-",
+              "llovía",
+              "-",
+              "-",
+              "-"
+            ],
+            "PreteritoIndefinido": [
+              "-",
+              "-",
+              "llovió",
+              "-",
+              "-",
+              "-"
+            ],
+            "FuturoImperfecto": [
+              "-",
+              "-",
+              "lloverá",
+              "-",
+              "-",
+              "-"
+            ],
+            "CondicionalSimple": [
+              "-",
+              "-",
+              "llovería",
+              "-",
+              "-",
+              "-"
+            ],
+            "PreteritoPerfecto": [
+              "-",
+              "-",
+              "ha llovido",
+              "-",
+              "-",
+              "-"
+            ],
+            "PreteritoPluscuamperfecto": [
+              "-",
+              "-",
+              "había llovido",
+              "-",
+              "-",
+              "-"
+            ],
+            "PreteritoAnterior": [
+              "-",
+              "-",
+              "hubo llovido",
+              "-",
+              "-",
+              "-"
+            ],
+            "FuturoPerfecto": [
+              "-",
+              "-",
+              "habrá llovido",
+              "-",
+              "-",
+              "-"
+            ],
+            "CondicionalCompuesto": [
+              "-",
+              "-",
+              "habría llovido",
+              "-",
+              "-",
+              "-"
+            ]
+          },
+          "Subjuntivo": {
+            "Presente": [
+              "-",
+              "-",
+              "llueva",
+              "-",
+              "-",
+              "-"
+            ],
+            "PreteritoImperfectoRa": [
+              "-",
+              "-",
+              "lloviera",
+              "-",
+              "-",
+              "-"
+            ],
+            "PreteritoImperfectoSe": [
+              "-",
+              "-",
+              "lloviese",
+              "-",
+              "-",
+              "-"
+            ],
+            "FuturoImperfecto": [
+              "-",
+              "-",
+              "lloviere",
+              "-",
+              "-",
+              "-"
+            ],
+            "PreteritoPerfecto": [
+              "-",
+              "-",
+              "haya llovido",
+              "-",
+              "-",
+              "-"
+            ],
+            "PreteritoPluscuamperfectoRa": [
+              "-",
+              "-",
+              "hubiera llovido",
+              "-",
+              "-",
+              "-"
+            ],
+            "PreteritoPluscuamperfectoSe": [
+              "-",
+              "-",
+              "hubiese llovido",
+              "-",
+              "-",
+              "-"
+            ],
+            "FuturoPerfecto": [
+              "-",
+              "-",
+              "hubiere llovido",
+              "-",
+              "-",
+              "-"
+            ]
+          },
+          "Imperativo": {
+            "Afirmativo": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "Negativo": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ]
+          }
+        }
+      }
+    ],
+    "formal": [
+      {
+        "info": {
+          "model": "mover",
+          "region": "formal"
+        },
+        "conjugation": {
+          "Impersonal": {
+            "Infinitivo": "llover",
+            "Gerundio": "lloviendo",
+            "Participio": "llovido"
+          },
+          "Indicativo": {
+            "Presente": [
+              "lluevo",
+              "llueve",
+              "llueve",
+              "llovemos",
+              "llueven",
+              "llueven"
+            ],
+            "PreteritoImperfecto": [
+              "llovía",
+              "llovía",
+              "llovía",
+              "llovíamos",
+              "llovían",
+              "llovían"
+            ],
+            "PreteritoIndefinido": [
+              "lloví",
+              "llovió",
+              "llovió",
+              "llovimos",
+              "llovieron",
+              "llovieron"
+            ],
+            "FuturoImperfecto": [
+              "lloveré",
+              "lloverá",
+              "lloverá",
+              "lloveremos",
+              "lloverán",
+              "lloverán"
+            ],
+            "CondicionalSimple": [
+              "llovería",
+              "llovería",
+              "llovería",
+              "lloveríamos",
+              "lloverían",
+              "lloverían"
+            ],
+            "PreteritoPerfecto": [
+              "he llovido",
+              "ha llovido",
+              "ha llovido",
+              "hemos llovido",
+              "han llovido",
+              "han llovido"
+            ],
+            "PreteritoPluscuamperfecto": [
+              "había llovido",
+              "había llovido",
+              "había llovido",
+              "habíamos llovido",
+              "habían llovido",
+              "habían llovido"
+            ],
+            "PreteritoAnterior": [
+              "hube llovido",
+              "hubo llovido",
+              "hubo llovido",
+              "hubimos llovido",
+              "hubieron llovido",
+              "hubieron llovido"
+            ],
+            "FuturoPerfecto": [
+              "habré llovido",
+              "habrá llovido",
+              "habrá llovido",
+              "habremos llovido",
+              "habrán llovido",
+              "habrán llovido"
+            ],
+            "CondicionalCompuesto": [
+              "habría llovido",
+              "habría llovido",
+              "habría llovido",
+              "habríamos llovido",
+              "habrían llovido",
+              "habrían llovido"
+            ]
+          },
+          "Subjuntivo": {
+            "Presente": [
+              "llueva",
+              "llueva",
+              "llueva",
+              "llovamos",
+              "lluevan",
+              "lluevan"
+            ],
+            "PreteritoImperfectoRa": [
+              "lloviera",
+              "lloviera",
+              "lloviera",
+              "lloviéramos",
+              "llovieran",
+              "llovieran"
+            ],
+            "PreteritoImperfectoSe": [
+              "lloviese",
+              "lloviese",
+              "lloviese",
+              "lloviésemos",
+              "lloviesen",
+              "lloviesen"
+            ],
+            "FuturoImperfecto": [
+              "lloviere",
+              "lloviere",
+              "lloviere",
+              "lloviéremos",
+              "llovieren",
+              "llovieren"
+            ],
+            "PreteritoPerfecto": [
+              "haya llovido",
+              "haya llovido",
+              "haya llovido",
+              "hayamos llovido",
+              "hayan llovido",
+              "hayan llovido"
+            ],
+            "PreteritoPluscuamperfectoRa": [
+              "hubiera llovido",
+              "hubiera llovido",
+              "hubiera llovido",
+              "hubiéramos llovido",
+              "hubieran llovido",
+              "hubieran llovido"
+            ],
+            "PreteritoPluscuamperfectoSe": [
+              "hubiese llovido",
+              "hubiese llovido",
+              "hubiese llovido",
+              "hubiésemos llovido",
+              "hubiesen llovido",
+              "hubiesen llovido"
+            ],
+            "FuturoPerfecto": [
+              "hubiere llovido",
+              "hubiere llovido",
+              "hubiere llovido",
+              "hubiéremos llovido",
+              "hubieren llovido",
+              "hubieren llovido"
+            ]
+          },
+          "Imperativo": {
+            "Afirmativo": [
+              "-",
+              "llueva",
+              "-",
+              "llovamos",
+              "lluevan",
+              "-"
+            ],
+            "Negativo": [
+              "-",
+              "no llueva",
+              "-",
+              "no llovamos",
+              "no lluevan",
+              "-"
+            ]
+          }
+        }
+      },
+      {
+        "info": {
+          "model": "mover",
+          "region": "formal",
+          "defective": true
+        },
+        "conjugation": {
+          "Impersonal": {
+            "Infinitivo": "llover",
+            "Gerundio": "lloviendo",
+            "Participio": "llovido"
+          },
+          "Indicativo": {
+            "Presente": [
+              "-",
+              "-",
+              "llueve",
+              "-",
+              "-",
+              "-"
+            ],
+            "PreteritoImperfecto": [
+              "-",
+              "-",
+              "llovía",
+              "-",
+              "-",
+              "-"
+            ],
+            "PreteritoIndefinido": [
+              "-",
+              "-",
+              "llovió",
+              "-",
+              "-",
+              "-"
+            ],
+            "FuturoImperfecto": [
+              "-",
+              "-",
+              "lloverá",
+              "-",
+              "-",
+              "-"
+            ],
+            "CondicionalSimple": [
+              "-",
+              "-",
+              "llovería",
+              "-",
+              "-",
+              "-"
+            ],
+            "PreteritoPerfecto": [
+              "-",
+              "-",
+              "ha llovido",
+              "-",
+              "-",
+              "-"
+            ],
+            "PreteritoPluscuamperfecto": [
+              "-",
+              "-",
+              "había llovido",
+              "-",
+              "-",
+              "-"
+            ],
+            "PreteritoAnterior": [
+              "-",
+              "-",
+              "hubo llovido",
+              "-",
+              "-",
+              "-"
+            ],
+            "FuturoPerfecto": [
+              "-",
+              "-",
+              "habrá llovido",
+              "-",
+              "-",
+              "-"
+            ],
+            "CondicionalCompuesto": [
+              "-",
+              "-",
+              "habría llovido",
+              "-",
+              "-",
+              "-"
+            ]
+          },
+          "Subjuntivo": {
+            "Presente": [
+              "-",
+              "-",
+              "llueva",
+              "-",
+              "-",
+              "-"
+            ],
+            "PreteritoImperfectoRa": [
+              "-",
+              "-",
+              "lloviera",
+              "-",
+              "-",
+              "-"
+            ],
+            "PreteritoImperfectoSe": [
+              "-",
+              "-",
+              "lloviese",
+              "-",
+              "-",
+              "-"
+            ],
+            "FuturoImperfecto": [
+              "-",
+              "-",
+              "lloviere",
+              "-",
+              "-",
+              "-"
+            ],
+            "PreteritoPerfecto": [
+              "-",
+              "-",
+              "haya llovido",
+              "-",
+              "-",
+              "-"
+            ],
+            "PreteritoPluscuamperfectoRa": [
+              "-",
+              "-",
+              "hubiera llovido",
+              "-",
+              "-",
+              "-"
+            ],
+            "PreteritoPluscuamperfectoSe": [
+              "-",
+              "-",
+              "hubiese llovido",
+              "-",
+              "-",
+              "-"
+            ],
+            "FuturoPerfecto": [
+              "-",
+              "-",
+              "hubiere llovido",
+              "-",
+              "-",
+              "-"
+            ]
+          },
+          "Imperativo": {
+            "Afirmativo": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "Negativo": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "soler": {
+    "castellano": [
+      {
+        "info": {
+          "model": "mover",
+          "region": "castellano",
+          "defective": true
+        },
+        "conjugation": {
+          "Impersonal": {
+            "Infinitivo": "soler",
+            "Gerundio": "soliendo",
+            "Participio": "-"
+          },
+          "Indicativo": {
+            "Presente": [
+              "suelo",
+              "sueles",
+              "suele",
+              "solemos",
+              "soléis",
+              "suelen"
+            ],
+            "PreteritoImperfecto": [
+              "solía",
+              "solías",
+              "solía",
+              "solíamos",
+              "solíais",
+              "solían"
+            ],
+            "PreteritoIndefinido": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "FuturoImperfecto": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "CondicionalSimple": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "PreteritoPerfecto": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "PreteritoPluscuamperfecto": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "PreteritoAnterior": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "FuturoPerfecto": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "CondicionalCompuesto": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ]
+          },
+          "Subjuntivo": {
+            "Presente": [
+              "suela",
+              "suelas",
+              "suela",
+              "solamos",
+              "soláis",
+              "suelan"
+            ],
+            "PreteritoImperfectoRa": [
+              "soliera",
+              "solieras",
+              "soliera",
+              "soliéramos",
+              "solierais",
+              "solieran"
+            ],
+            "PreteritoImperfectoSe": [
+              "soliese",
+              "solieses",
+              "soliese",
+              "soliésemos",
+              "solieseis",
+              "soliesen"
+            ],
+            "FuturoImperfecto": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "PreteritoPerfecto": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "PreteritoPluscuamperfectoRa": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "PreteritoPluscuamperfectoSe": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "FuturoPerfecto": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ]
+          },
+          "Imperativo": {
+            "Afirmativo": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "Negativo": [
+              "-",
+              "no suelas",
+              "-",
+              "-",
+              "no soláis",
+              "-"
+            ]
+          }
+        }
+      },
+      {
+        "info": {
+          "model": "mover",
+          "region": "castellano",
+          "defective": true
+        },
+        "conjugation": {
+          "Impersonal": {
+            "Infinitivo": "soler",
+            "Gerundio": "soliendo",
+            "Participio": "solido"
+          },
+          "Indicativo": {
+            "Presente": [
+              "suelo",
+              "sueles",
+              "suele",
+              "solemos",
+              "soléis",
+              "suelen"
+            ],
+            "PreteritoImperfecto": [
+              "solía",
+              "solías",
+              "solía",
+              "solíamos",
+              "solíais",
+              "solían"
+            ],
+            "PreteritoIndefinido": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "FuturoImperfecto": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "CondicionalSimple": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "PreteritoPerfecto": [
+              "he solido",
+              "has solido",
+              "ha solido",
+              "hemos solido",
+              "habéis solido",
+              "han solido"
+            ],
+            "PreteritoPluscuamperfecto": [
+              "había solido",
+              "habías solido",
+              "había solido",
+              "habíamos solido",
+              "habíais solido",
+              "habían solido"
+            ],
+            "PreteritoAnterior": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "FuturoPerfecto": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "CondicionalCompuesto": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ]
+          },
+          "Subjuntivo": {
+            "Presente": [
+              "suela",
+              "suelas",
+              "suela",
+              "solamos",
+              "soláis",
+              "suelan"
+            ],
+            "PreteritoImperfectoRa": [
+              "soliera",
+              "solieras",
+              "soliera",
+              "soliéramos",
+              "solierais",
+              "solieran"
+            ],
+            "PreteritoImperfectoSe": [
+              "soliese",
+              "solieses",
+              "soliese",
+              "soliésemos",
+              "solieseis",
+              "soliesen"
+            ],
+            "FuturoImperfecto": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "PreteritoPerfecto": [
+              "haya solido",
+              "hayas solido",
+              "haya solido",
+              "hayamos solido",
+              "hayáis solido",
+              "hayan solido"
+            ],
+            "PreteritoPluscuamperfectoRa": [
+              "hubiera solido",
+              "hubieras solido",
+              "hubiera solido",
+              "hubiéramos solido",
+              "hubierais solido",
+              "hubieran solido"
+            ],
+            "PreteritoPluscuamperfectoSe": [
+              "hubiese solido",
+              "hubieses solido",
+              "hubiese solido",
+              "hubiésemos solido",
+              "hubieseis solido",
+              "hubiesen solido"
+            ],
+            "FuturoPerfecto": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ]
+          },
+          "Imperativo": {
+            "Afirmativo": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "Negativo": [
+              "-",
+              "no suelas",
+              "-",
+              "-",
+              "no soláis",
+              "-"
+            ]
+          }
+        }
+      }
+    ],
+    "voseo": [
+      {
+        "info": {
+          "model": "mover",
+          "region": "voseo",
+          "defective": true
+        },
+        "conjugation": {
+          "Impersonal": {
+            "Infinitivo": "soler",
+            "Gerundio": "soliendo",
+            "Participio": "-"
+          },
+          "Indicativo": {
+            "Presente": [
+              "suelo",
+              "solés",
+              "suele",
+              "solemos",
+              "suelen",
+              "suelen"
+            ],
+            "PreteritoImperfecto": [
+              "solía",
+              "solías",
+              "solía",
+              "solíamos",
+              "solían",
+              "solían"
+            ],
+            "PreteritoIndefinido": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "FuturoImperfecto": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "CondicionalSimple": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "PreteritoPerfecto": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "PreteritoPluscuamperfecto": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "PreteritoAnterior": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "FuturoPerfecto": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "CondicionalCompuesto": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ]
+          },
+          "Subjuntivo": {
+            "Presente": [
+              "suela",
+              "suelas",
+              "suela",
+              "solamos",
+              "suelan",
+              "suelan"
+            ],
+            "PreteritoImperfectoRa": [
+              "soliera",
+              "solieras",
+              "soliera",
+              "soliéramos",
+              "solieran",
+              "solieran"
+            ],
+            "PreteritoImperfectoSe": [
+              "soliese",
+              "solieses",
+              "soliese",
+              "soliésemos",
+              "soliesen",
+              "soliesen"
+            ],
+            "FuturoImperfecto": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "PreteritoPerfecto": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "PreteritoPluscuamperfectoRa": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "PreteritoPluscuamperfectoSe": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "FuturoPerfecto": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ]
+          },
+          "Imperativo": {
+            "Afirmativo": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "Negativo": [
+              "-",
+              "no suelas",
+              "-",
+              "-",
+              "no suelan",
+              "-"
+            ]
+          }
+        }
+      },
+      {
+        "info": {
+          "model": "mover",
+          "region": "voseo",
+          "defective": true
+        },
+        "conjugation": {
+          "Impersonal": {
+            "Infinitivo": "soler",
+            "Gerundio": "soliendo",
+            "Participio": "solido"
+          },
+          "Indicativo": {
+            "Presente": [
+              "suelo",
+              "solés",
+              "suele",
+              "solemos",
+              "suelen",
+              "suelen"
+            ],
+            "PreteritoImperfecto": [
+              "solía",
+              "solías",
+              "solía",
+              "solíamos",
+              "solían",
+              "solían"
+            ],
+            "PreteritoIndefinido": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "FuturoImperfecto": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "CondicionalSimple": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "PreteritoPerfecto": [
+              "he solido",
+              "has solido",
+              "ha solido",
+              "hemos solido",
+              "han solido",
+              "han solido"
+            ],
+            "PreteritoPluscuamperfecto": [
+              "había solido",
+              "habías solido",
+              "había solido",
+              "habíamos solido",
+              "habían solido",
+              "habían solido"
+            ],
+            "PreteritoAnterior": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "FuturoPerfecto": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "CondicionalCompuesto": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ]
+          },
+          "Subjuntivo": {
+            "Presente": [
+              "suela",
+              "suelas",
+              "suela",
+              "solamos",
+              "suelan",
+              "suelan"
+            ],
+            "PreteritoImperfectoRa": [
+              "soliera",
+              "solieras",
+              "soliera",
+              "soliéramos",
+              "solieran",
+              "solieran"
+            ],
+            "PreteritoImperfectoSe": [
+              "soliese",
+              "solieses",
+              "soliese",
+              "soliésemos",
+              "soliesen",
+              "soliesen"
+            ],
+            "FuturoImperfecto": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "PreteritoPerfecto": [
+              "haya solido",
+              "hayas solido",
+              "haya solido",
+              "hayamos solido",
+              "hayan solido",
+              "hayan solido"
+            ],
+            "PreteritoPluscuamperfectoRa": [
+              "hubiera solido",
+              "hubieras solido",
+              "hubiera solido",
+              "hubiéramos solido",
+              "hubieran solido",
+              "hubieran solido"
+            ],
+            "PreteritoPluscuamperfectoSe": [
+              "hubiese solido",
+              "hubieses solido",
+              "hubiese solido",
+              "hubiésemos solido",
+              "hubiesen solido",
+              "hubiesen solido"
+            ],
+            "FuturoPerfecto": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ]
+          },
+          "Imperativo": {
+            "Afirmativo": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "Negativo": [
+              "-",
+              "no suelas",
+              "-",
+              "-",
+              "no suelan",
+              "-"
+            ]
+          }
+        }
+      }
+    ],
+    "formal": [
+      {
+        "info": {
+          "model": "mover",
+          "region": "formal",
+          "defective": true
+        },
+        "conjugation": {
+          "Impersonal": {
+            "Infinitivo": "soler",
+            "Gerundio": "soliendo",
+            "Participio": "-"
+          },
+          "Indicativo": {
+            "Presente": [
+              "suelo",
+              "suele",
+              "suele",
+              "solemos",
+              "suelen",
+              "suelen"
+            ],
+            "PreteritoImperfecto": [
+              "solía",
+              "solía",
+              "solía",
+              "solíamos",
+              "solían",
+              "solían"
+            ],
+            "PreteritoIndefinido": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "FuturoImperfecto": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "CondicionalSimple": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "PreteritoPerfecto": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "PreteritoPluscuamperfecto": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "PreteritoAnterior": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "FuturoPerfecto": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "CondicionalCompuesto": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ]
+          },
+          "Subjuntivo": {
+            "Presente": [
+              "suela",
+              "suela",
+              "suela",
+              "solamos",
+              "suelan",
+              "suelan"
+            ],
+            "PreteritoImperfectoRa": [
+              "soliera",
+              "soliera",
+              "soliera",
+              "soliéramos",
+              "solieran",
+              "solieran"
+            ],
+            "PreteritoImperfectoSe": [
+              "soliese",
+              "soliese",
+              "soliese",
+              "soliésemos",
+              "soliesen",
+              "soliesen"
+            ],
+            "FuturoImperfecto": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "PreteritoPerfecto": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "PreteritoPluscuamperfectoRa": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "PreteritoPluscuamperfectoSe": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "FuturoPerfecto": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ]
+          },
+          "Imperativo": {
+            "Afirmativo": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "Negativo": [
+              "-",
+              "no suela",
+              "-",
+              "-",
+              "no suelan",
+              "-"
+            ]
+          }
+        }
+      },
+      {
+        "info": {
+          "model": "mover",
+          "region": "formal",
+          "defective": true
+        },
+        "conjugation": {
+          "Impersonal": {
+            "Infinitivo": "soler",
+            "Gerundio": "soliendo",
+            "Participio": "solido"
+          },
+          "Indicativo": {
+            "Presente": [
+              "suelo",
+              "suele",
+              "suele",
+              "solemos",
+              "suelen",
+              "suelen"
+            ],
+            "PreteritoImperfecto": [
+              "solía",
+              "solía",
+              "solía",
+              "solíamos",
+              "solían",
+              "solían"
+            ],
+            "PreteritoIndefinido": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "FuturoImperfecto": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "CondicionalSimple": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "PreteritoPerfecto": [
+              "he solido",
+              "ha solido",
+              "ha solido",
+              "hemos solido",
+              "han solido",
+              "han solido"
+            ],
+            "PreteritoPluscuamperfecto": [
+              "había solido",
+              "había solido",
+              "había solido",
+              "habíamos solido",
+              "habían solido",
+              "habían solido"
+            ],
+            "PreteritoAnterior": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "FuturoPerfecto": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "CondicionalCompuesto": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ]
+          },
+          "Subjuntivo": {
+            "Presente": [
+              "suela",
+              "suela",
+              "suela",
+              "solamos",
+              "suelan",
+              "suelan"
+            ],
+            "PreteritoImperfectoRa": [
+              "soliera",
+              "soliera",
+              "soliera",
+              "soliéramos",
+              "solieran",
+              "solieran"
+            ],
+            "PreteritoImperfectoSe": [
+              "soliese",
+              "soliese",
+              "soliese",
+              "soliésemos",
+              "soliesen",
+              "soliesen"
+            ],
+            "FuturoImperfecto": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "PreteritoPerfecto": [
+              "haya solido",
+              "haya solido",
+              "haya solido",
+              "hayamos solido",
+              "hayan solido",
+              "hayan solido"
+            ],
+            "PreteritoPluscuamperfectoRa": [
+              "hubiera solido",
+              "hubiera solido",
+              "hubiera solido",
+              "hubiéramos solido",
+              "hubieran solido",
+              "hubieran solido"
+            ],
+            "PreteritoPluscuamperfectoSe": [
+              "hubiese solido",
+              "hubiese solido",
+              "hubiese solido",
+              "hubiésemos solido",
+              "hubiesen solido",
+              "hubiesen solido"
+            ],
+            "FuturoPerfecto": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ]
+          },
+          "Imperativo": {
+            "Afirmativo": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-"
+            ],
+            "Negativo": [
+              "-",
+              "no suela",
+              "-",
+              "-",
+              "no suelan",
+              "-"
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

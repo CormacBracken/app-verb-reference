@@ -4,4 +4,6 @@ export const loaders = {
   'es:entry-05698': () => import('./es-entry-05698.ts'),
   'es:entry-10225': () => import('./es-entry-10225.ts'),
   'es:entry-02253': () => import('./es-entry-02253.ts'),
+  'es:entry-06457': () => import('./es-entry-06457.ts'),
+  'es:entry-00879': () => import('./es-entry-00879.ts'),
 };

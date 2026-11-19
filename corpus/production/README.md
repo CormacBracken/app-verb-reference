@@ -1,20 +1,21 @@
-# Imported Spanish corpus: first development checkpoint
+# Imported Spanish corpus: restricted-entry checkpoint
 
 This is **partial development data**, not a reduced-inventory release. Ticket
-`app-5u1.2.2.1` delivers five reviewed entries: tener, hacer, hablar, vivir and
-comer, in their original CORPES frequency order. All 10,291 intended identities
-remain in the progress denominator. The remaining 10,286 lack compact lexical
+`app-5u1.2.2.1` delivered tener, hacer, hablar, vivir and comer.
+`app-5u1.2.2.2` adds arrepentirse and llover, preserving the original CORPES
+frequency order and all earlier records. All 10,291 intended identities
+remain in the progress denominator. The remaining 10,284 lack compact lexical
 inputs and are explicitly unresolved; the parent corpus milestone stays open.
 
 | Measure | Result |
 | --- | ---: |
 | Exact conjugator matches / source gaps | 7,073 / 3,218 |
-| Morphologically complete entries | 5 |
-| English-content complete entries | 5 |
-| Entries with current independent compact review | 5 |
-| Complete usable bundled entries | 5 |
-| Required uses in these entries | 1,395 |
-| Remaining unresolved inventory entries | 10,286 |
+| Morphologically complete entries | 7 |
+| English-content complete entries | 7 |
+| Entries with current independent compact review | 7 |
+| Complete usable bundled entries | 7 |
+| Required uses in these entries | 1,953 |
+| Remaining unresolved inventory entries | 10,284 |
 
 Each entry has all 279 declared uses, both regional profiles, commands,
 nonfinite and compound forms, accepted alternatives and English content. Hacer
@@ -93,8 +94,38 @@ the 98 MB Kaikki archive is not needed for offline rebuild or bundled lookup.
 The pinned upstream source files are retained with their MIT notice.
 
 Validation exercises the production runner and actual bundled lookup. It covers
-all 279 uses and English records for each bundled entry, representative irregular
+all 279 uses and English records for each bundled entry, pronominal clitics and stress, restricted weather and
+figurative senses, grouped alternatives with retained subject meanings, representative irregular
 forms, voseo, rare categories, alternatives, hortatives, possession aspect,
 weather usage, malformed input isolation and stale-review rejection. An offline
 Android Metro export establishes packaging, not installed-device or release
 certification. The broader corpus and release milestones remain separate.
+
+## Pronominal and restricted entries
+
+`restricted-source-tables.json` retains unfiltered conjugator results, including
+both personal and defective llover paradigms. `restricted-source-evidence.json`
+adds exact dictionary evidence and primary-source usage references. Soler evidence
+is retained for future production; this checkpoint does not deliver its table.
+`python -m tooling.production.restricted` reproduces the two new compact records
+without replacing the earlier five. Normalization of source enclitic surfaces to
+bare expansion inputs is explicitly recorded as inference and receives targeted
+independent review.
+
+Arrepentirse supplies subject-agreeing clitics, stressed enclitic commands,
+compound forms and both imperfect-subjunctive alternatives. Its dedicated
+subjectless cells explain genuine absence; omitted subjects remain personal.
+Llover distinguishes ordinary subjectless weather rain from figurative or literary
+personal uses. Personal glosses use “shower … down” and carry their usage scope;
+first/second persons require personification or literary transitive usage.
+Nonfinite glosses identify both senses. No source dash becomes grammatical
+absence. The historical categorical-personal-absence dispute is resolved for
+these new compact inputs by source-informed adjudication and independent review;
+the original candidates and verdicts remain unchanged.
+
+New review evidence is saved separately in `review-evidence/`. The production
+scope construction has its own hash-bound review unit for llover; prior lexical
+and shared-construction approvals remain bound to their original inputs.
+`restricted-mechanical-verification.json` records source comparisons separately
+from linguistic review. See `restricted-generation.md` for generation provenance
+and the adjudication rationale.

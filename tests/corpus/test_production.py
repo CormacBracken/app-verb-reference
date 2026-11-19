@@ -81,26 +81,105 @@ class ProductionTests(unittest.TestCase):
                 shutil.copyfile(ROOT / 'corpus/production' / (name + '.json'), inputs / (name + '.json'))
             shutil.copytree(ROOT / 'corpus/production/review-evidence', inputs / 'review-evidence')
             before = run(inputs, base / 'output')
-            self.assertEqual(5, before['usableEntries'])
+            baseline = before['usableEntries']
+            self.assertGreaterEqual(baseline, 5)
             lexicon = read(inputs / 'lexicon.json')
             record = next(r for r in lexicon['records'] if r['lemma'] == 'hablar')
             del record['gloss_overrides']['es:use-252']
             write(inputs / 'lexicon.json', lexicon)
             after = run(inputs, base / 'output')
-            self.assertEqual(4, after['usableEntries'])
+            self.assertEqual(baseline - 1, after['usableEntries'])
             row = next(r for r in after['entries'] if r['id'] == record['entry_id'])
             self.assertEqual('incomplete', row['status'])
             self.assertIn('es:use-252: required scoped English gloss missing', row['lexicalUnresolved'])
+
+    def test_pronominal_clitics_accents_and_alternatives_survive_the_saved_runner(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            self.inputs(base / 'inputs')
+            record = {
+                'entry_id': 'es:entry-00879', 'lemma': 'arrepentirse', 'base_lemma': 'arrepentir',
+                'pronominal': True, 'paradigm': 'regular-ir',
+                'english': dict(zip(('base', 'third', 'past', 'participle', 'gerund'),
+                                    ('repent', 'repents', 'repented', 'repented', 'repenting'))),
+                'principal_parts': {'gerund': 'arrepintiendo', 'participle': 'arrepentido'},
+                'forms': {
+                    'affirmative-command': {'tu': ['arrepiente'], 'vos': ['arrepentí'],
+                                            'nosotros': ['arrepintamos'], 'vosotros': ['arrepentid']},
+                    'present-subjunctive': {'tu': ['arrepientas']},
+                    'imperfect-subjunctive': {'yo': ['arrepintiera', 'arrepintiese']},
+                },
+                'impersonal': {'kind': 'absence', 'explanation': 'Synthetic personal-use decision.'},
+            }
+            write(base / 'inputs/lexicon.json', {'records': [record]})
+            report = run(base / 'inputs', base / 'output')
+            row = next(r for r in report['entries'] if r['id'] == record['entry_id'])
+            self.assertEqual(279, row['renderedCells'])
+            self.assertEqual([], row['mechanicalErrors'])
+            candidate = read(base / 'output/entries/es-entry-00879.json')
+            cells = candidate['detail']['cells']
+            for category, subject, expected in [
+                ('infinitive', None, ['arrepentirse']),
+                ('gerund', None, ['arrepintiéndose']),
+                ('compound-infinitive', None, ['haberse arrepentido']),
+                ('compound-gerund', None, ['habiéndose arrepentido']),
+                ('affirmative-command', 'tu', ['arrepiéntete']),
+                ('affirmative-command', 'vos', ['arrepentite']),
+                ('affirmative-command', 'nosotros', ['arrepintámonos']),
+                ('affirmative-command', 'vosotros', ['arrepentíos']),
+                ('negative-command', 'tu', ['no te arrepientas']),
+                ('imperfect-subjunctive', 'yo', ['me arrepintiera', 'me arrepintiese']),
+            ]:
+                cell = next(c for c in cells if c['categoryId'] == 'es:' + category and
+                            c.get('subjectId') == ('es:' + subject if subject else None))
+                self.assertEqual(expected, cell['realization']['alternatives'])
+            self.assertEqual(report, run(base / 'inputs', base / 'output'))
+
+    def test_weather_and_personal_figurative_meanings_keep_their_scope(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            self.inputs(base / 'inputs')
+            record = {
+                'entry_id': 'es:entry-06457', 'lemma': 'llover', 'paradigm': 'regular-er',
+                'english': dict(zip(('base', 'third', 'past', 'participle', 'gerund'),
+                                    ('rain', 'rains', 'rained', 'rained', 'raining'))),
+                'forms': {'present': {'yo': ['lluevo'], 'el': ['llueve'], 'ellos': ['llueven']}},
+                'impersonal': {'kind': 'weather'},
+                'personal_usage': {'kind': 'figurative', 'explanation':
+                                   'Figurative: fall or arrive in abundance; personal subjects do not describe weather.'},
+                'restrictions': {'es:use-241': {'kind': 'absence', 'explanation':
+                                              'Synthetic restriction for this command only.'}},
+            }
+            write(base / 'inputs/lexicon.json', {'records': [record]})
+            report = run(base / 'inputs', base / 'output')
+            row = next(r for r in report['entries'] if r['id'] == record['entry_id'])
+            self.assertEqual(279, row['renderedCells'])
+            self.assertEqual([], row['mechanicalErrors'])
+            candidate = read(base / 'output/entries/es-entry-06457.json')
+            cells = candidate['detail']['cells']
+            meanings = candidate['contents'][0]['cells']
+            personal = next(c for c in cells if c['useId'] == 'es:use-001')
+            self.assertEqual(['lluevo'], personal['realization']['alternatives'])
+            self.assertEqual(['I rain (Figurative: fall or arrive in abundance; personal subjects do not describe weather.)'],
+                             meanings[personal['id']]['glosses'])
+            weather = next(c for c in cells if c['categoryId'] == 'es:present' and 'subjectId' not in c)
+            self.assertEqual(['llueve'], weather['realization']['alternatives'])
+            self.assertEqual(['it rains'], meanings[weather['id']]['glosses'])
+            command = next(c for c in cells if c['useId'] == 'es:use-241')
+            self.assertEqual({'kind': 'absence'}, command['realization'])
+            self.assertEqual('Synthetic restriction for this command only.', meanings[command['id']]['absenceExplanation'])
+            self.assertEqual(report, run(base / 'inputs', base / 'output'))
 
     def test_malformed_lexical_record_does_not_discard_valid_tables(self):
         with tempfile.TemporaryDirectory() as directory:
             base = Path(directory)
             shutil.copytree(ROOT / 'corpus/production', base / 'inputs', ignore=shutil.ignore_patterns('output'))
             lexicon = read(base / 'inputs/lexicon.json')
+            baseline = run(base / 'inputs', base / 'output')['usableEntries']
             lexicon['records'].append({'lemma': 'malformed identity'})
             write(base / 'inputs/lexicon.json', lexicon)
             report = run(base / 'inputs', base / 'output')
-            self.assertEqual(5, report['usableEntries'])
+            self.assertEqual(baseline, report['usableEntries'])
             self.assertEqual(1, len(report['inputExceptions']))
             self.assertEqual(10291, len(report['entries']))
 
@@ -108,11 +187,12 @@ class ProductionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             base = Path(directory)
             shutil.copytree(ROOT / 'corpus/production', base / 'inputs', ignore=shutil.ignore_patterns('output'))
+            baseline = run(base / 'inputs', base / 'output')['usableEntries']
             write(base / 'inputs/review-evidence/bad-comer.json', {
                 'reviewer': {'kind': 'account-subagent', 'model': 'synthetic-test', 'effort': 'synthetic'},
                 'decisions': [{'unit': 'lexical:es:entry-02253', 'verdict': 'pass'}]})
             report = run(base / 'inputs', base / 'output')
-            self.assertEqual(4, report['usableEntries'])
+            self.assertEqual(baseline - 1, report['usableEntries'])
             self.assertEqual('review-required', next(r for r in report['entries'] if r['lemma'] == 'comer')['status'])
             self.assertEqual('usable', next(r for r in report['entries'] if r['lemma'] == 'tener')['status'])
 

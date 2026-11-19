@@ -4,8 +4,26 @@ import { bundledData } from '../src/linguistic/index.ts';
 import { groupCells } from '../src/application/index.ts';
 import { defaults } from '../src/application/preferences.ts';
 
+test('bundled pronominal table retains clitics, stress and subject meanings in grouped alternatives', async () => {
+  const { detail, content } = await bundledData.loadEntry('es:entry-00879', 'en');
+  const forms = (category: string, subject?: string) => detail.cells.find(c => c.categoryId === `es:${category}` && c.subjectId === (subject && `es:${subject}`))?.realization;
+  assert.deepEqual(forms('gerund'), { kind: 'forms', alternatives: ['arrepintiéndose'] });
+  assert.deepEqual(forms('affirmative-command', 'tu'), { kind: 'forms', alternatives: ['arrepiéntete'] });
+  assert.deepEqual(forms('affirmative-command', 'vos'), { kind: 'forms', alternatives: ['arrepentite'] });
+  assert.deepEqual(forms('affirmative-command', 'nosotros'), { kind: 'forms', alternatives: ['arrepintámonos'] });
+  assert.deepEqual(forms('affirmative-command', 'vosotros'), { kind: 'forms', alternatives: ['arrepentíos'] });
+  assert.deepEqual(forms('compound-gerund'), { kind: 'forms', alternatives: ['habiéndose arrepentido'] });
+  const groups = groupCells(detail.cells, content, { ...defaults(bundledData.build), categoryIds: ['es:imperfect-subjunctive'] });
+  const shared = groups.find(g => g.alternatives.includes('se arrepintiera'));
+  assert.ok(shared);
+  assert.deepEqual(shared.alternatives, ['se arrepintiera', 'se arrepintiese']);
+  assert.deepEqual(new Set(shared.cells.map(c => c.subjectId)), new Set(['es:el', 'es:usted']));
+  assert.ok(shared.glosses.some(g => g.includes('he/she')));
+  assert.ok(shared.glosses.some(g => g.includes('you (formal singular)')));
+});
+
 test('production bundle loads complete imported tables in source frequency order offline', async () => {
-  assert.deepEqual(bundledData.catalogue.map(e => e.infinitive), ['tener', 'hacer', 'hablar', 'vivir', 'comer']);
+  assert.deepEqual(bundledData.catalogue.map(e => e.infinitive), ['tener', 'hacer', 'hablar', 'vivir', 'comer', 'llover', 'arrepentirse']);
   assert.equal(bundledData.build.requiredUses.length, 279);
   for (const item of bundledData.catalogue) {
     const { detail, content } = await bundledData.loadEntry(item.id, 'en');
@@ -23,6 +41,30 @@ test('production bundle loads complete imported tables in source frequency order
   }
   await assert.rejects(bundledData.loadEntry('es:missing', 'en'));
   await assert.rejects(bundledData.loadEntry('es:entry-09734', 'fr'));
+});
+
+test('bundled restricted uses retain weather meanings and explanations on their own display groups', async () => {
+  const { detail, content } = await bundledData.loadEntry('es:entry-06457', 'en');
+  const groups = groupCells(detail.cells, content, { ...defaults(bundledData.build), categoryIds: ['es:present'] });
+  const shared = groups.find(g => g.alternatives.includes('llueve'));
+  assert.ok(shared);
+  assert.deepEqual(new Set(shared.cells.map(c => c.subjectId)), new Set(['es:el', 'es:usted', undefined]));
+  assert.ok(shared.glosses.includes('it rains'));
+  assert.ok(shared.glosses.some(g => g.startsWith('he/she showers … down') && g.includes('Figurative or literary')));
+  assert.ok(shared.glosses.some(g => g.startsWith('you (formal singular) shower … down') && g.includes('Figurative or literary')));
+  const personal = groups.find(g => g.alternatives.includes('lluevo'));
+  assert.ok(personal?.glosses.every(g => g.includes('first and second persons imply personification or literary transitive use')));
+
+  const pronominal = await bundledData.loadEntry('es:entry-00879', 'en');
+  const pronominalGroups = groupCells(pronominal.detail.cells, pronominal.content, { ...defaults(bundledData.build), categoryIds: ['es:present', 'es:imperfect'] });
+  const absences = pronominalGroups.filter(g => g.absenceExplanation);
+  assert.equal(absences.length, 2);
+  for (const group of absences) {
+    assert.equal(group.cells.length, 1);
+    assert.equal(group.cells[0]?.subjectId, undefined);
+    assert.deepEqual(group.alternatives, []);
+    assert.match(group.absenceExplanation!, /no dedicated subjectless impersonal use/);
+  }
 });
 
 test('bundled irregular forms, regional commands, alternatives and rare categories retain English meanings', async () => {

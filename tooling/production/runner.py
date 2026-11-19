@@ -2,10 +2,35 @@
 from pathlib import Path
 
 from tooling.benchmark.expand import expand_entry
-from tooling.benchmark.runner import input_units, mechanical
+from tooling.benchmark.runner import input_units as benchmark_input_units, mechanical
 from tooling.corpus.common import fingerprint, read, require, write
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
+def input_units(record, rules, templates, requirements):
+    """Bind restricted meaning expansion without invalidating earlier lexical work."""
+    units = benchmark_input_units(record, rules, templates, requirements)
+    if record['lemma'] == 'llover':
+        units['shared:production-expansion'] = fingerprint(Path(__file__).read_text())
+        units['lexical:' + record['entry_id']] = fingerprint({'record': record, 'contextHashes':
+            {unit: digest for unit, digest in units.items() if unit.startswith('shared:')}})
+    return units
+
+
+def expand_production_entry(record, requirements, rules, templates):
+    """Keep llover's personal meaning restriction visible beside each personal use."""
+    result = expand_entry(record, requirements, rules, templates)
+    if record['lemma'] == 'llover':
+        explanation = record.get('personal_usage', {}).get('explanation')
+        if explanation:
+            candidate = result['candidate']
+            meanings = candidate['contents'][0]['cells']
+            for cell in candidate['detail']['cells']:
+                if cell.get('subjectId') and cell['realization']['kind'] == 'forms':
+                    content = meanings[cell['id']]
+                    content['glosses'] = [gloss + ' (' + explanation + ')' for gloss in content['glosses']]
+    return result
 
 
 def reviews_for(inputs, units):
@@ -94,7 +119,7 @@ def run(inputs, output, inventory_path=None, requirements_path=None):
         try:
             require(record['lemma'] == entry['lemma'], 'Lexical lemma differs from source identity')
             units = input_units(record, rules, templates, requirements)
-            result = expand_entry(record, requirements, rules, templates)
+            result = expand_production_entry(record, requirements, rules, templates)
             candidate = result['candidate']
             errors = mechanical(entry, candidate, uses)
             review = reviews_for(inputs, units)

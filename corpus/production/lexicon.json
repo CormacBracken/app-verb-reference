@@ -1725,6 +1725,676 @@
         "evidence": "corpus/production/source-tables.json#comer",
         "lexical_decisions": "Locally authored learner English lexical forms and sense scope; independent review required."
       }
+    },
+    {
+      "entry_id": "es:entry-00879",
+      "lemma": "arrepentirse",
+      "version": "production-restricted-lexical-1",
+      "base_lemma": "arrepentir",
+      "pronominal": true,
+      "paradigm": "regular-ir",
+      "english": {
+        "base": "repent",
+        "third": "repents",
+        "past": "repented",
+        "participle": "repented",
+        "gerund": "repenting"
+      },
+      "principal_parts": {
+        "gerund": "arrepintiendo",
+        "participle": "arrepentido",
+        "future_stem": "arrepentir"
+      },
+      "forms": {
+        "present": {
+          "yo": [
+            "arrepiento"
+          ],
+          "tu": [
+            "arrepientes"
+          ],
+          "el": [
+            "arrepiente"
+          ],
+          "nosotros": [
+            "arrepentimos"
+          ],
+          "vosotros": [
+            "arrepentís"
+          ],
+          "ellos": [
+            "arrepienten"
+          ],
+          "vos": [
+            "arrepentís"
+          ]
+        },
+        "preterite": {
+          "yo": [
+            "arrepentí"
+          ],
+          "tu": [
+            "arrepentiste"
+          ],
+          "el": [
+            "arrepintió"
+          ],
+          "nosotros": [
+            "arrepentimos"
+          ],
+          "vosotros": [
+            "arrepentisteis"
+          ],
+          "ellos": [
+            "arrepintieron"
+          ],
+          "vos": [
+            "arrepentiste"
+          ]
+        },
+        "imperfect": {
+          "yo": [
+            "arrepentía"
+          ],
+          "tu": [
+            "arrepentías"
+          ],
+          "el": [
+            "arrepentía"
+          ],
+          "nosotros": [
+            "arrepentíamos"
+          ],
+          "vosotros": [
+            "arrepentíais"
+          ],
+          "ellos": [
+            "arrepentían"
+          ],
+          "vos": [
+            "arrepentías"
+          ]
+        },
+        "future": {
+          "yo": [
+            "arrepentiré"
+          ],
+          "tu": [
+            "arrepentirás"
+          ],
+          "el": [
+            "arrepentirá"
+          ],
+          "nosotros": [
+            "arrepentiremos"
+          ],
+          "vosotros": [
+            "arrepentiréis"
+          ],
+          "ellos": [
+            "arrepentirán"
+          ],
+          "vos": [
+            "arrepentirás"
+          ]
+        },
+        "conditional": {
+          "yo": [
+            "arrepentiría"
+          ],
+          "tu": [
+            "arrepentirías"
+          ],
+          "el": [
+            "arrepentiría"
+          ],
+          "nosotros": [
+            "arrepentiríamos"
+          ],
+          "vosotros": [
+            "arrepentiríais"
+          ],
+          "ellos": [
+            "arrepentirían"
+          ],
+          "vos": [
+            "arrepentirías"
+          ]
+        },
+        "present-subjunctive": {
+          "yo": [
+            "arrepienta"
+          ],
+          "tu": [
+            "arrepientas"
+          ],
+          "el": [
+            "arrepienta"
+          ],
+          "nosotros": [
+            "arrepintamos"
+          ],
+          "vosotros": [
+            "arrepintáis"
+          ],
+          "ellos": [
+            "arrepientan"
+          ],
+          "vos": [
+            "arrepientas"
+          ]
+        },
+        "imperfect-subjunctive": {
+          "yo": [
+            "arrepintiera",
+            "arrepintiese"
+          ],
+          "tu": [
+            "arrepintieras",
+            "arrepintieses"
+          ],
+          "el": [
+            "arrepintiera",
+            "arrepintiese"
+          ],
+          "nosotros": [
+            "arrepintiéramos",
+            "arrepintiésemos"
+          ],
+          "vosotros": [
+            "arrepintierais",
+            "arrepintieseis"
+          ],
+          "ellos": [
+            "arrepintieran",
+            "arrepintiesen"
+          ],
+          "vos": [
+            "arrepintieras",
+            "arrepintieses"
+          ]
+        },
+        "future-subjunctive": {
+          "yo": [
+            "arrepintiere"
+          ],
+          "tu": [
+            "arrepintieres"
+          ],
+          "el": [
+            "arrepintiere"
+          ],
+          "nosotros": [
+            "arrepintiéremos"
+          ],
+          "vosotros": [
+            "arrepintiereis"
+          ],
+          "ellos": [
+            "arrepintieren"
+          ],
+          "vos": [
+            "arrepintieres"
+          ]
+        },
+        "affirmative-command": {
+          "tu": [
+            "arrepiente"
+          ],
+          "vos": [
+            "arrepentí"
+          ],
+          "usted": [
+            "arrepienta"
+          ],
+          "nosotros": [
+            "arrepintamos"
+          ],
+          "vosotros": [
+            "arrepentid"
+          ],
+          "ustedes": [
+            "arrepientan"
+          ]
+        },
+        "negative-command": {
+          "tu": [
+            "no arrepientas"
+          ],
+          "vos": [
+            "no arrepientas"
+          ],
+          "usted": [
+            "no arrepienta"
+          ],
+          "nosotros": [
+            "no arrepintamos"
+          ],
+          "vosotros": [
+            "no arrepintáis"
+          ],
+          "ustedes": [
+            "no arrepientan"
+          ]
+        },
+        "infinitive": [
+          "arrepentir"
+        ],
+        "gerund": [
+          "arrepintiendo"
+        ],
+        "participle": [
+          "arrepentido"
+        ]
+      },
+      "overrides": {},
+      "gloss_overrides": {
+        "es:use-243": [
+          "let us repent!"
+        ],
+        "es:use-248": [
+          "let us repent!"
+        ],
+        "es:use-252": [
+          "let us not repent!"
+        ],
+        "es:use-257": [
+          "let us not repent!"
+        ]
+      },
+      "senses": [
+        {
+          "id": "repent",
+          "meaning": "to repent; to regret what one has done"
+        }
+      ],
+      "usage_restrictions": [
+        "Pronominal: the person of the clitic agrees with the subject. Usually arrepentirse de algo or de haber hecho algo; English repent/regret does not require a reflexive pronoun."
+      ],
+      "status": "ready_for_independent_review",
+      "unresolved": [],
+      "provenance": {
+        "kind": "source_attested_with_recorded_normalization_inference",
+        "source_assignments_imported": true,
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "assignment_key": "arrepentirse",
+        "assignment": "sentir",
+        "definitions_sha256": "a25476d1bcb416561c913a6fe6628ef62db80cc14582df32578d734865be917e",
+        "orthography": "2010",
+        "regions": [
+          "castellano",
+          "voseo",
+          "formal"
+        ],
+        "evidence": "corpus/production/restricted-source-tables.json#arrepentirse",
+        "lexical_evidence": "corpus/production/restricted-source-evidence.json#arrepentirse",
+        "lexical_decisions": "Locally authored English meanings and usage scope; independent review required.",
+        "inferences": [
+          {
+            "scope": [
+              "forms.affirmative-command",
+              "forms.gerund",
+              "base_lemma"
+            ],
+            "reason": "The source supplies clitic-bearing surface forms rather than the bare fields required by expansion. Bare commands, infinitive and gerund are normalized from those surfaces; no source dash is interpreted as absence.",
+            "method": "Strip proclitics from finite forms; normalize arrepentirse/arrepintiéndose and affirmative enclitic commands to arrepentir/arrepintiendo and the listed bare commands. Expansion must reproduce all source surface forms.",
+            "review_required": true,
+            "review_focus": "Independent check of bare normalization, stem alternation, clitic placement, stress and nosotros/vosotros consonant deletion, including arrepiéntete, arrepentite, arrepintámonos and arrepentíos."
+          }
+        ]
+      },
+      "impersonal": {
+        "kind": "absence",
+        "explanation": "Repenting has a grammatical subject, with a matching pronominal clitic; this entry has no dedicated subjectless impersonal use. An omitted or generic subject still counts as a subject."
+      }
+    },
+    {
+      "entry_id": "es:entry-06457",
+      "lemma": "llover",
+      "version": "production-restricted-lexical-1",
+      "base_lemma": "llover",
+      "pronominal": false,
+      "paradigm": "regular-er",
+      "english": {
+        "base": "shower … down",
+        "third": "showers … down",
+        "past": "showered … down",
+        "participle": "showered … down",
+        "gerund": "showering … down"
+      },
+      "principal_parts": {
+        "gerund": "lloviendo",
+        "participle": "llovido",
+        "future_stem": "llover"
+      },
+      "forms": {
+        "present": {
+          "yo": [
+            "lluevo"
+          ],
+          "tu": [
+            "llueves"
+          ],
+          "el": [
+            "llueve"
+          ],
+          "nosotros": [
+            "llovemos"
+          ],
+          "vosotros": [
+            "llovéis"
+          ],
+          "ellos": [
+            "llueven"
+          ],
+          "vos": [
+            "llovés"
+          ]
+        },
+        "preterite": {
+          "yo": [
+            "lloví"
+          ],
+          "tu": [
+            "lloviste"
+          ],
+          "el": [
+            "llovió"
+          ],
+          "nosotros": [
+            "llovimos"
+          ],
+          "vosotros": [
+            "llovisteis"
+          ],
+          "ellos": [
+            "llovieron"
+          ],
+          "vos": [
+            "lloviste"
+          ]
+        },
+        "imperfect": {
+          "yo": [
+            "llovía"
+          ],
+          "tu": [
+            "llovías"
+          ],
+          "el": [
+            "llovía"
+          ],
+          "nosotros": [
+            "llovíamos"
+          ],
+          "vosotros": [
+            "llovíais"
+          ],
+          "ellos": [
+            "llovían"
+          ],
+          "vos": [
+            "llovías"
+          ]
+        },
+        "future": {
+          "yo": [
+            "lloveré"
+          ],
+          "tu": [
+            "lloverás"
+          ],
+          "el": [
+            "lloverá"
+          ],
+          "nosotros": [
+            "lloveremos"
+          ],
+          "vosotros": [
+            "lloveréis"
+          ],
+          "ellos": [
+            "lloverán"
+          ],
+          "vos": [
+            "lloverás"
+          ]
+        },
+        "conditional": {
+          "yo": [
+            "llovería"
+          ],
+          "tu": [
+            "lloverías"
+          ],
+          "el": [
+            "llovería"
+          ],
+          "nosotros": [
+            "lloveríamos"
+          ],
+          "vosotros": [
+            "lloveríais"
+          ],
+          "ellos": [
+            "lloverían"
+          ],
+          "vos": [
+            "lloverías"
+          ]
+        },
+        "present-subjunctive": {
+          "yo": [
+            "llueva"
+          ],
+          "tu": [
+            "lluevas"
+          ],
+          "el": [
+            "llueva"
+          ],
+          "nosotros": [
+            "llovamos"
+          ],
+          "vosotros": [
+            "llováis"
+          ],
+          "ellos": [
+            "lluevan"
+          ],
+          "vos": [
+            "lluevas"
+          ]
+        },
+        "imperfect-subjunctive": {
+          "yo": [
+            "lloviera",
+            "lloviese"
+          ],
+          "tu": [
+            "llovieras",
+            "llovieses"
+          ],
+          "el": [
+            "lloviera",
+            "lloviese"
+          ],
+          "nosotros": [
+            "lloviéramos",
+            "lloviésemos"
+          ],
+          "vosotros": [
+            "llovierais",
+            "llovieseis"
+          ],
+          "ellos": [
+            "llovieran",
+            "lloviesen"
+          ],
+          "vos": [
+            "llovieras",
+            "llovieses"
+          ]
+        },
+        "future-subjunctive": {
+          "yo": [
+            "lloviere"
+          ],
+          "tu": [
+            "llovieres"
+          ],
+          "el": [
+            "lloviere"
+          ],
+          "nosotros": [
+            "lloviéremos"
+          ],
+          "vosotros": [
+            "lloviereis"
+          ],
+          "ellos": [
+            "llovieren"
+          ],
+          "vos": [
+            "llovieres"
+          ]
+        },
+        "affirmative-command": {
+          "tu": [
+            "llueve"
+          ],
+          "vos": [
+            "llové"
+          ],
+          "usted": [
+            "llueva"
+          ],
+          "nosotros": [
+            "llovamos"
+          ],
+          "vosotros": [
+            "lloved"
+          ],
+          "ustedes": [
+            "lluevan"
+          ]
+        },
+        "negative-command": {
+          "tu": [
+            "no lluevas"
+          ],
+          "vos": [
+            "no lluevas"
+          ],
+          "usted": [
+            "no llueva"
+          ],
+          "nosotros": [
+            "no llovamos"
+          ],
+          "vosotros": [
+            "no llováis"
+          ],
+          "ustedes": [
+            "no lluevan"
+          ]
+        },
+        "infinitive": [
+          "llover"
+        ],
+        "gerund": [
+          "lloviendo"
+        ],
+        "participle": [
+          "llovido"
+        ]
+      },
+      "overrides": {},
+      "gloss_overrides": {
+        "es:use-243": [
+          "let us shower … down!"
+        ],
+        "es:use-248": [
+          "let us shower … down!"
+        ],
+        "es:use-252": [
+          "let us not shower … down!"
+        ],
+        "es:use-257": [
+          "let us not shower … down!"
+        ],
+        "es:use-259": [
+          "to rain (weather); to fall or arrive abundantly, or shower something down (figurative or literary)"
+        ],
+        "es:use-260": [
+          "raining (weather); falling or arriving abundantly, or showering something down (figurative or literary)"
+        ],
+        "es:use-261": [
+          "rained (weather); fallen or arrived abundantly, or showered down (figurative or literary)"
+        ],
+        "es:use-262": [
+          "to have rained (weather); to have fallen or arrived abundantly, or showered something down (figurative or literary)"
+        ],
+        "es:use-263": [
+          "having rained (weather); having fallen or arrived abundantly, or showered something down (figurative or literary)"
+        ]
+      },
+      "senses": [
+        {
+          "id": "weather",
+          "meaning": "to rain (subjectless weather use)"
+        },
+        {
+          "id": "figurative",
+          "meaning": "to fall or arrive abundantly; to shower something down (figurative or literary personal use)"
+        }
+      ],
+      "usage_restrictions": [
+        "Figurative or literary: shower something down; first and second persons imply personification or literary transitive use. For ordinary weather, use the subjectless third-person singular."
+      ],
+      "status": "ready_for_independent_review",
+      "unresolved": [],
+      "provenance": {
+        "kind": "source_attested",
+        "source_assignments_imported": true,
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "assignment_key": "llover",
+        "assignment": [
+          "mover",
+          {
+            "mover": {
+              "D": "imper"
+            }
+          }
+        ],
+        "definitions_sha256": "a25476d1bcb416561c913a6fe6628ef62db80cc14582df32578d734865be917e",
+        "orthography": "2010",
+        "regions": [
+          "castellano",
+          "voseo",
+          "formal"
+        ],
+        "evidence": "corpus/production/restricted-source-tables.json#llover",
+        "lexical_evidence": "corpus/production/restricted-source-evidence.json#llover",
+        "lexical_decisions": "Locally authored English meanings and usage scope; independent review required.",
+        "inferences": []
+      },
+      "impersonal": {
+        "kind": "weather",
+        "english": {
+          "base": "rain",
+          "third": "rains",
+          "past": "rained",
+          "participle": "rained",
+          "gerund": "raining"
+        }
+      },
+      "personal_usage": {
+        "kind": "figurative",
+        "explanation": "Figurative or literary: shower something down; first and second persons imply personification or literary transitive use. For ordinary weather, use the subjectless third-person singular."
+      }
     }
   ]
 }
