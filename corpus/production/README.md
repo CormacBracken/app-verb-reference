@@ -1,23 +1,47 @@
-# Spanish corpus: unmatched-entry checkpoint
+# Spanish corpus: highest-frequency production checkpoint
 
 This is **partial development data**, not a reduced-inventory release. Ticket
 `app-5u1.2.2.1` delivered tener, hacer, hablar, vivir and comer.
 `app-5u1.2.2.2` adds arrepentirse and llover. `app-5u1.2.2.3` adds cantar,
 bailar and beber with resumable production, preserving the original CORPES
 frequency order and all earlier records. `app-5u1.2.2.4` adds monitorear,
-trasmitir and reubicar from explicit source-gap assignments. All 10,291 intended
-identities remain in the progress denominator. The remaining 10,278 lack compact
+trasmitir and reubicar from explicit source-gap assignments. The highest-frequency
+checkpoint adds 32 independently reviewed entries, including trabajar, salir,
+llegar, pasar, decir, dar and ir. All 10,291 intended
+identities remain in the progress denominator. The remaining 10,246 lack compact
 lexical inputs and are explicitly unresolved; the parent corpus milestone stays open.
 
 | Measure | Result |
 | --- | ---: |
 | Exact conjugator matches / source gaps | 7,073 / 3,218 |
-| Morphologically complete entries | 13 |
-| English-content complete entries | 13 |
-| Entries with current independent compact review | 13 |
-| Complete usable bundled entries | 13 |
-| Required uses in these entries | 3,627 |
-| Remaining unresolved inventory entries | 10,278 |
+| Morphologically complete entries | 45 |
+| English-content complete entries | 45 |
+| Entries with current independent compact review | 45 |
+| Complete usable bundled entries | 45 |
+| Required uses in these entries | 12,555 |
+| Remaining unresolved inventory entries | 10,246 |
+
+## Highest-frequency cohort
+
+`cohorts.json` preserves all three disjoint positional memberships, including
+the 3,431 highest-frequency identities in their original order. All 45 usable
+entries belong to that cohort; 3,386 cohort entries remain unfinished. The ticket
+remains in progress. See `highest-frequency/report.json` for separate morphology,
+English, review, usability and unresolved counts by identity.
+
+Routine generation uses pinned DeepSeek Flash 1017 at low effort. The initial
+two new entries received independent Sol medium review; the maintainer then
+authorized Terra low for subsequent independent review. Original disputes and
+source-informed corrections remain visible with their original hashes. The
+maintainer kept difficult cases pending for Sol after its account workers hit
+their usage limit; saved source inputs for ser, estar, poder and haber are
+preparation, not completed tables.
+
+The four paid calls cost US$0.0225945 against this ticket's US$2 cap, with all
+reservations reconciled. Account worker costs are unavailable, not zero.
+`highest-frequency/paid-usage.json` retains settings, request identities, usage,
+rates and reservations. See that directory's README for reproduction and the
+narrowed routine-task scope. No additional paid dispatch is implicit in rebuild.
 
 Each entry has all 279 declared uses, both regional profiles, commands,
 nonfinite and compound forms, accepted alternatives and English content. Hacer
@@ -49,8 +73,9 @@ are documented in compact records. Source matches alone establish no correctness
 
 This production path implements the parent's revised compact-decision policy.
 It does not reuse, relabel or change historical pilot approvals, benchmark
-results, or the benchmark's pinned two-provider checker identities. It performs
-no model calls or separately billed API work. Host token/cost measurements for
+results, or the benchmark's pinned two-provider checker identities. Saved-input
+rebuilding performs no model calls or separately billed API work. Fresh
+highest-frequency generation has the costs recorded above. Host token/cost measurements for
 account subagents are unavailable and are not reported as zero.
 
 ## Rebuild and inspect

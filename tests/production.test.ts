@@ -1,9 +1,28 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { bundledData } from '../src/linguistic/index.ts';
 import { groupCells } from '../src/application/index.ts';
 import { defaults } from '../src/application/preferences.ts';
 import type { Id } from '../src/linguistic/contracts.ts';
+
+test('highest-frequency production adds routine and irregular tables with regional forms offline', async () => {
+  const examples: [Id, string, string, string, string][] = [
+    ['es:entry-09828', 'trabajo', 'trabajás', 'trabajado', 'I work'],
+    ['es:entry-09018', 'salgo', 'salís', 'salido', 'I go out'],
+  ];
+  for (const [id, first, voseo, participle, gloss] of examples) {
+    const { detail, content } = await bundledData.loadEntry(id, 'en');
+    const present = detail.cells.find(c => c.categoryId === 'es:present' && c.subjectId === 'es:yo');
+    assert.ok(present);
+    assert.deepEqual(present.realization, { kind: 'forms', alternatives: [first] });
+    assert.ok(content.cells[present.id]?.glosses.includes(gloss));
+    assert.deepEqual(detail.cells.find(c => c.categoryId === 'es:present' && c.subjectId === 'es:vos')?.realization,
+      { kind: 'forms', alternatives: [voseo] });
+    assert.deepEqual(detail.cells.find(c => c.categoryId === 'es:participle')?.realization,
+      { kind: 'forms', alternatives: [participle] });
+  }
+});
 
 test('bundled pronominal table retains clitics, stress and subject meanings in grouped alternatives', async () => {
   const { detail, content } = await bundledData.loadEntry('es:entry-00879', 'en');
@@ -24,7 +43,11 @@ test('bundled pronominal table retains clitics, stress and subject meanings in g
 });
 
 test('production bundle loads complete imported tables in source frequency order offline', async () => {
-  assert.deepEqual(bundledData.catalogue.map(e => e.infinitive), ['tener', 'hacer', 'hablar', 'vivir', 'comer', 'cantar', 'bailar', 'beber', 'llover', 'monitorear', 'arrepentirse', 'trasmitir', 'reubicar']);
+  const inventory: { entries: { id: string; lemma: string }[] } = JSON.parse(
+    readFileSync(new URL('../corpus/inventory.json', import.meta.url), 'utf8'));
+  const bundledIds = new Set(bundledData.catalogue.map(e => e.id));
+  assert.deepEqual(bundledData.catalogue.map(e => [e.id, e.infinitive]),
+    inventory.entries.filter(e => bundledIds.has(e.id as Id)).map(e => [e.id, e.lemma]));
   assert.equal(bundledData.build.requiredUses.length, 279);
   for (const item of bundledData.catalogue) {
     const { detail, content } = await bundledData.loadEntry(item.id, 'en');

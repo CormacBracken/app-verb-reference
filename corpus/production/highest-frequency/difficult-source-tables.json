@@ -1,0 +1,6490 @@
+{
+  "ser": {
+    "castellano": {
+      "info": {
+        "model": "ser",
+        "region": "castellano"
+      },
+      "conjugation": {
+        "Impersonal": {
+          "Infinitivo": "ser",
+          "Gerundio": "siendo",
+          "Participio": "sido"
+        },
+        "Indicativo": {
+          "Presente": [
+            "soy",
+            "eres",
+            "es",
+            "somos",
+            "sois",
+            "son"
+          ],
+          "PreteritoImperfecto": [
+            "era",
+            "eras",
+            "era",
+            "éramos",
+            "erais",
+            "eran"
+          ],
+          "PreteritoIndefinido": [
+            "fui",
+            "fuiste",
+            "fue",
+            "fuimos",
+            "fuisteis",
+            "fueron"
+          ],
+          "FuturoImperfecto": [
+            "seré",
+            "serás",
+            "será",
+            "seremos",
+            "seréis",
+            "serán"
+          ],
+          "CondicionalSimple": [
+            "sería",
+            "serías",
+            "sería",
+            "seríamos",
+            "seríais",
+            "serían"
+          ],
+          "PreteritoPerfecto": [
+            "he sido",
+            "has sido",
+            "ha sido",
+            "hemos sido",
+            "habéis sido",
+            "han sido"
+          ],
+          "PreteritoPluscuamperfecto": [
+            "había sido",
+            "habías sido",
+            "había sido",
+            "habíamos sido",
+            "habíais sido",
+            "habían sido"
+          ],
+          "PreteritoAnterior": [
+            "hube sido",
+            "hubiste sido",
+            "hubo sido",
+            "hubimos sido",
+            "hubisteis sido",
+            "hubieron sido"
+          ],
+          "FuturoPerfecto": [
+            "habré sido",
+            "habrás sido",
+            "habrá sido",
+            "habremos sido",
+            "habréis sido",
+            "habrán sido"
+          ],
+          "CondicionalCompuesto": [
+            "habría sido",
+            "habrías sido",
+            "habría sido",
+            "habríamos sido",
+            "habríais sido",
+            "habrían sido"
+          ]
+        },
+        "Subjuntivo": {
+          "Presente": [
+            "sea",
+            "seas",
+            "sea",
+            "seamos",
+            "seáis",
+            "sean"
+          ],
+          "PreteritoImperfectoRa": [
+            "fuera",
+            "fueras",
+            "fuera",
+            "fuéramos",
+            "fuerais",
+            "fueran"
+          ],
+          "PreteritoImperfectoSe": [
+            "fuese",
+            "fueses",
+            "fuese",
+            "fuésemos",
+            "fueseis",
+            "fuesen"
+          ],
+          "FuturoImperfecto": [
+            "fuere",
+            "fueres",
+            "fuere",
+            "fuéremos",
+            "fuereis",
+            "fueren"
+          ],
+          "PreteritoPerfecto": [
+            "haya sido",
+            "hayas sido",
+            "haya sido",
+            "hayamos sido",
+            "hayáis sido",
+            "hayan sido"
+          ],
+          "PreteritoPluscuamperfectoRa": [
+            "hubiera sido",
+            "hubieras sido",
+            "hubiera sido",
+            "hubiéramos sido",
+            "hubierais sido",
+            "hubieran sido"
+          ],
+          "PreteritoPluscuamperfectoSe": [
+            "hubiese sido",
+            "hubieses sido",
+            "hubiese sido",
+            "hubiésemos sido",
+            "hubieseis sido",
+            "hubiesen sido"
+          ],
+          "FuturoPerfecto": [
+            "hubiere sido",
+            "hubieres sido",
+            "hubiere sido",
+            "hubiéremos sido",
+            "hubiereis sido",
+            "hubieren sido"
+          ]
+        },
+        "Imperativo": {
+          "Afirmativo": [
+            "-",
+            "sé",
+            "-",
+            "seamos",
+            "sed",
+            "-"
+          ],
+          "Negativo": [
+            "-",
+            "no seas",
+            "-",
+            "no seamos",
+            "no seáis",
+            "-"
+          ]
+        }
+      },
+      "source_results": [
+        {
+          "info": {
+            "model": "ser",
+            "region": "castellano"
+          },
+          "conjugation": {
+            "Impersonal": {
+              "Infinitivo": "ser",
+              "Gerundio": "siendo",
+              "Participio": "sido"
+            },
+            "Indicativo": {
+              "Presente": [
+                "soy",
+                "eres",
+                "es",
+                "somos",
+                "sois",
+                "son"
+              ],
+              "PreteritoImperfecto": [
+                "era",
+                "eras",
+                "era",
+                "éramos",
+                "erais",
+                "eran"
+              ],
+              "PreteritoIndefinido": [
+                "fui",
+                "fuiste",
+                "fue",
+                "fuimos",
+                "fuisteis",
+                "fueron"
+              ],
+              "FuturoImperfecto": [
+                "seré",
+                "serás",
+                "será",
+                "seremos",
+                "seréis",
+                "serán"
+              ],
+              "CondicionalSimple": [
+                "sería",
+                "serías",
+                "sería",
+                "seríamos",
+                "seríais",
+                "serían"
+              ],
+              "PreteritoPerfecto": [
+                "he sido",
+                "has sido",
+                "ha sido",
+                "hemos sido",
+                "habéis sido",
+                "han sido"
+              ],
+              "PreteritoPluscuamperfecto": [
+                "había sido",
+                "habías sido",
+                "había sido",
+                "habíamos sido",
+                "habíais sido",
+                "habían sido"
+              ],
+              "PreteritoAnterior": [
+                "hube sido",
+                "hubiste sido",
+                "hubo sido",
+                "hubimos sido",
+                "hubisteis sido",
+                "hubieron sido"
+              ],
+              "FuturoPerfecto": [
+                "habré sido",
+                "habrás sido",
+                "habrá sido",
+                "habremos sido",
+                "habréis sido",
+                "habrán sido"
+              ],
+              "CondicionalCompuesto": [
+                "habría sido",
+                "habrías sido",
+                "habría sido",
+                "habríamos sido",
+                "habríais sido",
+                "habrían sido"
+              ]
+            },
+            "Subjuntivo": {
+              "Presente": [
+                "sea",
+                "seas",
+                "sea",
+                "seamos",
+                "seáis",
+                "sean"
+              ],
+              "PreteritoImperfectoRa": [
+                "fuera",
+                "fueras",
+                "fuera",
+                "fuéramos",
+                "fuerais",
+                "fueran"
+              ],
+              "PreteritoImperfectoSe": [
+                "fuese",
+                "fueses",
+                "fuese",
+                "fuésemos",
+                "fueseis",
+                "fuesen"
+              ],
+              "FuturoImperfecto": [
+                "fuere",
+                "fueres",
+                "fuere",
+                "fuéremos",
+                "fuereis",
+                "fueren"
+              ],
+              "PreteritoPerfecto": [
+                "haya sido",
+                "hayas sido",
+                "haya sido",
+                "hayamos sido",
+                "hayáis sido",
+                "hayan sido"
+              ],
+              "PreteritoPluscuamperfectoRa": [
+                "hubiera sido",
+                "hubieras sido",
+                "hubiera sido",
+                "hubiéramos sido",
+                "hubierais sido",
+                "hubieran sido"
+              ],
+              "PreteritoPluscuamperfectoSe": [
+                "hubiese sido",
+                "hubieses sido",
+                "hubiese sido",
+                "hubiésemos sido",
+                "hubieseis sido",
+                "hubiesen sido"
+              ],
+              "FuturoPerfecto": [
+                "hubiere sido",
+                "hubieres sido",
+                "hubiere sido",
+                "hubiéremos sido",
+                "hubiereis sido",
+                "hubieren sido"
+              ]
+            },
+            "Imperativo": {
+              "Afirmativo": [
+                "-",
+                "sé",
+                "-",
+                "seamos",
+                "sed",
+                "-"
+              ],
+              "Negativo": [
+                "-",
+                "no seas",
+                "-",
+                "no seamos",
+                "no seáis",
+                "-"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "voseo": {
+      "info": {
+        "model": "ser",
+        "region": "voseo"
+      },
+      "conjugation": {
+        "Impersonal": {
+          "Infinitivo": "ser",
+          "Gerundio": "siendo",
+          "Participio": "sido"
+        },
+        "Indicativo": {
+          "Presente": [
+            "soy",
+            "sos",
+            "es",
+            "somos",
+            "son",
+            "son"
+          ],
+          "PreteritoImperfecto": [
+            "era",
+            "eras",
+            "era",
+            "éramos",
+            "eran",
+            "eran"
+          ],
+          "PreteritoIndefinido": [
+            "fui",
+            "fuiste",
+            "fue",
+            "fuimos",
+            "fueron",
+            "fueron"
+          ],
+          "FuturoImperfecto": [
+            "seré",
+            "serás",
+            "será",
+            "seremos",
+            "serán",
+            "serán"
+          ],
+          "CondicionalSimple": [
+            "sería",
+            "serías",
+            "sería",
+            "seríamos",
+            "serían",
+            "serían"
+          ],
+          "PreteritoPerfecto": [
+            "he sido",
+            "has sido",
+            "ha sido",
+            "hemos sido",
+            "han sido",
+            "han sido"
+          ],
+          "PreteritoPluscuamperfecto": [
+            "había sido",
+            "habías sido",
+            "había sido",
+            "habíamos sido",
+            "habían sido",
+            "habían sido"
+          ],
+          "PreteritoAnterior": [
+            "hube sido",
+            "hubiste sido",
+            "hubo sido",
+            "hubimos sido",
+            "hubieron sido",
+            "hubieron sido"
+          ],
+          "FuturoPerfecto": [
+            "habré sido",
+            "habrás sido",
+            "habrá sido",
+            "habremos sido",
+            "habrán sido",
+            "habrán sido"
+          ],
+          "CondicionalCompuesto": [
+            "habría sido",
+            "habrías sido",
+            "habría sido",
+            "habríamos sido",
+            "habrían sido",
+            "habrían sido"
+          ]
+        },
+        "Subjuntivo": {
+          "Presente": [
+            "sea",
+            "seas",
+            "sea",
+            "seamos",
+            "sean",
+            "sean"
+          ],
+          "PreteritoImperfectoRa": [
+            "fuera",
+            "fueras",
+            "fuera",
+            "fuéramos",
+            "fueran",
+            "fueran"
+          ],
+          "PreteritoImperfectoSe": [
+            "fuese",
+            "fueses",
+            "fuese",
+            "fuésemos",
+            "fuesen",
+            "fuesen"
+          ],
+          "FuturoImperfecto": [
+            "fuere",
+            "fueres",
+            "fuere",
+            "fuéremos",
+            "fueren",
+            "fueren"
+          ],
+          "PreteritoPerfecto": [
+            "haya sido",
+            "hayas sido",
+            "haya sido",
+            "hayamos sido",
+            "hayan sido",
+            "hayan sido"
+          ],
+          "PreteritoPluscuamperfectoRa": [
+            "hubiera sido",
+            "hubieras sido",
+            "hubiera sido",
+            "hubiéramos sido",
+            "hubieran sido",
+            "hubieran sido"
+          ],
+          "PreteritoPluscuamperfectoSe": [
+            "hubiese sido",
+            "hubieses sido",
+            "hubiese sido",
+            "hubiésemos sido",
+            "hubiesen sido",
+            "hubiesen sido"
+          ],
+          "FuturoPerfecto": [
+            "hubiere sido",
+            "hubieres sido",
+            "hubiere sido",
+            "hubiéremos sido",
+            "hubieren sido",
+            "hubieren sido"
+          ]
+        },
+        "Imperativo": {
+          "Afirmativo": [
+            "-",
+            "sé",
+            "-",
+            "seamos",
+            "sean",
+            "-"
+          ],
+          "Negativo": [
+            "-",
+            "no seas",
+            "-",
+            "no seamos",
+            "no sean",
+            "-"
+          ]
+        }
+      },
+      "source_results": [
+        {
+          "info": {
+            "model": "ser",
+            "region": "voseo"
+          },
+          "conjugation": {
+            "Impersonal": {
+              "Infinitivo": "ser",
+              "Gerundio": "siendo",
+              "Participio": "sido"
+            },
+            "Indicativo": {
+              "Presente": [
+                "soy",
+                "sos",
+                "es",
+                "somos",
+                "son",
+                "son"
+              ],
+              "PreteritoImperfecto": [
+                "era",
+                "eras",
+                "era",
+                "éramos",
+                "eran",
+                "eran"
+              ],
+              "PreteritoIndefinido": [
+                "fui",
+                "fuiste",
+                "fue",
+                "fuimos",
+                "fueron",
+                "fueron"
+              ],
+              "FuturoImperfecto": [
+                "seré",
+                "serás",
+                "será",
+                "seremos",
+                "serán",
+                "serán"
+              ],
+              "CondicionalSimple": [
+                "sería",
+                "serías",
+                "sería",
+                "seríamos",
+                "serían",
+                "serían"
+              ],
+              "PreteritoPerfecto": [
+                "he sido",
+                "has sido",
+                "ha sido",
+                "hemos sido",
+                "han sido",
+                "han sido"
+              ],
+              "PreteritoPluscuamperfecto": [
+                "había sido",
+                "habías sido",
+                "había sido",
+                "habíamos sido",
+                "habían sido",
+                "habían sido"
+              ],
+              "PreteritoAnterior": [
+                "hube sido",
+                "hubiste sido",
+                "hubo sido",
+                "hubimos sido",
+                "hubieron sido",
+                "hubieron sido"
+              ],
+              "FuturoPerfecto": [
+                "habré sido",
+                "habrás sido",
+                "habrá sido",
+                "habremos sido",
+                "habrán sido",
+                "habrán sido"
+              ],
+              "CondicionalCompuesto": [
+                "habría sido",
+                "habrías sido",
+                "habría sido",
+                "habríamos sido",
+                "habrían sido",
+                "habrían sido"
+              ]
+            },
+            "Subjuntivo": {
+              "Presente": [
+                "sea",
+                "seas",
+                "sea",
+                "seamos",
+                "sean",
+                "sean"
+              ],
+              "PreteritoImperfectoRa": [
+                "fuera",
+                "fueras",
+                "fuera",
+                "fuéramos",
+                "fueran",
+                "fueran"
+              ],
+              "PreteritoImperfectoSe": [
+                "fuese",
+                "fueses",
+                "fuese",
+                "fuésemos",
+                "fuesen",
+                "fuesen"
+              ],
+              "FuturoImperfecto": [
+                "fuere",
+                "fueres",
+                "fuere",
+                "fuéremos",
+                "fueren",
+                "fueren"
+              ],
+              "PreteritoPerfecto": [
+                "haya sido",
+                "hayas sido",
+                "haya sido",
+                "hayamos sido",
+                "hayan sido",
+                "hayan sido"
+              ],
+              "PreteritoPluscuamperfectoRa": [
+                "hubiera sido",
+                "hubieras sido",
+                "hubiera sido",
+                "hubiéramos sido",
+                "hubieran sido",
+                "hubieran sido"
+              ],
+              "PreteritoPluscuamperfectoSe": [
+                "hubiese sido",
+                "hubieses sido",
+                "hubiese sido",
+                "hubiésemos sido",
+                "hubiesen sido",
+                "hubiesen sido"
+              ],
+              "FuturoPerfecto": [
+                "hubiere sido",
+                "hubieres sido",
+                "hubiere sido",
+                "hubiéremos sido",
+                "hubieren sido",
+                "hubieren sido"
+              ]
+            },
+            "Imperativo": {
+              "Afirmativo": [
+                "-",
+                "sé",
+                "-",
+                "seamos",
+                "sean",
+                "-"
+              ],
+              "Negativo": [
+                "-",
+                "no seas",
+                "-",
+                "no seamos",
+                "no sean",
+                "-"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "formal": {
+      "info": {
+        "model": "ser",
+        "region": "formal"
+      },
+      "conjugation": {
+        "Impersonal": {
+          "Infinitivo": "ser",
+          "Gerundio": "siendo",
+          "Participio": "sido"
+        },
+        "Indicativo": {
+          "Presente": [
+            "soy",
+            "es",
+            "es",
+            "somos",
+            "son",
+            "son"
+          ],
+          "PreteritoImperfecto": [
+            "era",
+            "era",
+            "era",
+            "éramos",
+            "eran",
+            "eran"
+          ],
+          "PreteritoIndefinido": [
+            "fui",
+            "fue",
+            "fue",
+            "fuimos",
+            "fueron",
+            "fueron"
+          ],
+          "FuturoImperfecto": [
+            "seré",
+            "será",
+            "será",
+            "seremos",
+            "serán",
+            "serán"
+          ],
+          "CondicionalSimple": [
+            "sería",
+            "sería",
+            "sería",
+            "seríamos",
+            "serían",
+            "serían"
+          ],
+          "PreteritoPerfecto": [
+            "he sido",
+            "ha sido",
+            "ha sido",
+            "hemos sido",
+            "han sido",
+            "han sido"
+          ],
+          "PreteritoPluscuamperfecto": [
+            "había sido",
+            "había sido",
+            "había sido",
+            "habíamos sido",
+            "habían sido",
+            "habían sido"
+          ],
+          "PreteritoAnterior": [
+            "hube sido",
+            "hubo sido",
+            "hubo sido",
+            "hubimos sido",
+            "hubieron sido",
+            "hubieron sido"
+          ],
+          "FuturoPerfecto": [
+            "habré sido",
+            "habrá sido",
+            "habrá sido",
+            "habremos sido",
+            "habrán sido",
+            "habrán sido"
+          ],
+          "CondicionalCompuesto": [
+            "habría sido",
+            "habría sido",
+            "habría sido",
+            "habríamos sido",
+            "habrían sido",
+            "habrían sido"
+          ]
+        },
+        "Subjuntivo": {
+          "Presente": [
+            "sea",
+            "sea",
+            "sea",
+            "seamos",
+            "sean",
+            "sean"
+          ],
+          "PreteritoImperfectoRa": [
+            "fuera",
+            "fuera",
+            "fuera",
+            "fuéramos",
+            "fueran",
+            "fueran"
+          ],
+          "PreteritoImperfectoSe": [
+            "fuese",
+            "fuese",
+            "fuese",
+            "fuésemos",
+            "fuesen",
+            "fuesen"
+          ],
+          "FuturoImperfecto": [
+            "fuere",
+            "fuere",
+            "fuere",
+            "fuéremos",
+            "fueren",
+            "fueren"
+          ],
+          "PreteritoPerfecto": [
+            "haya sido",
+            "haya sido",
+            "haya sido",
+            "hayamos sido",
+            "hayan sido",
+            "hayan sido"
+          ],
+          "PreteritoPluscuamperfectoRa": [
+            "hubiera sido",
+            "hubiera sido",
+            "hubiera sido",
+            "hubiéramos sido",
+            "hubieran sido",
+            "hubieran sido"
+          ],
+          "PreteritoPluscuamperfectoSe": [
+            "hubiese sido",
+            "hubiese sido",
+            "hubiese sido",
+            "hubiésemos sido",
+            "hubiesen sido",
+            "hubiesen sido"
+          ],
+          "FuturoPerfecto": [
+            "hubiere sido",
+            "hubiere sido",
+            "hubiere sido",
+            "hubiéremos sido",
+            "hubieren sido",
+            "hubieren sido"
+          ]
+        },
+        "Imperativo": {
+          "Afirmativo": [
+            "-",
+            "sea",
+            "-",
+            "seamos",
+            "sean",
+            "-"
+          ],
+          "Negativo": [
+            "-",
+            "no sea",
+            "-",
+            "no seamos",
+            "no sean",
+            "-"
+          ]
+        }
+      },
+      "source_results": [
+        {
+          "info": {
+            "model": "ser",
+            "region": "formal"
+          },
+          "conjugation": {
+            "Impersonal": {
+              "Infinitivo": "ser",
+              "Gerundio": "siendo",
+              "Participio": "sido"
+            },
+            "Indicativo": {
+              "Presente": [
+                "soy",
+                "es",
+                "es",
+                "somos",
+                "son",
+                "son"
+              ],
+              "PreteritoImperfecto": [
+                "era",
+                "era",
+                "era",
+                "éramos",
+                "eran",
+                "eran"
+              ],
+              "PreteritoIndefinido": [
+                "fui",
+                "fue",
+                "fue",
+                "fuimos",
+                "fueron",
+                "fueron"
+              ],
+              "FuturoImperfecto": [
+                "seré",
+                "será",
+                "será",
+                "seremos",
+                "serán",
+                "serán"
+              ],
+              "CondicionalSimple": [
+                "sería",
+                "sería",
+                "sería",
+                "seríamos",
+                "serían",
+                "serían"
+              ],
+              "PreteritoPerfecto": [
+                "he sido",
+                "ha sido",
+                "ha sido",
+                "hemos sido",
+                "han sido",
+                "han sido"
+              ],
+              "PreteritoPluscuamperfecto": [
+                "había sido",
+                "había sido",
+                "había sido",
+                "habíamos sido",
+                "habían sido",
+                "habían sido"
+              ],
+              "PreteritoAnterior": [
+                "hube sido",
+                "hubo sido",
+                "hubo sido",
+                "hubimos sido",
+                "hubieron sido",
+                "hubieron sido"
+              ],
+              "FuturoPerfecto": [
+                "habré sido",
+                "habrá sido",
+                "habrá sido",
+                "habremos sido",
+                "habrán sido",
+                "habrán sido"
+              ],
+              "CondicionalCompuesto": [
+                "habría sido",
+                "habría sido",
+                "habría sido",
+                "habríamos sido",
+                "habrían sido",
+                "habrían sido"
+              ]
+            },
+            "Subjuntivo": {
+              "Presente": [
+                "sea",
+                "sea",
+                "sea",
+                "seamos",
+                "sean",
+                "sean"
+              ],
+              "PreteritoImperfectoRa": [
+                "fuera",
+                "fuera",
+                "fuera",
+                "fuéramos",
+                "fueran",
+                "fueran"
+              ],
+              "PreteritoImperfectoSe": [
+                "fuese",
+                "fuese",
+                "fuese",
+                "fuésemos",
+                "fuesen",
+                "fuesen"
+              ],
+              "FuturoImperfecto": [
+                "fuere",
+                "fuere",
+                "fuere",
+                "fuéremos",
+                "fueren",
+                "fueren"
+              ],
+              "PreteritoPerfecto": [
+                "haya sido",
+                "haya sido",
+                "haya sido",
+                "hayamos sido",
+                "hayan sido",
+                "hayan sido"
+              ],
+              "PreteritoPluscuamperfectoRa": [
+                "hubiera sido",
+                "hubiera sido",
+                "hubiera sido",
+                "hubiéramos sido",
+                "hubieran sido",
+                "hubieran sido"
+              ],
+              "PreteritoPluscuamperfectoSe": [
+                "hubiese sido",
+                "hubiese sido",
+                "hubiese sido",
+                "hubiésemos sido",
+                "hubiesen sido",
+                "hubiesen sido"
+              ],
+              "FuturoPerfecto": [
+                "hubiere sido",
+                "hubiere sido",
+                "hubiere sido",
+                "hubiéremos sido",
+                "hubieren sido",
+                "hubieren sido"
+              ]
+            },
+            "Imperativo": {
+              "Afirmativo": [
+                "-",
+                "sea",
+                "-",
+                "seamos",
+                "sean",
+                "-"
+              ],
+              "Negativo": [
+                "-",
+                "no sea",
+                "-",
+                "no seamos",
+                "no sean",
+                "-"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "estar": {
+    "castellano": {
+      "info": {
+        "model": "estar",
+        "region": "castellano"
+      },
+      "conjugation": {
+        "Impersonal": {
+          "Infinitivo": "estar",
+          "Gerundio": "estando",
+          "Participio": "estado"
+        },
+        "Indicativo": {
+          "Presente": [
+            "estoy",
+            "estás",
+            "está",
+            "estamos",
+            "estáis",
+            "están"
+          ],
+          "PreteritoImperfecto": [
+            "estaba",
+            "estabas",
+            "estaba",
+            "estábamos",
+            "estabais",
+            "estaban"
+          ],
+          "PreteritoIndefinido": [
+            "estuve",
+            "estuviste",
+            "estuvo",
+            "estuvimos",
+            "estuvisteis",
+            "estuvieron"
+          ],
+          "FuturoImperfecto": [
+            "estaré",
+            "estarás",
+            "estará",
+            "estaremos",
+            "estaréis",
+            "estarán"
+          ],
+          "CondicionalSimple": [
+            "estaría",
+            "estarías",
+            "estaría",
+            "estaríamos",
+            "estaríais",
+            "estarían"
+          ],
+          "PreteritoPerfecto": [
+            "he estado",
+            "has estado",
+            "ha estado",
+            "hemos estado",
+            "habéis estado",
+            "han estado"
+          ],
+          "PreteritoPluscuamperfecto": [
+            "había estado",
+            "habías estado",
+            "había estado",
+            "habíamos estado",
+            "habíais estado",
+            "habían estado"
+          ],
+          "PreteritoAnterior": [
+            "hube estado",
+            "hubiste estado",
+            "hubo estado",
+            "hubimos estado",
+            "hubisteis estado",
+            "hubieron estado"
+          ],
+          "FuturoPerfecto": [
+            "habré estado",
+            "habrás estado",
+            "habrá estado",
+            "habremos estado",
+            "habréis estado",
+            "habrán estado"
+          ],
+          "CondicionalCompuesto": [
+            "habría estado",
+            "habrías estado",
+            "habría estado",
+            "habríamos estado",
+            "habríais estado",
+            "habrían estado"
+          ]
+        },
+        "Subjuntivo": {
+          "Presente": [
+            "esté",
+            "estés",
+            "esté",
+            "estemos",
+            "estéis",
+            "estén"
+          ],
+          "PreteritoImperfectoRa": [
+            "estuviera",
+            "estuvieras",
+            "estuviera",
+            "estuviéramos",
+            "estuvierais",
+            "estuvieran"
+          ],
+          "PreteritoImperfectoSe": [
+            "estuviese",
+            "estuvieses",
+            "estuviese",
+            "estuviésemos",
+            "estuvieseis",
+            "estuviesen"
+          ],
+          "FuturoImperfecto": [
+            "estuviere",
+            "estuvieres",
+            "estuviere",
+            "estuviéremos",
+            "estuviereis",
+            "estuvieren"
+          ],
+          "PreteritoPerfecto": [
+            "haya estado",
+            "hayas estado",
+            "haya estado",
+            "hayamos estado",
+            "hayáis estado",
+            "hayan estado"
+          ],
+          "PreteritoPluscuamperfectoRa": [
+            "hubiera estado",
+            "hubieras estado",
+            "hubiera estado",
+            "hubiéramos estado",
+            "hubierais estado",
+            "hubieran estado"
+          ],
+          "PreteritoPluscuamperfectoSe": [
+            "hubiese estado",
+            "hubieses estado",
+            "hubiese estado",
+            "hubiésemos estado",
+            "hubieseis estado",
+            "hubiesen estado"
+          ],
+          "FuturoPerfecto": [
+            "hubiere estado",
+            "hubieres estado",
+            "hubiere estado",
+            "hubiéremos estado",
+            "hubiereis estado",
+            "hubieren estado"
+          ]
+        },
+        "Imperativo": {
+          "Afirmativo": [
+            "-",
+            "está",
+            "-",
+            "estemos",
+            "estad",
+            "-"
+          ],
+          "Negativo": [
+            "-",
+            "no estés",
+            "-",
+            "no estemos",
+            "no estéis",
+            "-"
+          ]
+        }
+      },
+      "source_results": [
+        {
+          "info": {
+            "model": "estar",
+            "region": "castellano"
+          },
+          "conjugation": {
+            "Impersonal": {
+              "Infinitivo": "estar",
+              "Gerundio": "estando",
+              "Participio": "estado"
+            },
+            "Indicativo": {
+              "Presente": [
+                "estoy",
+                "estás",
+                "está",
+                "estamos",
+                "estáis",
+                "están"
+              ],
+              "PreteritoImperfecto": [
+                "estaba",
+                "estabas",
+                "estaba",
+                "estábamos",
+                "estabais",
+                "estaban"
+              ],
+              "PreteritoIndefinido": [
+                "estuve",
+                "estuviste",
+                "estuvo",
+                "estuvimos",
+                "estuvisteis",
+                "estuvieron"
+              ],
+              "FuturoImperfecto": [
+                "estaré",
+                "estarás",
+                "estará",
+                "estaremos",
+                "estaréis",
+                "estarán"
+              ],
+              "CondicionalSimple": [
+                "estaría",
+                "estarías",
+                "estaría",
+                "estaríamos",
+                "estaríais",
+                "estarían"
+              ],
+              "PreteritoPerfecto": [
+                "he estado",
+                "has estado",
+                "ha estado",
+                "hemos estado",
+                "habéis estado",
+                "han estado"
+              ],
+              "PreteritoPluscuamperfecto": [
+                "había estado",
+                "habías estado",
+                "había estado",
+                "habíamos estado",
+                "habíais estado",
+                "habían estado"
+              ],
+              "PreteritoAnterior": [
+                "hube estado",
+                "hubiste estado",
+                "hubo estado",
+                "hubimos estado",
+                "hubisteis estado",
+                "hubieron estado"
+              ],
+              "FuturoPerfecto": [
+                "habré estado",
+                "habrás estado",
+                "habrá estado",
+                "habremos estado",
+                "habréis estado",
+                "habrán estado"
+              ],
+              "CondicionalCompuesto": [
+                "habría estado",
+                "habrías estado",
+                "habría estado",
+                "habríamos estado",
+                "habríais estado",
+                "habrían estado"
+              ]
+            },
+            "Subjuntivo": {
+              "Presente": [
+                "esté",
+                "estés",
+                "esté",
+                "estemos",
+                "estéis",
+                "estén"
+              ],
+              "PreteritoImperfectoRa": [
+                "estuviera",
+                "estuvieras",
+                "estuviera",
+                "estuviéramos",
+                "estuvierais",
+                "estuvieran"
+              ],
+              "PreteritoImperfectoSe": [
+                "estuviese",
+                "estuvieses",
+                "estuviese",
+                "estuviésemos",
+                "estuvieseis",
+                "estuviesen"
+              ],
+              "FuturoImperfecto": [
+                "estuviere",
+                "estuvieres",
+                "estuviere",
+                "estuviéremos",
+                "estuviereis",
+                "estuvieren"
+              ],
+              "PreteritoPerfecto": [
+                "haya estado",
+                "hayas estado",
+                "haya estado",
+                "hayamos estado",
+                "hayáis estado",
+                "hayan estado"
+              ],
+              "PreteritoPluscuamperfectoRa": [
+                "hubiera estado",
+                "hubieras estado",
+                "hubiera estado",
+                "hubiéramos estado",
+                "hubierais estado",
+                "hubieran estado"
+              ],
+              "PreteritoPluscuamperfectoSe": [
+                "hubiese estado",
+                "hubieses estado",
+                "hubiese estado",
+                "hubiésemos estado",
+                "hubieseis estado",
+                "hubiesen estado"
+              ],
+              "FuturoPerfecto": [
+                "hubiere estado",
+                "hubieres estado",
+                "hubiere estado",
+                "hubiéremos estado",
+                "hubiereis estado",
+                "hubieren estado"
+              ]
+            },
+            "Imperativo": {
+              "Afirmativo": [
+                "-",
+                "está",
+                "-",
+                "estemos",
+                "estad",
+                "-"
+              ],
+              "Negativo": [
+                "-",
+                "no estés",
+                "-",
+                "no estemos",
+                "no estéis",
+                "-"
+              ]
+            }
+          }
+        },
+        {
+          "info": {
+            "model": "estar",
+            "region": "castellano",
+            "defective": true
+          },
+          "conjugation": {
+            "Impersonal": {
+              "Infinitivo": "estar",
+              "Gerundio": "estando",
+              "Participio": "estado"
+            },
+            "Indicativo": {
+              "Presente": [
+                "-",
+                "-",
+                "está",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoImperfecto": [
+                "-",
+                "-",
+                "estaba",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoIndefinido": [
+                "-",
+                "-",
+                "estuvo",
+                "-",
+                "-",
+                "-"
+              ],
+              "FuturoImperfecto": [
+                "-",
+                "-",
+                "estará",
+                "-",
+                "-",
+                "-"
+              ],
+              "CondicionalSimple": [
+                "-",
+                "-",
+                "estaría",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoPerfecto": [
+                "-",
+                "-",
+                "ha estado",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoPluscuamperfecto": [
+                "-",
+                "-",
+                "había estado",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoAnterior": [
+                "-",
+                "-",
+                "hubo estado",
+                "-",
+                "-",
+                "-"
+              ],
+              "FuturoPerfecto": [
+                "-",
+                "-",
+                "habrá estado",
+                "-",
+                "-",
+                "-"
+              ],
+              "CondicionalCompuesto": [
+                "-",
+                "-",
+                "habría estado",
+                "-",
+                "-",
+                "-"
+              ]
+            },
+            "Subjuntivo": {
+              "Presente": [
+                "-",
+                "-",
+                "esté",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoImperfectoRa": [
+                "-",
+                "-",
+                "estuviera",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoImperfectoSe": [
+                "-",
+                "-",
+                "estuviese",
+                "-",
+                "-",
+                "-"
+              ],
+              "FuturoImperfecto": [
+                "-",
+                "-",
+                "estuviere",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoPerfecto": [
+                "-",
+                "-",
+                "haya estado",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoPluscuamperfectoRa": [
+                "-",
+                "-",
+                "hubiera estado",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoPluscuamperfectoSe": [
+                "-",
+                "-",
+                "hubiese estado",
+                "-",
+                "-",
+                "-"
+              ],
+              "FuturoPerfecto": [
+                "-",
+                "-",
+                "hubiere estado",
+                "-",
+                "-",
+                "-"
+              ]
+            },
+            "Imperativo": {
+              "Afirmativo": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ],
+              "Negativo": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "voseo": {
+      "info": {
+        "model": "estar",
+        "region": "voseo"
+      },
+      "conjugation": {
+        "Impersonal": {
+          "Infinitivo": "estar",
+          "Gerundio": "estando",
+          "Participio": "estado"
+        },
+        "Indicativo": {
+          "Presente": [
+            "estoy",
+            "estás",
+            "está",
+            "estamos",
+            "están",
+            "están"
+          ],
+          "PreteritoImperfecto": [
+            "estaba",
+            "estabas",
+            "estaba",
+            "estábamos",
+            "estaban",
+            "estaban"
+          ],
+          "PreteritoIndefinido": [
+            "estuve",
+            "estuviste",
+            "estuvo",
+            "estuvimos",
+            "estuvieron",
+            "estuvieron"
+          ],
+          "FuturoImperfecto": [
+            "estaré",
+            "estarás",
+            "estará",
+            "estaremos",
+            "estarán",
+            "estarán"
+          ],
+          "CondicionalSimple": [
+            "estaría",
+            "estarías",
+            "estaría",
+            "estaríamos",
+            "estarían",
+            "estarían"
+          ],
+          "PreteritoPerfecto": [
+            "he estado",
+            "has estado",
+            "ha estado",
+            "hemos estado",
+            "han estado",
+            "han estado"
+          ],
+          "PreteritoPluscuamperfecto": [
+            "había estado",
+            "habías estado",
+            "había estado",
+            "habíamos estado",
+            "habían estado",
+            "habían estado"
+          ],
+          "PreteritoAnterior": [
+            "hube estado",
+            "hubiste estado",
+            "hubo estado",
+            "hubimos estado",
+            "hubieron estado",
+            "hubieron estado"
+          ],
+          "FuturoPerfecto": [
+            "habré estado",
+            "habrás estado",
+            "habrá estado",
+            "habremos estado",
+            "habrán estado",
+            "habrán estado"
+          ],
+          "CondicionalCompuesto": [
+            "habría estado",
+            "habrías estado",
+            "habría estado",
+            "habríamos estado",
+            "habrían estado",
+            "habrían estado"
+          ]
+        },
+        "Subjuntivo": {
+          "Presente": [
+            "esté",
+            "estés",
+            "esté",
+            "estemos",
+            "estén",
+            "estén"
+          ],
+          "PreteritoImperfectoRa": [
+            "estuviera",
+            "estuvieras",
+            "estuviera",
+            "estuviéramos",
+            "estuvieran",
+            "estuvieran"
+          ],
+          "PreteritoImperfectoSe": [
+            "estuviese",
+            "estuvieses",
+            "estuviese",
+            "estuviésemos",
+            "estuviesen",
+            "estuviesen"
+          ],
+          "FuturoImperfecto": [
+            "estuviere",
+            "estuvieres",
+            "estuviere",
+            "estuviéremos",
+            "estuvieren",
+            "estuvieren"
+          ],
+          "PreteritoPerfecto": [
+            "haya estado",
+            "hayas estado",
+            "haya estado",
+            "hayamos estado",
+            "hayan estado",
+            "hayan estado"
+          ],
+          "PreteritoPluscuamperfectoRa": [
+            "hubiera estado",
+            "hubieras estado",
+            "hubiera estado",
+            "hubiéramos estado",
+            "hubieran estado",
+            "hubieran estado"
+          ],
+          "PreteritoPluscuamperfectoSe": [
+            "hubiese estado",
+            "hubieses estado",
+            "hubiese estado",
+            "hubiésemos estado",
+            "hubiesen estado",
+            "hubiesen estado"
+          ],
+          "FuturoPerfecto": [
+            "hubiere estado",
+            "hubieres estado",
+            "hubiere estado",
+            "hubiéremos estado",
+            "hubieren estado",
+            "hubieren estado"
+          ]
+        },
+        "Imperativo": {
+          "Afirmativo": [
+            "-",
+            "está",
+            "-",
+            "estemos",
+            "estén",
+            "-"
+          ],
+          "Negativo": [
+            "-",
+            "no estés",
+            "-",
+            "no estemos",
+            "no estén",
+            "-"
+          ]
+        }
+      },
+      "source_results": [
+        {
+          "info": {
+            "model": "estar",
+            "region": "voseo"
+          },
+          "conjugation": {
+            "Impersonal": {
+              "Infinitivo": "estar",
+              "Gerundio": "estando",
+              "Participio": "estado"
+            },
+            "Indicativo": {
+              "Presente": [
+                "estoy",
+                "estás",
+                "está",
+                "estamos",
+                "están",
+                "están"
+              ],
+              "PreteritoImperfecto": [
+                "estaba",
+                "estabas",
+                "estaba",
+                "estábamos",
+                "estaban",
+                "estaban"
+              ],
+              "PreteritoIndefinido": [
+                "estuve",
+                "estuviste",
+                "estuvo",
+                "estuvimos",
+                "estuvieron",
+                "estuvieron"
+              ],
+              "FuturoImperfecto": [
+                "estaré",
+                "estarás",
+                "estará",
+                "estaremos",
+                "estarán",
+                "estarán"
+              ],
+              "CondicionalSimple": [
+                "estaría",
+                "estarías",
+                "estaría",
+                "estaríamos",
+                "estarían",
+                "estarían"
+              ],
+              "PreteritoPerfecto": [
+                "he estado",
+                "has estado",
+                "ha estado",
+                "hemos estado",
+                "han estado",
+                "han estado"
+              ],
+              "PreteritoPluscuamperfecto": [
+                "había estado",
+                "habías estado",
+                "había estado",
+                "habíamos estado",
+                "habían estado",
+                "habían estado"
+              ],
+              "PreteritoAnterior": [
+                "hube estado",
+                "hubiste estado",
+                "hubo estado",
+                "hubimos estado",
+                "hubieron estado",
+                "hubieron estado"
+              ],
+              "FuturoPerfecto": [
+                "habré estado",
+                "habrás estado",
+                "habrá estado",
+                "habremos estado",
+                "habrán estado",
+                "habrán estado"
+              ],
+              "CondicionalCompuesto": [
+                "habría estado",
+                "habrías estado",
+                "habría estado",
+                "habríamos estado",
+                "habrían estado",
+                "habrían estado"
+              ]
+            },
+            "Subjuntivo": {
+              "Presente": [
+                "esté",
+                "estés",
+                "esté",
+                "estemos",
+                "estén",
+                "estén"
+              ],
+              "PreteritoImperfectoRa": [
+                "estuviera",
+                "estuvieras",
+                "estuviera",
+                "estuviéramos",
+                "estuvieran",
+                "estuvieran"
+              ],
+              "PreteritoImperfectoSe": [
+                "estuviese",
+                "estuvieses",
+                "estuviese",
+                "estuviésemos",
+                "estuviesen",
+                "estuviesen"
+              ],
+              "FuturoImperfecto": [
+                "estuviere",
+                "estuvieres",
+                "estuviere",
+                "estuviéremos",
+                "estuvieren",
+                "estuvieren"
+              ],
+              "PreteritoPerfecto": [
+                "haya estado",
+                "hayas estado",
+                "haya estado",
+                "hayamos estado",
+                "hayan estado",
+                "hayan estado"
+              ],
+              "PreteritoPluscuamperfectoRa": [
+                "hubiera estado",
+                "hubieras estado",
+                "hubiera estado",
+                "hubiéramos estado",
+                "hubieran estado",
+                "hubieran estado"
+              ],
+              "PreteritoPluscuamperfectoSe": [
+                "hubiese estado",
+                "hubieses estado",
+                "hubiese estado",
+                "hubiésemos estado",
+                "hubiesen estado",
+                "hubiesen estado"
+              ],
+              "FuturoPerfecto": [
+                "hubiere estado",
+                "hubieres estado",
+                "hubiere estado",
+                "hubiéremos estado",
+                "hubieren estado",
+                "hubieren estado"
+              ]
+            },
+            "Imperativo": {
+              "Afirmativo": [
+                "-",
+                "está",
+                "-",
+                "estemos",
+                "estén",
+                "-"
+              ],
+              "Negativo": [
+                "-",
+                "no estés",
+                "-",
+                "no estemos",
+                "no estén",
+                "-"
+              ]
+            }
+          }
+        },
+        {
+          "info": {
+            "model": "estar",
+            "region": "voseo",
+            "defective": true
+          },
+          "conjugation": {
+            "Impersonal": {
+              "Infinitivo": "estar",
+              "Gerundio": "estando",
+              "Participio": "estado"
+            },
+            "Indicativo": {
+              "Presente": [
+                "-",
+                "-",
+                "está",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoImperfecto": [
+                "-",
+                "-",
+                "estaba",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoIndefinido": [
+                "-",
+                "-",
+                "estuvo",
+                "-",
+                "-",
+                "-"
+              ],
+              "FuturoImperfecto": [
+                "-",
+                "-",
+                "estará",
+                "-",
+                "-",
+                "-"
+              ],
+              "CondicionalSimple": [
+                "-",
+                "-",
+                "estaría",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoPerfecto": [
+                "-",
+                "-",
+                "ha estado",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoPluscuamperfecto": [
+                "-",
+                "-",
+                "había estado",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoAnterior": [
+                "-",
+                "-",
+                "hubo estado",
+                "-",
+                "-",
+                "-"
+              ],
+              "FuturoPerfecto": [
+                "-",
+                "-",
+                "habrá estado",
+                "-",
+                "-",
+                "-"
+              ],
+              "CondicionalCompuesto": [
+                "-",
+                "-",
+                "habría estado",
+                "-",
+                "-",
+                "-"
+              ]
+            },
+            "Subjuntivo": {
+              "Presente": [
+                "-",
+                "-",
+                "esté",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoImperfectoRa": [
+                "-",
+                "-",
+                "estuviera",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoImperfectoSe": [
+                "-",
+                "-",
+                "estuviese",
+                "-",
+                "-",
+                "-"
+              ],
+              "FuturoImperfecto": [
+                "-",
+                "-",
+                "estuviere",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoPerfecto": [
+                "-",
+                "-",
+                "haya estado",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoPluscuamperfectoRa": [
+                "-",
+                "-",
+                "hubiera estado",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoPluscuamperfectoSe": [
+                "-",
+                "-",
+                "hubiese estado",
+                "-",
+                "-",
+                "-"
+              ],
+              "FuturoPerfecto": [
+                "-",
+                "-",
+                "hubiere estado",
+                "-",
+                "-",
+                "-"
+              ]
+            },
+            "Imperativo": {
+              "Afirmativo": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ],
+              "Negativo": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "formal": {
+      "info": {
+        "model": "estar",
+        "region": "formal"
+      },
+      "conjugation": {
+        "Impersonal": {
+          "Infinitivo": "estar",
+          "Gerundio": "estando",
+          "Participio": "estado"
+        },
+        "Indicativo": {
+          "Presente": [
+            "estoy",
+            "está",
+            "está",
+            "estamos",
+            "están",
+            "están"
+          ],
+          "PreteritoImperfecto": [
+            "estaba",
+            "estaba",
+            "estaba",
+            "estábamos",
+            "estaban",
+            "estaban"
+          ],
+          "PreteritoIndefinido": [
+            "estuve",
+            "estuvo",
+            "estuvo",
+            "estuvimos",
+            "estuvieron",
+            "estuvieron"
+          ],
+          "FuturoImperfecto": [
+            "estaré",
+            "estará",
+            "estará",
+            "estaremos",
+            "estarán",
+            "estarán"
+          ],
+          "CondicionalSimple": [
+            "estaría",
+            "estaría",
+            "estaría",
+            "estaríamos",
+            "estarían",
+            "estarían"
+          ],
+          "PreteritoPerfecto": [
+            "he estado",
+            "ha estado",
+            "ha estado",
+            "hemos estado",
+            "han estado",
+            "han estado"
+          ],
+          "PreteritoPluscuamperfecto": [
+            "había estado",
+            "había estado",
+            "había estado",
+            "habíamos estado",
+            "habían estado",
+            "habían estado"
+          ],
+          "PreteritoAnterior": [
+            "hube estado",
+            "hubo estado",
+            "hubo estado",
+            "hubimos estado",
+            "hubieron estado",
+            "hubieron estado"
+          ],
+          "FuturoPerfecto": [
+            "habré estado",
+            "habrá estado",
+            "habrá estado",
+            "habremos estado",
+            "habrán estado",
+            "habrán estado"
+          ],
+          "CondicionalCompuesto": [
+            "habría estado",
+            "habría estado",
+            "habría estado",
+            "habríamos estado",
+            "habrían estado",
+            "habrían estado"
+          ]
+        },
+        "Subjuntivo": {
+          "Presente": [
+            "esté",
+            "esté",
+            "esté",
+            "estemos",
+            "estén",
+            "estén"
+          ],
+          "PreteritoImperfectoRa": [
+            "estuviera",
+            "estuviera",
+            "estuviera",
+            "estuviéramos",
+            "estuvieran",
+            "estuvieran"
+          ],
+          "PreteritoImperfectoSe": [
+            "estuviese",
+            "estuviese",
+            "estuviese",
+            "estuviésemos",
+            "estuviesen",
+            "estuviesen"
+          ],
+          "FuturoImperfecto": [
+            "estuviere",
+            "estuviere",
+            "estuviere",
+            "estuviéremos",
+            "estuvieren",
+            "estuvieren"
+          ],
+          "PreteritoPerfecto": [
+            "haya estado",
+            "haya estado",
+            "haya estado",
+            "hayamos estado",
+            "hayan estado",
+            "hayan estado"
+          ],
+          "PreteritoPluscuamperfectoRa": [
+            "hubiera estado",
+            "hubiera estado",
+            "hubiera estado",
+            "hubiéramos estado",
+            "hubieran estado",
+            "hubieran estado"
+          ],
+          "PreteritoPluscuamperfectoSe": [
+            "hubiese estado",
+            "hubiese estado",
+            "hubiese estado",
+            "hubiésemos estado",
+            "hubiesen estado",
+            "hubiesen estado"
+          ],
+          "FuturoPerfecto": [
+            "hubiere estado",
+            "hubiere estado",
+            "hubiere estado",
+            "hubiéremos estado",
+            "hubieren estado",
+            "hubieren estado"
+          ]
+        },
+        "Imperativo": {
+          "Afirmativo": [
+            "-",
+            "esté",
+            "-",
+            "estemos",
+            "estén",
+            "-"
+          ],
+          "Negativo": [
+            "-",
+            "no esté",
+            "-",
+            "no estemos",
+            "no estén",
+            "-"
+          ]
+        }
+      },
+      "source_results": [
+        {
+          "info": {
+            "model": "estar",
+            "region": "formal"
+          },
+          "conjugation": {
+            "Impersonal": {
+              "Infinitivo": "estar",
+              "Gerundio": "estando",
+              "Participio": "estado"
+            },
+            "Indicativo": {
+              "Presente": [
+                "estoy",
+                "está",
+                "está",
+                "estamos",
+                "están",
+                "están"
+              ],
+              "PreteritoImperfecto": [
+                "estaba",
+                "estaba",
+                "estaba",
+                "estábamos",
+                "estaban",
+                "estaban"
+              ],
+              "PreteritoIndefinido": [
+                "estuve",
+                "estuvo",
+                "estuvo",
+                "estuvimos",
+                "estuvieron",
+                "estuvieron"
+              ],
+              "FuturoImperfecto": [
+                "estaré",
+                "estará",
+                "estará",
+                "estaremos",
+                "estarán",
+                "estarán"
+              ],
+              "CondicionalSimple": [
+                "estaría",
+                "estaría",
+                "estaría",
+                "estaríamos",
+                "estarían",
+                "estarían"
+              ],
+              "PreteritoPerfecto": [
+                "he estado",
+                "ha estado",
+                "ha estado",
+                "hemos estado",
+                "han estado",
+                "han estado"
+              ],
+              "PreteritoPluscuamperfecto": [
+                "había estado",
+                "había estado",
+                "había estado",
+                "habíamos estado",
+                "habían estado",
+                "habían estado"
+              ],
+              "PreteritoAnterior": [
+                "hube estado",
+                "hubo estado",
+                "hubo estado",
+                "hubimos estado",
+                "hubieron estado",
+                "hubieron estado"
+              ],
+              "FuturoPerfecto": [
+                "habré estado",
+                "habrá estado",
+                "habrá estado",
+                "habremos estado",
+                "habrán estado",
+                "habrán estado"
+              ],
+              "CondicionalCompuesto": [
+                "habría estado",
+                "habría estado",
+                "habría estado",
+                "habríamos estado",
+                "habrían estado",
+                "habrían estado"
+              ]
+            },
+            "Subjuntivo": {
+              "Presente": [
+                "esté",
+                "esté",
+                "esté",
+                "estemos",
+                "estén",
+                "estén"
+              ],
+              "PreteritoImperfectoRa": [
+                "estuviera",
+                "estuviera",
+                "estuviera",
+                "estuviéramos",
+                "estuvieran",
+                "estuvieran"
+              ],
+              "PreteritoImperfectoSe": [
+                "estuviese",
+                "estuviese",
+                "estuviese",
+                "estuviésemos",
+                "estuviesen",
+                "estuviesen"
+              ],
+              "FuturoImperfecto": [
+                "estuviere",
+                "estuviere",
+                "estuviere",
+                "estuviéremos",
+                "estuvieren",
+                "estuvieren"
+              ],
+              "PreteritoPerfecto": [
+                "haya estado",
+                "haya estado",
+                "haya estado",
+                "hayamos estado",
+                "hayan estado",
+                "hayan estado"
+              ],
+              "PreteritoPluscuamperfectoRa": [
+                "hubiera estado",
+                "hubiera estado",
+                "hubiera estado",
+                "hubiéramos estado",
+                "hubieran estado",
+                "hubieran estado"
+              ],
+              "PreteritoPluscuamperfectoSe": [
+                "hubiese estado",
+                "hubiese estado",
+                "hubiese estado",
+                "hubiésemos estado",
+                "hubiesen estado",
+                "hubiesen estado"
+              ],
+              "FuturoPerfecto": [
+                "hubiere estado",
+                "hubiere estado",
+                "hubiere estado",
+                "hubiéremos estado",
+                "hubieren estado",
+                "hubieren estado"
+              ]
+            },
+            "Imperativo": {
+              "Afirmativo": [
+                "-",
+                "esté",
+                "-",
+                "estemos",
+                "estén",
+                "-"
+              ],
+              "Negativo": [
+                "-",
+                "no esté",
+                "-",
+                "no estemos",
+                "no estén",
+                "-"
+              ]
+            }
+          }
+        },
+        {
+          "info": {
+            "model": "estar",
+            "region": "formal",
+            "defective": true
+          },
+          "conjugation": {
+            "Impersonal": {
+              "Infinitivo": "estar",
+              "Gerundio": "estando",
+              "Participio": "estado"
+            },
+            "Indicativo": {
+              "Presente": [
+                "-",
+                "-",
+                "está",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoImperfecto": [
+                "-",
+                "-",
+                "estaba",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoIndefinido": [
+                "-",
+                "-",
+                "estuvo",
+                "-",
+                "-",
+                "-"
+              ],
+              "FuturoImperfecto": [
+                "-",
+                "-",
+                "estará",
+                "-",
+                "-",
+                "-"
+              ],
+              "CondicionalSimple": [
+                "-",
+                "-",
+                "estaría",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoPerfecto": [
+                "-",
+                "-",
+                "ha estado",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoPluscuamperfecto": [
+                "-",
+                "-",
+                "había estado",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoAnterior": [
+                "-",
+                "-",
+                "hubo estado",
+                "-",
+                "-",
+                "-"
+              ],
+              "FuturoPerfecto": [
+                "-",
+                "-",
+                "habrá estado",
+                "-",
+                "-",
+                "-"
+              ],
+              "CondicionalCompuesto": [
+                "-",
+                "-",
+                "habría estado",
+                "-",
+                "-",
+                "-"
+              ]
+            },
+            "Subjuntivo": {
+              "Presente": [
+                "-",
+                "-",
+                "esté",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoImperfectoRa": [
+                "-",
+                "-",
+                "estuviera",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoImperfectoSe": [
+                "-",
+                "-",
+                "estuviese",
+                "-",
+                "-",
+                "-"
+              ],
+              "FuturoImperfecto": [
+                "-",
+                "-",
+                "estuviere",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoPerfecto": [
+                "-",
+                "-",
+                "haya estado",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoPluscuamperfectoRa": [
+                "-",
+                "-",
+                "hubiera estado",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoPluscuamperfectoSe": [
+                "-",
+                "-",
+                "hubiese estado",
+                "-",
+                "-",
+                "-"
+              ],
+              "FuturoPerfecto": [
+                "-",
+                "-",
+                "hubiere estado",
+                "-",
+                "-",
+                "-"
+              ]
+            },
+            "Imperativo": {
+              "Afirmativo": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ],
+              "Negativo": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "poder": {
+    "castellano": {
+      "info": {
+        "model": "poder",
+        "region": "castellano"
+      },
+      "conjugation": {
+        "Impersonal": {
+          "Infinitivo": "poder",
+          "Gerundio": "pudiendo",
+          "Participio": "podido"
+        },
+        "Indicativo": {
+          "Presente": [
+            "puedo",
+            "puedes",
+            "puede",
+            "podemos",
+            "podéis",
+            "pueden"
+          ],
+          "PreteritoImperfecto": [
+            "podía",
+            "podías",
+            "podía",
+            "podíamos",
+            "podíais",
+            "podían"
+          ],
+          "PreteritoIndefinido": [
+            "pude",
+            "pudiste",
+            "pudo",
+            "pudimos",
+            "pudisteis",
+            "pudieron"
+          ],
+          "FuturoImperfecto": [
+            "podré",
+            "podrás",
+            "podrá",
+            "podremos",
+            "podréis",
+            "podrán"
+          ],
+          "CondicionalSimple": [
+            "podría",
+            "podrías",
+            "podría",
+            "podríamos",
+            "podríais",
+            "podrían"
+          ],
+          "PreteritoPerfecto": [
+            "he podido",
+            "has podido",
+            "ha podido",
+            "hemos podido",
+            "habéis podido",
+            "han podido"
+          ],
+          "PreteritoPluscuamperfecto": [
+            "había podido",
+            "habías podido",
+            "había podido",
+            "habíamos podido",
+            "habíais podido",
+            "habían podido"
+          ],
+          "PreteritoAnterior": [
+            "hube podido",
+            "hubiste podido",
+            "hubo podido",
+            "hubimos podido",
+            "hubisteis podido",
+            "hubieron podido"
+          ],
+          "FuturoPerfecto": [
+            "habré podido",
+            "habrás podido",
+            "habrá podido",
+            "habremos podido",
+            "habréis podido",
+            "habrán podido"
+          ],
+          "CondicionalCompuesto": [
+            "habría podido",
+            "habrías podido",
+            "habría podido",
+            "habríamos podido",
+            "habríais podido",
+            "habrían podido"
+          ]
+        },
+        "Subjuntivo": {
+          "Presente": [
+            "pueda",
+            "puedas",
+            "pueda",
+            "podamos",
+            "podáis",
+            "puedan"
+          ],
+          "PreteritoImperfectoRa": [
+            "pudiera",
+            "pudieras",
+            "pudiera",
+            "pudiéramos",
+            "pudierais",
+            "pudieran"
+          ],
+          "PreteritoImperfectoSe": [
+            "pudiese",
+            "pudieses",
+            "pudiese",
+            "pudiésemos",
+            "pudieseis",
+            "pudiesen"
+          ],
+          "FuturoImperfecto": [
+            "pudiere",
+            "pudieres",
+            "pudiere",
+            "pudiéremos",
+            "pudiereis",
+            "pudieren"
+          ],
+          "PreteritoPerfecto": [
+            "haya podido",
+            "hayas podido",
+            "haya podido",
+            "hayamos podido",
+            "hayáis podido",
+            "hayan podido"
+          ],
+          "PreteritoPluscuamperfectoRa": [
+            "hubiera podido",
+            "hubieras podido",
+            "hubiera podido",
+            "hubiéramos podido",
+            "hubierais podido",
+            "hubieran podido"
+          ],
+          "PreteritoPluscuamperfectoSe": [
+            "hubiese podido",
+            "hubieses podido",
+            "hubiese podido",
+            "hubiésemos podido",
+            "hubieseis podido",
+            "hubiesen podido"
+          ],
+          "FuturoPerfecto": [
+            "hubiere podido",
+            "hubieres podido",
+            "hubiere podido",
+            "hubiéremos podido",
+            "hubiereis podido",
+            "hubieren podido"
+          ]
+        },
+        "Imperativo": {
+          "Afirmativo": [
+            "-",
+            "puede",
+            "-",
+            "podamos",
+            "poded",
+            "-"
+          ],
+          "Negativo": [
+            "-",
+            "no puedas",
+            "-",
+            "no podamos",
+            "no podáis",
+            "-"
+          ]
+        }
+      },
+      "source_results": [
+        {
+          "info": {
+            "model": "poder",
+            "region": "castellano"
+          },
+          "conjugation": {
+            "Impersonal": {
+              "Infinitivo": "poder",
+              "Gerundio": "pudiendo",
+              "Participio": "podido"
+            },
+            "Indicativo": {
+              "Presente": [
+                "puedo",
+                "puedes",
+                "puede",
+                "podemos",
+                "podéis",
+                "pueden"
+              ],
+              "PreteritoImperfecto": [
+                "podía",
+                "podías",
+                "podía",
+                "podíamos",
+                "podíais",
+                "podían"
+              ],
+              "PreteritoIndefinido": [
+                "pude",
+                "pudiste",
+                "pudo",
+                "pudimos",
+                "pudisteis",
+                "pudieron"
+              ],
+              "FuturoImperfecto": [
+                "podré",
+                "podrás",
+                "podrá",
+                "podremos",
+                "podréis",
+                "podrán"
+              ],
+              "CondicionalSimple": [
+                "podría",
+                "podrías",
+                "podría",
+                "podríamos",
+                "podríais",
+                "podrían"
+              ],
+              "PreteritoPerfecto": [
+                "he podido",
+                "has podido",
+                "ha podido",
+                "hemos podido",
+                "habéis podido",
+                "han podido"
+              ],
+              "PreteritoPluscuamperfecto": [
+                "había podido",
+                "habías podido",
+                "había podido",
+                "habíamos podido",
+                "habíais podido",
+                "habían podido"
+              ],
+              "PreteritoAnterior": [
+                "hube podido",
+                "hubiste podido",
+                "hubo podido",
+                "hubimos podido",
+                "hubisteis podido",
+                "hubieron podido"
+              ],
+              "FuturoPerfecto": [
+                "habré podido",
+                "habrás podido",
+                "habrá podido",
+                "habremos podido",
+                "habréis podido",
+                "habrán podido"
+              ],
+              "CondicionalCompuesto": [
+                "habría podido",
+                "habrías podido",
+                "habría podido",
+                "habríamos podido",
+                "habríais podido",
+                "habrían podido"
+              ]
+            },
+            "Subjuntivo": {
+              "Presente": [
+                "pueda",
+                "puedas",
+                "pueda",
+                "podamos",
+                "podáis",
+                "puedan"
+              ],
+              "PreteritoImperfectoRa": [
+                "pudiera",
+                "pudieras",
+                "pudiera",
+                "pudiéramos",
+                "pudierais",
+                "pudieran"
+              ],
+              "PreteritoImperfectoSe": [
+                "pudiese",
+                "pudieses",
+                "pudiese",
+                "pudiésemos",
+                "pudieseis",
+                "pudiesen"
+              ],
+              "FuturoImperfecto": [
+                "pudiere",
+                "pudieres",
+                "pudiere",
+                "pudiéremos",
+                "pudiereis",
+                "pudieren"
+              ],
+              "PreteritoPerfecto": [
+                "haya podido",
+                "hayas podido",
+                "haya podido",
+                "hayamos podido",
+                "hayáis podido",
+                "hayan podido"
+              ],
+              "PreteritoPluscuamperfectoRa": [
+                "hubiera podido",
+                "hubieras podido",
+                "hubiera podido",
+                "hubiéramos podido",
+                "hubierais podido",
+                "hubieran podido"
+              ],
+              "PreteritoPluscuamperfectoSe": [
+                "hubiese podido",
+                "hubieses podido",
+                "hubiese podido",
+                "hubiésemos podido",
+                "hubieseis podido",
+                "hubiesen podido"
+              ],
+              "FuturoPerfecto": [
+                "hubiere podido",
+                "hubieres podido",
+                "hubiere podido",
+                "hubiéremos podido",
+                "hubiereis podido",
+                "hubieren podido"
+              ]
+            },
+            "Imperativo": {
+              "Afirmativo": [
+                "-",
+                "puede",
+                "-",
+                "podamos",
+                "poded",
+                "-"
+              ],
+              "Negativo": [
+                "-",
+                "no puedas",
+                "-",
+                "no podamos",
+                "no podáis",
+                "-"
+              ]
+            }
+          }
+        },
+        {
+          "info": {
+            "model": "poder",
+            "region": "castellano",
+            "defective": true
+          },
+          "conjugation": {
+            "Impersonal": {
+              "Infinitivo": "poder",
+              "Gerundio": "pudiendo",
+              "Participio": "podido"
+            },
+            "Indicativo": {
+              "Presente": [
+                "-",
+                "-",
+                "puede",
+                "-",
+                "-",
+                "pueden"
+              ],
+              "PreteritoImperfecto": [
+                "-",
+                "-",
+                "podía",
+                "-",
+                "-",
+                "podían"
+              ],
+              "PreteritoIndefinido": [
+                "-",
+                "-",
+                "pudo",
+                "-",
+                "-",
+                "pudieron"
+              ],
+              "FuturoImperfecto": [
+                "-",
+                "-",
+                "podrá",
+                "-",
+                "-",
+                "podrán"
+              ],
+              "CondicionalSimple": [
+                "-",
+                "-",
+                "podría",
+                "-",
+                "-",
+                "podrían"
+              ],
+              "PreteritoPerfecto": [
+                "-",
+                "-",
+                "ha podido",
+                "-",
+                "-",
+                "han podido"
+              ],
+              "PreteritoPluscuamperfecto": [
+                "-",
+                "-",
+                "había podido",
+                "-",
+                "-",
+                "habían podido"
+              ],
+              "PreteritoAnterior": [
+                "-",
+                "-",
+                "hubo podido",
+                "-",
+                "-",
+                "hubieron podido"
+              ],
+              "FuturoPerfecto": [
+                "-",
+                "-",
+                "habrá podido",
+                "-",
+                "-",
+                "habrán podido"
+              ],
+              "CondicionalCompuesto": [
+                "-",
+                "-",
+                "habría podido",
+                "-",
+                "-",
+                "habrían podido"
+              ]
+            },
+            "Subjuntivo": {
+              "Presente": [
+                "-",
+                "-",
+                "pueda",
+                "-",
+                "-",
+                "puedan"
+              ],
+              "PreteritoImperfectoRa": [
+                "-",
+                "-",
+                "pudiera",
+                "-",
+                "-",
+                "pudieran"
+              ],
+              "PreteritoImperfectoSe": [
+                "-",
+                "-",
+                "pudiese",
+                "-",
+                "-",
+                "pudiesen"
+              ],
+              "FuturoImperfecto": [
+                "-",
+                "-",
+                "pudiere",
+                "-",
+                "-",
+                "pudieren"
+              ],
+              "PreteritoPerfecto": [
+                "-",
+                "-",
+                "haya podido",
+                "-",
+                "-",
+                "hayan podido"
+              ],
+              "PreteritoPluscuamperfectoRa": [
+                "-",
+                "-",
+                "hubiera podido",
+                "-",
+                "-",
+                "hubieran podido"
+              ],
+              "PreteritoPluscuamperfectoSe": [
+                "-",
+                "-",
+                "hubiese podido",
+                "-",
+                "-",
+                "hubiesen podido"
+              ],
+              "FuturoPerfecto": [
+                "-",
+                "-",
+                "hubiere podido",
+                "-",
+                "-",
+                "hubieren podido"
+              ]
+            },
+            "Imperativo": {
+              "Afirmativo": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ],
+              "Negativo": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "voseo": {
+      "info": {
+        "model": "poder",
+        "region": "voseo"
+      },
+      "conjugation": {
+        "Impersonal": {
+          "Infinitivo": "poder",
+          "Gerundio": "pudiendo",
+          "Participio": "podido"
+        },
+        "Indicativo": {
+          "Presente": [
+            "puedo",
+            "podés",
+            "puede",
+            "podemos",
+            "pueden",
+            "pueden"
+          ],
+          "PreteritoImperfecto": [
+            "podía",
+            "podías",
+            "podía",
+            "podíamos",
+            "podían",
+            "podían"
+          ],
+          "PreteritoIndefinido": [
+            "pude",
+            "pudiste",
+            "pudo",
+            "pudimos",
+            "pudieron",
+            "pudieron"
+          ],
+          "FuturoImperfecto": [
+            "podré",
+            "podrás",
+            "podrá",
+            "podremos",
+            "podrán",
+            "podrán"
+          ],
+          "CondicionalSimple": [
+            "podría",
+            "podrías",
+            "podría",
+            "podríamos",
+            "podrían",
+            "podrían"
+          ],
+          "PreteritoPerfecto": [
+            "he podido",
+            "has podido",
+            "ha podido",
+            "hemos podido",
+            "han podido",
+            "han podido"
+          ],
+          "PreteritoPluscuamperfecto": [
+            "había podido",
+            "habías podido",
+            "había podido",
+            "habíamos podido",
+            "habían podido",
+            "habían podido"
+          ],
+          "PreteritoAnterior": [
+            "hube podido",
+            "hubiste podido",
+            "hubo podido",
+            "hubimos podido",
+            "hubieron podido",
+            "hubieron podido"
+          ],
+          "FuturoPerfecto": [
+            "habré podido",
+            "habrás podido",
+            "habrá podido",
+            "habremos podido",
+            "habrán podido",
+            "habrán podido"
+          ],
+          "CondicionalCompuesto": [
+            "habría podido",
+            "habrías podido",
+            "habría podido",
+            "habríamos podido",
+            "habrían podido",
+            "habrían podido"
+          ]
+        },
+        "Subjuntivo": {
+          "Presente": [
+            "pueda",
+            "puedas",
+            "pueda",
+            "podamos",
+            "puedan",
+            "puedan"
+          ],
+          "PreteritoImperfectoRa": [
+            "pudiera",
+            "pudieras",
+            "pudiera",
+            "pudiéramos",
+            "pudieran",
+            "pudieran"
+          ],
+          "PreteritoImperfectoSe": [
+            "pudiese",
+            "pudieses",
+            "pudiese",
+            "pudiésemos",
+            "pudiesen",
+            "pudiesen"
+          ],
+          "FuturoImperfecto": [
+            "pudiere",
+            "pudieres",
+            "pudiere",
+            "pudiéremos",
+            "pudieren",
+            "pudieren"
+          ],
+          "PreteritoPerfecto": [
+            "haya podido",
+            "hayas podido",
+            "haya podido",
+            "hayamos podido",
+            "hayan podido",
+            "hayan podido"
+          ],
+          "PreteritoPluscuamperfectoRa": [
+            "hubiera podido",
+            "hubieras podido",
+            "hubiera podido",
+            "hubiéramos podido",
+            "hubieran podido",
+            "hubieran podido"
+          ],
+          "PreteritoPluscuamperfectoSe": [
+            "hubiese podido",
+            "hubieses podido",
+            "hubiese podido",
+            "hubiésemos podido",
+            "hubiesen podido",
+            "hubiesen podido"
+          ],
+          "FuturoPerfecto": [
+            "hubiere podido",
+            "hubieres podido",
+            "hubiere podido",
+            "hubiéremos podido",
+            "hubieren podido",
+            "hubieren podido"
+          ]
+        },
+        "Imperativo": {
+          "Afirmativo": [
+            "-",
+            "podé",
+            "-",
+            "podamos",
+            "puedan",
+            "-"
+          ],
+          "Negativo": [
+            "-",
+            "no puedas",
+            "-",
+            "no podamos",
+            "no puedan",
+            "-"
+          ]
+        }
+      },
+      "source_results": [
+        {
+          "info": {
+            "model": "poder",
+            "region": "voseo"
+          },
+          "conjugation": {
+            "Impersonal": {
+              "Infinitivo": "poder",
+              "Gerundio": "pudiendo",
+              "Participio": "podido"
+            },
+            "Indicativo": {
+              "Presente": [
+                "puedo",
+                "podés",
+                "puede",
+                "podemos",
+                "pueden",
+                "pueden"
+              ],
+              "PreteritoImperfecto": [
+                "podía",
+                "podías",
+                "podía",
+                "podíamos",
+                "podían",
+                "podían"
+              ],
+              "PreteritoIndefinido": [
+                "pude",
+                "pudiste",
+                "pudo",
+                "pudimos",
+                "pudieron",
+                "pudieron"
+              ],
+              "FuturoImperfecto": [
+                "podré",
+                "podrás",
+                "podrá",
+                "podremos",
+                "podrán",
+                "podrán"
+              ],
+              "CondicionalSimple": [
+                "podría",
+                "podrías",
+                "podría",
+                "podríamos",
+                "podrían",
+                "podrían"
+              ],
+              "PreteritoPerfecto": [
+                "he podido",
+                "has podido",
+                "ha podido",
+                "hemos podido",
+                "han podido",
+                "han podido"
+              ],
+              "PreteritoPluscuamperfecto": [
+                "había podido",
+                "habías podido",
+                "había podido",
+                "habíamos podido",
+                "habían podido",
+                "habían podido"
+              ],
+              "PreteritoAnterior": [
+                "hube podido",
+                "hubiste podido",
+                "hubo podido",
+                "hubimos podido",
+                "hubieron podido",
+                "hubieron podido"
+              ],
+              "FuturoPerfecto": [
+                "habré podido",
+                "habrás podido",
+                "habrá podido",
+                "habremos podido",
+                "habrán podido",
+                "habrán podido"
+              ],
+              "CondicionalCompuesto": [
+                "habría podido",
+                "habrías podido",
+                "habría podido",
+                "habríamos podido",
+                "habrían podido",
+                "habrían podido"
+              ]
+            },
+            "Subjuntivo": {
+              "Presente": [
+                "pueda",
+                "puedas",
+                "pueda",
+                "podamos",
+                "puedan",
+                "puedan"
+              ],
+              "PreteritoImperfectoRa": [
+                "pudiera",
+                "pudieras",
+                "pudiera",
+                "pudiéramos",
+                "pudieran",
+                "pudieran"
+              ],
+              "PreteritoImperfectoSe": [
+                "pudiese",
+                "pudieses",
+                "pudiese",
+                "pudiésemos",
+                "pudiesen",
+                "pudiesen"
+              ],
+              "FuturoImperfecto": [
+                "pudiere",
+                "pudieres",
+                "pudiere",
+                "pudiéremos",
+                "pudieren",
+                "pudieren"
+              ],
+              "PreteritoPerfecto": [
+                "haya podido",
+                "hayas podido",
+                "haya podido",
+                "hayamos podido",
+                "hayan podido",
+                "hayan podido"
+              ],
+              "PreteritoPluscuamperfectoRa": [
+                "hubiera podido",
+                "hubieras podido",
+                "hubiera podido",
+                "hubiéramos podido",
+                "hubieran podido",
+                "hubieran podido"
+              ],
+              "PreteritoPluscuamperfectoSe": [
+                "hubiese podido",
+                "hubieses podido",
+                "hubiese podido",
+                "hubiésemos podido",
+                "hubiesen podido",
+                "hubiesen podido"
+              ],
+              "FuturoPerfecto": [
+                "hubiere podido",
+                "hubieres podido",
+                "hubiere podido",
+                "hubiéremos podido",
+                "hubieren podido",
+                "hubieren podido"
+              ]
+            },
+            "Imperativo": {
+              "Afirmativo": [
+                "-",
+                "podé",
+                "-",
+                "podamos",
+                "puedan",
+                "-"
+              ],
+              "Negativo": [
+                "-",
+                "no puedas",
+                "-",
+                "no podamos",
+                "no puedan",
+                "-"
+              ]
+            }
+          }
+        },
+        {
+          "info": {
+            "model": "poder",
+            "region": "voseo",
+            "defective": true
+          },
+          "conjugation": {
+            "Impersonal": {
+              "Infinitivo": "poder",
+              "Gerundio": "pudiendo",
+              "Participio": "podido"
+            },
+            "Indicativo": {
+              "Presente": [
+                "-",
+                "-",
+                "puede",
+                "-",
+                "-",
+                "pueden"
+              ],
+              "PreteritoImperfecto": [
+                "-",
+                "-",
+                "podía",
+                "-",
+                "-",
+                "podían"
+              ],
+              "PreteritoIndefinido": [
+                "-",
+                "-",
+                "pudo",
+                "-",
+                "-",
+                "pudieron"
+              ],
+              "FuturoImperfecto": [
+                "-",
+                "-",
+                "podrá",
+                "-",
+                "-",
+                "podrán"
+              ],
+              "CondicionalSimple": [
+                "-",
+                "-",
+                "podría",
+                "-",
+                "-",
+                "podrían"
+              ],
+              "PreteritoPerfecto": [
+                "-",
+                "-",
+                "ha podido",
+                "-",
+                "-",
+                "han podido"
+              ],
+              "PreteritoPluscuamperfecto": [
+                "-",
+                "-",
+                "había podido",
+                "-",
+                "-",
+                "habían podido"
+              ],
+              "PreteritoAnterior": [
+                "-",
+                "-",
+                "hubo podido",
+                "-",
+                "-",
+                "hubieron podido"
+              ],
+              "FuturoPerfecto": [
+                "-",
+                "-",
+                "habrá podido",
+                "-",
+                "-",
+                "habrán podido"
+              ],
+              "CondicionalCompuesto": [
+                "-",
+                "-",
+                "habría podido",
+                "-",
+                "-",
+                "habrían podido"
+              ]
+            },
+            "Subjuntivo": {
+              "Presente": [
+                "-",
+                "-",
+                "pueda",
+                "-",
+                "-",
+                "puedan"
+              ],
+              "PreteritoImperfectoRa": [
+                "-",
+                "-",
+                "pudiera",
+                "-",
+                "-",
+                "pudieran"
+              ],
+              "PreteritoImperfectoSe": [
+                "-",
+                "-",
+                "pudiese",
+                "-",
+                "-",
+                "pudiesen"
+              ],
+              "FuturoImperfecto": [
+                "-",
+                "-",
+                "pudiere",
+                "-",
+                "-",
+                "pudieren"
+              ],
+              "PreteritoPerfecto": [
+                "-",
+                "-",
+                "haya podido",
+                "-",
+                "-",
+                "hayan podido"
+              ],
+              "PreteritoPluscuamperfectoRa": [
+                "-",
+                "-",
+                "hubiera podido",
+                "-",
+                "-",
+                "hubieran podido"
+              ],
+              "PreteritoPluscuamperfectoSe": [
+                "-",
+                "-",
+                "hubiese podido",
+                "-",
+                "-",
+                "hubiesen podido"
+              ],
+              "FuturoPerfecto": [
+                "-",
+                "-",
+                "hubiere podido",
+                "-",
+                "-",
+                "hubieren podido"
+              ]
+            },
+            "Imperativo": {
+              "Afirmativo": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ],
+              "Negativo": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "formal": {
+      "info": {
+        "model": "poder",
+        "region": "formal"
+      },
+      "conjugation": {
+        "Impersonal": {
+          "Infinitivo": "poder",
+          "Gerundio": "pudiendo",
+          "Participio": "podido"
+        },
+        "Indicativo": {
+          "Presente": [
+            "puedo",
+            "puede",
+            "puede",
+            "podemos",
+            "pueden",
+            "pueden"
+          ],
+          "PreteritoImperfecto": [
+            "podía",
+            "podía",
+            "podía",
+            "podíamos",
+            "podían",
+            "podían"
+          ],
+          "PreteritoIndefinido": [
+            "pude",
+            "pudo",
+            "pudo",
+            "pudimos",
+            "pudieron",
+            "pudieron"
+          ],
+          "FuturoImperfecto": [
+            "podré",
+            "podrá",
+            "podrá",
+            "podremos",
+            "podrán",
+            "podrán"
+          ],
+          "CondicionalSimple": [
+            "podría",
+            "podría",
+            "podría",
+            "podríamos",
+            "podrían",
+            "podrían"
+          ],
+          "PreteritoPerfecto": [
+            "he podido",
+            "ha podido",
+            "ha podido",
+            "hemos podido",
+            "han podido",
+            "han podido"
+          ],
+          "PreteritoPluscuamperfecto": [
+            "había podido",
+            "había podido",
+            "había podido",
+            "habíamos podido",
+            "habían podido",
+            "habían podido"
+          ],
+          "PreteritoAnterior": [
+            "hube podido",
+            "hubo podido",
+            "hubo podido",
+            "hubimos podido",
+            "hubieron podido",
+            "hubieron podido"
+          ],
+          "FuturoPerfecto": [
+            "habré podido",
+            "habrá podido",
+            "habrá podido",
+            "habremos podido",
+            "habrán podido",
+            "habrán podido"
+          ],
+          "CondicionalCompuesto": [
+            "habría podido",
+            "habría podido",
+            "habría podido",
+            "habríamos podido",
+            "habrían podido",
+            "habrían podido"
+          ]
+        },
+        "Subjuntivo": {
+          "Presente": [
+            "pueda",
+            "pueda",
+            "pueda",
+            "podamos",
+            "puedan",
+            "puedan"
+          ],
+          "PreteritoImperfectoRa": [
+            "pudiera",
+            "pudiera",
+            "pudiera",
+            "pudiéramos",
+            "pudieran",
+            "pudieran"
+          ],
+          "PreteritoImperfectoSe": [
+            "pudiese",
+            "pudiese",
+            "pudiese",
+            "pudiésemos",
+            "pudiesen",
+            "pudiesen"
+          ],
+          "FuturoImperfecto": [
+            "pudiere",
+            "pudiere",
+            "pudiere",
+            "pudiéremos",
+            "pudieren",
+            "pudieren"
+          ],
+          "PreteritoPerfecto": [
+            "haya podido",
+            "haya podido",
+            "haya podido",
+            "hayamos podido",
+            "hayan podido",
+            "hayan podido"
+          ],
+          "PreteritoPluscuamperfectoRa": [
+            "hubiera podido",
+            "hubiera podido",
+            "hubiera podido",
+            "hubiéramos podido",
+            "hubieran podido",
+            "hubieran podido"
+          ],
+          "PreteritoPluscuamperfectoSe": [
+            "hubiese podido",
+            "hubiese podido",
+            "hubiese podido",
+            "hubiésemos podido",
+            "hubiesen podido",
+            "hubiesen podido"
+          ],
+          "FuturoPerfecto": [
+            "hubiere podido",
+            "hubiere podido",
+            "hubiere podido",
+            "hubiéremos podido",
+            "hubieren podido",
+            "hubieren podido"
+          ]
+        },
+        "Imperativo": {
+          "Afirmativo": [
+            "-",
+            "pueda",
+            "-",
+            "podamos",
+            "puedan",
+            "-"
+          ],
+          "Negativo": [
+            "-",
+            "no pueda",
+            "-",
+            "no podamos",
+            "no puedan",
+            "-"
+          ]
+        }
+      },
+      "source_results": [
+        {
+          "info": {
+            "model": "poder",
+            "region": "formal"
+          },
+          "conjugation": {
+            "Impersonal": {
+              "Infinitivo": "poder",
+              "Gerundio": "pudiendo",
+              "Participio": "podido"
+            },
+            "Indicativo": {
+              "Presente": [
+                "puedo",
+                "puede",
+                "puede",
+                "podemos",
+                "pueden",
+                "pueden"
+              ],
+              "PreteritoImperfecto": [
+                "podía",
+                "podía",
+                "podía",
+                "podíamos",
+                "podían",
+                "podían"
+              ],
+              "PreteritoIndefinido": [
+                "pude",
+                "pudo",
+                "pudo",
+                "pudimos",
+                "pudieron",
+                "pudieron"
+              ],
+              "FuturoImperfecto": [
+                "podré",
+                "podrá",
+                "podrá",
+                "podremos",
+                "podrán",
+                "podrán"
+              ],
+              "CondicionalSimple": [
+                "podría",
+                "podría",
+                "podría",
+                "podríamos",
+                "podrían",
+                "podrían"
+              ],
+              "PreteritoPerfecto": [
+                "he podido",
+                "ha podido",
+                "ha podido",
+                "hemos podido",
+                "han podido",
+                "han podido"
+              ],
+              "PreteritoPluscuamperfecto": [
+                "había podido",
+                "había podido",
+                "había podido",
+                "habíamos podido",
+                "habían podido",
+                "habían podido"
+              ],
+              "PreteritoAnterior": [
+                "hube podido",
+                "hubo podido",
+                "hubo podido",
+                "hubimos podido",
+                "hubieron podido",
+                "hubieron podido"
+              ],
+              "FuturoPerfecto": [
+                "habré podido",
+                "habrá podido",
+                "habrá podido",
+                "habremos podido",
+                "habrán podido",
+                "habrán podido"
+              ],
+              "CondicionalCompuesto": [
+                "habría podido",
+                "habría podido",
+                "habría podido",
+                "habríamos podido",
+                "habrían podido",
+                "habrían podido"
+              ]
+            },
+            "Subjuntivo": {
+              "Presente": [
+                "pueda",
+                "pueda",
+                "pueda",
+                "podamos",
+                "puedan",
+                "puedan"
+              ],
+              "PreteritoImperfectoRa": [
+                "pudiera",
+                "pudiera",
+                "pudiera",
+                "pudiéramos",
+                "pudieran",
+                "pudieran"
+              ],
+              "PreteritoImperfectoSe": [
+                "pudiese",
+                "pudiese",
+                "pudiese",
+                "pudiésemos",
+                "pudiesen",
+                "pudiesen"
+              ],
+              "FuturoImperfecto": [
+                "pudiere",
+                "pudiere",
+                "pudiere",
+                "pudiéremos",
+                "pudieren",
+                "pudieren"
+              ],
+              "PreteritoPerfecto": [
+                "haya podido",
+                "haya podido",
+                "haya podido",
+                "hayamos podido",
+                "hayan podido",
+                "hayan podido"
+              ],
+              "PreteritoPluscuamperfectoRa": [
+                "hubiera podido",
+                "hubiera podido",
+                "hubiera podido",
+                "hubiéramos podido",
+                "hubieran podido",
+                "hubieran podido"
+              ],
+              "PreteritoPluscuamperfectoSe": [
+                "hubiese podido",
+                "hubiese podido",
+                "hubiese podido",
+                "hubiésemos podido",
+                "hubiesen podido",
+                "hubiesen podido"
+              ],
+              "FuturoPerfecto": [
+                "hubiere podido",
+                "hubiere podido",
+                "hubiere podido",
+                "hubiéremos podido",
+                "hubieren podido",
+                "hubieren podido"
+              ]
+            },
+            "Imperativo": {
+              "Afirmativo": [
+                "-",
+                "pueda",
+                "-",
+                "podamos",
+                "puedan",
+                "-"
+              ],
+              "Negativo": [
+                "-",
+                "no pueda",
+                "-",
+                "no podamos",
+                "no puedan",
+                "-"
+              ]
+            }
+          }
+        },
+        {
+          "info": {
+            "model": "poder",
+            "region": "formal",
+            "defective": true
+          },
+          "conjugation": {
+            "Impersonal": {
+              "Infinitivo": "poder",
+              "Gerundio": "pudiendo",
+              "Participio": "podido"
+            },
+            "Indicativo": {
+              "Presente": [
+                "-",
+                "-",
+                "puede",
+                "-",
+                "-",
+                "pueden"
+              ],
+              "PreteritoImperfecto": [
+                "-",
+                "-",
+                "podía",
+                "-",
+                "-",
+                "podían"
+              ],
+              "PreteritoIndefinido": [
+                "-",
+                "-",
+                "pudo",
+                "-",
+                "-",
+                "pudieron"
+              ],
+              "FuturoImperfecto": [
+                "-",
+                "-",
+                "podrá",
+                "-",
+                "-",
+                "podrán"
+              ],
+              "CondicionalSimple": [
+                "-",
+                "-",
+                "podría",
+                "-",
+                "-",
+                "podrían"
+              ],
+              "PreteritoPerfecto": [
+                "-",
+                "-",
+                "ha podido",
+                "-",
+                "-",
+                "han podido"
+              ],
+              "PreteritoPluscuamperfecto": [
+                "-",
+                "-",
+                "había podido",
+                "-",
+                "-",
+                "habían podido"
+              ],
+              "PreteritoAnterior": [
+                "-",
+                "-",
+                "hubo podido",
+                "-",
+                "-",
+                "hubieron podido"
+              ],
+              "FuturoPerfecto": [
+                "-",
+                "-",
+                "habrá podido",
+                "-",
+                "-",
+                "habrán podido"
+              ],
+              "CondicionalCompuesto": [
+                "-",
+                "-",
+                "habría podido",
+                "-",
+                "-",
+                "habrían podido"
+              ]
+            },
+            "Subjuntivo": {
+              "Presente": [
+                "-",
+                "-",
+                "pueda",
+                "-",
+                "-",
+                "puedan"
+              ],
+              "PreteritoImperfectoRa": [
+                "-",
+                "-",
+                "pudiera",
+                "-",
+                "-",
+                "pudieran"
+              ],
+              "PreteritoImperfectoSe": [
+                "-",
+                "-",
+                "pudiese",
+                "-",
+                "-",
+                "pudiesen"
+              ],
+              "FuturoImperfecto": [
+                "-",
+                "-",
+                "pudiere",
+                "-",
+                "-",
+                "pudieren"
+              ],
+              "PreteritoPerfecto": [
+                "-",
+                "-",
+                "haya podido",
+                "-",
+                "-",
+                "hayan podido"
+              ],
+              "PreteritoPluscuamperfectoRa": [
+                "-",
+                "-",
+                "hubiera podido",
+                "-",
+                "-",
+                "hubieran podido"
+              ],
+              "PreteritoPluscuamperfectoSe": [
+                "-",
+                "-",
+                "hubiese podido",
+                "-",
+                "-",
+                "hubiesen podido"
+              ],
+              "FuturoPerfecto": [
+                "-",
+                "-",
+                "hubiere podido",
+                "-",
+                "-",
+                "hubieren podido"
+              ]
+            },
+            "Imperativo": {
+              "Afirmativo": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ],
+              "Negativo": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "haber": {
+    "castellano": {
+      "info": {
+        "model": "haber",
+        "region": "castellano"
+      },
+      "conjugation": {
+        "Impersonal": {
+          "Infinitivo": "haber",
+          "Gerundio": "habiendo",
+          "Participio": "habido"
+        },
+        "Indicativo": {
+          "Presente": [
+            "he",
+            "has",
+            "ha",
+            "hemos",
+            "habéis",
+            "han"
+          ],
+          "PreteritoImperfecto": [
+            "había",
+            "habías",
+            "había",
+            "habíamos",
+            "habíais",
+            "habían"
+          ],
+          "PreteritoIndefinido": [
+            "hube",
+            "hubiste",
+            "hubo",
+            "hubimos",
+            "hubisteis",
+            "hubieron"
+          ],
+          "FuturoImperfecto": [
+            "habré",
+            "habrás",
+            "habrá",
+            "habremos",
+            "habréis",
+            "habrán"
+          ],
+          "CondicionalSimple": [
+            "habría",
+            "habrías",
+            "habría",
+            "habríamos",
+            "habríais",
+            "habrían"
+          ],
+          "PreteritoPerfecto": [
+            "he habido",
+            "has habido",
+            "ha habido",
+            "hemos habido",
+            "habéis habido",
+            "han habido"
+          ],
+          "PreteritoPluscuamperfecto": [
+            "había habido",
+            "habías habido",
+            "había habido",
+            "habíamos habido",
+            "habíais habido",
+            "habían habido"
+          ],
+          "PreteritoAnterior": [
+            "hube habido",
+            "hubiste habido",
+            "hubo habido",
+            "hubimos habido",
+            "hubisteis habido",
+            "hubieron habido"
+          ],
+          "FuturoPerfecto": [
+            "habré habido",
+            "habrás habido",
+            "habrá habido",
+            "habremos habido",
+            "habréis habido",
+            "habrán habido"
+          ],
+          "CondicionalCompuesto": [
+            "habría habido",
+            "habrías habido",
+            "habría habido",
+            "habríamos habido",
+            "habríais habido",
+            "habrían habido"
+          ]
+        },
+        "Subjuntivo": {
+          "Presente": [
+            "haya",
+            "hayas",
+            "haya",
+            "hayamos",
+            "hayáis",
+            "hayan"
+          ],
+          "PreteritoImperfectoRa": [
+            "hubiera",
+            "hubieras",
+            "hubiera",
+            "hubiéramos",
+            "hubierais",
+            "hubieran"
+          ],
+          "PreteritoImperfectoSe": [
+            "hubiese",
+            "hubieses",
+            "hubiese",
+            "hubiésemos",
+            "hubieseis",
+            "hubiesen"
+          ],
+          "FuturoImperfecto": [
+            "hubiere",
+            "hubieres",
+            "hubiere",
+            "hubiéremos",
+            "hubiereis",
+            "hubieren"
+          ],
+          "PreteritoPerfecto": [
+            "haya habido",
+            "hayas habido",
+            "haya habido",
+            "hayamos habido",
+            "hayáis habido",
+            "hayan habido"
+          ],
+          "PreteritoPluscuamperfectoRa": [
+            "hubiera habido",
+            "hubieras habido",
+            "hubiera habido",
+            "hubiéramos habido",
+            "hubierais habido",
+            "hubieran habido"
+          ],
+          "PreteritoPluscuamperfectoSe": [
+            "hubiese habido",
+            "hubieses habido",
+            "hubiese habido",
+            "hubiésemos habido",
+            "hubieseis habido",
+            "hubiesen habido"
+          ],
+          "FuturoPerfecto": [
+            "hubiere habido",
+            "hubieres habido",
+            "hubiere habido",
+            "hubiéremos habido",
+            "hubiereis habido",
+            "hubieren habido"
+          ]
+        },
+        "Imperativo": {
+          "Afirmativo": [
+            "-",
+            "he",
+            "-",
+            "hayamos",
+            "habed",
+            "-"
+          ],
+          "Negativo": [
+            "-",
+            "no hayas",
+            "-",
+            "no hayamos",
+            "no hayáis",
+            "-"
+          ]
+        }
+      },
+      "source_results": [
+        {
+          "info": {
+            "model": "haber",
+            "region": "castellano"
+          },
+          "conjugation": {
+            "Impersonal": {
+              "Infinitivo": "haber",
+              "Gerundio": "habiendo",
+              "Participio": "habido"
+            },
+            "Indicativo": {
+              "Presente": [
+                "he",
+                "has",
+                "ha",
+                "hemos",
+                "habéis",
+                "han"
+              ],
+              "PreteritoImperfecto": [
+                "había",
+                "habías",
+                "había",
+                "habíamos",
+                "habíais",
+                "habían"
+              ],
+              "PreteritoIndefinido": [
+                "hube",
+                "hubiste",
+                "hubo",
+                "hubimos",
+                "hubisteis",
+                "hubieron"
+              ],
+              "FuturoImperfecto": [
+                "habré",
+                "habrás",
+                "habrá",
+                "habremos",
+                "habréis",
+                "habrán"
+              ],
+              "CondicionalSimple": [
+                "habría",
+                "habrías",
+                "habría",
+                "habríamos",
+                "habríais",
+                "habrían"
+              ],
+              "PreteritoPerfecto": [
+                "he habido",
+                "has habido",
+                "ha habido",
+                "hemos habido",
+                "habéis habido",
+                "han habido"
+              ],
+              "PreteritoPluscuamperfecto": [
+                "había habido",
+                "habías habido",
+                "había habido",
+                "habíamos habido",
+                "habíais habido",
+                "habían habido"
+              ],
+              "PreteritoAnterior": [
+                "hube habido",
+                "hubiste habido",
+                "hubo habido",
+                "hubimos habido",
+                "hubisteis habido",
+                "hubieron habido"
+              ],
+              "FuturoPerfecto": [
+                "habré habido",
+                "habrás habido",
+                "habrá habido",
+                "habremos habido",
+                "habréis habido",
+                "habrán habido"
+              ],
+              "CondicionalCompuesto": [
+                "habría habido",
+                "habrías habido",
+                "habría habido",
+                "habríamos habido",
+                "habríais habido",
+                "habrían habido"
+              ]
+            },
+            "Subjuntivo": {
+              "Presente": [
+                "haya",
+                "hayas",
+                "haya",
+                "hayamos",
+                "hayáis",
+                "hayan"
+              ],
+              "PreteritoImperfectoRa": [
+                "hubiera",
+                "hubieras",
+                "hubiera",
+                "hubiéramos",
+                "hubierais",
+                "hubieran"
+              ],
+              "PreteritoImperfectoSe": [
+                "hubiese",
+                "hubieses",
+                "hubiese",
+                "hubiésemos",
+                "hubieseis",
+                "hubiesen"
+              ],
+              "FuturoImperfecto": [
+                "hubiere",
+                "hubieres",
+                "hubiere",
+                "hubiéremos",
+                "hubiereis",
+                "hubieren"
+              ],
+              "PreteritoPerfecto": [
+                "haya habido",
+                "hayas habido",
+                "haya habido",
+                "hayamos habido",
+                "hayáis habido",
+                "hayan habido"
+              ],
+              "PreteritoPluscuamperfectoRa": [
+                "hubiera habido",
+                "hubieras habido",
+                "hubiera habido",
+                "hubiéramos habido",
+                "hubierais habido",
+                "hubieran habido"
+              ],
+              "PreteritoPluscuamperfectoSe": [
+                "hubiese habido",
+                "hubieses habido",
+                "hubiese habido",
+                "hubiésemos habido",
+                "hubieseis habido",
+                "hubiesen habido"
+              ],
+              "FuturoPerfecto": [
+                "hubiere habido",
+                "hubieres habido",
+                "hubiere habido",
+                "hubiéremos habido",
+                "hubiereis habido",
+                "hubieren habido"
+              ]
+            },
+            "Imperativo": {
+              "Afirmativo": [
+                "-",
+                "he",
+                "-",
+                "hayamos",
+                "habed",
+                "-"
+              ],
+              "Negativo": [
+                "-",
+                "no hayas",
+                "-",
+                "no hayamos",
+                "no hayáis",
+                "-"
+              ]
+            }
+          }
+        },
+        {
+          "info": {
+            "model": "haber",
+            "region": "castellano",
+            "defective": true
+          },
+          "conjugation": {
+            "Impersonal": {
+              "Infinitivo": "haber",
+              "Gerundio": "habiendo",
+              "Participio": "habido"
+            },
+            "Indicativo": {
+              "Presente": [
+                "-",
+                "-",
+                "ha",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoImperfecto": [
+                "-",
+                "-",
+                "había",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoIndefinido": [
+                "-",
+                "-",
+                "hubo",
+                "-",
+                "-",
+                "-"
+              ],
+              "FuturoImperfecto": [
+                "-",
+                "-",
+                "habrá",
+                "-",
+                "-",
+                "-"
+              ],
+              "CondicionalSimple": [
+                "-",
+                "-",
+                "habría",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoPerfecto": [
+                "-",
+                "-",
+                "ha habido",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoPluscuamperfecto": [
+                "-",
+                "-",
+                "había habido",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoAnterior": [
+                "-",
+                "-",
+                "hubo habido",
+                "-",
+                "-",
+                "-"
+              ],
+              "FuturoPerfecto": [
+                "-",
+                "-",
+                "habrá habido",
+                "-",
+                "-",
+                "-"
+              ],
+              "CondicionalCompuesto": [
+                "-",
+                "-",
+                "habría habido",
+                "-",
+                "-",
+                "-"
+              ]
+            },
+            "Subjuntivo": {
+              "Presente": [
+                "-",
+                "-",
+                "haya",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoImperfectoRa": [
+                "-",
+                "-",
+                "hubiera",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoImperfectoSe": [
+                "-",
+                "-",
+                "hubiese",
+                "-",
+                "-",
+                "-"
+              ],
+              "FuturoImperfecto": [
+                "-",
+                "-",
+                "hubiere",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoPerfecto": [
+                "-",
+                "-",
+                "haya habido",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoPluscuamperfectoRa": [
+                "-",
+                "-",
+                "hubiera habido",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoPluscuamperfectoSe": [
+                "-",
+                "-",
+                "hubiese habido",
+                "-",
+                "-",
+                "-"
+              ],
+              "FuturoPerfecto": [
+                "-",
+                "-",
+                "hubiere habido",
+                "-",
+                "-",
+                "-"
+              ]
+            },
+            "Imperativo": {
+              "Afirmativo": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ],
+              "Negativo": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ]
+            }
+          }
+        },
+        {
+          "info": {
+            "model": "haber",
+            "region": "castellano",
+            "defective": true
+          },
+          "conjugation": {
+            "Impersonal": {
+              "Infinitivo": "haber",
+              "Gerundio": "-",
+              "Participio": "-"
+            },
+            "Indicativo": {
+              "Presente": [
+                "-",
+                "-",
+                "hay",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoImperfecto": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoIndefinido": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ],
+              "FuturoImperfecto": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ],
+              "CondicionalSimple": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoPerfecto": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoPluscuamperfecto": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoAnterior": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ],
+              "FuturoPerfecto": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ],
+              "CondicionalCompuesto": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ]
+            },
+            "Subjuntivo": {
+              "Presente": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoImperfectoRa": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoImperfectoSe": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ],
+              "FuturoImperfecto": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoPerfecto": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoPluscuamperfectoRa": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoPluscuamperfectoSe": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ],
+              "FuturoPerfecto": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ]
+            },
+            "Imperativo": {
+              "Afirmativo": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ],
+              "Negativo": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "voseo": {
+      "info": {
+        "model": "haber",
+        "region": "voseo"
+      },
+      "conjugation": {
+        "Impersonal": {
+          "Infinitivo": "haber",
+          "Gerundio": "habiendo",
+          "Participio": "habido"
+        },
+        "Indicativo": {
+          "Presente": [
+            "he",
+            "has",
+            "ha",
+            "hemos",
+            "han",
+            "han"
+          ],
+          "PreteritoImperfecto": [
+            "había",
+            "habías",
+            "había",
+            "habíamos",
+            "habían",
+            "habían"
+          ],
+          "PreteritoIndefinido": [
+            "hube",
+            "hubiste",
+            "hubo",
+            "hubimos",
+            "hubieron",
+            "hubieron"
+          ],
+          "FuturoImperfecto": [
+            "habré",
+            "habrás",
+            "habrá",
+            "habremos",
+            "habrán",
+            "habrán"
+          ],
+          "CondicionalSimple": [
+            "habría",
+            "habrías",
+            "habría",
+            "habríamos",
+            "habrían",
+            "habrían"
+          ],
+          "PreteritoPerfecto": [
+            "he habido",
+            "has habido",
+            "ha habido",
+            "hemos habido",
+            "han habido",
+            "han habido"
+          ],
+          "PreteritoPluscuamperfecto": [
+            "había habido",
+            "habías habido",
+            "había habido",
+            "habíamos habido",
+            "habían habido",
+            "habían habido"
+          ],
+          "PreteritoAnterior": [
+            "hube habido",
+            "hubiste habido",
+            "hubo habido",
+            "hubimos habido",
+            "hubieron habido",
+            "hubieron habido"
+          ],
+          "FuturoPerfecto": [
+            "habré habido",
+            "habrás habido",
+            "habrá habido",
+            "habremos habido",
+            "habrán habido",
+            "habrán habido"
+          ],
+          "CondicionalCompuesto": [
+            "habría habido",
+            "habrías habido",
+            "habría habido",
+            "habríamos habido",
+            "habrían habido",
+            "habrían habido"
+          ]
+        },
+        "Subjuntivo": {
+          "Presente": [
+            "haya",
+            "hayas",
+            "haya",
+            "hayamos",
+            "hayan",
+            "hayan"
+          ],
+          "PreteritoImperfectoRa": [
+            "hubiera",
+            "hubieras",
+            "hubiera",
+            "hubiéramos",
+            "hubieran",
+            "hubieran"
+          ],
+          "PreteritoImperfectoSe": [
+            "hubiese",
+            "hubieses",
+            "hubiese",
+            "hubiésemos",
+            "hubiesen",
+            "hubiesen"
+          ],
+          "FuturoImperfecto": [
+            "hubiere",
+            "hubieres",
+            "hubiere",
+            "hubiéremos",
+            "hubieren",
+            "hubieren"
+          ],
+          "PreteritoPerfecto": [
+            "haya habido",
+            "hayas habido",
+            "haya habido",
+            "hayamos habido",
+            "hayan habido",
+            "hayan habido"
+          ],
+          "PreteritoPluscuamperfectoRa": [
+            "hubiera habido",
+            "hubieras habido",
+            "hubiera habido",
+            "hubiéramos habido",
+            "hubieran habido",
+            "hubieran habido"
+          ],
+          "PreteritoPluscuamperfectoSe": [
+            "hubiese habido",
+            "hubieses habido",
+            "hubiese habido",
+            "hubiésemos habido",
+            "hubiesen habido",
+            "hubiesen habido"
+          ],
+          "FuturoPerfecto": [
+            "hubiere habido",
+            "hubieres habido",
+            "hubiere habido",
+            "hubiéremos habido",
+            "hubieren habido",
+            "hubieren habido"
+          ]
+        },
+        "Imperativo": {
+          "Afirmativo": [
+            "-",
+            "he",
+            "-",
+            "hayamos",
+            "hayan",
+            "-"
+          ],
+          "Negativo": [
+            "-",
+            "no hayas",
+            "-",
+            "no hayamos",
+            "no hayan",
+            "-"
+          ]
+        }
+      },
+      "source_results": [
+        {
+          "info": {
+            "model": "haber",
+            "region": "voseo"
+          },
+          "conjugation": {
+            "Impersonal": {
+              "Infinitivo": "haber",
+              "Gerundio": "habiendo",
+              "Participio": "habido"
+            },
+            "Indicativo": {
+              "Presente": [
+                "he",
+                "has",
+                "ha",
+                "hemos",
+                "han",
+                "han"
+              ],
+              "PreteritoImperfecto": [
+                "había",
+                "habías",
+                "había",
+                "habíamos",
+                "habían",
+                "habían"
+              ],
+              "PreteritoIndefinido": [
+                "hube",
+                "hubiste",
+                "hubo",
+                "hubimos",
+                "hubieron",
+                "hubieron"
+              ],
+              "FuturoImperfecto": [
+                "habré",
+                "habrás",
+                "habrá",
+                "habremos",
+                "habrán",
+                "habrán"
+              ],
+              "CondicionalSimple": [
+                "habría",
+                "habrías",
+                "habría",
+                "habríamos",
+                "habrían",
+                "habrían"
+              ],
+              "PreteritoPerfecto": [
+                "he habido",
+                "has habido",
+                "ha habido",
+                "hemos habido",
+                "han habido",
+                "han habido"
+              ],
+              "PreteritoPluscuamperfecto": [
+                "había habido",
+                "habías habido",
+                "había habido",
+                "habíamos habido",
+                "habían habido",
+                "habían habido"
+              ],
+              "PreteritoAnterior": [
+                "hube habido",
+                "hubiste habido",
+                "hubo habido",
+                "hubimos habido",
+                "hubieron habido",
+                "hubieron habido"
+              ],
+              "FuturoPerfecto": [
+                "habré habido",
+                "habrás habido",
+                "habrá habido",
+                "habremos habido",
+                "habrán habido",
+                "habrán habido"
+              ],
+              "CondicionalCompuesto": [
+                "habría habido",
+                "habrías habido",
+                "habría habido",
+                "habríamos habido",
+                "habrían habido",
+                "habrían habido"
+              ]
+            },
+            "Subjuntivo": {
+              "Presente": [
+                "haya",
+                "hayas",
+                "haya",
+                "hayamos",
+                "hayan",
+                "hayan"
+              ],
+              "PreteritoImperfectoRa": [
+                "hubiera",
+                "hubieras",
+                "hubiera",
+                "hubiéramos",
+                "hubieran",
+                "hubieran"
+              ],
+              "PreteritoImperfectoSe": [
+                "hubiese",
+                "hubieses",
+                "hubiese",
+                "hubiésemos",
+                "hubiesen",
+                "hubiesen"
+              ],
+              "FuturoImperfecto": [
+                "hubiere",
+                "hubieres",
+                "hubiere",
+                "hubiéremos",
+                "hubieren",
+                "hubieren"
+              ],
+              "PreteritoPerfecto": [
+                "haya habido",
+                "hayas habido",
+                "haya habido",
+                "hayamos habido",
+                "hayan habido",
+                "hayan habido"
+              ],
+              "PreteritoPluscuamperfectoRa": [
+                "hubiera habido",
+                "hubieras habido",
+                "hubiera habido",
+                "hubiéramos habido",
+                "hubieran habido",
+                "hubieran habido"
+              ],
+              "PreteritoPluscuamperfectoSe": [
+                "hubiese habido",
+                "hubieses habido",
+                "hubiese habido",
+                "hubiésemos habido",
+                "hubiesen habido",
+                "hubiesen habido"
+              ],
+              "FuturoPerfecto": [
+                "hubiere habido",
+                "hubieres habido",
+                "hubiere habido",
+                "hubiéremos habido",
+                "hubieren habido",
+                "hubieren habido"
+              ]
+            },
+            "Imperativo": {
+              "Afirmativo": [
+                "-",
+                "he",
+                "-",
+                "hayamos",
+                "hayan",
+                "-"
+              ],
+              "Negativo": [
+                "-",
+                "no hayas",
+                "-",
+                "no hayamos",
+                "no hayan",
+                "-"
+              ]
+            }
+          }
+        },
+        {
+          "info": {
+            "model": "haber",
+            "region": "voseo",
+            "defective": true
+          },
+          "conjugation": {
+            "Impersonal": {
+              "Infinitivo": "haber",
+              "Gerundio": "habiendo",
+              "Participio": "habido"
+            },
+            "Indicativo": {
+              "Presente": [
+                "-",
+                "-",
+                "ha",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoImperfecto": [
+                "-",
+                "-",
+                "había",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoIndefinido": [
+                "-",
+                "-",
+                "hubo",
+                "-",
+                "-",
+                "-"
+              ],
+              "FuturoImperfecto": [
+                "-",
+                "-",
+                "habrá",
+                "-",
+                "-",
+                "-"
+              ],
+              "CondicionalSimple": [
+                "-",
+                "-",
+                "habría",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoPerfecto": [
+                "-",
+                "-",
+                "ha habido",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoPluscuamperfecto": [
+                "-",
+                "-",
+                "había habido",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoAnterior": [
+                "-",
+                "-",
+                "hubo habido",
+                "-",
+                "-",
+                "-"
+              ],
+              "FuturoPerfecto": [
+                "-",
+                "-",
+                "habrá habido",
+                "-",
+                "-",
+                "-"
+              ],
+              "CondicionalCompuesto": [
+                "-",
+                "-",
+                "habría habido",
+                "-",
+                "-",
+                "-"
+              ]
+            },
+            "Subjuntivo": {
+              "Presente": [
+                "-",
+                "-",
+                "haya",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoImperfectoRa": [
+                "-",
+                "-",
+                "hubiera",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoImperfectoSe": [
+                "-",
+                "-",
+                "hubiese",
+                "-",
+                "-",
+                "-"
+              ],
+              "FuturoImperfecto": [
+                "-",
+                "-",
+                "hubiere",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoPerfecto": [
+                "-",
+                "-",
+                "haya habido",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoPluscuamperfectoRa": [
+                "-",
+                "-",
+                "hubiera habido",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoPluscuamperfectoSe": [
+                "-",
+                "-",
+                "hubiese habido",
+                "-",
+                "-",
+                "-"
+              ],
+              "FuturoPerfecto": [
+                "-",
+                "-",
+                "hubiere habido",
+                "-",
+                "-",
+                "-"
+              ]
+            },
+            "Imperativo": {
+              "Afirmativo": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ],
+              "Negativo": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ]
+            }
+          }
+        },
+        {
+          "info": {
+            "model": "haber",
+            "region": "voseo",
+            "defective": true
+          },
+          "conjugation": {
+            "Impersonal": {
+              "Infinitivo": "haber",
+              "Gerundio": "-",
+              "Participio": "-"
+            },
+            "Indicativo": {
+              "Presente": [
+                "-",
+                "-",
+                "hay",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoImperfecto": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoIndefinido": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ],
+              "FuturoImperfecto": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ],
+              "CondicionalSimple": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoPerfecto": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoPluscuamperfecto": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoAnterior": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ],
+              "FuturoPerfecto": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ],
+              "CondicionalCompuesto": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ]
+            },
+            "Subjuntivo": {
+              "Presente": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoImperfectoRa": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoImperfectoSe": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ],
+              "FuturoImperfecto": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoPerfecto": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoPluscuamperfectoRa": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoPluscuamperfectoSe": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ],
+              "FuturoPerfecto": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ]
+            },
+            "Imperativo": {
+              "Afirmativo": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ],
+              "Negativo": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "formal": {
+      "info": {
+        "model": "haber",
+        "region": "formal"
+      },
+      "conjugation": {
+        "Impersonal": {
+          "Infinitivo": "haber",
+          "Gerundio": "habiendo",
+          "Participio": "habido"
+        },
+        "Indicativo": {
+          "Presente": [
+            "he",
+            "ha",
+            "ha",
+            "hemos",
+            "han",
+            "han"
+          ],
+          "PreteritoImperfecto": [
+            "había",
+            "había",
+            "había",
+            "habíamos",
+            "habían",
+            "habían"
+          ],
+          "PreteritoIndefinido": [
+            "hube",
+            "hubo",
+            "hubo",
+            "hubimos",
+            "hubieron",
+            "hubieron"
+          ],
+          "FuturoImperfecto": [
+            "habré",
+            "habrá",
+            "habrá",
+            "habremos",
+            "habrán",
+            "habrán"
+          ],
+          "CondicionalSimple": [
+            "habría",
+            "habría",
+            "habría",
+            "habríamos",
+            "habrían",
+            "habrían"
+          ],
+          "PreteritoPerfecto": [
+            "he habido",
+            "ha habido",
+            "ha habido",
+            "hemos habido",
+            "han habido",
+            "han habido"
+          ],
+          "PreteritoPluscuamperfecto": [
+            "había habido",
+            "había habido",
+            "había habido",
+            "habíamos habido",
+            "habían habido",
+            "habían habido"
+          ],
+          "PreteritoAnterior": [
+            "hube habido",
+            "hubo habido",
+            "hubo habido",
+            "hubimos habido",
+            "hubieron habido",
+            "hubieron habido"
+          ],
+          "FuturoPerfecto": [
+            "habré habido",
+            "habrá habido",
+            "habrá habido",
+            "habremos habido",
+            "habrán habido",
+            "habrán habido"
+          ],
+          "CondicionalCompuesto": [
+            "habría habido",
+            "habría habido",
+            "habría habido",
+            "habríamos habido",
+            "habrían habido",
+            "habrían habido"
+          ]
+        },
+        "Subjuntivo": {
+          "Presente": [
+            "haya",
+            "haya",
+            "haya",
+            "hayamos",
+            "hayan",
+            "hayan"
+          ],
+          "PreteritoImperfectoRa": [
+            "hubiera",
+            "hubiera",
+            "hubiera",
+            "hubiéramos",
+            "hubieran",
+            "hubieran"
+          ],
+          "PreteritoImperfectoSe": [
+            "hubiese",
+            "hubiese",
+            "hubiese",
+            "hubiésemos",
+            "hubiesen",
+            "hubiesen"
+          ],
+          "FuturoImperfecto": [
+            "hubiere",
+            "hubiere",
+            "hubiere",
+            "hubiéremos",
+            "hubieren",
+            "hubieren"
+          ],
+          "PreteritoPerfecto": [
+            "haya habido",
+            "haya habido",
+            "haya habido",
+            "hayamos habido",
+            "hayan habido",
+            "hayan habido"
+          ],
+          "PreteritoPluscuamperfectoRa": [
+            "hubiera habido",
+            "hubiera habido",
+            "hubiera habido",
+            "hubiéramos habido",
+            "hubieran habido",
+            "hubieran habido"
+          ],
+          "PreteritoPluscuamperfectoSe": [
+            "hubiese habido",
+            "hubiese habido",
+            "hubiese habido",
+            "hubiésemos habido",
+            "hubiesen habido",
+            "hubiesen habido"
+          ],
+          "FuturoPerfecto": [
+            "hubiere habido",
+            "hubiere habido",
+            "hubiere habido",
+            "hubiéremos habido",
+            "hubieren habido",
+            "hubieren habido"
+          ]
+        },
+        "Imperativo": {
+          "Afirmativo": [
+            "-",
+            "haya",
+            "-",
+            "hayamos",
+            "hayan",
+            "-"
+          ],
+          "Negativo": [
+            "-",
+            "no haya",
+            "-",
+            "no hayamos",
+            "no hayan",
+            "-"
+          ]
+        }
+      },
+      "source_results": [
+        {
+          "info": {
+            "model": "haber",
+            "region": "formal"
+          },
+          "conjugation": {
+            "Impersonal": {
+              "Infinitivo": "haber",
+              "Gerundio": "habiendo",
+              "Participio": "habido"
+            },
+            "Indicativo": {
+              "Presente": [
+                "he",
+                "ha",
+                "ha",
+                "hemos",
+                "han",
+                "han"
+              ],
+              "PreteritoImperfecto": [
+                "había",
+                "había",
+                "había",
+                "habíamos",
+                "habían",
+                "habían"
+              ],
+              "PreteritoIndefinido": [
+                "hube",
+                "hubo",
+                "hubo",
+                "hubimos",
+                "hubieron",
+                "hubieron"
+              ],
+              "FuturoImperfecto": [
+                "habré",
+                "habrá",
+                "habrá",
+                "habremos",
+                "habrán",
+                "habrán"
+              ],
+              "CondicionalSimple": [
+                "habría",
+                "habría",
+                "habría",
+                "habríamos",
+                "habrían",
+                "habrían"
+              ],
+              "PreteritoPerfecto": [
+                "he habido",
+                "ha habido",
+                "ha habido",
+                "hemos habido",
+                "han habido",
+                "han habido"
+              ],
+              "PreteritoPluscuamperfecto": [
+                "había habido",
+                "había habido",
+                "había habido",
+                "habíamos habido",
+                "habían habido",
+                "habían habido"
+              ],
+              "PreteritoAnterior": [
+                "hube habido",
+                "hubo habido",
+                "hubo habido",
+                "hubimos habido",
+                "hubieron habido",
+                "hubieron habido"
+              ],
+              "FuturoPerfecto": [
+                "habré habido",
+                "habrá habido",
+                "habrá habido",
+                "habremos habido",
+                "habrán habido",
+                "habrán habido"
+              ],
+              "CondicionalCompuesto": [
+                "habría habido",
+                "habría habido",
+                "habría habido",
+                "habríamos habido",
+                "habrían habido",
+                "habrían habido"
+              ]
+            },
+            "Subjuntivo": {
+              "Presente": [
+                "haya",
+                "haya",
+                "haya",
+                "hayamos",
+                "hayan",
+                "hayan"
+              ],
+              "PreteritoImperfectoRa": [
+                "hubiera",
+                "hubiera",
+                "hubiera",
+                "hubiéramos",
+                "hubieran",
+                "hubieran"
+              ],
+              "PreteritoImperfectoSe": [
+                "hubiese",
+                "hubiese",
+                "hubiese",
+                "hubiésemos",
+                "hubiesen",
+                "hubiesen"
+              ],
+              "FuturoImperfecto": [
+                "hubiere",
+                "hubiere",
+                "hubiere",
+                "hubiéremos",
+                "hubieren",
+                "hubieren"
+              ],
+              "PreteritoPerfecto": [
+                "haya habido",
+                "haya habido",
+                "haya habido",
+                "hayamos habido",
+                "hayan habido",
+                "hayan habido"
+              ],
+              "PreteritoPluscuamperfectoRa": [
+                "hubiera habido",
+                "hubiera habido",
+                "hubiera habido",
+                "hubiéramos habido",
+                "hubieran habido",
+                "hubieran habido"
+              ],
+              "PreteritoPluscuamperfectoSe": [
+                "hubiese habido",
+                "hubiese habido",
+                "hubiese habido",
+                "hubiésemos habido",
+                "hubiesen habido",
+                "hubiesen habido"
+              ],
+              "FuturoPerfecto": [
+                "hubiere habido",
+                "hubiere habido",
+                "hubiere habido",
+                "hubiéremos habido",
+                "hubieren habido",
+                "hubieren habido"
+              ]
+            },
+            "Imperativo": {
+              "Afirmativo": [
+                "-",
+                "haya",
+                "-",
+                "hayamos",
+                "hayan",
+                "-"
+              ],
+              "Negativo": [
+                "-",
+                "no haya",
+                "-",
+                "no hayamos",
+                "no hayan",
+                "-"
+              ]
+            }
+          }
+        },
+        {
+          "info": {
+            "model": "haber",
+            "region": "formal",
+            "defective": true
+          },
+          "conjugation": {
+            "Impersonal": {
+              "Infinitivo": "haber",
+              "Gerundio": "habiendo",
+              "Participio": "habido"
+            },
+            "Indicativo": {
+              "Presente": [
+                "-",
+                "-",
+                "ha",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoImperfecto": [
+                "-",
+                "-",
+                "había",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoIndefinido": [
+                "-",
+                "-",
+                "hubo",
+                "-",
+                "-",
+                "-"
+              ],
+              "FuturoImperfecto": [
+                "-",
+                "-",
+                "habrá",
+                "-",
+                "-",
+                "-"
+              ],
+              "CondicionalSimple": [
+                "-",
+                "-",
+                "habría",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoPerfecto": [
+                "-",
+                "-",
+                "ha habido",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoPluscuamperfecto": [
+                "-",
+                "-",
+                "había habido",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoAnterior": [
+                "-",
+                "-",
+                "hubo habido",
+                "-",
+                "-",
+                "-"
+              ],
+              "FuturoPerfecto": [
+                "-",
+                "-",
+                "habrá habido",
+                "-",
+                "-",
+                "-"
+              ],
+              "CondicionalCompuesto": [
+                "-",
+                "-",
+                "habría habido",
+                "-",
+                "-",
+                "-"
+              ]
+            },
+            "Subjuntivo": {
+              "Presente": [
+                "-",
+                "-",
+                "haya",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoImperfectoRa": [
+                "-",
+                "-",
+                "hubiera",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoImperfectoSe": [
+                "-",
+                "-",
+                "hubiese",
+                "-",
+                "-",
+                "-"
+              ],
+              "FuturoImperfecto": [
+                "-",
+                "-",
+                "hubiere",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoPerfecto": [
+                "-",
+                "-",
+                "haya habido",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoPluscuamperfectoRa": [
+                "-",
+                "-",
+                "hubiera habido",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoPluscuamperfectoSe": [
+                "-",
+                "-",
+                "hubiese habido",
+                "-",
+                "-",
+                "-"
+              ],
+              "FuturoPerfecto": [
+                "-",
+                "-",
+                "hubiere habido",
+                "-",
+                "-",
+                "-"
+              ]
+            },
+            "Imperativo": {
+              "Afirmativo": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ],
+              "Negativo": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ]
+            }
+          }
+        },
+        {
+          "info": {
+            "model": "haber",
+            "region": "formal",
+            "defective": true
+          },
+          "conjugation": {
+            "Impersonal": {
+              "Infinitivo": "haber",
+              "Gerundio": "-",
+              "Participio": "-"
+            },
+            "Indicativo": {
+              "Presente": [
+                "-",
+                "-",
+                "hay",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoImperfecto": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoIndefinido": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ],
+              "FuturoImperfecto": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ],
+              "CondicionalSimple": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoPerfecto": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoPluscuamperfecto": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoAnterior": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ],
+              "FuturoPerfecto": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ],
+              "CondicionalCompuesto": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ]
+            },
+            "Subjuntivo": {
+              "Presente": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoImperfectoRa": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoImperfectoSe": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ],
+              "FuturoImperfecto": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoPerfecto": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoPluscuamperfectoRa": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ],
+              "PreteritoPluscuamperfectoSe": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ],
+              "FuturoPerfecto": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ]
+            },
+            "Imperativo": {
+              "Afirmativo": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ],
+              "Negativo": [
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}
