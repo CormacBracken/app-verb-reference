@@ -26,19 +26,21 @@ class ProductionTests(unittest.TestCase):
         return record
 
     def test_unassigned_source_gap_does_not_silently_receive_regular_forms(self):
-        with tempfile.TemporaryDirectory() as directory:
-            base = Path(directory)
-            record = self.inputs(base / 'inputs')
-            shutil.copyfile(ROOT / 'corpus/production/matches.json', base / 'inputs/matches.json')
-            record.update(entry_id='es:entry-06797', lemma='monitorear', base_lemma='monitorear')
-            record.pop('provenance', None)
-            write(base / 'inputs/lexicon.json', {'records': [record]})
-            report = run(base / 'inputs', base / 'output')
-            row = next(r for r in report['entries'] if r['id'] == 'es:entry-06797')
-            self.assertEqual('source-assignment-missing', row['status'])
-            self.assertFalse(row['usable'])
-            self.assertEqual(0, row['renderedCells'])
-            self.assertFalse((base / 'output/entries/es-entry-06797.json').exists())
+        for supplied_map in (True, False):
+            with self.subTest(supplied_map=supplied_map), tempfile.TemporaryDirectory() as directory:
+                base = Path(directory)
+                record = self.inputs(base / 'inputs')
+                if supplied_map:
+                    shutil.copyfile(ROOT / 'corpus/production/matches.json', base / 'inputs/matches.json')
+                record.update(entry_id='es:entry-06797', lemma='monitorear', base_lemma='monitorear')
+                record.pop('provenance', None)
+                write(base / 'inputs/lexicon.json', {'records': [record]})
+                report = run(base / 'inputs', base / 'output')
+                row = next(r for r in report['entries'] if r['id'] == 'es:entry-06797')
+                self.assertEqual('source-assignment-missing', row['status'])
+                self.assertFalse(row['usable'])
+                self.assertEqual(0, row['renderedCells'])
+                self.assertFalse((base / 'output/entries/es-entry-06797.json').exists())
 
     def test_unmatched_assignments_produce_complete_candidates_but_require_independent_review(self):
         with tempfile.TemporaryDirectory() as directory:

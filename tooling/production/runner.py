@@ -177,8 +177,9 @@ def run(inputs, output, inventory_path=None, requirements_path=None):
     lexicon, exceptions, duplicates = lexical_inputs(records, registry)
     rules, templates = read(inputs / 'rules.json'), read(inputs / 'templates.json')
     matches_path = inputs / 'matches.json'
-    matches = ({entry['id']: entry for entry in read(matches_path)['entries']}
-               if matches_path.exists() else {})
+    if not matches_path.exists():
+        matches_path = ROOT / 'corpus/production/matches.json'
+    matches = {entry['id']: entry for entry in read(matches_path)['entries']}
     output.mkdir(parents=True, exist_ok=True)
     rows = []
     for entry in entries:
