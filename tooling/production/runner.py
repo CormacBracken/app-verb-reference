@@ -176,6 +176,9 @@ def run(inputs, output, inventory_path=None, requirements_path=None):
     registry = {e['id']: e for e in entries}
     lexicon, exceptions, duplicates = lexical_inputs(records, registry)
     rules, templates = read(inputs / 'rules.json'), read(inputs / 'templates.json')
+    matches_path = inputs / 'matches.json'
+    matches = ({entry['id']: entry for entry in read(matches_path)['entries']}
+               if matches_path.exists() else {})
     output.mkdir(parents=True, exist_ok=True)
     rows = []
     for entry in entries:
@@ -183,6 +186,10 @@ def run(inputs, output, inventory_path=None, requirements_path=None):
         row = {**entry, 'requiredCells': len(uses), 'renderedCells': 0,
                'morphologyComplete': False, 'englishComplete': False, 'usable': False,
                'status': 'lexical-input-missing'}
+        if matches:
+            exact = matches.get(identity, {}).get('status') == 'exact-match'
+            row.update(sourceAssignment='exact-match' if exact else 'unresolved',
+                       sourceAssignmentComplete=exact)
         if identity in duplicates:
             row.update(status='input-error', unresolved=['Duplicate lexical identity'])
             save_state(output / 'states' / (identity.replace(':', '-') + '.json'), row)
@@ -196,6 +203,19 @@ def run(inputs, output, inventory_path=None, requirements_path=None):
         candidate_path = output / 'entries' / (identity.replace(':', '-') + '.json')
         try:
             require(record['lemma'] == entry['lemma'], 'Lexical lemma differs from source identity')
+            if matches and not row['sourceAssignmentComplete']:
+                provenance = record.get('provenance', {})
+                if (isinstance(provenance, dict) and
+                        provenance.get('kind') in ('inferred', 'source_attested') and
+                        provenance.get('assignment') and provenance.get('evidence')):
+                    row.update(sourceAssignment=provenance['kind'].replace('_', '-'),
+                               sourceAssignmentComplete=True)
+                else:
+                    row.update(status='source-assignment-missing',
+                               unresolved=['Source gap requires an explicit attested or inferred assignment and evidence'])
+                    save_state(state_path, row)
+                    rows.append(row)
+                    continue
             units = input_units(record, rules, templates, requirements)
             result = cached_entry(state_path, candidate_path, entry, units, uses)
             reused = result is not None
@@ -240,6 +260,8 @@ def run(inputs, output, inventory_path=None, requirements_path=None):
               'usableEntries': sum(r['usable'] for r in rows),
               'missingLexicalInputs': sum(r['status'] == 'lexical-input-missing' for r in rows),
               'unresolvedEntries': sum(not r['usable'] for r in rows),
+              'sourceAssignedEntries': sum(r.get('sourceAssignmentComplete', False) for r in rows),
+              'unresolvedSourceAssignments': sum(r.get('sourceAssignment') == 'unresolved' for r in rows),
               'inputExceptions': exceptions, 'entries': rows}
     atomic_write(output / 'report.json', report)
     return report

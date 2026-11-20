@@ -24,7 +24,7 @@ test('bundled pronominal table retains clitics, stress and subject meanings in g
 });
 
 test('production bundle loads complete imported tables in source frequency order offline', async () => {
-  assert.deepEqual(bundledData.catalogue.map(e => e.infinitive), ['tener', 'hacer', 'hablar', 'vivir', 'comer', 'cantar', 'bailar', 'beber', 'llover', 'arrepentirse']);
+  assert.deepEqual(bundledData.catalogue.map(e => e.infinitive), ['tener', 'hacer', 'hablar', 'vivir', 'comer', 'cantar', 'bailar', 'beber', 'llover', 'monitorear', 'arrepentirse', 'trasmitir', 'reubicar']);
   assert.equal(bundledData.build.requiredUses.length, 279);
   for (const item of bundledData.catalogue) {
     const { detail, content } = await bundledData.loadEntry(item.id, 'en');
@@ -132,5 +132,33 @@ test('bundled subjectless hacer glosses identify weather usage without inventing
   for (const cell of weather) {
     assert.equal(cell.realization.kind, 'forms');
     for (const gloss of content.cells[cell.id]!.glosses) assert.ok(gloss.includes('(weather)'));
+  }
+});
+
+
+test('unmatched inventory verbs load reviewed diagnostics, regional forms and English meanings offline', async () => {
+  const examples: [Id, string, string, string, string, string][] = [
+    ['es:entry-06797', 'monitoreo', 'monitoreé', 'monitoree', 'monitoreá', 'I monitor'],
+    ['es:entry-09922', 'trasmito', 'trasmití', 'trasmita', 'trasmití', 'I transmit'],
+    ['es:entry-08871', 'reubico', 'reubiqué', 'reubique', 'reubicá', 'I relocate'],
+  ];
+  for (const [id, present, past, subjunctive, command, gloss] of examples) {
+    const { detail, content } = await bundledData.loadEntry(id, 'en');
+    const check = (category: string, subject: string, expected: string) => {
+      const cell = detail.cells.find(c => c.categoryId === `es:${category}` && c.subjectId === `es:${subject}`);
+      assert.ok(cell);
+      assert.deepEqual(cell.realization, { kind: 'forms', alternatives: [expected] });
+      return cell;
+    };
+    const first = check('present', 'yo', present);
+    assert.deepEqual(content.cells[first.id]?.glosses, [gloss]);
+    check('preterite', 'yo', past);
+    check('present-subjunctive', 'yo', subjunctive);
+    check('affirmative-command', 'vos', command);
+    const european = groupCells(detail.cells, content, { ...defaults(bundledData.build), profileId: 'es:european', categoryIds: ['es:present'] });
+    const american = groupCells(detail.cells, content, { ...defaults(bundledData.build), profileId: 'es:latin-american', categoryIds: ['es:present'] });
+    assert.ok(european.some(g => g.cells.some(c => c.subjectId === 'es:vosotros')));
+    assert.ok(american.some(g => g.cells.some(c => c.subjectId === 'es:vos')));
+    assert.ok(!american.some(g => g.cells.some(c => c.subjectId === 'es:vosotros')));
   }
 });

@@ -25,6 +25,45 @@ class ProductionTests(unittest.TestCase):
         write(path / 'lexicon.json', {'records': [record]})
         return record
 
+    def test_unassigned_source_gap_does_not_silently_receive_regular_forms(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            record = self.inputs(base / 'inputs')
+            shutil.copyfile(ROOT / 'corpus/production/matches.json', base / 'inputs/matches.json')
+            record.update(entry_id='es:entry-06797', lemma='monitorear', base_lemma='monitorear')
+            record.pop('provenance', None)
+            write(base / 'inputs/lexicon.json', {'records': [record]})
+            report = run(base / 'inputs', base / 'output')
+            row = next(r for r in report['entries'] if r['id'] == 'es:entry-06797')
+            self.assertEqual('source-assignment-missing', row['status'])
+            self.assertFalse(row['usable'])
+            self.assertEqual(0, row['renderedCells'])
+            self.assertFalse((base / 'output/entries/es-entry-06797.json').exists())
+
+    def test_unmatched_assignments_produce_complete_candidates_but_require_independent_review(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            shutil.copytree(ROOT / 'corpus/production', base / 'inputs', ignore=shutil.ignore_patterns('output'))
+            # Keep shared approvals; remove the new lexical reviews only.
+            identities = {'es:entry-06797', 'es:entry-09922', 'es:entry-08871'}
+            for path in (base / 'inputs/review-evidence').glob('*.json'):
+                evidence = read(path)
+                evidence['decisions'] = [d for d in evidence['decisions']
+                                         if d.get('unit') not in {'lexical:' + i for i in identities}]
+                write(path, evidence)
+            report = run(base / 'inputs', base / 'output')
+            records = {r['entry_id']: r for r in read(base / 'inputs/lexicon.json')['records']}
+            for identity in identities:
+                row = next(r for r in report['entries'] if r['id'] == identity)
+                self.assertEqual('review-required', row['status'])
+                self.assertEqual(279, row['renderedCells'])
+                self.assertEqual([], row['mechanicalErrors'])
+                self.assertTrue(row['englishComplete'])
+                self.assertFalse(row['usable'])
+                self.assertIn('lexical:' + identity, row['review']['missing'])
+                self.assertIn(records[identity]['provenance']['kind'], ('inferred', 'source_attested'))
+            self.assertGreaterEqual(report['usableEntries'], 10)
+
     def test_resume_retains_atomic_entries_and_reevaluates_changed_reviews(self):
         with tempfile.TemporaryDirectory() as directory:
             base = Path(directory)

@@ -1,0 +1,450 @@
+{
+  "schemaVersion": 1,
+  "assignments": [
+    {
+      "entryId": "es:entry-06797",
+      "headword": "monitorear",
+      "frequency": 1859,
+      "assignmentStatus": "inferred",
+      "gapPattern": "regular lexical omission",
+      "provenance": {
+        "kind": "inferred",
+        "source_assignments_imported": false,
+        "assignment": {
+          "paradigm": "regular-ar",
+          "orthographic_alternation": "none"
+        },
+        "assignment_key": "monitorear",
+        "source_id": "kaikki-Spanish-local",
+        "evidence": "corpus/production/unmatched-source-evidence.json#entries/monitorear",
+        "lexical_evidence": "corpus/production/unmatched-source-evidence.json#entries/monitorear",
+        "inferences": [
+          {
+            "scope": [
+              "paradigm",
+              "shared-rule expansion",
+              "regional subjunctive selection"
+            ],
+            "reason": "Explicit compact paradigm assignment supported by saved dictionary diagnostic forms, not an assignment imported from conjugate-esp. Remaining simple forms and compounds expand through existing rules. Rioplatense profile selects the unaccented tuteante present subjunctive permitted by the shared profile contract rather than automatically importing every accented vos-form alternative.",
+            "review_required": true,
+            "review_focus": [
+              "monitoreo",
+              "monitoreé",
+              "monitoree",
+              "monitoreá",
+              "negative commands",
+              "nosotros hortatives",
+              "nonfinite forms",
+              "regional subjunctive normalization",
+              "usage restrictions",
+              "English lexical forms"
+            ]
+          }
+        ],
+        "lexical_decisions": "Locally authored compact learner meanings and English lexical forms; independent review required."
+      },
+      "diagnostics": {
+        "present.yo": "monitoreo",
+        "preterite.yo": "monitoreé",
+        "present-subjunctive.yo": "monitoree",
+        "affirmative-command.vos": "monitoreá"
+      },
+      "lexicalRecord": {
+        "entry_id": "es:entry-06797",
+        "lemma": "monitorear",
+        "version": "production-unmatched-lexical-1",
+        "base_lemma": "monitorear",
+        "pronominal": false,
+        "paradigm": "regular-ar",
+        "english": {
+          "base": "monitor",
+          "third": "monitors",
+          "past": "monitored",
+          "participle": "monitored",
+          "gerund": "monitoring"
+        },
+        "principal_parts": {
+          "gerund": "monitoreando",
+          "participle": "monitoreado",
+          "future_stem": "monitorear"
+        },
+        "forms": {},
+        "overrides": {},
+        "gloss_overrides": {
+          "es:use-243": [
+            "let us monitor!"
+          ],
+          "es:use-248": [
+            "let us monitor!"
+          ],
+          "es:use-252": [
+            "let us not monitor!"
+          ],
+          "es:use-257": [
+            "let us not monitor!"
+          ]
+        },
+        "impersonal": {
+          "kind": "absence",
+          "explanation": "In this lexical use the verb has a grammatical subject; no dedicated subjectless impersonal form applies. An omitted or generic subject is still a subject."
+        },
+        "senses": [
+          {
+            "id": "core",
+            "meaning": "to monitor; to observe and check activity"
+          }
+        ],
+        "usage_restrictions": [
+          "Common in American Spanish. The selected meaning is monitor/check activity; it has a grammatical subject."
+        ],
+        "status": "ready_for_independent_review",
+        "unresolved": [],
+        "provenance": {
+          "kind": "inferred",
+          "source_assignments_imported": false,
+          "assignment": {
+            "paradigm": "regular-ar",
+            "orthographic_alternation": "none"
+          },
+          "assignment_key": "monitorear",
+          "source_id": "kaikki-Spanish-local",
+          "evidence": "corpus/production/unmatched-source-evidence.json#entries/monitorear",
+          "lexical_evidence": "corpus/production/unmatched-source-evidence.json#entries/monitorear",
+          "inferences": [
+            {
+              "scope": [
+                "paradigm",
+                "shared-rule expansion",
+                "regional subjunctive selection"
+              ],
+              "reason": "Explicit compact paradigm assignment supported by saved dictionary diagnostic forms, not an assignment imported from conjugate-esp. Remaining simple forms and compounds expand through existing rules. Rioplatense profile selects the unaccented tuteante present subjunctive permitted by the shared profile contract rather than automatically importing every accented vos-form alternative.",
+              "review_required": true,
+              "review_focus": [
+                "monitoreo",
+                "monitoreé",
+                "monitoree",
+                "monitoreá",
+                "negative commands",
+                "nosotros hortatives",
+                "nonfinite forms",
+                "regional subjunctive normalization",
+                "usage restrictions",
+                "English lexical forms"
+              ]
+            }
+          ],
+          "lexical_decisions": "Locally authored compact learner meanings and English lexical forms; independent review required."
+        }
+      }
+    },
+    {
+      "entryId": "es:entry-09922",
+      "headword": "trasmitir",
+      "frequency": 1139,
+      "assignmentStatus": "inferred",
+      "gapPattern": "accepted spelling variant",
+      "provenance": {
+        "kind": "inferred",
+        "source_assignments_imported": false,
+        "assignment": {
+          "paradigm": "regular-ir",
+          "orthographic_alternation": "none"
+        },
+        "assignment_key": "trasmitir",
+        "source_id": "kaikki-Spanish-local",
+        "evidence": "corpus/production/unmatched-source-evidence.json#entries/trasmitir",
+        "lexical_evidence": "corpus/production/unmatched-source-evidence.json#entries/trasmitir",
+        "inferences": [
+          {
+            "scope": [
+              "paradigm",
+              "shared-rule expansion",
+              "regional subjunctive selection"
+            ],
+            "reason": "Explicit compact paradigm assignment supported by saved dictionary diagnostic forms, not an assignment imported from conjugate-esp. Remaining simple forms and compounds expand through existing rules. Rioplatense profile selects the unaccented tuteante present subjunctive permitted by the shared profile contract rather than automatically importing every accented vos-form alternative.",
+            "review_required": true,
+            "review_focus": [
+              "trasmito",
+              "trasmitió",
+              "trasmití",
+              "negative commands",
+              "nosotros hortatives",
+              "nonfinite forms",
+              "regional subjunctive normalization",
+              "usage restrictions",
+              "English lexical forms"
+            ]
+          }
+        ],
+        "lexical_decisions": "Locally authored compact learner meanings and English lexical forms; independent review required."
+      },
+      "diagnostics": {
+        "present.yo": "trasmito",
+        "preterite.el": "trasmitió",
+        "affirmative-command.vos": "trasmití"
+      },
+      "lexicalRecord": {
+        "entry_id": "es:entry-09922",
+        "lemma": "trasmitir",
+        "version": "production-unmatched-lexical-1",
+        "base_lemma": "trasmitir",
+        "pronominal": false,
+        "paradigm": "regular-ir",
+        "english": {
+          "base": "transmit",
+          "third": "transmits",
+          "past": "transmitted",
+          "participle": "transmitted",
+          "gerund": "transmitting"
+        },
+        "principal_parts": {
+          "gerund": "trasmitiendo",
+          "participle": "trasmitido",
+          "future_stem": "trasmitir"
+        },
+        "forms": {},
+        "overrides": {},
+        "gloss_overrides": {
+          "es:use-243": [
+            "let us transmit!"
+          ],
+          "es:use-248": [
+            "let us transmit!"
+          ],
+          "es:use-252": [
+            "let us not transmit!"
+          ],
+          "es:use-257": [
+            "let us not transmit!"
+          ]
+        },
+        "impersonal": {
+          "kind": "absence",
+          "explanation": "In this lexical use the verb has a grammatical subject; no dedicated subjectless impersonal form applies. An omitted or generic subject is still a subject."
+        },
+        "senses": [
+          {
+            "id": "core",
+            "meaning": "to transmit; to pass something on"
+          }
+        ],
+        "usage_restrictions": [
+          "Accepted spelling variant of transmitir. Preserve this measured inventory identity; do not merge its frequency count into transmitir. The selected learner meaning is transmit/pass on; it has a grammatical subject."
+        ],
+        "status": "ready_for_independent_review",
+        "unresolved": [],
+        "provenance": {
+          "kind": "inferred",
+          "source_assignments_imported": false,
+          "assignment": {
+            "paradigm": "regular-ir",
+            "orthographic_alternation": "none"
+          },
+          "assignment_key": "trasmitir",
+          "source_id": "kaikki-Spanish-local",
+          "evidence": "corpus/production/unmatched-source-evidence.json#entries/trasmitir",
+          "lexical_evidence": "corpus/production/unmatched-source-evidence.json#entries/trasmitir",
+          "inferences": [
+            {
+              "scope": [
+                "paradigm",
+                "shared-rule expansion",
+                "regional subjunctive selection"
+              ],
+              "reason": "Explicit compact paradigm assignment supported by saved dictionary diagnostic forms, not an assignment imported from conjugate-esp. Remaining simple forms and compounds expand through existing rules. Rioplatense profile selects the unaccented tuteante present subjunctive permitted by the shared profile contract rather than automatically importing every accented vos-form alternative.",
+              "review_required": true,
+              "review_focus": [
+                "trasmito",
+                "trasmitió",
+                "trasmití",
+                "negative commands",
+                "nosotros hortatives",
+                "nonfinite forms",
+                "regional subjunctive normalization",
+                "usage restrictions",
+                "English lexical forms"
+              ]
+            }
+          ],
+          "lexical_decisions": "Locally authored compact learner meanings and English lexical forms; independent review required."
+        }
+      }
+    },
+    {
+      "entryId": "es:entry-08871",
+      "headword": "reubicar",
+      "frequency": 795,
+      "assignmentStatus": "inferred",
+      "gapPattern": "orthographic c/qu alternation",
+      "provenance": {
+        "kind": "inferred",
+        "source_assignments_imported": false,
+        "assignment": {
+          "paradigm": "regular-ar",
+          "orthographic_alternation": "c/qu before e"
+        },
+        "assignment_key": "reubicar",
+        "source_id": "kaikki-Spanish-local",
+        "evidence": "corpus/production/unmatched-source-evidence.json#entries/reubicar",
+        "lexical_evidence": "corpus/production/unmatched-source-evidence.json#entries/reubicar",
+        "inferences": [
+          {
+            "scope": [
+              "paradigm",
+              "shared-rule expansion",
+              "regional subjunctive selection"
+            ],
+            "reason": "Explicit compact paradigm assignment supported by saved dictionary diagnostic forms, not an assignment imported from conjugate-esp. Remaining simple forms and compounds expand through existing rules. Rioplatense profile selects the unaccented tuteante present subjunctive permitted by the shared profile contract rather than automatically importing every accented vos-form alternative.",
+            "review_required": true,
+            "review_focus": [
+              "reubico",
+              "reubiqué",
+              "reubique",
+              "reubicá",
+              "negative commands",
+              "nosotros hortatives",
+              "nonfinite forms",
+              "regional subjunctive normalization",
+              "usage restrictions",
+              "English lexical forms"
+            ]
+          }
+        ],
+        "lexical_decisions": "Locally authored compact learner meanings and English lexical forms; independent review required."
+      },
+      "diagnostics": {
+        "present.yo": "reubico",
+        "preterite.yo": "reubiqué",
+        "present-subjunctive.yo": "reubique",
+        "affirmative-command.vos": "reubicá"
+      },
+      "lexicalRecord": {
+        "entry_id": "es:entry-08871",
+        "lemma": "reubicar",
+        "version": "production-unmatched-lexical-1",
+        "base_lemma": "reubicar",
+        "pronominal": false,
+        "paradigm": "regular-ar",
+        "english": {
+          "base": "relocate",
+          "third": "relocates",
+          "past": "relocated",
+          "participle": "relocated",
+          "gerund": "relocating"
+        },
+        "principal_parts": {
+          "gerund": "reubicando",
+          "participle": "reubicado",
+          "future_stem": "reubicar"
+        },
+        "forms": {
+          "preterite": {
+            "yo": [
+              "reubiqué"
+            ]
+          },
+          "present-subjunctive": {
+            "yo": [
+              "reubique"
+            ],
+            "tu": [
+              "reubiques"
+            ],
+            "el": [
+              "reubique"
+            ],
+            "nosotros": [
+              "reubiquemos"
+            ],
+            "vosotros": [
+              "reubiquéis"
+            ],
+            "ellos": [
+              "reubiquen"
+            ],
+            "vos": [
+              "reubiques"
+            ]
+          },
+          "affirmative-command": {
+            "usted": [
+              "reubique"
+            ],
+            "nosotros": [
+              "reubiquemos"
+            ],
+            "ustedes": [
+              "reubiquen"
+            ]
+          }
+        },
+        "overrides": {},
+        "gloss_overrides": {
+          "es:use-243": [
+            "let us relocate!"
+          ],
+          "es:use-248": [
+            "let us relocate!"
+          ],
+          "es:use-252": [
+            "let us not relocate!"
+          ],
+          "es:use-257": [
+            "let us not relocate!"
+          ]
+        },
+        "impersonal": {
+          "kind": "absence",
+          "explanation": "In this lexical use the verb has a grammatical subject; no dedicated subjectless impersonal form applies. An omitted or generic subject is still a subject."
+        },
+        "senses": [
+          {
+            "id": "core",
+            "meaning": "to relocate; to move something to another location"
+          }
+        ],
+        "usage_restrictions": [
+          "Transitive learner sense: relocate someone or something. This entry does not add an unmeasured pronominal identity reubicarse."
+        ],
+        "status": "ready_for_independent_review",
+        "unresolved": [],
+        "provenance": {
+          "kind": "inferred",
+          "source_assignments_imported": false,
+          "assignment": {
+            "paradigm": "regular-ar",
+            "orthographic_alternation": "c/qu before e"
+          },
+          "assignment_key": "reubicar",
+          "source_id": "kaikki-Spanish-local",
+          "evidence": "corpus/production/unmatched-source-evidence.json#entries/reubicar",
+          "lexical_evidence": "corpus/production/unmatched-source-evidence.json#entries/reubicar",
+          "inferences": [
+            {
+              "scope": [
+                "paradigm",
+                "shared-rule expansion",
+                "regional subjunctive selection"
+              ],
+              "reason": "Explicit compact paradigm assignment supported by saved dictionary diagnostic forms, not an assignment imported from conjugate-esp. Remaining simple forms and compounds expand through existing rules. Rioplatense profile selects the unaccented tuteante present subjunctive permitted by the shared profile contract rather than automatically importing every accented vos-form alternative.",
+              "review_required": true,
+              "review_focus": [
+                "reubico",
+                "reubiqué",
+                "reubique",
+                "reubicá",
+                "negative commands",
+                "nosotros hortatives",
+                "nonfinite forms",
+                "regional subjunctive normalization",
+                "usage restrictions",
+                "English lexical forms"
+              ]
+            }
+          ],
+          "lexical_decisions": "Locally authored compact learner meanings and English lexical forms; independent review required."
+        }
+      }
+    }
+  ]
+}

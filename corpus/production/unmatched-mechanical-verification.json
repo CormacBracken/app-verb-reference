@@ -1,0 +1,5893 @@
+{
+  "schemaVersion": 1,
+  "status": "mechanical verification only; no linguistic approval",
+  "command": "python -m tooling.production corpus/production /tmp/verb-unmatched-mechanical",
+  "worker": {
+    "kind": "account-subagent",
+    "model": "gpt-6.1-sol",
+    "effort": "low",
+    "role": "independent mechanical verification",
+    "tokenUsage": "unavailable",
+    "cost": "unavailable"
+  },
+  "inputFingerprints": {
+    "corpus/inventory.json": {
+      "fileSha256": "886d82839c360d5cd3d73bb2b0d928a5709c0205aa80346eb3217371b13ab8b5",
+      "canonicalSha256": "c10c6c8fea2cd6f8be38ba12c53c7cc54f6bd12a8e41bc00d60cfc2933cd285a"
+    },
+    "corpus/requirements.json": {
+      "fileSha256": "ee0969e8fbd343cb547b01078c8b4b2b7896756e5a563ad61cbe6ca5bceecc32",
+      "canonicalSha256": "e7e800e8a7a952226fb73fcfa6ec85d9433fc1a227e90ec6e3df3970dc4b9e10"
+    },
+    "corpus/production/lexicon.json": {
+      "fileSha256": "70939119ad56c5ca9c417647d1e83f1974ea5f06019a41f3dd6484ad28da7685",
+      "canonicalSha256": "7fb6e3578cf3f807a6b67eb16e198492ff74b697087173bba2fd649f07b9e1da"
+    },
+    "corpus/production/rules.json": {
+      "fileSha256": "44c33b076abfa125cddfdf96fd87395a75e4910a49e78a1972cbf3cc9ec040b5",
+      "canonicalSha256": "256ad99e2dc977166cd292e69994aeb56d38f0f9d2d9f6883fd01b7cffa673f9"
+    },
+    "corpus/production/templates.json": {
+      "fileSha256": "e4b285db49bc5448f41fc2590208214fdf7b887bf5bf98ed783444f7c46f9674",
+      "canonicalSha256": "b05b6c4c5ba6bbc2b7011ba24f882739fa542f5d269505154352674743ad549e"
+    },
+    "corpus/production/matches.json": {
+      "fileSha256": "607b7569e678eab921476105c8122b1aa8ca47edf6aef6a626bd312616d1938f",
+      "canonicalSha256": "937c87df52f454271c4fb8b4914182da8302d96a9bfe4b97df55851ccacfc7bc"
+    },
+    "corpus/production/unmatched-assignments.json": {
+      "fileSha256": "4ed4e1e2d8afe10d6d02c9b74bfa9d54d6378e370793d92068031d00cf473071",
+      "canonicalSha256": "e8cba086185c93a4ea32ab7626accd5879ac31f1d9bb17c55b8c95bc4d4443f8"
+    },
+    "corpus/production/unmatched-source-evidence.json": {
+      "fileSha256": "e0993def49d0e6726adc114fa2ac6d73c8a550f272a95e1dfc06986f8433869b",
+      "canonicalSha256": "397d0631cf6e9a7c43c94ea5ba2ee60a0e80b624f71acf7594db384980433058"
+    }
+  },
+  "inventory": {
+    "entries": 10291,
+    "identitiesUnique": true,
+    "reportIdentityOrderExact": true,
+    "frequencyOrderPreserved": true
+  },
+  "requirements": {
+    "declaredUses": 279,
+    "uniqueUses": 279
+  },
+  "runnerCounts": {
+    "englishCompleteEntries": 13,
+    "expectedCells": 2871189,
+    "expectedEntries": 10291,
+    "inputExceptions": [],
+    "inventoryHash": "886d82839c360d5cd3d73bb2b0d928a5709c0205aa80346eb3217371b13ab8b5",
+    "missingLexicalInputs": 10278,
+    "morphologyCompleteEntries": 13,
+    "partialDevelopmentData": true,
+    "releaseAuthorized": false,
+    "requirementsHash": "ee0969e8fbd343cb547b01078c8b4b2b7896756e5a563ad61cbe6ca5bceecc32",
+    "reviewReadyEntries": 10,
+    "schemaVersion": 1,
+    "sourceAssignedEntries": 7076,
+    "unresolvedEntries": 10281,
+    "unresolvedSourceAssignments": 3215,
+    "usableEntries": 10
+  },
+  "coverage": [
+    {
+      "id": "es:entry-06797",
+      "lemma": "monitorear",
+      "count": 1859,
+      "assignmentIdentityExact": true,
+      "originalSourceStatus": "source-gap",
+      "cells": 279,
+      "uniqueUses": 279,
+      "requiredUsesExactly": true,
+      "englishCells": 279,
+      "englishGaps": [],
+      "candidateHash": "d3c5bec2713cfc4d5532fbfccc1a5f09309ff7a51fd42e8515a4bedfa95d9c51",
+      "runnerMechanicalErrors": [],
+      "diagnostics": [
+        {
+          "diagnostic": "present.yo",
+          "expected": "monitoreo",
+          "uses": [
+            {
+              "useId": "es:use-001",
+              "actual": [
+                "monitoreo"
+              ],
+              "passed": true
+            },
+            {
+              "useId": "es:use-009",
+              "actual": [
+                "monitoreo"
+              ],
+              "passed": true
+            }
+          ]
+        },
+        {
+          "diagnostic": "preterite.yo",
+          "expected": "monitoreé",
+          "uses": [
+            {
+              "useId": "es:use-016",
+              "actual": [
+                "monitoreé"
+              ],
+              "passed": true
+            },
+            {
+              "useId": "es:use-024",
+              "actual": [
+                "monitoreé"
+              ],
+              "passed": true
+            }
+          ]
+        },
+        {
+          "diagnostic": "present-subjunctive.yo",
+          "expected": "monitoree",
+          "uses": [
+            {
+              "useId": "es:use-151",
+              "actual": [
+                "monitoree"
+              ],
+              "passed": true
+            },
+            {
+              "useId": "es:use-159",
+              "actual": [
+                "monitoree"
+              ],
+              "passed": true
+            }
+          ]
+        },
+        {
+          "diagnostic": "affirmative-command.vos",
+          "expected": "monitoreá",
+          "uses": [
+            {
+              "useId": "es:use-246",
+              "actual": [
+                "monitoreá"
+              ],
+              "passed": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es:entry-09922",
+      "lemma": "trasmitir",
+      "count": 1139,
+      "assignmentIdentityExact": true,
+      "originalSourceStatus": "source-gap",
+      "cells": 279,
+      "uniqueUses": 279,
+      "requiredUsesExactly": true,
+      "englishCells": 279,
+      "englishGaps": [],
+      "candidateHash": "0a63c6b76b7be27903c747289188355adb9baedcf985ac4078c2a044fd612382",
+      "runnerMechanicalErrors": [],
+      "diagnostics": [
+        {
+          "diagnostic": "present.yo",
+          "expected": "trasmito",
+          "uses": [
+            {
+              "useId": "es:use-001",
+              "actual": [
+                "trasmito"
+              ],
+              "passed": true
+            },
+            {
+              "useId": "es:use-009",
+              "actual": [
+                "trasmito"
+              ],
+              "passed": true
+            }
+          ]
+        },
+        {
+          "diagnostic": "preterite.el",
+          "expected": "trasmitió",
+          "uses": [
+            {
+              "useId": "es:use-018",
+              "actual": [
+                "trasmitió"
+              ],
+              "passed": true
+            },
+            {
+              "useId": "es:use-026",
+              "actual": [
+                "trasmitió"
+              ],
+              "passed": true
+            }
+          ]
+        },
+        {
+          "diagnostic": "affirmative-command.vos",
+          "expected": "trasmití",
+          "uses": [
+            {
+              "useId": "es:use-246",
+              "actual": [
+                "trasmití"
+              ],
+              "passed": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es:entry-08871",
+      "lemma": "reubicar",
+      "count": 795,
+      "assignmentIdentityExact": true,
+      "originalSourceStatus": "source-gap",
+      "cells": 279,
+      "uniqueUses": 279,
+      "requiredUsesExactly": true,
+      "englishCells": 279,
+      "englishGaps": [],
+      "candidateHash": "f544965be38a961620441b5559c95debd10bcd2b2e364f3e31ce5d44e17cac01",
+      "runnerMechanicalErrors": [],
+      "diagnostics": [
+        {
+          "diagnostic": "present.yo",
+          "expected": "reubico",
+          "uses": [
+            {
+              "useId": "es:use-001",
+              "actual": [
+                "reubico"
+              ],
+              "passed": true
+            },
+            {
+              "useId": "es:use-009",
+              "actual": [
+                "reubico"
+              ],
+              "passed": true
+            }
+          ]
+        },
+        {
+          "diagnostic": "preterite.yo",
+          "expected": "reubiqué",
+          "uses": [
+            {
+              "useId": "es:use-016",
+              "actual": [
+                "reubiqué"
+              ],
+              "passed": true
+            },
+            {
+              "useId": "es:use-024",
+              "actual": [
+                "reubiqué"
+              ],
+              "passed": true
+            }
+          ]
+        },
+        {
+          "diagnostic": "present-subjunctive.yo",
+          "expected": "reubique",
+          "uses": [
+            {
+              "useId": "es:use-151",
+              "actual": [
+                "reubique"
+              ],
+              "passed": true
+            },
+            {
+              "useId": "es:use-159",
+              "actual": [
+                "reubique"
+              ],
+              "passed": true
+            }
+          ]
+        },
+        {
+          "diagnostic": "affirmative-command.vos",
+          "expected": "reubicá",
+          "uses": [
+            {
+              "useId": "es:use-246",
+              "actual": [
+                "reubicá"
+              ],
+              "passed": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sourceComparison": {
+    "policy": "Compare direct archive simple nonfinite and finite forms using tag-derived category/subject. Exclude combined object forms, gender/number participle variants, metadata, absent uses, compound constructions, and Latin American vos forms outside present indicative/affirmative imperative where profile normalization differs from archive. Negative imperative archive forms lack no; prepend no explicitly. Equality compares unordered alternatives.",
+    "comparisons": [
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-259",
+        "archiveForm": "monitorear",
+        "archiveTags": [
+          "infinitive"
+        ],
+        "expected": "monitorear",
+        "actual": [
+          "monitorear"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-260",
+        "archiveForm": "monitoreando",
+        "archiveTags": [
+          "gerund"
+        ],
+        "expected": "monitoreando",
+        "actual": [
+          "monitoreando"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-261",
+        "archiveForm": "monitoreado",
+        "archiveTags": [
+          "masculine",
+          "participle",
+          "past",
+          "singular"
+        ],
+        "expected": "monitoreado",
+        "actual": [
+          "monitoreado"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-001",
+        "archiveForm": "monitoreo",
+        "archiveTags": [
+          "first-person",
+          "indicative",
+          "present",
+          "singular"
+        ],
+        "expected": "monitoreo",
+        "actual": [
+          "monitoreo"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-009",
+        "archiveForm": "monitoreo",
+        "archiveTags": [
+          "first-person",
+          "indicative",
+          "present",
+          "singular"
+        ],
+        "expected": "monitoreo",
+        "actual": [
+          "monitoreo"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-002",
+        "archiveForm": "monitoreas",
+        "archiveTags": [
+          "indicative",
+          "informal",
+          "present",
+          "second-person",
+          "singular"
+        ],
+        "expected": "monitoreas",
+        "actual": [
+          "monitoreas"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-010",
+        "archiveForm": "monitoreás",
+        "archiveTags": [
+          "indicative",
+          "informal",
+          "present",
+          "second-person",
+          "singular",
+          "vos-form"
+        ],
+        "expected": "monitoreás",
+        "actual": [
+          "monitoreás"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-003",
+        "archiveForm": "monitorea",
+        "archiveTags": [
+          "indicative",
+          "present",
+          "singular",
+          "third-person"
+        ],
+        "expected": "monitorea",
+        "actual": [
+          "monitorea"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-011",
+        "archiveForm": "monitorea",
+        "archiveTags": [
+          "indicative",
+          "present",
+          "singular",
+          "third-person"
+        ],
+        "expected": "monitorea",
+        "actual": [
+          "monitorea"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-005",
+        "archiveForm": "monitoreamos",
+        "archiveTags": [
+          "first-person",
+          "indicative",
+          "plural",
+          "present"
+        ],
+        "expected": "monitoreamos",
+        "actual": [
+          "monitoreamos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-013",
+        "archiveForm": "monitoreamos",
+        "archiveTags": [
+          "first-person",
+          "indicative",
+          "plural",
+          "present"
+        ],
+        "expected": "monitoreamos",
+        "actual": [
+          "monitoreamos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-006",
+        "archiveForm": "monitoreáis",
+        "archiveTags": [
+          "indicative",
+          "plural",
+          "present",
+          "second-person"
+        ],
+        "expected": "monitoreáis",
+        "actual": [
+          "monitoreáis"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-007",
+        "archiveForm": "monitorean",
+        "archiveTags": [
+          "indicative",
+          "plural",
+          "present",
+          "third-person"
+        ],
+        "expected": "monitorean",
+        "actual": [
+          "monitorean"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-014",
+        "archiveForm": "monitorean",
+        "archiveTags": [
+          "indicative",
+          "plural",
+          "present",
+          "third-person"
+        ],
+        "expected": "monitorean",
+        "actual": [
+          "monitorean"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-031",
+        "archiveForm": "monitoreaba",
+        "archiveTags": [
+          "first-person",
+          "imperfect",
+          "indicative",
+          "singular"
+        ],
+        "expected": "monitoreaba",
+        "actual": [
+          "monitoreaba"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-039",
+        "archiveForm": "monitoreaba",
+        "archiveTags": [
+          "first-person",
+          "imperfect",
+          "indicative",
+          "singular"
+        ],
+        "expected": "monitoreaba",
+        "actual": [
+          "monitoreaba"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-032",
+        "archiveForm": "monitoreabas",
+        "archiveTags": [
+          "imperfect",
+          "indicative",
+          "second-person",
+          "singular"
+        ],
+        "expected": "monitoreabas",
+        "actual": [
+          "monitoreabas"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-033",
+        "archiveForm": "monitoreaba",
+        "archiveTags": [
+          "imperfect",
+          "indicative",
+          "singular",
+          "third-person"
+        ],
+        "expected": "monitoreaba",
+        "actual": [
+          "monitoreaba"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-041",
+        "archiveForm": "monitoreaba",
+        "archiveTags": [
+          "imperfect",
+          "indicative",
+          "singular",
+          "third-person"
+        ],
+        "expected": "monitoreaba",
+        "actual": [
+          "monitoreaba"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-035",
+        "archiveForm": "monitoreábamos",
+        "archiveTags": [
+          "first-person",
+          "imperfect",
+          "indicative",
+          "plural"
+        ],
+        "expected": "monitoreábamos",
+        "actual": [
+          "monitoreábamos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-043",
+        "archiveForm": "monitoreábamos",
+        "archiveTags": [
+          "first-person",
+          "imperfect",
+          "indicative",
+          "plural"
+        ],
+        "expected": "monitoreábamos",
+        "actual": [
+          "monitoreábamos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-036",
+        "archiveForm": "monitoreabais",
+        "archiveTags": [
+          "imperfect",
+          "indicative",
+          "plural",
+          "second-person"
+        ],
+        "expected": "monitoreabais",
+        "actual": [
+          "monitoreabais"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-037",
+        "archiveForm": "monitoreaban",
+        "archiveTags": [
+          "imperfect",
+          "indicative",
+          "plural",
+          "third-person"
+        ],
+        "expected": "monitoreaban",
+        "actual": [
+          "monitoreaban"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-044",
+        "archiveForm": "monitoreaban",
+        "archiveTags": [
+          "imperfect",
+          "indicative",
+          "plural",
+          "third-person"
+        ],
+        "expected": "monitoreaban",
+        "actual": [
+          "monitoreaban"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-016",
+        "archiveForm": "monitoreé",
+        "archiveTags": [
+          "first-person",
+          "indicative",
+          "preterite",
+          "singular"
+        ],
+        "expected": "monitoreé",
+        "actual": [
+          "monitoreé"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-024",
+        "archiveForm": "monitoreé",
+        "archiveTags": [
+          "first-person",
+          "indicative",
+          "preterite",
+          "singular"
+        ],
+        "expected": "monitoreé",
+        "actual": [
+          "monitoreé"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-017",
+        "archiveForm": "monitoreaste",
+        "archiveTags": [
+          "indicative",
+          "preterite",
+          "second-person",
+          "singular"
+        ],
+        "expected": "monitoreaste",
+        "actual": [
+          "monitoreaste"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-018",
+        "archiveForm": "monitoreó",
+        "archiveTags": [
+          "indicative",
+          "preterite",
+          "singular",
+          "third-person"
+        ],
+        "expected": "monitoreó",
+        "actual": [
+          "monitoreó"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-026",
+        "archiveForm": "monitoreó",
+        "archiveTags": [
+          "indicative",
+          "preterite",
+          "singular",
+          "third-person"
+        ],
+        "expected": "monitoreó",
+        "actual": [
+          "monitoreó"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-020",
+        "archiveForm": "monitoreamos",
+        "archiveTags": [
+          "first-person",
+          "indicative",
+          "plural",
+          "preterite"
+        ],
+        "expected": "monitoreamos",
+        "actual": [
+          "monitoreamos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-028",
+        "archiveForm": "monitoreamos",
+        "archiveTags": [
+          "first-person",
+          "indicative",
+          "plural",
+          "preterite"
+        ],
+        "expected": "monitoreamos",
+        "actual": [
+          "monitoreamos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-021",
+        "archiveForm": "monitoreasteis",
+        "archiveTags": [
+          "indicative",
+          "plural",
+          "preterite",
+          "second-person"
+        ],
+        "expected": "monitoreasteis",
+        "actual": [
+          "monitoreasteis"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-022",
+        "archiveForm": "monitorearon",
+        "archiveTags": [
+          "indicative",
+          "plural",
+          "preterite",
+          "third-person"
+        ],
+        "expected": "monitorearon",
+        "actual": [
+          "monitorearon"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-029",
+        "archiveForm": "monitorearon",
+        "archiveTags": [
+          "indicative",
+          "plural",
+          "preterite",
+          "third-person"
+        ],
+        "expected": "monitorearon",
+        "actual": [
+          "monitorearon"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-046",
+        "archiveForm": "monitorearé",
+        "archiveTags": [
+          "first-person",
+          "future",
+          "indicative",
+          "singular"
+        ],
+        "expected": "monitorearé",
+        "actual": [
+          "monitorearé"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-054",
+        "archiveForm": "monitorearé",
+        "archiveTags": [
+          "first-person",
+          "future",
+          "indicative",
+          "singular"
+        ],
+        "expected": "monitorearé",
+        "actual": [
+          "monitorearé"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-047",
+        "archiveForm": "monitorearás",
+        "archiveTags": [
+          "future",
+          "indicative",
+          "second-person",
+          "singular"
+        ],
+        "expected": "monitorearás",
+        "actual": [
+          "monitorearás"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-048",
+        "archiveForm": "monitoreará",
+        "archiveTags": [
+          "future",
+          "indicative",
+          "singular",
+          "third-person"
+        ],
+        "expected": "monitoreará",
+        "actual": [
+          "monitoreará"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-056",
+        "archiveForm": "monitoreará",
+        "archiveTags": [
+          "future",
+          "indicative",
+          "singular",
+          "third-person"
+        ],
+        "expected": "monitoreará",
+        "actual": [
+          "monitoreará"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-050",
+        "archiveForm": "monitorearemos",
+        "archiveTags": [
+          "first-person",
+          "future",
+          "indicative",
+          "plural"
+        ],
+        "expected": "monitorearemos",
+        "actual": [
+          "monitorearemos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-058",
+        "archiveForm": "monitorearemos",
+        "archiveTags": [
+          "first-person",
+          "future",
+          "indicative",
+          "plural"
+        ],
+        "expected": "monitorearemos",
+        "actual": [
+          "monitorearemos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-051",
+        "archiveForm": "monitorearéis",
+        "archiveTags": [
+          "future",
+          "indicative",
+          "plural",
+          "second-person"
+        ],
+        "expected": "monitorearéis",
+        "actual": [
+          "monitorearéis"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-052",
+        "archiveForm": "monitorearán",
+        "archiveTags": [
+          "future",
+          "indicative",
+          "plural",
+          "third-person"
+        ],
+        "expected": "monitorearán",
+        "actual": [
+          "monitorearán"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-059",
+        "archiveForm": "monitorearán",
+        "archiveTags": [
+          "future",
+          "indicative",
+          "plural",
+          "third-person"
+        ],
+        "expected": "monitorearán",
+        "actual": [
+          "monitorearán"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-061",
+        "archiveForm": "monitorearía",
+        "archiveTags": [
+          "conditional",
+          "first-person",
+          "indicative",
+          "singular"
+        ],
+        "expected": "monitorearía",
+        "actual": [
+          "monitorearía"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-069",
+        "archiveForm": "monitorearía",
+        "archiveTags": [
+          "conditional",
+          "first-person",
+          "indicative",
+          "singular"
+        ],
+        "expected": "monitorearía",
+        "actual": [
+          "monitorearía"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-062",
+        "archiveForm": "monitorearías",
+        "archiveTags": [
+          "conditional",
+          "indicative",
+          "second-person",
+          "singular"
+        ],
+        "expected": "monitorearías",
+        "actual": [
+          "monitorearías"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-063",
+        "archiveForm": "monitorearía",
+        "archiveTags": [
+          "conditional",
+          "indicative",
+          "singular",
+          "third-person"
+        ],
+        "expected": "monitorearía",
+        "actual": [
+          "monitorearía"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-071",
+        "archiveForm": "monitorearía",
+        "archiveTags": [
+          "conditional",
+          "indicative",
+          "singular",
+          "third-person"
+        ],
+        "expected": "monitorearía",
+        "actual": [
+          "monitorearía"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-065",
+        "archiveForm": "monitorearíamos",
+        "archiveTags": [
+          "conditional",
+          "first-person",
+          "indicative",
+          "plural"
+        ],
+        "expected": "monitorearíamos",
+        "actual": [
+          "monitorearíamos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-073",
+        "archiveForm": "monitorearíamos",
+        "archiveTags": [
+          "conditional",
+          "first-person",
+          "indicative",
+          "plural"
+        ],
+        "expected": "monitorearíamos",
+        "actual": [
+          "monitorearíamos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-066",
+        "archiveForm": "monitorearíais",
+        "archiveTags": [
+          "conditional",
+          "indicative",
+          "plural",
+          "second-person"
+        ],
+        "expected": "monitorearíais",
+        "actual": [
+          "monitorearíais"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-067",
+        "archiveForm": "monitorearían",
+        "archiveTags": [
+          "conditional",
+          "indicative",
+          "plural",
+          "third-person"
+        ],
+        "expected": "monitorearían",
+        "actual": [
+          "monitorearían"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-074",
+        "archiveForm": "monitorearían",
+        "archiveTags": [
+          "conditional",
+          "indicative",
+          "plural",
+          "third-person"
+        ],
+        "expected": "monitorearían",
+        "actual": [
+          "monitorearían"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-151",
+        "archiveForm": "monitoree",
+        "archiveTags": [
+          "first-person",
+          "present",
+          "singular",
+          "subjunctive"
+        ],
+        "expected": "monitoree",
+        "actual": [
+          "monitoree"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-159",
+        "archiveForm": "monitoree",
+        "archiveTags": [
+          "first-person",
+          "present",
+          "singular",
+          "subjunctive"
+        ],
+        "expected": "monitoree",
+        "actual": [
+          "monitoree"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-152",
+        "archiveForm": "monitorees",
+        "archiveTags": [
+          "informal",
+          "present",
+          "second-person",
+          "singular",
+          "subjunctive"
+        ],
+        "expected": "monitorees",
+        "actual": [
+          "monitorees"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-153",
+        "archiveForm": "monitoree",
+        "archiveTags": [
+          "present",
+          "singular",
+          "subjunctive",
+          "third-person"
+        ],
+        "expected": "monitoree",
+        "actual": [
+          "monitoree"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-161",
+        "archiveForm": "monitoree",
+        "archiveTags": [
+          "present",
+          "singular",
+          "subjunctive",
+          "third-person"
+        ],
+        "expected": "monitoree",
+        "actual": [
+          "monitoree"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-155",
+        "archiveForm": "monitoreemos",
+        "archiveTags": [
+          "first-person",
+          "plural",
+          "present",
+          "subjunctive"
+        ],
+        "expected": "monitoreemos",
+        "actual": [
+          "monitoreemos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-163",
+        "archiveForm": "monitoreemos",
+        "archiveTags": [
+          "first-person",
+          "plural",
+          "present",
+          "subjunctive"
+        ],
+        "expected": "monitoreemos",
+        "actual": [
+          "monitoreemos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-156",
+        "archiveForm": "monitoreéis",
+        "archiveTags": [
+          "plural",
+          "present",
+          "second-person",
+          "subjunctive"
+        ],
+        "expected": "monitoreéis",
+        "actual": [
+          "monitoreéis"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-157",
+        "archiveForm": "monitoreen",
+        "archiveTags": [
+          "plural",
+          "present",
+          "subjunctive",
+          "third-person"
+        ],
+        "expected": "monitoreen",
+        "actual": [
+          "monitoreen"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-164",
+        "archiveForm": "monitoreen",
+        "archiveTags": [
+          "plural",
+          "present",
+          "subjunctive",
+          "third-person"
+        ],
+        "expected": "monitoreen",
+        "actual": [
+          "monitoreen"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-166",
+        "archiveForm": "monitoreara",
+        "archiveTags": [
+          "first-person",
+          "imperfect",
+          "singular",
+          "subjunctive"
+        ],
+        "expected": "monitoreara",
+        "actual": [
+          "monitoreara",
+          "monitorease"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-174",
+        "archiveForm": "monitoreara",
+        "archiveTags": [
+          "first-person",
+          "imperfect",
+          "singular",
+          "subjunctive"
+        ],
+        "expected": "monitoreara",
+        "actual": [
+          "monitoreara",
+          "monitorease"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-167",
+        "archiveForm": "monitorearas",
+        "archiveTags": [
+          "imperfect",
+          "second-person",
+          "singular",
+          "subjunctive"
+        ],
+        "expected": "monitorearas",
+        "actual": [
+          "monitorearas",
+          "monitoreases"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-168",
+        "archiveForm": "monitoreara",
+        "archiveTags": [
+          "imperfect",
+          "singular",
+          "subjunctive",
+          "third-person"
+        ],
+        "expected": "monitoreara",
+        "actual": [
+          "monitoreara",
+          "monitorease"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-176",
+        "archiveForm": "monitoreara",
+        "archiveTags": [
+          "imperfect",
+          "singular",
+          "subjunctive",
+          "third-person"
+        ],
+        "expected": "monitoreara",
+        "actual": [
+          "monitoreara",
+          "monitorease"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-170",
+        "archiveForm": "monitoreáramos",
+        "archiveTags": [
+          "first-person",
+          "imperfect",
+          "plural",
+          "subjunctive"
+        ],
+        "expected": "monitoreáramos",
+        "actual": [
+          "monitoreáramos",
+          "monitoreásemos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-178",
+        "archiveForm": "monitoreáramos",
+        "archiveTags": [
+          "first-person",
+          "imperfect",
+          "plural",
+          "subjunctive"
+        ],
+        "expected": "monitoreáramos",
+        "actual": [
+          "monitoreáramos",
+          "monitoreásemos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-171",
+        "archiveForm": "monitorearais",
+        "archiveTags": [
+          "imperfect",
+          "plural",
+          "second-person",
+          "subjunctive"
+        ],
+        "expected": "monitorearais",
+        "actual": [
+          "monitorearais",
+          "monitoreaseis"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-172",
+        "archiveForm": "monitorearan",
+        "archiveTags": [
+          "imperfect",
+          "plural",
+          "subjunctive",
+          "third-person"
+        ],
+        "expected": "monitorearan",
+        "actual": [
+          "monitorearan",
+          "monitoreasen"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-179",
+        "archiveForm": "monitorearan",
+        "archiveTags": [
+          "imperfect",
+          "plural",
+          "subjunctive",
+          "third-person"
+        ],
+        "expected": "monitorearan",
+        "actual": [
+          "monitorearan",
+          "monitoreasen"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-166",
+        "archiveForm": "monitorease",
+        "archiveTags": [
+          "first-person",
+          "imperfect",
+          "imperfect-se",
+          "singular",
+          "subjunctive"
+        ],
+        "expected": "monitorease",
+        "actual": [
+          "monitoreara",
+          "monitorease"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-174",
+        "archiveForm": "monitorease",
+        "archiveTags": [
+          "first-person",
+          "imperfect",
+          "imperfect-se",
+          "singular",
+          "subjunctive"
+        ],
+        "expected": "monitorease",
+        "actual": [
+          "monitoreara",
+          "monitorease"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-167",
+        "archiveForm": "monitoreases",
+        "archiveTags": [
+          "imperfect",
+          "imperfect-se",
+          "second-person",
+          "singular",
+          "subjunctive"
+        ],
+        "expected": "monitoreases",
+        "actual": [
+          "monitorearas",
+          "monitoreases"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-168",
+        "archiveForm": "monitorease",
+        "archiveTags": [
+          "imperfect",
+          "imperfect-se",
+          "singular",
+          "subjunctive",
+          "third-person"
+        ],
+        "expected": "monitorease",
+        "actual": [
+          "monitoreara",
+          "monitorease"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-176",
+        "archiveForm": "monitorease",
+        "archiveTags": [
+          "imperfect",
+          "imperfect-se",
+          "singular",
+          "subjunctive",
+          "third-person"
+        ],
+        "expected": "monitorease",
+        "actual": [
+          "monitoreara",
+          "monitorease"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-170",
+        "archiveForm": "monitoreásemos",
+        "archiveTags": [
+          "first-person",
+          "imperfect",
+          "imperfect-se",
+          "plural",
+          "subjunctive"
+        ],
+        "expected": "monitoreásemos",
+        "actual": [
+          "monitoreáramos",
+          "monitoreásemos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-178",
+        "archiveForm": "monitoreásemos",
+        "archiveTags": [
+          "first-person",
+          "imperfect",
+          "imperfect-se",
+          "plural",
+          "subjunctive"
+        ],
+        "expected": "monitoreásemos",
+        "actual": [
+          "monitoreáramos",
+          "monitoreásemos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-171",
+        "archiveForm": "monitoreaseis",
+        "archiveTags": [
+          "imperfect",
+          "imperfect-se",
+          "plural",
+          "second-person",
+          "subjunctive"
+        ],
+        "expected": "monitoreaseis",
+        "actual": [
+          "monitorearais",
+          "monitoreaseis"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-172",
+        "archiveForm": "monitoreasen",
+        "archiveTags": [
+          "imperfect",
+          "imperfect-se",
+          "plural",
+          "subjunctive",
+          "third-person"
+        ],
+        "expected": "monitoreasen",
+        "actual": [
+          "monitorearan",
+          "monitoreasen"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-179",
+        "archiveForm": "monitoreasen",
+        "archiveTags": [
+          "imperfect",
+          "imperfect-se",
+          "plural",
+          "subjunctive",
+          "third-person"
+        ],
+        "expected": "monitoreasen",
+        "actual": [
+          "monitorearan",
+          "monitoreasen"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-211",
+        "archiveForm": "monitoreare",
+        "archiveTags": [
+          "first-person",
+          "future",
+          "singular",
+          "subjunctive"
+        ],
+        "expected": "monitoreare",
+        "actual": [
+          "monitoreare"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-219",
+        "archiveForm": "monitoreare",
+        "archiveTags": [
+          "first-person",
+          "future",
+          "singular",
+          "subjunctive"
+        ],
+        "expected": "monitoreare",
+        "actual": [
+          "monitoreare"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-212",
+        "archiveForm": "monitoreares",
+        "archiveTags": [
+          "future",
+          "second-person",
+          "singular",
+          "subjunctive"
+        ],
+        "expected": "monitoreares",
+        "actual": [
+          "monitoreares"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-213",
+        "archiveForm": "monitoreare",
+        "archiveTags": [
+          "future",
+          "singular",
+          "subjunctive",
+          "third-person"
+        ],
+        "expected": "monitoreare",
+        "actual": [
+          "monitoreare"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-221",
+        "archiveForm": "monitoreare",
+        "archiveTags": [
+          "future",
+          "singular",
+          "subjunctive",
+          "third-person"
+        ],
+        "expected": "monitoreare",
+        "actual": [
+          "monitoreare"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-215",
+        "archiveForm": "monitoreáremos",
+        "archiveTags": [
+          "first-person",
+          "future",
+          "plural",
+          "subjunctive"
+        ],
+        "expected": "monitoreáremos",
+        "actual": [
+          "monitoreáremos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-223",
+        "archiveForm": "monitoreáremos",
+        "archiveTags": [
+          "first-person",
+          "future",
+          "plural",
+          "subjunctive"
+        ],
+        "expected": "monitoreáremos",
+        "actual": [
+          "monitoreáremos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-216",
+        "archiveForm": "monitoreareis",
+        "archiveTags": [
+          "future",
+          "plural",
+          "second-person",
+          "subjunctive"
+        ],
+        "expected": "monitoreareis",
+        "actual": [
+          "monitoreareis"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-217",
+        "archiveForm": "monitorearen",
+        "archiveTags": [
+          "future",
+          "plural",
+          "subjunctive",
+          "third-person"
+        ],
+        "expected": "monitorearen",
+        "actual": [
+          "monitorearen"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-224",
+        "archiveForm": "monitorearen",
+        "archiveTags": [
+          "future",
+          "plural",
+          "subjunctive",
+          "third-person"
+        ],
+        "expected": "monitorearen",
+        "actual": [
+          "monitorearen"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-241",
+        "archiveForm": "monitorea",
+        "archiveTags": [
+          "imperative",
+          "informal",
+          "second-person",
+          "singular"
+        ],
+        "expected": "monitorea",
+        "actual": [
+          "monitorea"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-246",
+        "archiveForm": "monitoreá",
+        "archiveTags": [
+          "imperative",
+          "informal",
+          "second-person",
+          "singular",
+          "vos-form"
+        ],
+        "expected": "monitoreá",
+        "actual": [
+          "monitoreá"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-242",
+        "archiveForm": "monitoree",
+        "archiveTags": [
+          "formal",
+          "imperative",
+          "second-person-semantically",
+          "singular",
+          "third-person"
+        ],
+        "expected": "monitoree",
+        "actual": [
+          "monitoree"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-247",
+        "archiveForm": "monitoree",
+        "archiveTags": [
+          "formal",
+          "imperative",
+          "second-person-semantically",
+          "singular",
+          "third-person"
+        ],
+        "expected": "monitoree",
+        "actual": [
+          "monitoree"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-243",
+        "archiveForm": "monitoreemos",
+        "archiveTags": [
+          "first-person",
+          "imperative",
+          "plural"
+        ],
+        "expected": "monitoreemos",
+        "actual": [
+          "monitoreemos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-248",
+        "archiveForm": "monitoreemos",
+        "archiveTags": [
+          "first-person",
+          "imperative",
+          "plural"
+        ],
+        "expected": "monitoreemos",
+        "actual": [
+          "monitoreemos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-244",
+        "archiveForm": "monitoread",
+        "archiveTags": [
+          "imperative",
+          "plural",
+          "second-person"
+        ],
+        "expected": "monitoread",
+        "actual": [
+          "monitoread"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-245",
+        "archiveForm": "monitoreen",
+        "archiveTags": [
+          "formal",
+          "imperative",
+          "plural",
+          "second-person-semantically",
+          "third-person"
+        ],
+        "expected": "monitoreen",
+        "actual": [
+          "monitoreen"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-249",
+        "archiveForm": "monitoreen",
+        "archiveTags": [
+          "formal",
+          "imperative",
+          "plural",
+          "second-person-semantically",
+          "third-person"
+        ],
+        "expected": "monitoreen",
+        "actual": [
+          "monitoreen"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-250",
+        "archiveForm": "monitorees",
+        "archiveTags": [
+          "imperative",
+          "negative",
+          "second-person",
+          "singular"
+        ],
+        "expected": "no monitorees",
+        "actual": [
+          "no monitorees"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-251",
+        "archiveForm": "monitoree",
+        "archiveTags": [
+          "formal",
+          "imperative",
+          "negative",
+          "second-person-semantically",
+          "singular",
+          "third-person"
+        ],
+        "expected": "no monitoree",
+        "actual": [
+          "no monitoree"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-256",
+        "archiveForm": "monitoree",
+        "archiveTags": [
+          "formal",
+          "imperative",
+          "negative",
+          "second-person-semantically",
+          "singular",
+          "third-person"
+        ],
+        "expected": "no monitoree",
+        "actual": [
+          "no monitoree"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-252",
+        "archiveForm": "monitoreemos",
+        "archiveTags": [
+          "first-person",
+          "imperative",
+          "negative",
+          "plural"
+        ],
+        "expected": "no monitoreemos",
+        "actual": [
+          "no monitoreemos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-257",
+        "archiveForm": "monitoreemos",
+        "archiveTags": [
+          "first-person",
+          "imperative",
+          "negative",
+          "plural"
+        ],
+        "expected": "no monitoreemos",
+        "actual": [
+          "no monitoreemos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-253",
+        "archiveForm": "monitoreéis",
+        "archiveTags": [
+          "imperative",
+          "negative",
+          "plural",
+          "second-person"
+        ],
+        "expected": "no monitoreéis",
+        "actual": [
+          "no monitoreéis"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-254",
+        "archiveForm": "monitoreen",
+        "archiveTags": [
+          "formal",
+          "imperative",
+          "negative",
+          "plural",
+          "second-person-semantically",
+          "third-person"
+        ],
+        "expected": "no monitoreen",
+        "actual": [
+          "no monitoreen"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "monitorear",
+        "useId": "es:use-258",
+        "archiveForm": "monitoreen",
+        "archiveTags": [
+          "formal",
+          "imperative",
+          "negative",
+          "plural",
+          "second-person-semantically",
+          "third-person"
+        ],
+        "expected": "no monitoreen",
+        "actual": [
+          "no monitoreen"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-259",
+        "archiveForm": "trasmitir",
+        "archiveTags": [
+          "infinitive"
+        ],
+        "expected": "trasmitir",
+        "actual": [
+          "trasmitir"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-260",
+        "archiveForm": "trasmitiendo",
+        "archiveTags": [
+          "gerund"
+        ],
+        "expected": "trasmitiendo",
+        "actual": [
+          "trasmitiendo"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-261",
+        "archiveForm": "trasmitido",
+        "archiveTags": [
+          "masculine",
+          "participle",
+          "past",
+          "singular"
+        ],
+        "expected": "trasmitido",
+        "actual": [
+          "trasmitido"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-001",
+        "archiveForm": "trasmito",
+        "archiveTags": [
+          "first-person",
+          "indicative",
+          "present",
+          "singular"
+        ],
+        "expected": "trasmito",
+        "actual": [
+          "trasmito"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-009",
+        "archiveForm": "trasmito",
+        "archiveTags": [
+          "first-person",
+          "indicative",
+          "present",
+          "singular"
+        ],
+        "expected": "trasmito",
+        "actual": [
+          "trasmito"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-002",
+        "archiveForm": "trasmites",
+        "archiveTags": [
+          "indicative",
+          "informal",
+          "present",
+          "second-person",
+          "singular"
+        ],
+        "expected": "trasmites",
+        "actual": [
+          "trasmites"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-010",
+        "archiveForm": "trasmitís",
+        "archiveTags": [
+          "indicative",
+          "informal",
+          "present",
+          "second-person",
+          "singular",
+          "vos-form"
+        ],
+        "expected": "trasmitís",
+        "actual": [
+          "trasmitís"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-003",
+        "archiveForm": "trasmite",
+        "archiveTags": [
+          "indicative",
+          "present",
+          "singular",
+          "third-person"
+        ],
+        "expected": "trasmite",
+        "actual": [
+          "trasmite"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-011",
+        "archiveForm": "trasmite",
+        "archiveTags": [
+          "indicative",
+          "present",
+          "singular",
+          "third-person"
+        ],
+        "expected": "trasmite",
+        "actual": [
+          "trasmite"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-005",
+        "archiveForm": "trasmitimos",
+        "archiveTags": [
+          "first-person",
+          "indicative",
+          "plural",
+          "present"
+        ],
+        "expected": "trasmitimos",
+        "actual": [
+          "trasmitimos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-013",
+        "archiveForm": "trasmitimos",
+        "archiveTags": [
+          "first-person",
+          "indicative",
+          "plural",
+          "present"
+        ],
+        "expected": "trasmitimos",
+        "actual": [
+          "trasmitimos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-006",
+        "archiveForm": "trasmitís",
+        "archiveTags": [
+          "indicative",
+          "plural",
+          "present",
+          "second-person"
+        ],
+        "expected": "trasmitís",
+        "actual": [
+          "trasmitís"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-007",
+        "archiveForm": "trasmiten",
+        "archiveTags": [
+          "indicative",
+          "plural",
+          "present",
+          "third-person"
+        ],
+        "expected": "trasmiten",
+        "actual": [
+          "trasmiten"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-014",
+        "archiveForm": "trasmiten",
+        "archiveTags": [
+          "indicative",
+          "plural",
+          "present",
+          "third-person"
+        ],
+        "expected": "trasmiten",
+        "actual": [
+          "trasmiten"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-031",
+        "archiveForm": "trasmitía",
+        "archiveTags": [
+          "first-person",
+          "imperfect",
+          "indicative",
+          "singular"
+        ],
+        "expected": "trasmitía",
+        "actual": [
+          "trasmitía"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-039",
+        "archiveForm": "trasmitía",
+        "archiveTags": [
+          "first-person",
+          "imperfect",
+          "indicative",
+          "singular"
+        ],
+        "expected": "trasmitía",
+        "actual": [
+          "trasmitía"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-032",
+        "archiveForm": "trasmitías",
+        "archiveTags": [
+          "imperfect",
+          "indicative",
+          "second-person",
+          "singular"
+        ],
+        "expected": "trasmitías",
+        "actual": [
+          "trasmitías"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-033",
+        "archiveForm": "trasmitía",
+        "archiveTags": [
+          "imperfect",
+          "indicative",
+          "singular",
+          "third-person"
+        ],
+        "expected": "trasmitía",
+        "actual": [
+          "trasmitía"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-041",
+        "archiveForm": "trasmitía",
+        "archiveTags": [
+          "imperfect",
+          "indicative",
+          "singular",
+          "third-person"
+        ],
+        "expected": "trasmitía",
+        "actual": [
+          "trasmitía"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-035",
+        "archiveForm": "trasmitíamos",
+        "archiveTags": [
+          "first-person",
+          "imperfect",
+          "indicative",
+          "plural"
+        ],
+        "expected": "trasmitíamos",
+        "actual": [
+          "trasmitíamos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-043",
+        "archiveForm": "trasmitíamos",
+        "archiveTags": [
+          "first-person",
+          "imperfect",
+          "indicative",
+          "plural"
+        ],
+        "expected": "trasmitíamos",
+        "actual": [
+          "trasmitíamos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-036",
+        "archiveForm": "trasmitíais",
+        "archiveTags": [
+          "imperfect",
+          "indicative",
+          "plural",
+          "second-person"
+        ],
+        "expected": "trasmitíais",
+        "actual": [
+          "trasmitíais"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-037",
+        "archiveForm": "trasmitían",
+        "archiveTags": [
+          "imperfect",
+          "indicative",
+          "plural",
+          "third-person"
+        ],
+        "expected": "trasmitían",
+        "actual": [
+          "trasmitían"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-044",
+        "archiveForm": "trasmitían",
+        "archiveTags": [
+          "imperfect",
+          "indicative",
+          "plural",
+          "third-person"
+        ],
+        "expected": "trasmitían",
+        "actual": [
+          "trasmitían"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-016",
+        "archiveForm": "trasmití",
+        "archiveTags": [
+          "first-person",
+          "indicative",
+          "preterite",
+          "singular"
+        ],
+        "expected": "trasmití",
+        "actual": [
+          "trasmití"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-024",
+        "archiveForm": "trasmití",
+        "archiveTags": [
+          "first-person",
+          "indicative",
+          "preterite",
+          "singular"
+        ],
+        "expected": "trasmití",
+        "actual": [
+          "trasmití"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-017",
+        "archiveForm": "trasmitiste",
+        "archiveTags": [
+          "indicative",
+          "preterite",
+          "second-person",
+          "singular"
+        ],
+        "expected": "trasmitiste",
+        "actual": [
+          "trasmitiste"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-018",
+        "archiveForm": "trasmitió",
+        "archiveTags": [
+          "indicative",
+          "preterite",
+          "singular",
+          "third-person"
+        ],
+        "expected": "trasmitió",
+        "actual": [
+          "trasmitió"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-026",
+        "archiveForm": "trasmitió",
+        "archiveTags": [
+          "indicative",
+          "preterite",
+          "singular",
+          "third-person"
+        ],
+        "expected": "trasmitió",
+        "actual": [
+          "trasmitió"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-020",
+        "archiveForm": "trasmitimos",
+        "archiveTags": [
+          "first-person",
+          "indicative",
+          "plural",
+          "preterite"
+        ],
+        "expected": "trasmitimos",
+        "actual": [
+          "trasmitimos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-028",
+        "archiveForm": "trasmitimos",
+        "archiveTags": [
+          "first-person",
+          "indicative",
+          "plural",
+          "preterite"
+        ],
+        "expected": "trasmitimos",
+        "actual": [
+          "trasmitimos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-021",
+        "archiveForm": "trasmitisteis",
+        "archiveTags": [
+          "indicative",
+          "plural",
+          "preterite",
+          "second-person"
+        ],
+        "expected": "trasmitisteis",
+        "actual": [
+          "trasmitisteis"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-022",
+        "archiveForm": "trasmitieron",
+        "archiveTags": [
+          "indicative",
+          "plural",
+          "preterite",
+          "third-person"
+        ],
+        "expected": "trasmitieron",
+        "actual": [
+          "trasmitieron"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-029",
+        "archiveForm": "trasmitieron",
+        "archiveTags": [
+          "indicative",
+          "plural",
+          "preterite",
+          "third-person"
+        ],
+        "expected": "trasmitieron",
+        "actual": [
+          "trasmitieron"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-046",
+        "archiveForm": "trasmitiré",
+        "archiveTags": [
+          "first-person",
+          "future",
+          "indicative",
+          "singular"
+        ],
+        "expected": "trasmitiré",
+        "actual": [
+          "trasmitiré"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-054",
+        "archiveForm": "trasmitiré",
+        "archiveTags": [
+          "first-person",
+          "future",
+          "indicative",
+          "singular"
+        ],
+        "expected": "trasmitiré",
+        "actual": [
+          "trasmitiré"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-047",
+        "archiveForm": "trasmitirás",
+        "archiveTags": [
+          "future",
+          "indicative",
+          "second-person",
+          "singular"
+        ],
+        "expected": "trasmitirás",
+        "actual": [
+          "trasmitirás"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-048",
+        "archiveForm": "trasmitirá",
+        "archiveTags": [
+          "future",
+          "indicative",
+          "singular",
+          "third-person"
+        ],
+        "expected": "trasmitirá",
+        "actual": [
+          "trasmitirá"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-056",
+        "archiveForm": "trasmitirá",
+        "archiveTags": [
+          "future",
+          "indicative",
+          "singular",
+          "third-person"
+        ],
+        "expected": "trasmitirá",
+        "actual": [
+          "trasmitirá"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-050",
+        "archiveForm": "trasmitiremos",
+        "archiveTags": [
+          "first-person",
+          "future",
+          "indicative",
+          "plural"
+        ],
+        "expected": "trasmitiremos",
+        "actual": [
+          "trasmitiremos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-058",
+        "archiveForm": "trasmitiremos",
+        "archiveTags": [
+          "first-person",
+          "future",
+          "indicative",
+          "plural"
+        ],
+        "expected": "trasmitiremos",
+        "actual": [
+          "trasmitiremos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-051",
+        "archiveForm": "trasmitiréis",
+        "archiveTags": [
+          "future",
+          "indicative",
+          "plural",
+          "second-person"
+        ],
+        "expected": "trasmitiréis",
+        "actual": [
+          "trasmitiréis"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-052",
+        "archiveForm": "trasmitirán",
+        "archiveTags": [
+          "future",
+          "indicative",
+          "plural",
+          "third-person"
+        ],
+        "expected": "trasmitirán",
+        "actual": [
+          "trasmitirán"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-059",
+        "archiveForm": "trasmitirán",
+        "archiveTags": [
+          "future",
+          "indicative",
+          "plural",
+          "third-person"
+        ],
+        "expected": "trasmitirán",
+        "actual": [
+          "trasmitirán"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-061",
+        "archiveForm": "trasmitiría",
+        "archiveTags": [
+          "conditional",
+          "first-person",
+          "indicative",
+          "singular"
+        ],
+        "expected": "trasmitiría",
+        "actual": [
+          "trasmitiría"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-069",
+        "archiveForm": "trasmitiría",
+        "archiveTags": [
+          "conditional",
+          "first-person",
+          "indicative",
+          "singular"
+        ],
+        "expected": "trasmitiría",
+        "actual": [
+          "trasmitiría"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-062",
+        "archiveForm": "trasmitirías",
+        "archiveTags": [
+          "conditional",
+          "indicative",
+          "second-person",
+          "singular"
+        ],
+        "expected": "trasmitirías",
+        "actual": [
+          "trasmitirías"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-063",
+        "archiveForm": "trasmitiría",
+        "archiveTags": [
+          "conditional",
+          "indicative",
+          "singular",
+          "third-person"
+        ],
+        "expected": "trasmitiría",
+        "actual": [
+          "trasmitiría"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-071",
+        "archiveForm": "trasmitiría",
+        "archiveTags": [
+          "conditional",
+          "indicative",
+          "singular",
+          "third-person"
+        ],
+        "expected": "trasmitiría",
+        "actual": [
+          "trasmitiría"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-065",
+        "archiveForm": "trasmitiríamos",
+        "archiveTags": [
+          "conditional",
+          "first-person",
+          "indicative",
+          "plural"
+        ],
+        "expected": "trasmitiríamos",
+        "actual": [
+          "trasmitiríamos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-073",
+        "archiveForm": "trasmitiríamos",
+        "archiveTags": [
+          "conditional",
+          "first-person",
+          "indicative",
+          "plural"
+        ],
+        "expected": "trasmitiríamos",
+        "actual": [
+          "trasmitiríamos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-066",
+        "archiveForm": "trasmitiríais",
+        "archiveTags": [
+          "conditional",
+          "indicative",
+          "plural",
+          "second-person"
+        ],
+        "expected": "trasmitiríais",
+        "actual": [
+          "trasmitiríais"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-067",
+        "archiveForm": "trasmitirían",
+        "archiveTags": [
+          "conditional",
+          "indicative",
+          "plural",
+          "third-person"
+        ],
+        "expected": "trasmitirían",
+        "actual": [
+          "trasmitirían"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-074",
+        "archiveForm": "trasmitirían",
+        "archiveTags": [
+          "conditional",
+          "indicative",
+          "plural",
+          "third-person"
+        ],
+        "expected": "trasmitirían",
+        "actual": [
+          "trasmitirían"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-151",
+        "archiveForm": "trasmita",
+        "archiveTags": [
+          "first-person",
+          "present",
+          "singular",
+          "subjunctive"
+        ],
+        "expected": "trasmita",
+        "actual": [
+          "trasmita"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-159",
+        "archiveForm": "trasmita",
+        "archiveTags": [
+          "first-person",
+          "present",
+          "singular",
+          "subjunctive"
+        ],
+        "expected": "trasmita",
+        "actual": [
+          "trasmita"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-152",
+        "archiveForm": "trasmitas",
+        "archiveTags": [
+          "informal",
+          "present",
+          "second-person",
+          "singular",
+          "subjunctive"
+        ],
+        "expected": "trasmitas",
+        "actual": [
+          "trasmitas"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-153",
+        "archiveForm": "trasmita",
+        "archiveTags": [
+          "present",
+          "singular",
+          "subjunctive",
+          "third-person"
+        ],
+        "expected": "trasmita",
+        "actual": [
+          "trasmita"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-161",
+        "archiveForm": "trasmita",
+        "archiveTags": [
+          "present",
+          "singular",
+          "subjunctive",
+          "third-person"
+        ],
+        "expected": "trasmita",
+        "actual": [
+          "trasmita"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-155",
+        "archiveForm": "trasmitamos",
+        "archiveTags": [
+          "first-person",
+          "plural",
+          "present",
+          "subjunctive"
+        ],
+        "expected": "trasmitamos",
+        "actual": [
+          "trasmitamos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-163",
+        "archiveForm": "trasmitamos",
+        "archiveTags": [
+          "first-person",
+          "plural",
+          "present",
+          "subjunctive"
+        ],
+        "expected": "trasmitamos",
+        "actual": [
+          "trasmitamos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-156",
+        "archiveForm": "trasmitáis",
+        "archiveTags": [
+          "plural",
+          "present",
+          "second-person",
+          "subjunctive"
+        ],
+        "expected": "trasmitáis",
+        "actual": [
+          "trasmitáis"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-157",
+        "archiveForm": "trasmitan",
+        "archiveTags": [
+          "plural",
+          "present",
+          "subjunctive",
+          "third-person"
+        ],
+        "expected": "trasmitan",
+        "actual": [
+          "trasmitan"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-164",
+        "archiveForm": "trasmitan",
+        "archiveTags": [
+          "plural",
+          "present",
+          "subjunctive",
+          "third-person"
+        ],
+        "expected": "trasmitan",
+        "actual": [
+          "trasmitan"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-166",
+        "archiveForm": "trasmitiera",
+        "archiveTags": [
+          "first-person",
+          "imperfect",
+          "singular",
+          "subjunctive"
+        ],
+        "expected": "trasmitiera",
+        "actual": [
+          "trasmitiera",
+          "trasmitiese"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-174",
+        "archiveForm": "trasmitiera",
+        "archiveTags": [
+          "first-person",
+          "imperfect",
+          "singular",
+          "subjunctive"
+        ],
+        "expected": "trasmitiera",
+        "actual": [
+          "trasmitiera",
+          "trasmitiese"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-167",
+        "archiveForm": "trasmitieras",
+        "archiveTags": [
+          "imperfect",
+          "second-person",
+          "singular",
+          "subjunctive"
+        ],
+        "expected": "trasmitieras",
+        "actual": [
+          "trasmitieras",
+          "trasmitieses"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-168",
+        "archiveForm": "trasmitiera",
+        "archiveTags": [
+          "imperfect",
+          "singular",
+          "subjunctive",
+          "third-person"
+        ],
+        "expected": "trasmitiera",
+        "actual": [
+          "trasmitiera",
+          "trasmitiese"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-176",
+        "archiveForm": "trasmitiera",
+        "archiveTags": [
+          "imperfect",
+          "singular",
+          "subjunctive",
+          "third-person"
+        ],
+        "expected": "trasmitiera",
+        "actual": [
+          "trasmitiera",
+          "trasmitiese"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-170",
+        "archiveForm": "trasmitiéramos",
+        "archiveTags": [
+          "first-person",
+          "imperfect",
+          "plural",
+          "subjunctive"
+        ],
+        "expected": "trasmitiéramos",
+        "actual": [
+          "trasmitiéramos",
+          "trasmitiésemos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-178",
+        "archiveForm": "trasmitiéramos",
+        "archiveTags": [
+          "first-person",
+          "imperfect",
+          "plural",
+          "subjunctive"
+        ],
+        "expected": "trasmitiéramos",
+        "actual": [
+          "trasmitiéramos",
+          "trasmitiésemos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-171",
+        "archiveForm": "trasmitierais",
+        "archiveTags": [
+          "imperfect",
+          "plural",
+          "second-person",
+          "subjunctive"
+        ],
+        "expected": "trasmitierais",
+        "actual": [
+          "trasmitierais",
+          "trasmitieseis"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-172",
+        "archiveForm": "trasmitieran",
+        "archiveTags": [
+          "imperfect",
+          "plural",
+          "subjunctive",
+          "third-person"
+        ],
+        "expected": "trasmitieran",
+        "actual": [
+          "trasmitieran",
+          "trasmitiesen"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-179",
+        "archiveForm": "trasmitieran",
+        "archiveTags": [
+          "imperfect",
+          "plural",
+          "subjunctive",
+          "third-person"
+        ],
+        "expected": "trasmitieran",
+        "actual": [
+          "trasmitieran",
+          "trasmitiesen"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-166",
+        "archiveForm": "trasmitiese",
+        "archiveTags": [
+          "first-person",
+          "imperfect",
+          "imperfect-se",
+          "singular",
+          "subjunctive"
+        ],
+        "expected": "trasmitiese",
+        "actual": [
+          "trasmitiera",
+          "trasmitiese"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-174",
+        "archiveForm": "trasmitiese",
+        "archiveTags": [
+          "first-person",
+          "imperfect",
+          "imperfect-se",
+          "singular",
+          "subjunctive"
+        ],
+        "expected": "trasmitiese",
+        "actual": [
+          "trasmitiera",
+          "trasmitiese"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-167",
+        "archiveForm": "trasmitieses",
+        "archiveTags": [
+          "imperfect",
+          "imperfect-se",
+          "second-person",
+          "singular",
+          "subjunctive"
+        ],
+        "expected": "trasmitieses",
+        "actual": [
+          "trasmitieras",
+          "trasmitieses"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-168",
+        "archiveForm": "trasmitiese",
+        "archiveTags": [
+          "imperfect",
+          "imperfect-se",
+          "singular",
+          "subjunctive",
+          "third-person"
+        ],
+        "expected": "trasmitiese",
+        "actual": [
+          "trasmitiera",
+          "trasmitiese"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-176",
+        "archiveForm": "trasmitiese",
+        "archiveTags": [
+          "imperfect",
+          "imperfect-se",
+          "singular",
+          "subjunctive",
+          "third-person"
+        ],
+        "expected": "trasmitiese",
+        "actual": [
+          "trasmitiera",
+          "trasmitiese"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-170",
+        "archiveForm": "trasmitiésemos",
+        "archiveTags": [
+          "first-person",
+          "imperfect",
+          "imperfect-se",
+          "plural",
+          "subjunctive"
+        ],
+        "expected": "trasmitiésemos",
+        "actual": [
+          "trasmitiéramos",
+          "trasmitiésemos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-178",
+        "archiveForm": "trasmitiésemos",
+        "archiveTags": [
+          "first-person",
+          "imperfect",
+          "imperfect-se",
+          "plural",
+          "subjunctive"
+        ],
+        "expected": "trasmitiésemos",
+        "actual": [
+          "trasmitiéramos",
+          "trasmitiésemos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-171",
+        "archiveForm": "trasmitieseis",
+        "archiveTags": [
+          "imperfect",
+          "imperfect-se",
+          "plural",
+          "second-person",
+          "subjunctive"
+        ],
+        "expected": "trasmitieseis",
+        "actual": [
+          "trasmitierais",
+          "trasmitieseis"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-172",
+        "archiveForm": "trasmitiesen",
+        "archiveTags": [
+          "imperfect",
+          "imperfect-se",
+          "plural",
+          "subjunctive",
+          "third-person"
+        ],
+        "expected": "trasmitiesen",
+        "actual": [
+          "trasmitieran",
+          "trasmitiesen"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-179",
+        "archiveForm": "trasmitiesen",
+        "archiveTags": [
+          "imperfect",
+          "imperfect-se",
+          "plural",
+          "subjunctive",
+          "third-person"
+        ],
+        "expected": "trasmitiesen",
+        "actual": [
+          "trasmitieran",
+          "trasmitiesen"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-211",
+        "archiveForm": "trasmitiere",
+        "archiveTags": [
+          "first-person",
+          "future",
+          "singular",
+          "subjunctive"
+        ],
+        "expected": "trasmitiere",
+        "actual": [
+          "trasmitiere"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-219",
+        "archiveForm": "trasmitiere",
+        "archiveTags": [
+          "first-person",
+          "future",
+          "singular",
+          "subjunctive"
+        ],
+        "expected": "trasmitiere",
+        "actual": [
+          "trasmitiere"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-212",
+        "archiveForm": "trasmitieres",
+        "archiveTags": [
+          "future",
+          "second-person",
+          "singular",
+          "subjunctive"
+        ],
+        "expected": "trasmitieres",
+        "actual": [
+          "trasmitieres"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-213",
+        "archiveForm": "trasmitiere",
+        "archiveTags": [
+          "future",
+          "singular",
+          "subjunctive",
+          "third-person"
+        ],
+        "expected": "trasmitiere",
+        "actual": [
+          "trasmitiere"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-221",
+        "archiveForm": "trasmitiere",
+        "archiveTags": [
+          "future",
+          "singular",
+          "subjunctive",
+          "third-person"
+        ],
+        "expected": "trasmitiere",
+        "actual": [
+          "trasmitiere"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-215",
+        "archiveForm": "trasmitiéremos",
+        "archiveTags": [
+          "first-person",
+          "future",
+          "plural",
+          "subjunctive"
+        ],
+        "expected": "trasmitiéremos",
+        "actual": [
+          "trasmitiéremos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-223",
+        "archiveForm": "trasmitiéremos",
+        "archiveTags": [
+          "first-person",
+          "future",
+          "plural",
+          "subjunctive"
+        ],
+        "expected": "trasmitiéremos",
+        "actual": [
+          "trasmitiéremos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-216",
+        "archiveForm": "trasmitiereis",
+        "archiveTags": [
+          "future",
+          "plural",
+          "second-person",
+          "subjunctive"
+        ],
+        "expected": "trasmitiereis",
+        "actual": [
+          "trasmitiereis"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-217",
+        "archiveForm": "trasmitieren",
+        "archiveTags": [
+          "future",
+          "plural",
+          "subjunctive",
+          "third-person"
+        ],
+        "expected": "trasmitieren",
+        "actual": [
+          "trasmitieren"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-224",
+        "archiveForm": "trasmitieren",
+        "archiveTags": [
+          "future",
+          "plural",
+          "subjunctive",
+          "third-person"
+        ],
+        "expected": "trasmitieren",
+        "actual": [
+          "trasmitieren"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-241",
+        "archiveForm": "trasmite",
+        "archiveTags": [
+          "imperative",
+          "informal",
+          "second-person",
+          "singular"
+        ],
+        "expected": "trasmite",
+        "actual": [
+          "trasmite"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-246",
+        "archiveForm": "trasmití",
+        "archiveTags": [
+          "imperative",
+          "informal",
+          "second-person",
+          "singular",
+          "vos-form"
+        ],
+        "expected": "trasmití",
+        "actual": [
+          "trasmití"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-242",
+        "archiveForm": "trasmita",
+        "archiveTags": [
+          "formal",
+          "imperative",
+          "second-person-semantically",
+          "singular",
+          "third-person"
+        ],
+        "expected": "trasmita",
+        "actual": [
+          "trasmita"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-247",
+        "archiveForm": "trasmita",
+        "archiveTags": [
+          "formal",
+          "imperative",
+          "second-person-semantically",
+          "singular",
+          "third-person"
+        ],
+        "expected": "trasmita",
+        "actual": [
+          "trasmita"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-243",
+        "archiveForm": "trasmitamos",
+        "archiveTags": [
+          "first-person",
+          "imperative",
+          "plural"
+        ],
+        "expected": "trasmitamos",
+        "actual": [
+          "trasmitamos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-248",
+        "archiveForm": "trasmitamos",
+        "archiveTags": [
+          "first-person",
+          "imperative",
+          "plural"
+        ],
+        "expected": "trasmitamos",
+        "actual": [
+          "trasmitamos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-244",
+        "archiveForm": "trasmitid",
+        "archiveTags": [
+          "imperative",
+          "plural",
+          "second-person"
+        ],
+        "expected": "trasmitid",
+        "actual": [
+          "trasmitid"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-245",
+        "archiveForm": "trasmitan",
+        "archiveTags": [
+          "formal",
+          "imperative",
+          "plural",
+          "second-person-semantically",
+          "third-person"
+        ],
+        "expected": "trasmitan",
+        "actual": [
+          "trasmitan"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-249",
+        "archiveForm": "trasmitan",
+        "archiveTags": [
+          "formal",
+          "imperative",
+          "plural",
+          "second-person-semantically",
+          "third-person"
+        ],
+        "expected": "trasmitan",
+        "actual": [
+          "trasmitan"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-250",
+        "archiveForm": "trasmitas",
+        "archiveTags": [
+          "imperative",
+          "negative",
+          "second-person",
+          "singular"
+        ],
+        "expected": "no trasmitas",
+        "actual": [
+          "no trasmitas"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-251",
+        "archiveForm": "trasmita",
+        "archiveTags": [
+          "formal",
+          "imperative",
+          "negative",
+          "second-person-semantically",
+          "singular",
+          "third-person"
+        ],
+        "expected": "no trasmita",
+        "actual": [
+          "no trasmita"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-256",
+        "archiveForm": "trasmita",
+        "archiveTags": [
+          "formal",
+          "imperative",
+          "negative",
+          "second-person-semantically",
+          "singular",
+          "third-person"
+        ],
+        "expected": "no trasmita",
+        "actual": [
+          "no trasmita"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-252",
+        "archiveForm": "trasmitamos",
+        "archiveTags": [
+          "first-person",
+          "imperative",
+          "negative",
+          "plural"
+        ],
+        "expected": "no trasmitamos",
+        "actual": [
+          "no trasmitamos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-257",
+        "archiveForm": "trasmitamos",
+        "archiveTags": [
+          "first-person",
+          "imperative",
+          "negative",
+          "plural"
+        ],
+        "expected": "no trasmitamos",
+        "actual": [
+          "no trasmitamos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-253",
+        "archiveForm": "trasmitáis",
+        "archiveTags": [
+          "imperative",
+          "negative",
+          "plural",
+          "second-person"
+        ],
+        "expected": "no trasmitáis",
+        "actual": [
+          "no trasmitáis"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-254",
+        "archiveForm": "trasmitan",
+        "archiveTags": [
+          "formal",
+          "imperative",
+          "negative",
+          "plural",
+          "second-person-semantically",
+          "third-person"
+        ],
+        "expected": "no trasmitan",
+        "actual": [
+          "no trasmitan"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "trasmitir",
+        "useId": "es:use-258",
+        "archiveForm": "trasmitan",
+        "archiveTags": [
+          "formal",
+          "imperative",
+          "negative",
+          "plural",
+          "second-person-semantically",
+          "third-person"
+        ],
+        "expected": "no trasmitan",
+        "actual": [
+          "no trasmitan"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-259",
+        "archiveForm": "reubicar",
+        "archiveTags": [
+          "infinitive"
+        ],
+        "expected": "reubicar",
+        "actual": [
+          "reubicar"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-260",
+        "archiveForm": "reubicando",
+        "archiveTags": [
+          "gerund"
+        ],
+        "expected": "reubicando",
+        "actual": [
+          "reubicando"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-261",
+        "archiveForm": "reubicado",
+        "archiveTags": [
+          "masculine",
+          "participle",
+          "past",
+          "singular"
+        ],
+        "expected": "reubicado",
+        "actual": [
+          "reubicado"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-001",
+        "archiveForm": "reubico",
+        "archiveTags": [
+          "first-person",
+          "indicative",
+          "present",
+          "singular"
+        ],
+        "expected": "reubico",
+        "actual": [
+          "reubico"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-009",
+        "archiveForm": "reubico",
+        "archiveTags": [
+          "first-person",
+          "indicative",
+          "present",
+          "singular"
+        ],
+        "expected": "reubico",
+        "actual": [
+          "reubico"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-002",
+        "archiveForm": "reubicas",
+        "archiveTags": [
+          "indicative",
+          "informal",
+          "present",
+          "second-person",
+          "singular"
+        ],
+        "expected": "reubicas",
+        "actual": [
+          "reubicas"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-010",
+        "archiveForm": "reubicás",
+        "archiveTags": [
+          "indicative",
+          "informal",
+          "present",
+          "second-person",
+          "singular",
+          "vos-form"
+        ],
+        "expected": "reubicás",
+        "actual": [
+          "reubicás"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-003",
+        "archiveForm": "reubica",
+        "archiveTags": [
+          "indicative",
+          "present",
+          "singular",
+          "third-person"
+        ],
+        "expected": "reubica",
+        "actual": [
+          "reubica"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-011",
+        "archiveForm": "reubica",
+        "archiveTags": [
+          "indicative",
+          "present",
+          "singular",
+          "third-person"
+        ],
+        "expected": "reubica",
+        "actual": [
+          "reubica"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-005",
+        "archiveForm": "reubicamos",
+        "archiveTags": [
+          "first-person",
+          "indicative",
+          "plural",
+          "present"
+        ],
+        "expected": "reubicamos",
+        "actual": [
+          "reubicamos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-013",
+        "archiveForm": "reubicamos",
+        "archiveTags": [
+          "first-person",
+          "indicative",
+          "plural",
+          "present"
+        ],
+        "expected": "reubicamos",
+        "actual": [
+          "reubicamos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-006",
+        "archiveForm": "reubicáis",
+        "archiveTags": [
+          "indicative",
+          "plural",
+          "present",
+          "second-person"
+        ],
+        "expected": "reubicáis",
+        "actual": [
+          "reubicáis"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-007",
+        "archiveForm": "reubican",
+        "archiveTags": [
+          "indicative",
+          "plural",
+          "present",
+          "third-person"
+        ],
+        "expected": "reubican",
+        "actual": [
+          "reubican"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-014",
+        "archiveForm": "reubican",
+        "archiveTags": [
+          "indicative",
+          "plural",
+          "present",
+          "third-person"
+        ],
+        "expected": "reubican",
+        "actual": [
+          "reubican"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-031",
+        "archiveForm": "reubicaba",
+        "archiveTags": [
+          "first-person",
+          "imperfect",
+          "indicative",
+          "singular"
+        ],
+        "expected": "reubicaba",
+        "actual": [
+          "reubicaba"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-039",
+        "archiveForm": "reubicaba",
+        "archiveTags": [
+          "first-person",
+          "imperfect",
+          "indicative",
+          "singular"
+        ],
+        "expected": "reubicaba",
+        "actual": [
+          "reubicaba"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-032",
+        "archiveForm": "reubicabas",
+        "archiveTags": [
+          "imperfect",
+          "indicative",
+          "second-person",
+          "singular"
+        ],
+        "expected": "reubicabas",
+        "actual": [
+          "reubicabas"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-033",
+        "archiveForm": "reubicaba",
+        "archiveTags": [
+          "imperfect",
+          "indicative",
+          "singular",
+          "third-person"
+        ],
+        "expected": "reubicaba",
+        "actual": [
+          "reubicaba"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-041",
+        "archiveForm": "reubicaba",
+        "archiveTags": [
+          "imperfect",
+          "indicative",
+          "singular",
+          "third-person"
+        ],
+        "expected": "reubicaba",
+        "actual": [
+          "reubicaba"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-035",
+        "archiveForm": "reubicábamos",
+        "archiveTags": [
+          "first-person",
+          "imperfect",
+          "indicative",
+          "plural"
+        ],
+        "expected": "reubicábamos",
+        "actual": [
+          "reubicábamos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-043",
+        "archiveForm": "reubicábamos",
+        "archiveTags": [
+          "first-person",
+          "imperfect",
+          "indicative",
+          "plural"
+        ],
+        "expected": "reubicábamos",
+        "actual": [
+          "reubicábamos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-036",
+        "archiveForm": "reubicabais",
+        "archiveTags": [
+          "imperfect",
+          "indicative",
+          "plural",
+          "second-person"
+        ],
+        "expected": "reubicabais",
+        "actual": [
+          "reubicabais"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-037",
+        "archiveForm": "reubicaban",
+        "archiveTags": [
+          "imperfect",
+          "indicative",
+          "plural",
+          "third-person"
+        ],
+        "expected": "reubicaban",
+        "actual": [
+          "reubicaban"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-044",
+        "archiveForm": "reubicaban",
+        "archiveTags": [
+          "imperfect",
+          "indicative",
+          "plural",
+          "third-person"
+        ],
+        "expected": "reubicaban",
+        "actual": [
+          "reubicaban"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-016",
+        "archiveForm": "reubiqué",
+        "archiveTags": [
+          "first-person",
+          "indicative",
+          "preterite",
+          "singular"
+        ],
+        "expected": "reubiqué",
+        "actual": [
+          "reubiqué"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-024",
+        "archiveForm": "reubiqué",
+        "archiveTags": [
+          "first-person",
+          "indicative",
+          "preterite",
+          "singular"
+        ],
+        "expected": "reubiqué",
+        "actual": [
+          "reubiqué"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-017",
+        "archiveForm": "reubicaste",
+        "archiveTags": [
+          "indicative",
+          "preterite",
+          "second-person",
+          "singular"
+        ],
+        "expected": "reubicaste",
+        "actual": [
+          "reubicaste"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-018",
+        "archiveForm": "reubicó",
+        "archiveTags": [
+          "indicative",
+          "preterite",
+          "singular",
+          "third-person"
+        ],
+        "expected": "reubicó",
+        "actual": [
+          "reubicó"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-026",
+        "archiveForm": "reubicó",
+        "archiveTags": [
+          "indicative",
+          "preterite",
+          "singular",
+          "third-person"
+        ],
+        "expected": "reubicó",
+        "actual": [
+          "reubicó"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-020",
+        "archiveForm": "reubicamos",
+        "archiveTags": [
+          "first-person",
+          "indicative",
+          "plural",
+          "preterite"
+        ],
+        "expected": "reubicamos",
+        "actual": [
+          "reubicamos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-028",
+        "archiveForm": "reubicamos",
+        "archiveTags": [
+          "first-person",
+          "indicative",
+          "plural",
+          "preterite"
+        ],
+        "expected": "reubicamos",
+        "actual": [
+          "reubicamos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-021",
+        "archiveForm": "reubicasteis",
+        "archiveTags": [
+          "indicative",
+          "plural",
+          "preterite",
+          "second-person"
+        ],
+        "expected": "reubicasteis",
+        "actual": [
+          "reubicasteis"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-022",
+        "archiveForm": "reubicaron",
+        "archiveTags": [
+          "indicative",
+          "plural",
+          "preterite",
+          "third-person"
+        ],
+        "expected": "reubicaron",
+        "actual": [
+          "reubicaron"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-029",
+        "archiveForm": "reubicaron",
+        "archiveTags": [
+          "indicative",
+          "plural",
+          "preterite",
+          "third-person"
+        ],
+        "expected": "reubicaron",
+        "actual": [
+          "reubicaron"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-046",
+        "archiveForm": "reubicaré",
+        "archiveTags": [
+          "first-person",
+          "future",
+          "indicative",
+          "singular"
+        ],
+        "expected": "reubicaré",
+        "actual": [
+          "reubicaré"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-054",
+        "archiveForm": "reubicaré",
+        "archiveTags": [
+          "first-person",
+          "future",
+          "indicative",
+          "singular"
+        ],
+        "expected": "reubicaré",
+        "actual": [
+          "reubicaré"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-047",
+        "archiveForm": "reubicarás",
+        "archiveTags": [
+          "future",
+          "indicative",
+          "second-person",
+          "singular"
+        ],
+        "expected": "reubicarás",
+        "actual": [
+          "reubicarás"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-048",
+        "archiveForm": "reubicará",
+        "archiveTags": [
+          "future",
+          "indicative",
+          "singular",
+          "third-person"
+        ],
+        "expected": "reubicará",
+        "actual": [
+          "reubicará"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-056",
+        "archiveForm": "reubicará",
+        "archiveTags": [
+          "future",
+          "indicative",
+          "singular",
+          "third-person"
+        ],
+        "expected": "reubicará",
+        "actual": [
+          "reubicará"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-050",
+        "archiveForm": "reubicaremos",
+        "archiveTags": [
+          "first-person",
+          "future",
+          "indicative",
+          "plural"
+        ],
+        "expected": "reubicaremos",
+        "actual": [
+          "reubicaremos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-058",
+        "archiveForm": "reubicaremos",
+        "archiveTags": [
+          "first-person",
+          "future",
+          "indicative",
+          "plural"
+        ],
+        "expected": "reubicaremos",
+        "actual": [
+          "reubicaremos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-051",
+        "archiveForm": "reubicaréis",
+        "archiveTags": [
+          "future",
+          "indicative",
+          "plural",
+          "second-person"
+        ],
+        "expected": "reubicaréis",
+        "actual": [
+          "reubicaréis"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-052",
+        "archiveForm": "reubicarán",
+        "archiveTags": [
+          "future",
+          "indicative",
+          "plural",
+          "third-person"
+        ],
+        "expected": "reubicarán",
+        "actual": [
+          "reubicarán"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-059",
+        "archiveForm": "reubicarán",
+        "archiveTags": [
+          "future",
+          "indicative",
+          "plural",
+          "third-person"
+        ],
+        "expected": "reubicarán",
+        "actual": [
+          "reubicarán"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-061",
+        "archiveForm": "reubicaría",
+        "archiveTags": [
+          "conditional",
+          "first-person",
+          "indicative",
+          "singular"
+        ],
+        "expected": "reubicaría",
+        "actual": [
+          "reubicaría"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-069",
+        "archiveForm": "reubicaría",
+        "archiveTags": [
+          "conditional",
+          "first-person",
+          "indicative",
+          "singular"
+        ],
+        "expected": "reubicaría",
+        "actual": [
+          "reubicaría"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-062",
+        "archiveForm": "reubicarías",
+        "archiveTags": [
+          "conditional",
+          "indicative",
+          "second-person",
+          "singular"
+        ],
+        "expected": "reubicarías",
+        "actual": [
+          "reubicarías"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-063",
+        "archiveForm": "reubicaría",
+        "archiveTags": [
+          "conditional",
+          "indicative",
+          "singular",
+          "third-person"
+        ],
+        "expected": "reubicaría",
+        "actual": [
+          "reubicaría"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-071",
+        "archiveForm": "reubicaría",
+        "archiveTags": [
+          "conditional",
+          "indicative",
+          "singular",
+          "third-person"
+        ],
+        "expected": "reubicaría",
+        "actual": [
+          "reubicaría"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-065",
+        "archiveForm": "reubicaríamos",
+        "archiveTags": [
+          "conditional",
+          "first-person",
+          "indicative",
+          "plural"
+        ],
+        "expected": "reubicaríamos",
+        "actual": [
+          "reubicaríamos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-073",
+        "archiveForm": "reubicaríamos",
+        "archiveTags": [
+          "conditional",
+          "first-person",
+          "indicative",
+          "plural"
+        ],
+        "expected": "reubicaríamos",
+        "actual": [
+          "reubicaríamos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-066",
+        "archiveForm": "reubicaríais",
+        "archiveTags": [
+          "conditional",
+          "indicative",
+          "plural",
+          "second-person"
+        ],
+        "expected": "reubicaríais",
+        "actual": [
+          "reubicaríais"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-067",
+        "archiveForm": "reubicarían",
+        "archiveTags": [
+          "conditional",
+          "indicative",
+          "plural",
+          "third-person"
+        ],
+        "expected": "reubicarían",
+        "actual": [
+          "reubicarían"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-074",
+        "archiveForm": "reubicarían",
+        "archiveTags": [
+          "conditional",
+          "indicative",
+          "plural",
+          "third-person"
+        ],
+        "expected": "reubicarían",
+        "actual": [
+          "reubicarían"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-151",
+        "archiveForm": "reubique",
+        "archiveTags": [
+          "first-person",
+          "present",
+          "singular",
+          "subjunctive"
+        ],
+        "expected": "reubique",
+        "actual": [
+          "reubique"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-159",
+        "archiveForm": "reubique",
+        "archiveTags": [
+          "first-person",
+          "present",
+          "singular",
+          "subjunctive"
+        ],
+        "expected": "reubique",
+        "actual": [
+          "reubique"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-152",
+        "archiveForm": "reubiques",
+        "archiveTags": [
+          "informal",
+          "present",
+          "second-person",
+          "singular",
+          "subjunctive"
+        ],
+        "expected": "reubiques",
+        "actual": [
+          "reubiques"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-153",
+        "archiveForm": "reubique",
+        "archiveTags": [
+          "present",
+          "singular",
+          "subjunctive",
+          "third-person"
+        ],
+        "expected": "reubique",
+        "actual": [
+          "reubique"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-161",
+        "archiveForm": "reubique",
+        "archiveTags": [
+          "present",
+          "singular",
+          "subjunctive",
+          "third-person"
+        ],
+        "expected": "reubique",
+        "actual": [
+          "reubique"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-155",
+        "archiveForm": "reubiquemos",
+        "archiveTags": [
+          "first-person",
+          "plural",
+          "present",
+          "subjunctive"
+        ],
+        "expected": "reubiquemos",
+        "actual": [
+          "reubiquemos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-163",
+        "archiveForm": "reubiquemos",
+        "archiveTags": [
+          "first-person",
+          "plural",
+          "present",
+          "subjunctive"
+        ],
+        "expected": "reubiquemos",
+        "actual": [
+          "reubiquemos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-156",
+        "archiveForm": "reubiquéis",
+        "archiveTags": [
+          "plural",
+          "present",
+          "second-person",
+          "subjunctive"
+        ],
+        "expected": "reubiquéis",
+        "actual": [
+          "reubiquéis"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-157",
+        "archiveForm": "reubiquen",
+        "archiveTags": [
+          "plural",
+          "present",
+          "subjunctive",
+          "third-person"
+        ],
+        "expected": "reubiquen",
+        "actual": [
+          "reubiquen"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-164",
+        "archiveForm": "reubiquen",
+        "archiveTags": [
+          "plural",
+          "present",
+          "subjunctive",
+          "third-person"
+        ],
+        "expected": "reubiquen",
+        "actual": [
+          "reubiquen"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-166",
+        "archiveForm": "reubicara",
+        "archiveTags": [
+          "first-person",
+          "imperfect",
+          "singular",
+          "subjunctive"
+        ],
+        "expected": "reubicara",
+        "actual": [
+          "reubicara",
+          "reubicase"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-174",
+        "archiveForm": "reubicara",
+        "archiveTags": [
+          "first-person",
+          "imperfect",
+          "singular",
+          "subjunctive"
+        ],
+        "expected": "reubicara",
+        "actual": [
+          "reubicara",
+          "reubicase"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-167",
+        "archiveForm": "reubicaras",
+        "archiveTags": [
+          "imperfect",
+          "second-person",
+          "singular",
+          "subjunctive"
+        ],
+        "expected": "reubicaras",
+        "actual": [
+          "reubicaras",
+          "reubicases"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-168",
+        "archiveForm": "reubicara",
+        "archiveTags": [
+          "imperfect",
+          "singular",
+          "subjunctive",
+          "third-person"
+        ],
+        "expected": "reubicara",
+        "actual": [
+          "reubicara",
+          "reubicase"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-176",
+        "archiveForm": "reubicara",
+        "archiveTags": [
+          "imperfect",
+          "singular",
+          "subjunctive",
+          "third-person"
+        ],
+        "expected": "reubicara",
+        "actual": [
+          "reubicara",
+          "reubicase"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-170",
+        "archiveForm": "reubicáramos",
+        "archiveTags": [
+          "first-person",
+          "imperfect",
+          "plural",
+          "subjunctive"
+        ],
+        "expected": "reubicáramos",
+        "actual": [
+          "reubicáramos",
+          "reubicásemos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-178",
+        "archiveForm": "reubicáramos",
+        "archiveTags": [
+          "first-person",
+          "imperfect",
+          "plural",
+          "subjunctive"
+        ],
+        "expected": "reubicáramos",
+        "actual": [
+          "reubicáramos",
+          "reubicásemos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-171",
+        "archiveForm": "reubicarais",
+        "archiveTags": [
+          "imperfect",
+          "plural",
+          "second-person",
+          "subjunctive"
+        ],
+        "expected": "reubicarais",
+        "actual": [
+          "reubicarais",
+          "reubicaseis"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-172",
+        "archiveForm": "reubicaran",
+        "archiveTags": [
+          "imperfect",
+          "plural",
+          "subjunctive",
+          "third-person"
+        ],
+        "expected": "reubicaran",
+        "actual": [
+          "reubicaran",
+          "reubicasen"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-179",
+        "archiveForm": "reubicaran",
+        "archiveTags": [
+          "imperfect",
+          "plural",
+          "subjunctive",
+          "third-person"
+        ],
+        "expected": "reubicaran",
+        "actual": [
+          "reubicaran",
+          "reubicasen"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-166",
+        "archiveForm": "reubicase",
+        "archiveTags": [
+          "first-person",
+          "imperfect",
+          "imperfect-se",
+          "singular",
+          "subjunctive"
+        ],
+        "expected": "reubicase",
+        "actual": [
+          "reubicara",
+          "reubicase"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-174",
+        "archiveForm": "reubicase",
+        "archiveTags": [
+          "first-person",
+          "imperfect",
+          "imperfect-se",
+          "singular",
+          "subjunctive"
+        ],
+        "expected": "reubicase",
+        "actual": [
+          "reubicara",
+          "reubicase"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-167",
+        "archiveForm": "reubicases",
+        "archiveTags": [
+          "imperfect",
+          "imperfect-se",
+          "second-person",
+          "singular",
+          "subjunctive"
+        ],
+        "expected": "reubicases",
+        "actual": [
+          "reubicaras",
+          "reubicases"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-168",
+        "archiveForm": "reubicase",
+        "archiveTags": [
+          "imperfect",
+          "imperfect-se",
+          "singular",
+          "subjunctive",
+          "third-person"
+        ],
+        "expected": "reubicase",
+        "actual": [
+          "reubicara",
+          "reubicase"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-176",
+        "archiveForm": "reubicase",
+        "archiveTags": [
+          "imperfect",
+          "imperfect-se",
+          "singular",
+          "subjunctive",
+          "third-person"
+        ],
+        "expected": "reubicase",
+        "actual": [
+          "reubicara",
+          "reubicase"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-170",
+        "archiveForm": "reubicásemos",
+        "archiveTags": [
+          "first-person",
+          "imperfect",
+          "imperfect-se",
+          "plural",
+          "subjunctive"
+        ],
+        "expected": "reubicásemos",
+        "actual": [
+          "reubicáramos",
+          "reubicásemos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-178",
+        "archiveForm": "reubicásemos",
+        "archiveTags": [
+          "first-person",
+          "imperfect",
+          "imperfect-se",
+          "plural",
+          "subjunctive"
+        ],
+        "expected": "reubicásemos",
+        "actual": [
+          "reubicáramos",
+          "reubicásemos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-171",
+        "archiveForm": "reubicaseis",
+        "archiveTags": [
+          "imperfect",
+          "imperfect-se",
+          "plural",
+          "second-person",
+          "subjunctive"
+        ],
+        "expected": "reubicaseis",
+        "actual": [
+          "reubicarais",
+          "reubicaseis"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-172",
+        "archiveForm": "reubicasen",
+        "archiveTags": [
+          "imperfect",
+          "imperfect-se",
+          "plural",
+          "subjunctive",
+          "third-person"
+        ],
+        "expected": "reubicasen",
+        "actual": [
+          "reubicaran",
+          "reubicasen"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-179",
+        "archiveForm": "reubicasen",
+        "archiveTags": [
+          "imperfect",
+          "imperfect-se",
+          "plural",
+          "subjunctive",
+          "third-person"
+        ],
+        "expected": "reubicasen",
+        "actual": [
+          "reubicaran",
+          "reubicasen"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-211",
+        "archiveForm": "reubicare",
+        "archiveTags": [
+          "first-person",
+          "future",
+          "singular",
+          "subjunctive"
+        ],
+        "expected": "reubicare",
+        "actual": [
+          "reubicare"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-219",
+        "archiveForm": "reubicare",
+        "archiveTags": [
+          "first-person",
+          "future",
+          "singular",
+          "subjunctive"
+        ],
+        "expected": "reubicare",
+        "actual": [
+          "reubicare"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-212",
+        "archiveForm": "reubicares",
+        "archiveTags": [
+          "future",
+          "second-person",
+          "singular",
+          "subjunctive"
+        ],
+        "expected": "reubicares",
+        "actual": [
+          "reubicares"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-213",
+        "archiveForm": "reubicare",
+        "archiveTags": [
+          "future",
+          "singular",
+          "subjunctive",
+          "third-person"
+        ],
+        "expected": "reubicare",
+        "actual": [
+          "reubicare"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-221",
+        "archiveForm": "reubicare",
+        "archiveTags": [
+          "future",
+          "singular",
+          "subjunctive",
+          "third-person"
+        ],
+        "expected": "reubicare",
+        "actual": [
+          "reubicare"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-215",
+        "archiveForm": "reubicáremos",
+        "archiveTags": [
+          "first-person",
+          "future",
+          "plural",
+          "subjunctive"
+        ],
+        "expected": "reubicáremos",
+        "actual": [
+          "reubicáremos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-223",
+        "archiveForm": "reubicáremos",
+        "archiveTags": [
+          "first-person",
+          "future",
+          "plural",
+          "subjunctive"
+        ],
+        "expected": "reubicáremos",
+        "actual": [
+          "reubicáremos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-216",
+        "archiveForm": "reubicareis",
+        "archiveTags": [
+          "future",
+          "plural",
+          "second-person",
+          "subjunctive"
+        ],
+        "expected": "reubicareis",
+        "actual": [
+          "reubicareis"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-217",
+        "archiveForm": "reubicaren",
+        "archiveTags": [
+          "future",
+          "plural",
+          "subjunctive",
+          "third-person"
+        ],
+        "expected": "reubicaren",
+        "actual": [
+          "reubicaren"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-224",
+        "archiveForm": "reubicaren",
+        "archiveTags": [
+          "future",
+          "plural",
+          "subjunctive",
+          "third-person"
+        ],
+        "expected": "reubicaren",
+        "actual": [
+          "reubicaren"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-241",
+        "archiveForm": "reubica",
+        "archiveTags": [
+          "imperative",
+          "informal",
+          "second-person",
+          "singular"
+        ],
+        "expected": "reubica",
+        "actual": [
+          "reubica"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-246",
+        "archiveForm": "reubicá",
+        "archiveTags": [
+          "imperative",
+          "informal",
+          "second-person",
+          "singular",
+          "vos-form"
+        ],
+        "expected": "reubicá",
+        "actual": [
+          "reubicá"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-242",
+        "archiveForm": "reubique",
+        "archiveTags": [
+          "formal",
+          "imperative",
+          "second-person-semantically",
+          "singular",
+          "third-person"
+        ],
+        "expected": "reubique",
+        "actual": [
+          "reubique"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-247",
+        "archiveForm": "reubique",
+        "archiveTags": [
+          "formal",
+          "imperative",
+          "second-person-semantically",
+          "singular",
+          "third-person"
+        ],
+        "expected": "reubique",
+        "actual": [
+          "reubique"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-243",
+        "archiveForm": "reubiquemos",
+        "archiveTags": [
+          "first-person",
+          "imperative",
+          "plural"
+        ],
+        "expected": "reubiquemos",
+        "actual": [
+          "reubiquemos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-248",
+        "archiveForm": "reubiquemos",
+        "archiveTags": [
+          "first-person",
+          "imperative",
+          "plural"
+        ],
+        "expected": "reubiquemos",
+        "actual": [
+          "reubiquemos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-244",
+        "archiveForm": "reubicad",
+        "archiveTags": [
+          "imperative",
+          "plural",
+          "second-person"
+        ],
+        "expected": "reubicad",
+        "actual": [
+          "reubicad"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-245",
+        "archiveForm": "reubiquen",
+        "archiveTags": [
+          "formal",
+          "imperative",
+          "plural",
+          "second-person-semantically",
+          "third-person"
+        ],
+        "expected": "reubiquen",
+        "actual": [
+          "reubiquen"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-249",
+        "archiveForm": "reubiquen",
+        "archiveTags": [
+          "formal",
+          "imperative",
+          "plural",
+          "second-person-semantically",
+          "third-person"
+        ],
+        "expected": "reubiquen",
+        "actual": [
+          "reubiquen"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-250",
+        "archiveForm": "reubiques",
+        "archiveTags": [
+          "imperative",
+          "negative",
+          "second-person",
+          "singular"
+        ],
+        "expected": "no reubiques",
+        "actual": [
+          "no reubiques"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-251",
+        "archiveForm": "reubique",
+        "archiveTags": [
+          "formal",
+          "imperative",
+          "negative",
+          "second-person-semantically",
+          "singular",
+          "third-person"
+        ],
+        "expected": "no reubique",
+        "actual": [
+          "no reubique"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-256",
+        "archiveForm": "reubique",
+        "archiveTags": [
+          "formal",
+          "imperative",
+          "negative",
+          "second-person-semantically",
+          "singular",
+          "third-person"
+        ],
+        "expected": "no reubique",
+        "actual": [
+          "no reubique"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-252",
+        "archiveForm": "reubiquemos",
+        "archiveTags": [
+          "first-person",
+          "imperative",
+          "negative",
+          "plural"
+        ],
+        "expected": "no reubiquemos",
+        "actual": [
+          "no reubiquemos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-257",
+        "archiveForm": "reubiquemos",
+        "archiveTags": [
+          "first-person",
+          "imperative",
+          "negative",
+          "plural"
+        ],
+        "expected": "no reubiquemos",
+        "actual": [
+          "no reubiquemos"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-253",
+        "archiveForm": "reubiquéis",
+        "archiveTags": [
+          "imperative",
+          "negative",
+          "plural",
+          "second-person"
+        ],
+        "expected": "no reubiquéis",
+        "actual": [
+          "no reubiquéis"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-254",
+        "archiveForm": "reubiquen",
+        "archiveTags": [
+          "formal",
+          "imperative",
+          "negative",
+          "plural",
+          "second-person-semantically",
+          "third-person"
+        ],
+        "expected": "no reubiquen",
+        "actual": [
+          "no reubiquen"
+        ],
+        "passed": true
+      },
+      {
+        "lemma": "reubicar",
+        "useId": "es:use-258",
+        "archiveForm": "reubiquen",
+        "archiveTags": [
+          "formal",
+          "imperative",
+          "negative",
+          "plural",
+          "second-person-semantically",
+          "third-person"
+        ],
+        "expected": "no reubiquen",
+        "actual": [
+          "no reubiquen"
+        ],
+        "passed": true
+      }
+    ],
+    "mismatches": [],
+    "exclusions": [
+      {
+        "lemma": "monitorear",
+        "form": {
+          "form": "monitoreés",
+          "tags": [
+            "informal",
+            "present",
+            "second-person",
+            "singular",
+            "subjunctive",
+            "vos-form"
+          ],
+          "source": "conjugation"
+        },
+        "reason": "profile normalization decision excluded"
+      },
+      {
+        "lemma": "trasmitir",
+        "form": {
+          "form": "trasmitás",
+          "tags": [
+            "informal",
+            "present",
+            "second-person",
+            "singular",
+            "subjunctive",
+            "vos-form"
+          ],
+          "source": "conjugation"
+        },
+        "reason": "profile normalization decision excluded"
+      },
+      {
+        "lemma": "reubicar",
+        "form": {
+          "form": "reubiqués",
+          "tags": [
+            "informal",
+            "present",
+            "second-person",
+            "singular",
+            "subjunctive",
+            "vos-form"
+          ],
+          "source": "conjugation"
+        },
+        "reason": "profile normalization decision excluded"
+      }
+    ],
+    "checks": 333
+  },
+  "reviewReadinessSnapshot": [
+    {
+      "id": "es:entry-06797",
+      "status": "review-required",
+      "reviewPassed": false,
+      "missing": [
+        "lexical:es:entry-06797"
+      ]
+    },
+    {
+      "id": "es:entry-09922",
+      "status": "review-required",
+      "reviewPassed": false,
+      "missing": [
+        "lexical:es:entry-09922"
+      ]
+    },
+    {
+      "id": "es:entry-08871",
+      "status": "review-required",
+      "reviewPassed": false,
+      "missing": [
+        "lexical:es:entry-08871"
+      ]
+    }
+  ],
+  "archiveValidation": {
+    "path": "corpus/lexicon/sources/kaikki-Spanish.jsonl.gz",
+    "sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+    "expectedSha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+    "lines": [
+      {
+        "lemma": "monitorear",
+        "line": 74909,
+        "lineSha256": "58e336eee74dc5200c2b85e493022c377f35f2679c86c4c6d595c3549229bd94",
+        "expectedLineSha256": "58e336eee74dc5200c2b85e493022c377f35f2679c86c4c6d595c3549229bd94",
+        "sourceEntryExact": true
+      },
+      {
+        "lemma": "trasmitir",
+        "line": 289294,
+        "lineSha256": "f594cb7d12f50070df2116653642aa0ff8483b1ba433ebf2f12ee11b5fccebdf",
+        "expectedLineSha256": "f594cb7d12f50070df2116653642aa0ff8483b1ba433ebf2f12ee11b5fccebdf",
+        "sourceEntryExact": true
+      },
+      {
+        "lemma": "reubicar",
+        "line": 358011,
+        "lineSha256": "2aec3f24476bc651a1838116d53f510bfe03cb4a7c90c340453a86b3badc1424",
+        "expectedLineSha256": "2aec3f24476bc651a1838116d53f510bfe03cb4a7c90c340453a86b3badc1424",
+        "sourceEntryExact": true
+      }
+    ]
+  },
+  "historicalInputPreservation": {
+    "corpus/inventory.json": {
+      "unchangedFromHEAD": true,
+      "HEADSha256": "886d82839c360d5cd3d73bb2b0d928a5709c0205aa80346eb3217371b13ab8b5",
+      "currentSha256": "886d82839c360d5cd3d73bb2b0d928a5709c0205aa80346eb3217371b13ab8b5"
+    },
+    "corpus/production/matches.json": {
+      "unchangedFromHEAD": true,
+      "HEADSha256": "607b7569e678eab921476105c8122b1aa8ca47edf6aef6a626bd312616d1938f",
+      "currentSha256": "607b7569e678eab921476105c8122b1aa8ca47edf6aef6a626bd312616d1938f"
+    }
+  },
+  "originalSourceTotals": {
+    "exact-match": 7073,
+    "source-gap": 3218
+  }
+}

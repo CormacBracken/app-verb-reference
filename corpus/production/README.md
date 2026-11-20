@@ -1,22 +1,23 @@
-# Imported Spanish corpus: recovery checkpoint
+# Spanish corpus: unmatched-entry checkpoint
 
 This is **partial development data**, not a reduced-inventory release. Ticket
 `app-5u1.2.2.1` delivered tener, hacer, hablar, vivir and comer.
 `app-5u1.2.2.2` adds arrepentirse and llover. `app-5u1.2.2.3` adds cantar,
 bailar and beber with resumable production, preserving the original CORPES
-frequency order and all earlier records. All 10,291 intended identities
-remain in the progress denominator. The remaining 10,281 lack compact lexical
-inputs and are explicitly unresolved; the parent corpus milestone stays open.
+frequency order and all earlier records. `app-5u1.2.2.4` adds monitorear,
+trasmitir and reubicar from explicit source-gap assignments. All 10,291 intended
+identities remain in the progress denominator. The remaining 10,278 lack compact
+lexical inputs and are explicitly unresolved; the parent corpus milestone stays open.
 
 | Measure | Result |
 | --- | ---: |
 | Exact conjugator matches / source gaps | 7,073 / 3,218 |
-| Morphologically complete entries | 10 |
-| English-content complete entries | 10 |
-| Entries with current independent compact review | 10 |
-| Complete usable bundled entries | 10 |
-| Required uses in these entries | 2,790 |
-| Remaining unresolved inventory entries | 10,281 |
+| Morphologically complete entries | 13 |
+| English-content complete entries | 13 |
+| Entries with current independent compact review | 13 |
+| Complete usable bundled entries | 13 |
+| Required uses in these entries | 3,627 |
+| Remaining unresolved inventory entries | 10,278 |
 
 Each entry has all 279 declared uses, both regional profiles, commands,
 nonfinite and compound forms, accepted alternatives and English content. Hacer
@@ -165,3 +166,40 @@ and `restricted-adjudication.json` for the final source-informed disposition.
 `restricted-code-review.md` records the independent two-axis code review and
 final checks; `restricted-offline-verification.json` pins this checkpoint’s
 rebuild and offline Android packaging evidence.
+
+
+## Explicit source-gap assignments
+
+The unmatched checkpoint covers three original gaps without changing the pinned
+7,073 exact matches / 3,218 initial gaps. Monitorear is a regular -ear omission;
+trasmitir preserves the recorded spelling variant; reubicar needs c/qu spelling
+alternation. Saved source evidence, compact assignments and independent lexical
+judgments distinguish attestation from inferred profile or paradigm decisions.
+The earlier frequency identities and all historical judgments remain intact.
+
+`unmatched-assignments.json` records the selected measured identities, diagnostic
+forms and complete compact records. `unmatched-source-evidence.json` retains the
+local dictionary extracts and additional lexical references. Source attribution
+and applicable notices remain in `notices/`. See `unmatched-generation.md` for
+extraction provenance, separately from `review-evidence/unmatched-linguistic-review.json`.
+
+Reproduce only these explicit assignments offline, preserving unrelated records:
+
+```sh
+python -m tooling.production.unmatched --destination /tmp/unmatched-lexicon.json
+```
+
+Omit `--destination` to update the production lexicon. The importer never assigns
+an arbitrary unmatched lemma to a regular paradigm. At the runner boundary, a
+source-gap record without an explicit assignment and evidence remains
+`source-assignment-missing`, independently of English content and review.
+Current assignment totals are separate from usable-table totals; a source
+assignment alone does not establish a complete or reviewed entry. Missing lexical
+inputs, morphology, English content and independent review remain visible per
+identity. Unrelated entries continue through the existing resumable runner.
+
+`unmatched-mechanical-verification.json` and `unmatched-offline-verification.json`
+record mechanical coverage and deterministic rebuild/packaging separately from
+linguistic approval. `unmatched-code-review.md` records the two-axis code review.
+No new external API spending is required; account worker token/cost measurements
+are unavailable, rather than reported as zero.
