@@ -65,7 +65,8 @@ def cached_entry(state_path, candidate_path, entry, units, uses):
             return None
         state = boundary('read', state_path, lambda: read(state_path))
         candidate = boundary('read', candidate_path, lambda: read(candidate_path))
-        if (isinstance(state['unresolved'], list) and
+        if (state['status'] in ('usable', 'review-required', 'incomplete') and
+                isinstance(state['unresolved'], list) and
                 all(isinstance(reason, str) for reason in state['unresolved']) and
                 state['inputs'] == units and state['id'] == entry['id'] and
                 state['candidateHash'] == fingerprint(candidate) and

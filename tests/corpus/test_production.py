@@ -5,6 +5,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 import os
+import stat
 
 from tooling.corpus.common import read, write
 from tooling.production.runner import bundle, run
@@ -56,6 +57,40 @@ class ProductionTests(unittest.TestCase):
             self.assertEqual(saved, (candidate.read_bytes(), candidate.stat().st_mtime_ns))
             self.assertEqual(report, run(base / 'inputs', base / 'output'))
             self.assertGreater(report['usableEntries'], 0)
+
+    def test_resume_after_committed_candidate_or_state_directory_sync_failure(self):
+        for scope in ('entries', 'states'):
+            with self.subTest(scope=scope), tempfile.TemporaryDirectory() as directory:
+                base = Path(directory)
+                record = self.inputs(base / 'inputs')
+                baseline = run(base / 'inputs', base / 'output')
+                name = record['entry_id'].replace(':', '-') + '.json'
+                destination = base / 'output' / scope / name
+                if scope == 'entries':
+                    destination.write_text('{corrupt candidate')
+                real_replace, real_fsync = os.replace, os.fsync
+                committed = None
+                failed_syncs = []
+
+                def observe_commit(source, target):
+                    nonlocal committed
+                    real_replace(source, target)
+                    committed = Path(target)
+
+                def fail_directory_sync(descriptor):
+                    if committed == destination and stat.S_ISDIR(os.fstat(descriptor).st_mode):
+                        failed_syncs.append(str(committed))
+                        raise OSError('synthetic directory sync failure after commit')
+                    return real_fsync(descriptor)
+
+                with patch('os.replace', side_effect=observe_commit), patch('os.fsync', side_effect=fail_directory_sync):
+                    failed = run(base / 'inputs', base / 'output')
+                self.assertEqual(3, len(failed_syncs))
+                row = next(row for row in failed['entries'] if row['id'] == record['entry_id'])
+                self.assertEqual('technical-error', row['status'])
+                self.assertIn(str(destination), row['technicalFailure']['scope'])
+                self.assertIn('exhausted 3 attempts', row['technicalFailure']['scope'])
+                self.assertEqual(baseline, run(base / 'inputs', base / 'output'))
 
     def test_corrupt_checkpoint_and_exhausted_local_write_leave_other_entries_usable(self):
         with tempfile.TemporaryDirectory() as directory:
