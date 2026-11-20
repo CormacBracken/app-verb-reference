@@ -2395,6 +2395,930 @@
         "kind": "figurative",
         "explanation": "Figurative or literary: shower something down; first and second persons imply personification or literary transitive use. For ordinary weather, use the subjectless third-person singular."
       }
+    },
+    {
+      "entry_id": "es:entry-01828",
+      "lemma": "cantar",
+      "version": "production-recovery-lexical-1",
+      "base_lemma": "cantar",
+      "pronominal": false,
+      "paradigm": "regular-ar",
+      "english": {
+        "base": "sing",
+        "third": "sings",
+        "past": "sang",
+        "participle": "sung",
+        "gerund": "singing"
+      },
+      "principal_parts": {
+        "gerund": "cantando",
+        "participle": "cantado",
+        "future_stem": "cantar"
+      },
+      "forms": {
+        "present": {
+          "yo": [
+            "canto"
+          ],
+          "tu": [
+            "cantas"
+          ],
+          "el": [
+            "canta"
+          ],
+          "nosotros": [
+            "cantamos"
+          ],
+          "vosotros": [
+            "cantáis"
+          ],
+          "ellos": [
+            "cantan"
+          ],
+          "vos": [
+            "cantás"
+          ]
+        },
+        "preterite": {
+          "yo": [
+            "canté"
+          ],
+          "tu": [
+            "cantaste"
+          ],
+          "el": [
+            "cantó"
+          ],
+          "nosotros": [
+            "cantamos"
+          ],
+          "vosotros": [
+            "cantasteis"
+          ],
+          "ellos": [
+            "cantaron"
+          ],
+          "vos": [
+            "cantaste"
+          ]
+        },
+        "imperfect": {
+          "yo": [
+            "cantaba"
+          ],
+          "tu": [
+            "cantabas"
+          ],
+          "el": [
+            "cantaba"
+          ],
+          "nosotros": [
+            "cantábamos"
+          ],
+          "vosotros": [
+            "cantabais"
+          ],
+          "ellos": [
+            "cantaban"
+          ],
+          "vos": [
+            "cantabas"
+          ]
+        },
+        "future": {
+          "yo": [
+            "cantaré"
+          ],
+          "tu": [
+            "cantarás"
+          ],
+          "el": [
+            "cantará"
+          ],
+          "nosotros": [
+            "cantaremos"
+          ],
+          "vosotros": [
+            "cantaréis"
+          ],
+          "ellos": [
+            "cantarán"
+          ],
+          "vos": [
+            "cantarás"
+          ]
+        },
+        "conditional": {
+          "yo": [
+            "cantaría"
+          ],
+          "tu": [
+            "cantarías"
+          ],
+          "el": [
+            "cantaría"
+          ],
+          "nosotros": [
+            "cantaríamos"
+          ],
+          "vosotros": [
+            "cantaríais"
+          ],
+          "ellos": [
+            "cantarían"
+          ],
+          "vos": [
+            "cantarías"
+          ]
+        },
+        "present-subjunctive": {
+          "yo": [
+            "cante"
+          ],
+          "tu": [
+            "cantes"
+          ],
+          "el": [
+            "cante"
+          ],
+          "nosotros": [
+            "cantemos"
+          ],
+          "vosotros": [
+            "cantéis"
+          ],
+          "ellos": [
+            "canten"
+          ],
+          "vos": [
+            "cantes"
+          ]
+        },
+        "imperfect-subjunctive": {
+          "yo": [
+            "cantara",
+            "cantase"
+          ],
+          "tu": [
+            "cantaras",
+            "cantases"
+          ],
+          "el": [
+            "cantara",
+            "cantase"
+          ],
+          "nosotros": [
+            "cantáramos",
+            "cantásemos"
+          ],
+          "vosotros": [
+            "cantarais",
+            "cantaseis"
+          ],
+          "ellos": [
+            "cantaran",
+            "cantasen"
+          ],
+          "vos": [
+            "cantaras",
+            "cantases"
+          ]
+        },
+        "future-subjunctive": {
+          "yo": [
+            "cantare"
+          ],
+          "tu": [
+            "cantares"
+          ],
+          "el": [
+            "cantare"
+          ],
+          "nosotros": [
+            "cantáremos"
+          ],
+          "vosotros": [
+            "cantareis"
+          ],
+          "ellos": [
+            "cantaren"
+          ],
+          "vos": [
+            "cantares"
+          ]
+        },
+        "affirmative-command": {
+          "tu": [
+            "canta"
+          ],
+          "vos": [
+            "cantá"
+          ],
+          "usted": [
+            "cante"
+          ],
+          "nosotros": [
+            "cantemos"
+          ],
+          "vosotros": [
+            "cantad"
+          ],
+          "ustedes": [
+            "canten"
+          ]
+        },
+        "negative-command": {
+          "tu": [
+            "no cantes"
+          ],
+          "vos": [
+            "no cantes"
+          ],
+          "usted": [
+            "no cante"
+          ],
+          "nosotros": [
+            "no cantemos"
+          ],
+          "vosotros": [
+            "no cantéis"
+          ],
+          "ustedes": [
+            "no canten"
+          ]
+        },
+        "infinitive": [
+          "cantar"
+        ],
+        "gerund": [
+          "cantando"
+        ],
+        "participle": [
+          "cantado"
+        ]
+      },
+      "overrides": {},
+      "gloss_overrides": {
+        "es:use-243": [
+          "let us sing!"
+        ],
+        "es:use-248": [
+          "let us sing!"
+        ],
+        "es:use-252": [
+          "let us not sing!"
+        ],
+        "es:use-257": [
+          "let us not sing!"
+        ]
+      },
+      "impersonal": {
+        "kind": "absence",
+        "explanation": "In this lexical use the verb has a grammatical subject; no dedicated subjectless impersonal form applies. An omitted or generic subject is still a subject."
+      },
+      "senses": [
+        {
+          "id": "core",
+          "meaning": "to sing"
+        }
+      ],
+      "usage_restrictions": [],
+      "status": "ready_for_independent_review",
+      "unresolved": [],
+      "provenance": {
+        "kind": "source_attested",
+        "source_assignments_imported": true,
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "assignment": "hablar",
+        "assignment_key": "cantar",
+        "definitions_sha256": "a25476d1bcb416561c913a6fe6628ef62db80cc14582df32578d734865be917e",
+        "lexical_evidence": "corpus/production/recovery-source-evidence.json#entries/cantar",
+        "orthography": "2010",
+        "regions": [
+          "castellano",
+          "voseo",
+          "formal"
+        ],
+        "evidence": "corpus/production/recovery-source-tables.json#cantar",
+        "lexical_decisions": "Locally authored learner English lexical forms and sense scope; independent review required."
+      }
+    },
+    {
+      "entry_id": "es:entry-01525",
+      "lemma": "bailar",
+      "version": "production-recovery-lexical-1",
+      "base_lemma": "bailar",
+      "pronominal": false,
+      "paradigm": "regular-ar",
+      "english": {
+        "base": "dance",
+        "third": "dances",
+        "past": "danced",
+        "participle": "danced",
+        "gerund": "dancing"
+      },
+      "principal_parts": {
+        "gerund": "bailando",
+        "participle": "bailado",
+        "future_stem": "bailar"
+      },
+      "forms": {
+        "present": {
+          "yo": [
+            "bailo"
+          ],
+          "tu": [
+            "bailas"
+          ],
+          "el": [
+            "baila"
+          ],
+          "nosotros": [
+            "bailamos"
+          ],
+          "vosotros": [
+            "bailáis"
+          ],
+          "ellos": [
+            "bailan"
+          ],
+          "vos": [
+            "bailás"
+          ]
+        },
+        "preterite": {
+          "yo": [
+            "bailé"
+          ],
+          "tu": [
+            "bailaste"
+          ],
+          "el": [
+            "bailó"
+          ],
+          "nosotros": [
+            "bailamos"
+          ],
+          "vosotros": [
+            "bailasteis"
+          ],
+          "ellos": [
+            "bailaron"
+          ],
+          "vos": [
+            "bailaste"
+          ]
+        },
+        "imperfect": {
+          "yo": [
+            "bailaba"
+          ],
+          "tu": [
+            "bailabas"
+          ],
+          "el": [
+            "bailaba"
+          ],
+          "nosotros": [
+            "bailábamos"
+          ],
+          "vosotros": [
+            "bailabais"
+          ],
+          "ellos": [
+            "bailaban"
+          ],
+          "vos": [
+            "bailabas"
+          ]
+        },
+        "future": {
+          "yo": [
+            "bailaré"
+          ],
+          "tu": [
+            "bailarás"
+          ],
+          "el": [
+            "bailará"
+          ],
+          "nosotros": [
+            "bailaremos"
+          ],
+          "vosotros": [
+            "bailaréis"
+          ],
+          "ellos": [
+            "bailarán"
+          ],
+          "vos": [
+            "bailarás"
+          ]
+        },
+        "conditional": {
+          "yo": [
+            "bailaría"
+          ],
+          "tu": [
+            "bailarías"
+          ],
+          "el": [
+            "bailaría"
+          ],
+          "nosotros": [
+            "bailaríamos"
+          ],
+          "vosotros": [
+            "bailaríais"
+          ],
+          "ellos": [
+            "bailarían"
+          ],
+          "vos": [
+            "bailarías"
+          ]
+        },
+        "present-subjunctive": {
+          "yo": [
+            "baile"
+          ],
+          "tu": [
+            "bailes"
+          ],
+          "el": [
+            "baile"
+          ],
+          "nosotros": [
+            "bailemos"
+          ],
+          "vosotros": [
+            "bailéis"
+          ],
+          "ellos": [
+            "bailen"
+          ],
+          "vos": [
+            "bailes"
+          ]
+        },
+        "imperfect-subjunctive": {
+          "yo": [
+            "bailara",
+            "bailase"
+          ],
+          "tu": [
+            "bailaras",
+            "bailases"
+          ],
+          "el": [
+            "bailara",
+            "bailase"
+          ],
+          "nosotros": [
+            "bailáramos",
+            "bailásemos"
+          ],
+          "vosotros": [
+            "bailarais",
+            "bailaseis"
+          ],
+          "ellos": [
+            "bailaran",
+            "bailasen"
+          ],
+          "vos": [
+            "bailaras",
+            "bailases"
+          ]
+        },
+        "future-subjunctive": {
+          "yo": [
+            "bailare"
+          ],
+          "tu": [
+            "bailares"
+          ],
+          "el": [
+            "bailare"
+          ],
+          "nosotros": [
+            "bailáremos"
+          ],
+          "vosotros": [
+            "bailareis"
+          ],
+          "ellos": [
+            "bailaren"
+          ],
+          "vos": [
+            "bailares"
+          ]
+        },
+        "affirmative-command": {
+          "tu": [
+            "baila"
+          ],
+          "vos": [
+            "bailá"
+          ],
+          "usted": [
+            "baile"
+          ],
+          "nosotros": [
+            "bailemos"
+          ],
+          "vosotros": [
+            "bailad"
+          ],
+          "ustedes": [
+            "bailen"
+          ]
+        },
+        "negative-command": {
+          "tu": [
+            "no bailes"
+          ],
+          "vos": [
+            "no bailes"
+          ],
+          "usted": [
+            "no baile"
+          ],
+          "nosotros": [
+            "no bailemos"
+          ],
+          "vosotros": [
+            "no bailéis"
+          ],
+          "ustedes": [
+            "no bailen"
+          ]
+        },
+        "infinitive": [
+          "bailar"
+        ],
+        "gerund": [
+          "bailando"
+        ],
+        "participle": [
+          "bailado"
+        ]
+      },
+      "overrides": {},
+      "gloss_overrides": {
+        "es:use-243": [
+          "let us dance!"
+        ],
+        "es:use-248": [
+          "let us dance!"
+        ],
+        "es:use-252": [
+          "let us not dance!"
+        ],
+        "es:use-257": [
+          "let us not dance!"
+        ]
+      },
+      "impersonal": {
+        "kind": "absence",
+        "explanation": "In this lexical use the verb has a grammatical subject; no dedicated subjectless impersonal form applies. An omitted or generic subject is still a subject."
+      },
+      "senses": [
+        {
+          "id": "core",
+          "meaning": "to dance"
+        }
+      ],
+      "usage_restrictions": [],
+      "status": "ready_for_independent_review",
+      "unresolved": [],
+      "provenance": {
+        "kind": "source_attested",
+        "source_assignments_imported": true,
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "assignment": "hablar",
+        "assignment_key": "bailar",
+        "definitions_sha256": "a25476d1bcb416561c913a6fe6628ef62db80cc14582df32578d734865be917e",
+        "lexical_evidence": "corpus/production/recovery-source-evidence.json#entries/bailar",
+        "orthography": "2010",
+        "regions": [
+          "castellano",
+          "voseo",
+          "formal"
+        ],
+        "evidence": "corpus/production/recovery-source-tables.json#bailar",
+        "lexical_decisions": "Locally authored learner English lexical forms and sense scope; independent review required."
+      }
+    },
+    {
+      "entry_id": "es:entry-01588",
+      "lemma": "beber",
+      "version": "production-recovery-lexical-1",
+      "base_lemma": "beber",
+      "pronominal": false,
+      "paradigm": "regular-er",
+      "english": {
+        "base": "drink",
+        "third": "drinks",
+        "past": "drank",
+        "participle": "drunk",
+        "gerund": "drinking"
+      },
+      "principal_parts": {
+        "gerund": "bebiendo",
+        "participle": "bebido",
+        "future_stem": "beber"
+      },
+      "forms": {
+        "present": {
+          "yo": [
+            "bebo"
+          ],
+          "tu": [
+            "bebes"
+          ],
+          "el": [
+            "bebe"
+          ],
+          "nosotros": [
+            "bebemos"
+          ],
+          "vosotros": [
+            "bebéis"
+          ],
+          "ellos": [
+            "beben"
+          ],
+          "vos": [
+            "bebés"
+          ]
+        },
+        "preterite": {
+          "yo": [
+            "bebí"
+          ],
+          "tu": [
+            "bebiste"
+          ],
+          "el": [
+            "bebió"
+          ],
+          "nosotros": [
+            "bebimos"
+          ],
+          "vosotros": [
+            "bebisteis"
+          ],
+          "ellos": [
+            "bebieron"
+          ],
+          "vos": [
+            "bebiste"
+          ]
+        },
+        "imperfect": {
+          "yo": [
+            "bebía"
+          ],
+          "tu": [
+            "bebías"
+          ],
+          "el": [
+            "bebía"
+          ],
+          "nosotros": [
+            "bebíamos"
+          ],
+          "vosotros": [
+            "bebíais"
+          ],
+          "ellos": [
+            "bebían"
+          ],
+          "vos": [
+            "bebías"
+          ]
+        },
+        "future": {
+          "yo": [
+            "beberé"
+          ],
+          "tu": [
+            "beberás"
+          ],
+          "el": [
+            "beberá"
+          ],
+          "nosotros": [
+            "beberemos"
+          ],
+          "vosotros": [
+            "beberéis"
+          ],
+          "ellos": [
+            "beberán"
+          ],
+          "vos": [
+            "beberás"
+          ]
+        },
+        "conditional": {
+          "yo": [
+            "bebería"
+          ],
+          "tu": [
+            "beberías"
+          ],
+          "el": [
+            "bebería"
+          ],
+          "nosotros": [
+            "beberíamos"
+          ],
+          "vosotros": [
+            "beberíais"
+          ],
+          "ellos": [
+            "beberían"
+          ],
+          "vos": [
+            "beberías"
+          ]
+        },
+        "present-subjunctive": {
+          "yo": [
+            "beba"
+          ],
+          "tu": [
+            "bebas"
+          ],
+          "el": [
+            "beba"
+          ],
+          "nosotros": [
+            "bebamos"
+          ],
+          "vosotros": [
+            "bebáis"
+          ],
+          "ellos": [
+            "beban"
+          ],
+          "vos": [
+            "bebas"
+          ]
+        },
+        "imperfect-subjunctive": {
+          "yo": [
+            "bebiera",
+            "bebiese"
+          ],
+          "tu": [
+            "bebieras",
+            "bebieses"
+          ],
+          "el": [
+            "bebiera",
+            "bebiese"
+          ],
+          "nosotros": [
+            "bebiéramos",
+            "bebiésemos"
+          ],
+          "vosotros": [
+            "bebierais",
+            "bebieseis"
+          ],
+          "ellos": [
+            "bebieran",
+            "bebiesen"
+          ],
+          "vos": [
+            "bebieras",
+            "bebieses"
+          ]
+        },
+        "future-subjunctive": {
+          "yo": [
+            "bebiere"
+          ],
+          "tu": [
+            "bebieres"
+          ],
+          "el": [
+            "bebiere"
+          ],
+          "nosotros": [
+            "bebiéremos"
+          ],
+          "vosotros": [
+            "bebiereis"
+          ],
+          "ellos": [
+            "bebieren"
+          ],
+          "vos": [
+            "bebieres"
+          ]
+        },
+        "affirmative-command": {
+          "tu": [
+            "bebe"
+          ],
+          "vos": [
+            "bebé"
+          ],
+          "usted": [
+            "beba"
+          ],
+          "nosotros": [
+            "bebamos"
+          ],
+          "vosotros": [
+            "bebed"
+          ],
+          "ustedes": [
+            "beban"
+          ]
+        },
+        "negative-command": {
+          "tu": [
+            "no bebas"
+          ],
+          "vos": [
+            "no bebas"
+          ],
+          "usted": [
+            "no beba"
+          ],
+          "nosotros": [
+            "no bebamos"
+          ],
+          "vosotros": [
+            "no bebáis"
+          ],
+          "ustedes": [
+            "no beban"
+          ]
+        },
+        "infinitive": [
+          "beber"
+        ],
+        "gerund": [
+          "bebiendo"
+        ],
+        "participle": [
+          "bebido"
+        ]
+      },
+      "overrides": {},
+      "gloss_overrides": {
+        "es:use-243": [
+          "let us drink!"
+        ],
+        "es:use-248": [
+          "let us drink!"
+        ],
+        "es:use-252": [
+          "let us not drink!"
+        ],
+        "es:use-257": [
+          "let us not drink!"
+        ]
+      },
+      "impersonal": {
+        "kind": "absence",
+        "explanation": "In this lexical use the verb has a grammatical subject; no dedicated subjectless impersonal form applies. An omitted or generic subject is still a subject."
+      },
+      "senses": [
+        {
+          "id": "core",
+          "meaning": "to drink"
+        }
+      ],
+      "usage_restrictions": [],
+      "status": "ready_for_independent_review",
+      "unresolved": [],
+      "provenance": {
+        "kind": "source_attested",
+        "source_assignments_imported": true,
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "assignment": "temer",
+        "assignment_key": "beber",
+        "definitions_sha256": "a25476d1bcb416561c913a6fe6628ef62db80cc14582df32578d734865be917e",
+        "lexical_evidence": "corpus/production/recovery-source-evidence.json#entries/beber",
+        "orthography": "2010",
+        "regions": [
+          "castellano",
+          "voseo",
+          "formal"
+        ],
+        "evidence": "corpus/production/recovery-source-tables.json#beber",
+        "lexical_decisions": "Locally authored learner English lexical forms and sense scope; independent review required."
+      }
     }
   ]
 }

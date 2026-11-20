@@ -1,0 +1,546 @@
+{
+  "schemaVersion": 1,
+  "reviewer": {
+    "kind": "account-subagent",
+    "model": "gpt-6.1-sol",
+    "effort": "medium"
+  },
+  "reviewedOn": "2026-11-20",
+  "scope": "Fresh independent linguistic decisions for recovery batch and function-scoped llover production expansion. No historical decisions relabelled.",
+  "independence": "Read current lexical inputs, requirements, expansion code and primary saved source evidence. Did not read generation reasoning, previous review verdicts or another reviewer output. No provider API or network use.",
+  "validation": {
+    "requiredUsesReviewed": 1116,
+    "sourceFormComparisons": 1068,
+    "explainedSubjectlessAbsences": 48,
+    "literalDiagnosticChecks": 20,
+    "mechanicalErrors": [],
+    "unresolvedFindings": [],
+    "candidateHashes": {
+      "llover": "4f888ad145c8d1ffdb1d1977c6846e0a7e502c6514ed7c3fa6615434a7b08ece",
+      "cantar": "95d24a16cebef2a18f887bfaf0fb0a567a958ece39f036c3871e66a3800b546b",
+      "bailar": "8a430f6667d1bade5f6050aa87f2b56b2b74a701b19367b14c43c4b2f0f9ecb8",
+      "beber": "132cac956fb75d56c047f213b878109a3c5b85518065f51c2ee27baa659033df"
+    },
+    "temporaryDiagnosticScriptSha256": "9d331f6b526ab9f62ad8f258bee926fe352306de060335c1a5cb3900ccf72827"
+  },
+  "decisions": [
+    {
+      "unit": "lexical:es:entry-06457",
+      "inputHash": "f8ae257212d31bb55a295ea6fd4eada5f3ea0bccdcd3f2a0c69e92888d39a16b",
+      "verdict": "pass",
+      "reason": "Pass for the deliberately restricted learner senses. The saved dictionary identifies ordinary rain as impersonal and the saved RAE usage evidence distinguishes personal figurative abundance and literary transitive use. Personal first/second-person paradigms are therefore retained with the explicit literary/personification restriction beside every personal gloss. Subjectless weather cells use third-singular forms and it-rain glosses; no ordinary human-subject weather gloss is introduced. Nonfinite glosses distinguish weather from figurative meanings. The phrasing is lengthy but linguistically clear; comprehensive dictionary-sense coverage is outside scope.",
+      "evidence": [
+        "corpus/requirements.json # build.requiredUses and policy — All 279 uses checked with 138 European, 120 Latin American and 21 shared cells; Rioplatense unstressed subjunctive is the declared policy.",
+        "corpus/production/restricted-source-tables.json # llover/castellano,voseo,formal — 279 realized cells compared against source conjugation values using independent mood/tense/subject mapping; compound nonfinites checked as haber/habiendo + source participle. Full -ra/-se alternatives retained.",
+        "corpus/production/restricted-source-evidence.json # entries[lemma=llover].selectedSenses,headTemplates,webUsageEvidence — Saved impersonal tags and RAE DPD paragraph 2 / DLE senses 1.a,1.b support weather versus figurative/literary scope; full and defective raw paradigms are both retained in evidence.",
+        "Independent literal diagnostics and category-level English inspection passed, including irregular English past/participle where applicable; all formal-address glosses preserve you; all nosotros commands use let us / let us not. — Diagnostic examples: es:use-001 {\"kind\": \"forms\", \"alternatives\": [\"lluevo\"]} => [\"I shower … down (Figurative or literary: shower something down; first and second persons imply personification or literary transitive use. For ordinary weather, use the subjectless third-person singular.)\"]; es:use-017 {\"kind\": \"forms\", \"alternatives\": [\"lloviste\"]} => [\"you (informal singular) showered … down (Figurative or literary: shower something down; first and second persons imply personification or literary transitive use. For ordinary weather, use the subjectless third-person singular.)\"]; es:use-081 {\"kind\": \"forms\", \"alternatives\": [\"habéis llovido\"]} => [\"you (plural, Spain) have showered … down (Figurative or literary: shower something down; first and second persons imply personification or literary transitive use. For ordinary weather, use the subjectless third-person singular.)\"]; es:use-243 {\"kind\": \"forms\", \"alternatives\": [\"llovamos\"]} => [\"let us shower … down! (Figurative or literary: shower something down; first and second persons imply personification or literary transitive use. For ordinary weather, use the subjectless third-person singular.)\"]; es:use-252 {\"kind\": \"forms\", \"alternatives\": [\"no llovamos\"]} => [\"let us not shower … down! (Figurative or literary: shower something down; first and second persons imply personification or literary transitive use. For ordinary weather, use the subjectless third-person singular.)\"]; es:use-264 {\"kind\": \"forms\", \"alternatives\": [\"llueve\"]} => [\"it rains\"]; es:use-269 {\"kind\": \"forms\", \"alternatives\": [\"ha llovido\"]} => [\"it has rained\"]; es:use-274 {\"kind\": \"forms\", \"alternatives\": [\"llueva\"]} => [\"that it rain\"]",
+        "All 258 personal form cells contain the recorded personal_usage explanation in every gloss; all 16 subjectless finite cells retain rain/it glosses, and five nonfinites distinguish both scopes."
+      ],
+      "evidenceDetails": [
+        {
+          "path": "corpus/requirements.json",
+          "locator": "build.requiredUses and policy",
+          "finding": "All 279 uses checked with 138 European, 120 Latin American and 21 shared cells; Rioplatense unstressed subjunctive is the declared policy."
+        },
+        {
+          "path": "corpus/production/restricted-source-tables.json",
+          "locator": "llover/castellano,voseo,formal",
+          "finding": "279 realized cells compared against source conjugation values using independent mood/tense/subject mapping; compound nonfinites checked as haber/habiendo + source participle. Full -ra/-se alternatives retained."
+        },
+        {
+          "path": "corpus/production/restricted-source-evidence.json",
+          "locator": "entries[lemma=llover].selectedSenses,headTemplates,webUsageEvidence",
+          "finding": "Saved impersonal tags and RAE DPD paragraph 2 / DLE senses 1.a,1.b support weather versus figurative/literary scope; full and defective raw paradigms are both retained in evidence."
+        },
+        {
+          "diagnostics": [
+            {
+              "use": "es:use-001",
+              "form": {
+                "kind": "forms",
+                "alternatives": [
+                  "lluevo"
+                ]
+              },
+              "meaning": [
+                "I shower … down (Figurative or literary: shower something down; first and second persons imply personification or literary transitive use. For ordinary weather, use the subjectless third-person singular.)"
+              ]
+            },
+            {
+              "use": "es:use-017",
+              "form": {
+                "kind": "forms",
+                "alternatives": [
+                  "lloviste"
+                ]
+              },
+              "meaning": [
+                "you (informal singular) showered … down (Figurative or literary: shower something down; first and second persons imply personification or literary transitive use. For ordinary weather, use the subjectless third-person singular.)"
+              ]
+            },
+            {
+              "use": "es:use-081",
+              "form": {
+                "kind": "forms",
+                "alternatives": [
+                  "habéis llovido"
+                ]
+              },
+              "meaning": [
+                "you (plural, Spain) have showered … down (Figurative or literary: shower something down; first and second persons imply personification or literary transitive use. For ordinary weather, use the subjectless third-person singular.)"
+              ]
+            },
+            {
+              "use": "es:use-243",
+              "form": {
+                "kind": "forms",
+                "alternatives": [
+                  "llovamos"
+                ]
+              },
+              "meaning": [
+                "let us shower … down! (Figurative or literary: shower something down; first and second persons imply personification or literary transitive use. For ordinary weather, use the subjectless third-person singular.)"
+              ]
+            },
+            {
+              "use": "es:use-252",
+              "form": {
+                "kind": "forms",
+                "alternatives": [
+                  "no llovamos"
+                ]
+              },
+              "meaning": [
+                "let us not shower … down! (Figurative or literary: shower something down; first and second persons imply personification or literary transitive use. For ordinary weather, use the subjectless third-person singular.)"
+              ]
+            },
+            {
+              "use": "es:use-264",
+              "form": {
+                "kind": "forms",
+                "alternatives": [
+                  "llueve"
+                ]
+              },
+              "meaning": [
+                "it rains"
+              ]
+            },
+            {
+              "use": "es:use-269",
+              "form": {
+                "kind": "forms",
+                "alternatives": [
+                  "ha llovido"
+                ]
+              },
+              "meaning": [
+                "it has rained"
+              ]
+            },
+            {
+              "use": "es:use-274",
+              "form": {
+                "kind": "forms",
+                "alternatives": [
+                  "llueva"
+                ]
+              },
+              "meaning": [
+                "that it rain"
+              ]
+            }
+          ],
+          "finding": "Independent literal diagnostics and category-level English inspection passed, including irregular English past/participle where applicable; all formal-address glosses preserve you; all nosotros commands use let us / let us not."
+        },
+        {
+          "finding": "All 258 personal form cells contain the recorded personal_usage explanation in every gloss; all 16 subjectless finite cells retain rain/it glosses, and five nonfinites distinguish both scopes."
+        }
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-01828",
+      "inputHash": "2005d68ecb826743dfa1cb8fe2cd294cdc66c8867a3d77e9cf7c4094ae6c10f6",
+      "verdict": "pass",
+      "reason": "Pass: the primary dictionary verb entry supports the core sing meaning and transitive/intransitive personal uses. Spanish regular-ar forms, principal parts and regional forms are correct; sing/sings/sang/sung/singing yields suitable English glosses. Nosotros commands use let us/let us not. Subjectless finite cells are correctly explained as inapplicable for this lexical use rather than conflated with omitted subjects or se constructions.",
+      "evidence": [
+        "corpus/requirements.json # build.requiredUses and policy — All 279 uses checked with 138 European, 120 Latin American and 21 shared cells; Rioplatense unstressed subjunctive is the declared policy.",
+        "corpus/production/recovery-source-tables.json # cantar/castellano,voseo,formal — 263 realized cells compared against source conjugation values using independent mood/tense/subject mapping; compound nonfinites checked as haber/habiendo + source participle. Full -ra/-se alternatives retained.",
+        "corpus/production/recovery-source-evidence.json # entries/cantar/sourceEntry and selectedSense — Read unmodified primary dictionary entry and senses. Original archive line, line SHA256, full entry equality and canonical fingerprint independently verified against corpus/lexicon/sources/kaikki-Spanish.jsonl.gz.",
+        "Independent literal diagnostics and category-level English inspection passed, including irregular English past/participle where applicable; all formal-address glosses preserve you; all nosotros commands use let us / let us not. — Diagnostic examples: es:use-001 {\"kind\": \"forms\", \"alternatives\": [\"canto\"]} => [\"I sing\"]; es:use-017 {\"kind\": \"forms\", \"alternatives\": [\"cantaste\"]} => [\"you (informal singular) sang\"]; es:use-081 {\"kind\": \"forms\", \"alternatives\": [\"habéis cantado\"]} => [\"you (plural, Spain) have sung\"]; es:use-243 {\"kind\": \"forms\", \"alternatives\": [\"cantemos\"]} => [\"let us sing!\"]; es:use-252 {\"kind\": \"forms\", \"alternatives\": [\"no cantemos\"]} => [\"let us not sing!\"]; es:use-264 {\"kind\": \"absence\"} => []; es:use-269 {\"kind\": \"absence\"} => []; es:use-274 {\"kind\": \"absence\"} => []",
+        "Exactly 16 dedicated subjectless finite absences; every absence has empty glosses and an English explanation. Exactly 263 form cells; no unresolved uses or mechanical errors."
+      ],
+      "evidenceDetails": [
+        {
+          "path": "corpus/requirements.json",
+          "locator": "build.requiredUses and policy",
+          "finding": "All 279 uses checked with 138 European, 120 Latin American and 21 shared cells; Rioplatense unstressed subjunctive is the declared policy."
+        },
+        {
+          "path": "corpus/production/recovery-source-tables.json",
+          "locator": "cantar/castellano,voseo,formal",
+          "finding": "263 realized cells compared against source conjugation values using independent mood/tense/subject mapping; compound nonfinites checked as haber/habiendo + source participle. Full -ra/-se alternatives retained."
+        },
+        {
+          "path": "corpus/production/recovery-source-evidence.json",
+          "locator": "entries/cantar/sourceEntry and selectedSense",
+          "finding": "Read unmodified primary dictionary entry and senses. Original archive line, line SHA256, full entry equality and canonical fingerprint independently verified against corpus/lexicon/sources/kaikki-Spanish.jsonl.gz."
+        },
+        {
+          "diagnostics": [
+            {
+              "use": "es:use-001",
+              "form": {
+                "kind": "forms",
+                "alternatives": [
+                  "canto"
+                ]
+              },
+              "meaning": [
+                "I sing"
+              ]
+            },
+            {
+              "use": "es:use-017",
+              "form": {
+                "kind": "forms",
+                "alternatives": [
+                  "cantaste"
+                ]
+              },
+              "meaning": [
+                "you (informal singular) sang"
+              ]
+            },
+            {
+              "use": "es:use-081",
+              "form": {
+                "kind": "forms",
+                "alternatives": [
+                  "habéis cantado"
+                ]
+              },
+              "meaning": [
+                "you (plural, Spain) have sung"
+              ]
+            },
+            {
+              "use": "es:use-243",
+              "form": {
+                "kind": "forms",
+                "alternatives": [
+                  "cantemos"
+                ]
+              },
+              "meaning": [
+                "let us sing!"
+              ]
+            },
+            {
+              "use": "es:use-252",
+              "form": {
+                "kind": "forms",
+                "alternatives": [
+                  "no cantemos"
+                ]
+              },
+              "meaning": [
+                "let us not sing!"
+              ]
+            },
+            {
+              "use": "es:use-264",
+              "form": {
+                "kind": "absence"
+              },
+              "meaning": []
+            },
+            {
+              "use": "es:use-269",
+              "form": {
+                "kind": "absence"
+              },
+              "meaning": []
+            },
+            {
+              "use": "es:use-274",
+              "form": {
+                "kind": "absence"
+              },
+              "meaning": []
+            }
+          ],
+          "finding": "Independent literal diagnostics and category-level English inspection passed, including irregular English past/participle where applicable; all formal-address glosses preserve you; all nosotros commands use let us / let us not."
+        },
+        {
+          "finding": "Exactly 16 dedicated subjectless finite absences; every absence has empty glosses and an English explanation. Exactly 263 form cells; no unresolved uses or mechanical errors."
+        }
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-01525",
+      "inputHash": "d59d8b9191a8a4e0e2d5966c3f9cec53753c2486d2b411daaf408a54cbc45acb",
+      "verdict": "pass",
+      "reason": "Pass: the primary dictionary verb entry supports dance as a personal transitive/intransitive learner sense. The regular-ar paradigm, accents, regional forms and dance/dances/danced/danced/dancing gloss forms are correct. Both nosotros command polarities are hortative. The 16 subjectless finite absences have an appropriate explanation; other dictionary senses do not require a different paradigm or an additional entry here.",
+      "evidence": [
+        "corpus/requirements.json # build.requiredUses and policy — All 279 uses checked with 138 European, 120 Latin American and 21 shared cells; Rioplatense unstressed subjunctive is the declared policy.",
+        "corpus/production/recovery-source-tables.json # bailar/castellano,voseo,formal — 263 realized cells compared against source conjugation values using independent mood/tense/subject mapping; compound nonfinites checked as haber/habiendo + source participle. Full -ra/-se alternatives retained.",
+        "corpus/production/recovery-source-evidence.json # entries/bailar/sourceEntry and selectedSense — Read unmodified primary dictionary entry and senses. Original archive line, line SHA256, full entry equality and canonical fingerprint independently verified against corpus/lexicon/sources/kaikki-Spanish.jsonl.gz.",
+        "Independent literal diagnostics and category-level English inspection passed, including irregular English past/participle where applicable; all formal-address glosses preserve you; all nosotros commands use let us / let us not. — Diagnostic examples: es:use-001 {\"kind\": \"forms\", \"alternatives\": [\"bailo\"]} => [\"I dance\"]; es:use-017 {\"kind\": \"forms\", \"alternatives\": [\"bailaste\"]} => [\"you (informal singular) danced\"]; es:use-081 {\"kind\": \"forms\", \"alternatives\": [\"habéis bailado\"]} => [\"you (plural, Spain) have danced\"]; es:use-243 {\"kind\": \"forms\", \"alternatives\": [\"bailemos\"]} => [\"let us dance!\"]; es:use-252 {\"kind\": \"forms\", \"alternatives\": [\"no bailemos\"]} => [\"let us not dance!\"]; es:use-264 {\"kind\": \"absence\"} => []; es:use-269 {\"kind\": \"absence\"} => []; es:use-274 {\"kind\": \"absence\"} => []",
+        "Exactly 16 dedicated subjectless finite absences; every absence has empty glosses and an English explanation. Exactly 263 form cells; no unresolved uses or mechanical errors."
+      ],
+      "evidenceDetails": [
+        {
+          "path": "corpus/requirements.json",
+          "locator": "build.requiredUses and policy",
+          "finding": "All 279 uses checked with 138 European, 120 Latin American and 21 shared cells; Rioplatense unstressed subjunctive is the declared policy."
+        },
+        {
+          "path": "corpus/production/recovery-source-tables.json",
+          "locator": "bailar/castellano,voseo,formal",
+          "finding": "263 realized cells compared against source conjugation values using independent mood/tense/subject mapping; compound nonfinites checked as haber/habiendo + source participle. Full -ra/-se alternatives retained."
+        },
+        {
+          "path": "corpus/production/recovery-source-evidence.json",
+          "locator": "entries/bailar/sourceEntry and selectedSense",
+          "finding": "Read unmodified primary dictionary entry and senses. Original archive line, line SHA256, full entry equality and canonical fingerprint independently verified against corpus/lexicon/sources/kaikki-Spanish.jsonl.gz."
+        },
+        {
+          "diagnostics": [
+            {
+              "use": "es:use-001",
+              "form": {
+                "kind": "forms",
+                "alternatives": [
+                  "bailo"
+                ]
+              },
+              "meaning": [
+                "I dance"
+              ]
+            },
+            {
+              "use": "es:use-017",
+              "form": {
+                "kind": "forms",
+                "alternatives": [
+                  "bailaste"
+                ]
+              },
+              "meaning": [
+                "you (informal singular) danced"
+              ]
+            },
+            {
+              "use": "es:use-081",
+              "form": {
+                "kind": "forms",
+                "alternatives": [
+                  "habéis bailado"
+                ]
+              },
+              "meaning": [
+                "you (plural, Spain) have danced"
+              ]
+            },
+            {
+              "use": "es:use-243",
+              "form": {
+                "kind": "forms",
+                "alternatives": [
+                  "bailemos"
+                ]
+              },
+              "meaning": [
+                "let us dance!"
+              ]
+            },
+            {
+              "use": "es:use-252",
+              "form": {
+                "kind": "forms",
+                "alternatives": [
+                  "no bailemos"
+                ]
+              },
+              "meaning": [
+                "let us not dance!"
+              ]
+            },
+            {
+              "use": "es:use-264",
+              "form": {
+                "kind": "absence"
+              },
+              "meaning": []
+            },
+            {
+              "use": "es:use-269",
+              "form": {
+                "kind": "absence"
+              },
+              "meaning": []
+            },
+            {
+              "use": "es:use-274",
+              "form": {
+                "kind": "absence"
+              },
+              "meaning": []
+            }
+          ],
+          "finding": "Independent literal diagnostics and category-level English inspection passed, including irregular English past/participle where applicable; all formal-address glosses preserve you; all nosotros commands use let us / let us not."
+        },
+        {
+          "finding": "Exactly 16 dedicated subjectless finite absences; every absence has empty glosses and an English explanation. Exactly 263 form cells; no unresolved uses or mechanical errors."
+        }
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-01588",
+      "inputHash": "48958e0de9afe15a6c29eb891db8c7a5115111fa9fb91b6c4e8e44018b154373",
+      "verdict": "pass",
+      "reason": "Pass: the primary dictionary supports drink as a nonpronominal transitive/intransitive meaning; sometimes-reflexive usage does not require reflexive clitics on the independently frequency-counted base entry. Regular-er forms and drink/drinks/drank/drunk/drinking produce suitable tense and compound glosses. Regional forms and hortative commands are correct. The 16 dedicated subjectless finite uses are appropriately absent and explained.",
+      "evidence": [
+        "corpus/requirements.json # build.requiredUses and policy — All 279 uses checked with 138 European, 120 Latin American and 21 shared cells; Rioplatense unstressed subjunctive is the declared policy.",
+        "corpus/production/recovery-source-tables.json # beber/castellano,voseo,formal — 263 realized cells compared against source conjugation values using independent mood/tense/subject mapping; compound nonfinites checked as haber/habiendo + source participle. Full -ra/-se alternatives retained.",
+        "corpus/production/recovery-source-evidence.json # entries/beber/sourceEntry and selectedSense — Read unmodified primary dictionary entry and senses. Original archive line, line SHA256, full entry equality and canonical fingerprint independently verified against corpus/lexicon/sources/kaikki-Spanish.jsonl.gz.",
+        "Independent literal diagnostics and category-level English inspection passed, including irregular English past/participle where applicable; all formal-address glosses preserve you; all nosotros commands use let us / let us not. — Diagnostic examples: es:use-001 {\"kind\": \"forms\", \"alternatives\": [\"bebo\"]} => [\"I drink\"]; es:use-017 {\"kind\": \"forms\", \"alternatives\": [\"bebiste\"]} => [\"you (informal singular) drank\"]; es:use-081 {\"kind\": \"forms\", \"alternatives\": [\"habéis bebido\"]} => [\"you (plural, Spain) have drunk\"]; es:use-243 {\"kind\": \"forms\", \"alternatives\": [\"bebamos\"]} => [\"let us drink!\"]; es:use-252 {\"kind\": \"forms\", \"alternatives\": [\"no bebamos\"]} => [\"let us not drink!\"]; es:use-264 {\"kind\": \"absence\"} => []; es:use-269 {\"kind\": \"absence\"} => []; es:use-274 {\"kind\": \"absence\"} => []",
+        "Exactly 16 dedicated subjectless finite absences; every absence has empty glosses and an English explanation. Exactly 263 form cells; no unresolved uses or mechanical errors."
+      ],
+      "evidenceDetails": [
+        {
+          "path": "corpus/requirements.json",
+          "locator": "build.requiredUses and policy",
+          "finding": "All 279 uses checked with 138 European, 120 Latin American and 21 shared cells; Rioplatense unstressed subjunctive is the declared policy."
+        },
+        {
+          "path": "corpus/production/recovery-source-tables.json",
+          "locator": "beber/castellano,voseo,formal",
+          "finding": "263 realized cells compared against source conjugation values using independent mood/tense/subject mapping; compound nonfinites checked as haber/habiendo + source participle. Full -ra/-se alternatives retained."
+        },
+        {
+          "path": "corpus/production/recovery-source-evidence.json",
+          "locator": "entries/beber/sourceEntry and selectedSense",
+          "finding": "Read unmodified primary dictionary entry and senses. Original archive line, line SHA256, full entry equality and canonical fingerprint independently verified against corpus/lexicon/sources/kaikki-Spanish.jsonl.gz."
+        },
+        {
+          "diagnostics": [
+            {
+              "use": "es:use-001",
+              "form": {
+                "kind": "forms",
+                "alternatives": [
+                  "bebo"
+                ]
+              },
+              "meaning": [
+                "I drink"
+              ]
+            },
+            {
+              "use": "es:use-017",
+              "form": {
+                "kind": "forms",
+                "alternatives": [
+                  "bebiste"
+                ]
+              },
+              "meaning": [
+                "you (informal singular) drank"
+              ]
+            },
+            {
+              "use": "es:use-081",
+              "form": {
+                "kind": "forms",
+                "alternatives": [
+                  "habéis bebido"
+                ]
+              },
+              "meaning": [
+                "you (plural, Spain) have drunk"
+              ]
+            },
+            {
+              "use": "es:use-243",
+              "form": {
+                "kind": "forms",
+                "alternatives": [
+                  "bebamos"
+                ]
+              },
+              "meaning": [
+                "let us drink!"
+              ]
+            },
+            {
+              "use": "es:use-252",
+              "form": {
+                "kind": "forms",
+                "alternatives": [
+                  "no bebamos"
+                ]
+              },
+              "meaning": [
+                "let us not drink!"
+              ]
+            },
+            {
+              "use": "es:use-264",
+              "form": {
+                "kind": "absence"
+              },
+              "meaning": []
+            },
+            {
+              "use": "es:use-269",
+              "form": {
+                "kind": "absence"
+              },
+              "meaning": []
+            },
+            {
+              "use": "es:use-274",
+              "form": {
+                "kind": "absence"
+              },
+              "meaning": []
+            }
+          ],
+          "finding": "Independent literal diagnostics and category-level English inspection passed, including irregular English past/participle where applicable; all formal-address glosses preserve you; all nosotros commands use let us / let us not."
+        },
+        {
+          "finding": "Exactly 16 dedicated subjectless finite absences; every absence has empty glosses and an English explanation. Exactly 263 form cells; no unresolved uses or mechanical errors."
+        }
+      ]
+    },
+    {
+      "unit": "shared:production-expansion",
+      "inputHash": "c057fd7f012893c5bce3557acd9dd3e9858ec6f2c880c6946157f2e113485f97",
+      "verdict": "pass",
+      "reason": "The reviewed function calls the deterministic expander and appends the recorded llover usage explanation to every personal realized cell only. It preserves Spanish alternatives, cell identities and subject associations, hortative overrides, nonfinite sense distinctions, subjectless weather glosses and absence explanations. Its linguistic scope is appropriately represented by the exact function source fingerprint; broader persistence code edits do not alter this construction. Dependencies on the benchmark expander, shared rules/templates/requirements and lexical explanation remain separately hashed by input_units.",
+      "evidence": [
+        "tooling/production/runner.py # expand_production_entry; input_units — Read the complete current function and exact inspect.getsource fingerprint binding. Fresh input_units returned c057fd7f012893c5bce3557acd9dd3e9858ec6f2c880c6946157f2e113485f97.",
+        "Candidate SHA256 4f888ad145c8d1ffdb1d1977c6846e0a7e502c6514ed7c3fa6615434a7b08ece — Fresh /tmp expansion: 279 cells, 258 personal realized cells with the restriction attached, 16 subjectless weather cells without the personal annotation, and 5 nonfinites without an injected personal annotation. All realized forms agree with saved raw source tables.",
+        "corpus/production/restricted-source-evidence.json # entries[lemma=llover].webUsageEvidence — Saved primary RAE usage findings support the scope warning that the function surfaces beside personal cells."
+      ],
+      "evidenceDetails": [
+        {
+          "path": "tooling/production/runner.py",
+          "locator": "expand_production_entry; input_units",
+          "finding": "Read the complete current function and exact inspect.getsource fingerprint binding. Fresh input_units returned c057fd7f012893c5bce3557acd9dd3e9858ec6f2c880c6946157f2e113485f97."
+        },
+        {
+          "candidateHash": "4f888ad145c8d1ffdb1d1977c6846e0a7e502c6514ed7c3fa6615434a7b08ece",
+          "finding": "Fresh /tmp expansion: 279 cells, 258 personal realized cells with the restriction attached, 16 subjectless weather cells without the personal annotation, and 5 nonfinites without an injected personal annotation. All realized forms agree with saved raw source tables."
+        },
+        {
+          "path": "corpus/production/restricted-source-evidence.json",
+          "locator": "entries[lemma=llover].webUsageEvidence",
+          "finding": "Saved primary RAE usage findings support the scope warning that the function surfaces beside personal cells."
+        }
+      ]
+    }
+  ]
+}

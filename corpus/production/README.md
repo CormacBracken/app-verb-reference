@@ -1,21 +1,22 @@
-# Imported Spanish corpus: restricted-entry checkpoint
+# Imported Spanish corpus: recovery checkpoint
 
 This is **partial development data**, not a reduced-inventory release. Ticket
 `app-5u1.2.2.1` delivered tener, hacer, hablar, vivir and comer.
-`app-5u1.2.2.2` adds arrepentirse and llover, preserving the original CORPES
+`app-5u1.2.2.2` adds arrepentirse and llover. `app-5u1.2.2.3` adds cantar,
+bailar and beber with resumable production, preserving the original CORPES
 frequency order and all earlier records. All 10,291 intended identities
-remain in the progress denominator. The remaining 10,284 lack compact lexical
+remain in the progress denominator. The remaining 10,281 lack compact lexical
 inputs and are explicitly unresolved; the parent corpus milestone stays open.
 
 | Measure | Result |
 | --- | ---: |
 | Exact conjugator matches / source gaps | 7,073 / 3,218 |
-| Morphologically complete entries | 7 |
-| English-content complete entries | 7 |
-| Entries with current independent compact review | 7 |
-| Complete usable bundled entries | 7 |
-| Required uses in these entries | 1,953 |
-| Remaining unresolved inventory entries | 10,284 |
+| Morphologically complete entries | 10 |
+| English-content complete entries | 10 |
+| Entries with current independent compact review | 10 |
+| Complete usable bundled entries | 10 |
+| Required uses in these entries | 2,790 |
+| Remaining unresolved inventory entries | 10,281 |
 
 Each entry has all 279 declared uses, both regional profiles, commands,
 nonfinite and compound forms, accepted alternatives and English content. Hacer
@@ -66,8 +67,21 @@ candidate and explicit state before advancing, and accounts for every remaining
 inventory entry in its full report. It isolates malformed local lexical inputs and lexical review failures, retaining unrelated usable entries. Invalid identities remain in an explicit exception list.
 Shared or lexical input changes invalidate dependent reviews. Bundling rechecks
 current input/review bindings and mechanical completeness before writing files.
-The separate continuation ticket owns optimized interrupted-run recovery,
-transport retries and failed-batch repair; this checkpoint has no transport work.
+The runner atomically publishes each candidate and its hash-bound state, flushing
+files and directories before advancing. Resume validates saved hashes and all
+required uses, reuses current candidates, rebuilds corrupt or affected entries,
+and always reevaluates current review evidence. Candidate bytes and modification
+times stay unchanged when reused. Operational timestamps do not define content
+identity. Changed lexical inputs affect that entry; changed shared inputs affect
+their dependents. Historical judgments remain visible as stale evidence.
+
+Local reads and writes have at most three attempts per boundary. Exhausted
+entry failures remain visible as `technical-error` with the exact entry and path;
+unrelated entries continue. Malformed records and reviews are isolated to their
+identifiable scope, while unidentifiable review failures cannot approve any
+entry. Linguistic disputes receive no agreement-seeking retry. This saved-input
+path has no remote response transport or paid provider calls. A failure to write
+the final report remains a run failure; already committed entry states survive.
 
 To refresh the checked-in app data after an approved linguistic correction:
 
@@ -100,6 +114,25 @@ forms, voseo, rare categories, alternatives, hortatives, possession aspect,
 weather usage, malformed input isolation and stale-review rejection. An offline
 Android Metro export establishes packaging, not installed-device or release
 certification. The broader corpus and release milestones remain separate.
+
+## Continued production and recovery
+
+`recovery-source-tables.json` retains the unmodified source results for cantar,
+bailar and beber; `recovery-source-evidence.json` retains their exact dictionary
+records, selected learner senses and archive/line hashes. Attribution and license
+notices remain in `notices/`. `recovery-generation.py` reproduces this bounded
+source import without replacing earlier records. The saved lexical inputs alone
+suffice for ordinary offline rebuilding; source archives and compilers are only
+needed to repeat extraction.
+
+`review-evidence/recovery-linguistic-review.json` records fresh independent
+decision-level judgments for the three entries and llover's scoped expansion
+binding. Its earlier judgments remain intact. Recovery/reporting changes now
+leave the unchanged linguistic expansion binding alone; only the production
+expansion function source is bound, rather than the whole runner file.
+`recovery-mechanical-verification.json`, `recovery-offline-verification.json`
+and `recovery-code-review.md` record separate mechanical, rebuild/packaging and
+code/spec checks. Account subagent token and cost measurements are unavailable.
 
 ## Pronominal and restricted entries
 

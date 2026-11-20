@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { bundledData } from '../src/linguistic/index.ts';
 import { groupCells } from '../src/application/index.ts';
 import { defaults } from '../src/application/preferences.ts';
+import type { Id } from '../src/linguistic/contracts.ts';
 
 test('bundled pronominal table retains clitics, stress and subject meanings in grouped alternatives', async () => {
   const { detail, content } = await bundledData.loadEntry('es:entry-00879', 'en');
@@ -23,7 +24,7 @@ test('bundled pronominal table retains clitics, stress and subject meanings in g
 });
 
 test('production bundle loads complete imported tables in source frequency order offline', async () => {
-  assert.deepEqual(bundledData.catalogue.map(e => e.infinitive), ['tener', 'hacer', 'hablar', 'vivir', 'comer', 'llover', 'arrepentirse']);
+  assert.deepEqual(bundledData.catalogue.map(e => e.infinitive), ['tener', 'hacer', 'hablar', 'vivir', 'comer', 'cantar', 'bailar', 'beber', 'llover', 'arrepentirse']);
   assert.equal(bundledData.build.requiredUses.length, 279);
   for (const item of bundledData.catalogue) {
     const { detail, content } = await bundledData.loadEntry(item.id, 'en');
@@ -41,6 +42,25 @@ test('production bundle loads complete imported tables in source frequency order
   }
   await assert.rejects(bundledData.loadEntry('es:missing', 'en'));
   await assert.rejects(bundledData.loadEntry('es:entry-09734', 'fr'));
+});
+
+test('continued production entries load regional forms and English meanings from the offline bundle', async () => {
+  const examples: [Id, string, string, string, string][] = [
+    ['es:entry-01828', 'canto', 'cantás', 'cantado', 'I sing'],
+    ['es:entry-01525', 'bailo', 'bailás', 'bailado', 'I dance'],
+    ['es:entry-01588', 'bebo', 'bebés', 'bebido', 'I drink'],
+  ];
+  for (const [id, present, voseo, participle, gloss] of examples) {
+    const { detail, content } = await bundledData.loadEntry(id, 'en');
+    const first = detail.cells.find(c => c.categoryId === 'es:present' && c.subjectId === 'es:yo');
+    assert.ok(first);
+    assert.deepEqual(first.realization, { kind: 'forms', alternatives: [present] });
+    assert.deepEqual(content.cells[first.id]?.glosses, [gloss]);
+    const regional = detail.cells.find(c => c.categoryId === 'es:present' && c.subjectId === 'es:vos');
+    assert.deepEqual(regional?.realization, { kind: 'forms', alternatives: [voseo] });
+    const compound = detail.cells.find(c => c.categoryId === 'es:present-perfect' && c.subjectId === 'es:yo');
+    assert.deepEqual(compound?.realization, { kind: 'forms', alternatives: [`he ${participle}`] });
+  }
 });
 
 test('bundled restricted uses retain weather meanings and explanations on their own display groups', async () => {

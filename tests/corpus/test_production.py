@@ -3,9 +3,11 @@ from pathlib import Path
 import shutil
 import tempfile
 import unittest
+from unittest.mock import patch
+import os
 
 from tooling.corpus.common import read, write
-from tooling.production.runner import run
+from tooling.production.runner import bundle, run
 from tooling.benchmark.runner import input_units
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -21,6 +23,107 @@ class ProductionTests(unittest.TestCase):
         record['impersonal'] = {'kind': 'absence', 'explanation': 'Synthetic personal-use decision.'}
         write(path / 'lexicon.json', {'records': [record]})
         return record
+
+    def test_resume_retains_atomic_entries_and_reevaluates_changed_reviews(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            shutil.copytree(ROOT / 'corpus/production', base / 'inputs', ignore=shutil.ignore_patterns('output'))
+            real_replace = os.replace
+            completed = []
+
+            def interrupt_after_first_state(source, destination):
+                real_replace(source, destination)
+                if Path(destination).parent.name == 'states':
+                    completed.append(Path(destination))
+                    raise KeyboardInterrupt('synthetic interruption')
+
+            with patch('os.replace', side_effect=interrupt_after_first_state):
+                with self.assertRaises(KeyboardInterrupt):
+                    run(base / 'inputs', base / 'output')
+            self.assertEqual(1, len(completed))
+            state = read(completed[0])
+            candidate = base / 'output/entries' / completed[0].name
+            saved = candidate.read_bytes(), candidate.stat().st_mtime_ns
+            write(base / 'inputs/review-evidence/new-dispute.json', {
+                'reviewer': {'kind': 'account-subagent', 'model': 'synthetic-test', 'effort': 'synthetic'},
+                'decisions': [{'unit': 'lexical:' + state['id'],
+                               'inputHash': state['inputs']['lexical:' + state['id']],
+                               'verdict': 'dispute', 'reason': 'Synthetic unchanged disagreement',
+                               'evidence': ['synthetic fixture']}]})
+            report = run(base / 'inputs', base / 'output')
+            row = next(row for row in report['entries'] if row['id'] == state['id'])
+            self.assertEqual('review-required', row['status'])
+            self.assertEqual(saved, (candidate.read_bytes(), candidate.stat().st_mtime_ns))
+            self.assertEqual(report, run(base / 'inputs', base / 'output'))
+            self.assertGreater(report['usableEntries'], 0)
+
+    def test_corrupt_checkpoint_and_exhausted_local_write_leave_other_entries_usable(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            shutil.copytree(ROOT / 'corpus/production', base / 'inputs', ignore=shutil.ignore_patterns('output'))
+            baseline = run(base / 'inputs', base / 'output')
+            usable = [row for row in baseline['entries'] if row['usable']]
+            affected, unaffected = usable[:2]
+            affected_path = base / 'output/entries' / (affected['id'].replace(':', '-') + '.json')
+            unaffected_path = base / 'output/entries' / (unaffected['id'].replace(':', '-') + '.json')
+            saved = unaffected_path.read_bytes(), unaffected_path.stat().st_mtime_ns
+            affected_path.write_text('{corrupt')
+            real_replace = os.replace
+            attempts = []
+
+            def fail_one_entry(source, destination):
+                if Path(destination) == affected_path:
+                    attempts.append(str(destination))
+                    raise OSError('synthetic disk failure')
+                return real_replace(source, destination)
+
+            with patch('os.replace', side_effect=fail_one_entry):
+                failed = run(base / 'inputs', base / 'output')
+            self.assertEqual(3, len(attempts))
+            row = next(row for row in failed['entries'] if row['id'] == affected['id'])
+            self.assertEqual('technical-error', row['status'])
+            self.assertFalse(row['usable'])
+            self.assertIn(str(affected_path), row['technicalFailure']['scope'])
+            self.assertIn('exhausted 3 attempts', row['technicalFailure']['scope'])
+            self.assertEqual(baseline['usableEntries'] - 1, failed['usableEntries'])
+            catalogue = bundle(base / 'output', base / 'bundle', inputs=base / 'inputs')
+            self.assertIn(unaffected['id'], [entry['id'] for entry in catalogue])
+            self.assertNotIn(affected['id'], [entry['id'] for entry in catalogue])
+            self.assertEqual(saved, (unaffected_path.read_bytes(), unaffected_path.stat().st_mtime_ns))
+            recovered = run(base / 'inputs', base / 'output')
+            self.assertEqual(baseline, recovered)
+            state_path = base / 'output/states' / unaffected_path.name
+            state_path.write_text('[]')
+            self.assertEqual(baseline, run(base / 'inputs', base / 'output'))
+
+    def test_lexical_correction_rebuilds_only_affected_candidate_and_malformed_reviews_are_not_approval(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            shutil.copytree(ROOT / 'corpus/production', base / 'inputs', ignore=shutil.ignore_patterns('output'))
+            baseline = run(base / 'inputs', base / 'output')
+            hablar = next(row for row in baseline['entries'] if row['lemma'] == 'hablar')
+            unaffected = next(row for row in baseline['entries'] if row['lemma'] == 'comer')
+            stable_path = base / 'output/entries' / (unaffected['id'].replace(':', '-') + '.json')
+            saved = stable_path.read_bytes(), stable_path.stat().st_mtime_ns
+            lexicon = read(base / 'inputs/lexicon.json')
+            record = next(record for record in lexicon['records'] if record['lemma'] == 'hablar')
+            record['english']['base'] = 'converse'
+            write(base / 'inputs/lexicon.json', lexicon)
+            changed = run(base / 'inputs', base / 'output')
+            row = next(row for row in changed['entries'] if row['id'] == hablar['id'])
+            self.assertEqual('review-required', row['status'])
+            self.assertTrue(row['review']['stale'])
+            self.assertEqual(baseline['usableEntries'] - 1, changed['usableEntries'])
+            self.assertEqual('usable', next(row for row in changed['entries'] if row['id'] == unaffected['id'])['status'])
+            candidate = read(base / 'output/entries' / (hablar['id'].replace(':', '-') + '.json'))
+            self.assertEqual(['I converse'], candidate['contents'][0]['cells'][hablar['id'] + '-cell-001']['glosses'])
+            self.assertEqual(saved, (stable_path.read_bytes(), stable_path.stat().st_mtime_ns))
+            write(base / 'inputs/review-evidence/malformed.json', [])
+            malformed = run(base / 'inputs', base / 'output')
+            self.assertEqual(0, malformed['usableEntries'])
+            row = next(row for row in malformed['entries'] if row['id'] == unaffected['id'])
+            self.assertEqual('malformed.json', row['review']['invalid'][0]['artifact'])
+            self.assertEqual(saved, (stable_path.read_bytes(), stable_path.stat().st_mtime_ns))
 
     def test_saved_batch_accounts_for_full_inventory_without_claiming_missing_review(self):
         with tempfile.TemporaryDirectory() as directory:

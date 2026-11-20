@@ -1,0 +1,3248 @@
+{
+  "cantar": {
+    "castellano": {
+      "info": {
+        "model": "hablar",
+        "region": "castellano"
+      },
+      "conjugation": {
+        "Impersonal": {
+          "Infinitivo": "cantar",
+          "Gerundio": "cantando",
+          "Participio": "cantado"
+        },
+        "Indicativo": {
+          "Presente": [
+            "canto",
+            "cantas",
+            "canta",
+            "cantamos",
+            "cantáis",
+            "cantan"
+          ],
+          "PreteritoImperfecto": [
+            "cantaba",
+            "cantabas",
+            "cantaba",
+            "cantábamos",
+            "cantabais",
+            "cantaban"
+          ],
+          "PreteritoIndefinido": [
+            "canté",
+            "cantaste",
+            "cantó",
+            "cantamos",
+            "cantasteis",
+            "cantaron"
+          ],
+          "FuturoImperfecto": [
+            "cantaré",
+            "cantarás",
+            "cantará",
+            "cantaremos",
+            "cantaréis",
+            "cantarán"
+          ],
+          "CondicionalSimple": [
+            "cantaría",
+            "cantarías",
+            "cantaría",
+            "cantaríamos",
+            "cantaríais",
+            "cantarían"
+          ],
+          "PreteritoPerfecto": [
+            "he cantado",
+            "has cantado",
+            "ha cantado",
+            "hemos cantado",
+            "habéis cantado",
+            "han cantado"
+          ],
+          "PreteritoPluscuamperfecto": [
+            "había cantado",
+            "habías cantado",
+            "había cantado",
+            "habíamos cantado",
+            "habíais cantado",
+            "habían cantado"
+          ],
+          "PreteritoAnterior": [
+            "hube cantado",
+            "hubiste cantado",
+            "hubo cantado",
+            "hubimos cantado",
+            "hubisteis cantado",
+            "hubieron cantado"
+          ],
+          "FuturoPerfecto": [
+            "habré cantado",
+            "habrás cantado",
+            "habrá cantado",
+            "habremos cantado",
+            "habréis cantado",
+            "habrán cantado"
+          ],
+          "CondicionalCompuesto": [
+            "habría cantado",
+            "habrías cantado",
+            "habría cantado",
+            "habríamos cantado",
+            "habríais cantado",
+            "habrían cantado"
+          ]
+        },
+        "Subjuntivo": {
+          "Presente": [
+            "cante",
+            "cantes",
+            "cante",
+            "cantemos",
+            "cantéis",
+            "canten"
+          ],
+          "PreteritoImperfectoRa": [
+            "cantara",
+            "cantaras",
+            "cantara",
+            "cantáramos",
+            "cantarais",
+            "cantaran"
+          ],
+          "PreteritoImperfectoSe": [
+            "cantase",
+            "cantases",
+            "cantase",
+            "cantásemos",
+            "cantaseis",
+            "cantasen"
+          ],
+          "FuturoImperfecto": [
+            "cantare",
+            "cantares",
+            "cantare",
+            "cantáremos",
+            "cantareis",
+            "cantaren"
+          ],
+          "PreteritoPerfecto": [
+            "haya cantado",
+            "hayas cantado",
+            "haya cantado",
+            "hayamos cantado",
+            "hayáis cantado",
+            "hayan cantado"
+          ],
+          "PreteritoPluscuamperfectoRa": [
+            "hubiera cantado",
+            "hubieras cantado",
+            "hubiera cantado",
+            "hubiéramos cantado",
+            "hubierais cantado",
+            "hubieran cantado"
+          ],
+          "PreteritoPluscuamperfectoSe": [
+            "hubiese cantado",
+            "hubieses cantado",
+            "hubiese cantado",
+            "hubiésemos cantado",
+            "hubieseis cantado",
+            "hubiesen cantado"
+          ],
+          "FuturoPerfecto": [
+            "hubiere cantado",
+            "hubieres cantado",
+            "hubiere cantado",
+            "hubiéremos cantado",
+            "hubiereis cantado",
+            "hubieren cantado"
+          ]
+        },
+        "Imperativo": {
+          "Afirmativo": [
+            "-",
+            "canta",
+            "-",
+            "cantemos",
+            "cantad",
+            "-"
+          ],
+          "Negativo": [
+            "-",
+            "no cantes",
+            "-",
+            "no cantemos",
+            "no cantéis",
+            "-"
+          ]
+        }
+      },
+      "source_results": [
+        {
+          "info": {
+            "model": "hablar",
+            "region": "castellano"
+          },
+          "conjugation": {
+            "Impersonal": {
+              "Infinitivo": "cantar",
+              "Gerundio": "cantando",
+              "Participio": "cantado"
+            },
+            "Indicativo": {
+              "Presente": [
+                "canto",
+                "cantas",
+                "canta",
+                "cantamos",
+                "cantáis",
+                "cantan"
+              ],
+              "PreteritoImperfecto": [
+                "cantaba",
+                "cantabas",
+                "cantaba",
+                "cantábamos",
+                "cantabais",
+                "cantaban"
+              ],
+              "PreteritoIndefinido": [
+                "canté",
+                "cantaste",
+                "cantó",
+                "cantamos",
+                "cantasteis",
+                "cantaron"
+              ],
+              "FuturoImperfecto": [
+                "cantaré",
+                "cantarás",
+                "cantará",
+                "cantaremos",
+                "cantaréis",
+                "cantarán"
+              ],
+              "CondicionalSimple": [
+                "cantaría",
+                "cantarías",
+                "cantaría",
+                "cantaríamos",
+                "cantaríais",
+                "cantarían"
+              ],
+              "PreteritoPerfecto": [
+                "he cantado",
+                "has cantado",
+                "ha cantado",
+                "hemos cantado",
+                "habéis cantado",
+                "han cantado"
+              ],
+              "PreteritoPluscuamperfecto": [
+                "había cantado",
+                "habías cantado",
+                "había cantado",
+                "habíamos cantado",
+                "habíais cantado",
+                "habían cantado"
+              ],
+              "PreteritoAnterior": [
+                "hube cantado",
+                "hubiste cantado",
+                "hubo cantado",
+                "hubimos cantado",
+                "hubisteis cantado",
+                "hubieron cantado"
+              ],
+              "FuturoPerfecto": [
+                "habré cantado",
+                "habrás cantado",
+                "habrá cantado",
+                "habremos cantado",
+                "habréis cantado",
+                "habrán cantado"
+              ],
+              "CondicionalCompuesto": [
+                "habría cantado",
+                "habrías cantado",
+                "habría cantado",
+                "habríamos cantado",
+                "habríais cantado",
+                "habrían cantado"
+              ]
+            },
+            "Subjuntivo": {
+              "Presente": [
+                "cante",
+                "cantes",
+                "cante",
+                "cantemos",
+                "cantéis",
+                "canten"
+              ],
+              "PreteritoImperfectoRa": [
+                "cantara",
+                "cantaras",
+                "cantara",
+                "cantáramos",
+                "cantarais",
+                "cantaran"
+              ],
+              "PreteritoImperfectoSe": [
+                "cantase",
+                "cantases",
+                "cantase",
+                "cantásemos",
+                "cantaseis",
+                "cantasen"
+              ],
+              "FuturoImperfecto": [
+                "cantare",
+                "cantares",
+                "cantare",
+                "cantáremos",
+                "cantareis",
+                "cantaren"
+              ],
+              "PreteritoPerfecto": [
+                "haya cantado",
+                "hayas cantado",
+                "haya cantado",
+                "hayamos cantado",
+                "hayáis cantado",
+                "hayan cantado"
+              ],
+              "PreteritoPluscuamperfectoRa": [
+                "hubiera cantado",
+                "hubieras cantado",
+                "hubiera cantado",
+                "hubiéramos cantado",
+                "hubierais cantado",
+                "hubieran cantado"
+              ],
+              "PreteritoPluscuamperfectoSe": [
+                "hubiese cantado",
+                "hubieses cantado",
+                "hubiese cantado",
+                "hubiésemos cantado",
+                "hubieseis cantado",
+                "hubiesen cantado"
+              ],
+              "FuturoPerfecto": [
+                "hubiere cantado",
+                "hubieres cantado",
+                "hubiere cantado",
+                "hubiéremos cantado",
+                "hubiereis cantado",
+                "hubieren cantado"
+              ]
+            },
+            "Imperativo": {
+              "Afirmativo": [
+                "-",
+                "canta",
+                "-",
+                "cantemos",
+                "cantad",
+                "-"
+              ],
+              "Negativo": [
+                "-",
+                "no cantes",
+                "-",
+                "no cantemos",
+                "no cantéis",
+                "-"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "voseo": {
+      "info": {
+        "model": "hablar",
+        "region": "voseo"
+      },
+      "conjugation": {
+        "Impersonal": {
+          "Infinitivo": "cantar",
+          "Gerundio": "cantando",
+          "Participio": "cantado"
+        },
+        "Indicativo": {
+          "Presente": [
+            "canto",
+            "cantás",
+            "canta",
+            "cantamos",
+            "cantan",
+            "cantan"
+          ],
+          "PreteritoImperfecto": [
+            "cantaba",
+            "cantabas",
+            "cantaba",
+            "cantábamos",
+            "cantaban",
+            "cantaban"
+          ],
+          "PreteritoIndefinido": [
+            "canté",
+            "cantaste",
+            "cantó",
+            "cantamos",
+            "cantaron",
+            "cantaron"
+          ],
+          "FuturoImperfecto": [
+            "cantaré",
+            "cantarás",
+            "cantará",
+            "cantaremos",
+            "cantarán",
+            "cantarán"
+          ],
+          "CondicionalSimple": [
+            "cantaría",
+            "cantarías",
+            "cantaría",
+            "cantaríamos",
+            "cantarían",
+            "cantarían"
+          ],
+          "PreteritoPerfecto": [
+            "he cantado",
+            "has cantado",
+            "ha cantado",
+            "hemos cantado",
+            "han cantado",
+            "han cantado"
+          ],
+          "PreteritoPluscuamperfecto": [
+            "había cantado",
+            "habías cantado",
+            "había cantado",
+            "habíamos cantado",
+            "habían cantado",
+            "habían cantado"
+          ],
+          "PreteritoAnterior": [
+            "hube cantado",
+            "hubiste cantado",
+            "hubo cantado",
+            "hubimos cantado",
+            "hubieron cantado",
+            "hubieron cantado"
+          ],
+          "FuturoPerfecto": [
+            "habré cantado",
+            "habrás cantado",
+            "habrá cantado",
+            "habremos cantado",
+            "habrán cantado",
+            "habrán cantado"
+          ],
+          "CondicionalCompuesto": [
+            "habría cantado",
+            "habrías cantado",
+            "habría cantado",
+            "habríamos cantado",
+            "habrían cantado",
+            "habrían cantado"
+          ]
+        },
+        "Subjuntivo": {
+          "Presente": [
+            "cante",
+            "cantes",
+            "cante",
+            "cantemos",
+            "canten",
+            "canten"
+          ],
+          "PreteritoImperfectoRa": [
+            "cantara",
+            "cantaras",
+            "cantara",
+            "cantáramos",
+            "cantaran",
+            "cantaran"
+          ],
+          "PreteritoImperfectoSe": [
+            "cantase",
+            "cantases",
+            "cantase",
+            "cantásemos",
+            "cantasen",
+            "cantasen"
+          ],
+          "FuturoImperfecto": [
+            "cantare",
+            "cantares",
+            "cantare",
+            "cantáremos",
+            "cantaren",
+            "cantaren"
+          ],
+          "PreteritoPerfecto": [
+            "haya cantado",
+            "hayas cantado",
+            "haya cantado",
+            "hayamos cantado",
+            "hayan cantado",
+            "hayan cantado"
+          ],
+          "PreteritoPluscuamperfectoRa": [
+            "hubiera cantado",
+            "hubieras cantado",
+            "hubiera cantado",
+            "hubiéramos cantado",
+            "hubieran cantado",
+            "hubieran cantado"
+          ],
+          "PreteritoPluscuamperfectoSe": [
+            "hubiese cantado",
+            "hubieses cantado",
+            "hubiese cantado",
+            "hubiésemos cantado",
+            "hubiesen cantado",
+            "hubiesen cantado"
+          ],
+          "FuturoPerfecto": [
+            "hubiere cantado",
+            "hubieres cantado",
+            "hubiere cantado",
+            "hubiéremos cantado",
+            "hubieren cantado",
+            "hubieren cantado"
+          ]
+        },
+        "Imperativo": {
+          "Afirmativo": [
+            "-",
+            "cantá",
+            "-",
+            "cantemos",
+            "canten",
+            "-"
+          ],
+          "Negativo": [
+            "-",
+            "no cantes",
+            "-",
+            "no cantemos",
+            "no canten",
+            "-"
+          ]
+        }
+      },
+      "source_results": [
+        {
+          "info": {
+            "model": "hablar",
+            "region": "voseo"
+          },
+          "conjugation": {
+            "Impersonal": {
+              "Infinitivo": "cantar",
+              "Gerundio": "cantando",
+              "Participio": "cantado"
+            },
+            "Indicativo": {
+              "Presente": [
+                "canto",
+                "cantás",
+                "canta",
+                "cantamos",
+                "cantan",
+                "cantan"
+              ],
+              "PreteritoImperfecto": [
+                "cantaba",
+                "cantabas",
+                "cantaba",
+                "cantábamos",
+                "cantaban",
+                "cantaban"
+              ],
+              "PreteritoIndefinido": [
+                "canté",
+                "cantaste",
+                "cantó",
+                "cantamos",
+                "cantaron",
+                "cantaron"
+              ],
+              "FuturoImperfecto": [
+                "cantaré",
+                "cantarás",
+                "cantará",
+                "cantaremos",
+                "cantarán",
+                "cantarán"
+              ],
+              "CondicionalSimple": [
+                "cantaría",
+                "cantarías",
+                "cantaría",
+                "cantaríamos",
+                "cantarían",
+                "cantarían"
+              ],
+              "PreteritoPerfecto": [
+                "he cantado",
+                "has cantado",
+                "ha cantado",
+                "hemos cantado",
+                "han cantado",
+                "han cantado"
+              ],
+              "PreteritoPluscuamperfecto": [
+                "había cantado",
+                "habías cantado",
+                "había cantado",
+                "habíamos cantado",
+                "habían cantado",
+                "habían cantado"
+              ],
+              "PreteritoAnterior": [
+                "hube cantado",
+                "hubiste cantado",
+                "hubo cantado",
+                "hubimos cantado",
+                "hubieron cantado",
+                "hubieron cantado"
+              ],
+              "FuturoPerfecto": [
+                "habré cantado",
+                "habrás cantado",
+                "habrá cantado",
+                "habremos cantado",
+                "habrán cantado",
+                "habrán cantado"
+              ],
+              "CondicionalCompuesto": [
+                "habría cantado",
+                "habrías cantado",
+                "habría cantado",
+                "habríamos cantado",
+                "habrían cantado",
+                "habrían cantado"
+              ]
+            },
+            "Subjuntivo": {
+              "Presente": [
+                "cante",
+                "cantes",
+                "cante",
+                "cantemos",
+                "canten",
+                "canten"
+              ],
+              "PreteritoImperfectoRa": [
+                "cantara",
+                "cantaras",
+                "cantara",
+                "cantáramos",
+                "cantaran",
+                "cantaran"
+              ],
+              "PreteritoImperfectoSe": [
+                "cantase",
+                "cantases",
+                "cantase",
+                "cantásemos",
+                "cantasen",
+                "cantasen"
+              ],
+              "FuturoImperfecto": [
+                "cantare",
+                "cantares",
+                "cantare",
+                "cantáremos",
+                "cantaren",
+                "cantaren"
+              ],
+              "PreteritoPerfecto": [
+                "haya cantado",
+                "hayas cantado",
+                "haya cantado",
+                "hayamos cantado",
+                "hayan cantado",
+                "hayan cantado"
+              ],
+              "PreteritoPluscuamperfectoRa": [
+                "hubiera cantado",
+                "hubieras cantado",
+                "hubiera cantado",
+                "hubiéramos cantado",
+                "hubieran cantado",
+                "hubieran cantado"
+              ],
+              "PreteritoPluscuamperfectoSe": [
+                "hubiese cantado",
+                "hubieses cantado",
+                "hubiese cantado",
+                "hubiésemos cantado",
+                "hubiesen cantado",
+                "hubiesen cantado"
+              ],
+              "FuturoPerfecto": [
+                "hubiere cantado",
+                "hubieres cantado",
+                "hubiere cantado",
+                "hubiéremos cantado",
+                "hubieren cantado",
+                "hubieren cantado"
+              ]
+            },
+            "Imperativo": {
+              "Afirmativo": [
+                "-",
+                "cantá",
+                "-",
+                "cantemos",
+                "canten",
+                "-"
+              ],
+              "Negativo": [
+                "-",
+                "no cantes",
+                "-",
+                "no cantemos",
+                "no canten",
+                "-"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "formal": {
+      "info": {
+        "model": "hablar",
+        "region": "formal"
+      },
+      "conjugation": {
+        "Impersonal": {
+          "Infinitivo": "cantar",
+          "Gerundio": "cantando",
+          "Participio": "cantado"
+        },
+        "Indicativo": {
+          "Presente": [
+            "canto",
+            "canta",
+            "canta",
+            "cantamos",
+            "cantan",
+            "cantan"
+          ],
+          "PreteritoImperfecto": [
+            "cantaba",
+            "cantaba",
+            "cantaba",
+            "cantábamos",
+            "cantaban",
+            "cantaban"
+          ],
+          "PreteritoIndefinido": [
+            "canté",
+            "cantó",
+            "cantó",
+            "cantamos",
+            "cantaron",
+            "cantaron"
+          ],
+          "FuturoImperfecto": [
+            "cantaré",
+            "cantará",
+            "cantará",
+            "cantaremos",
+            "cantarán",
+            "cantarán"
+          ],
+          "CondicionalSimple": [
+            "cantaría",
+            "cantaría",
+            "cantaría",
+            "cantaríamos",
+            "cantarían",
+            "cantarían"
+          ],
+          "PreteritoPerfecto": [
+            "he cantado",
+            "ha cantado",
+            "ha cantado",
+            "hemos cantado",
+            "han cantado",
+            "han cantado"
+          ],
+          "PreteritoPluscuamperfecto": [
+            "había cantado",
+            "había cantado",
+            "había cantado",
+            "habíamos cantado",
+            "habían cantado",
+            "habían cantado"
+          ],
+          "PreteritoAnterior": [
+            "hube cantado",
+            "hubo cantado",
+            "hubo cantado",
+            "hubimos cantado",
+            "hubieron cantado",
+            "hubieron cantado"
+          ],
+          "FuturoPerfecto": [
+            "habré cantado",
+            "habrá cantado",
+            "habrá cantado",
+            "habremos cantado",
+            "habrán cantado",
+            "habrán cantado"
+          ],
+          "CondicionalCompuesto": [
+            "habría cantado",
+            "habría cantado",
+            "habría cantado",
+            "habríamos cantado",
+            "habrían cantado",
+            "habrían cantado"
+          ]
+        },
+        "Subjuntivo": {
+          "Presente": [
+            "cante",
+            "cante",
+            "cante",
+            "cantemos",
+            "canten",
+            "canten"
+          ],
+          "PreteritoImperfectoRa": [
+            "cantara",
+            "cantara",
+            "cantara",
+            "cantáramos",
+            "cantaran",
+            "cantaran"
+          ],
+          "PreteritoImperfectoSe": [
+            "cantase",
+            "cantase",
+            "cantase",
+            "cantásemos",
+            "cantasen",
+            "cantasen"
+          ],
+          "FuturoImperfecto": [
+            "cantare",
+            "cantare",
+            "cantare",
+            "cantáremos",
+            "cantaren",
+            "cantaren"
+          ],
+          "PreteritoPerfecto": [
+            "haya cantado",
+            "haya cantado",
+            "haya cantado",
+            "hayamos cantado",
+            "hayan cantado",
+            "hayan cantado"
+          ],
+          "PreteritoPluscuamperfectoRa": [
+            "hubiera cantado",
+            "hubiera cantado",
+            "hubiera cantado",
+            "hubiéramos cantado",
+            "hubieran cantado",
+            "hubieran cantado"
+          ],
+          "PreteritoPluscuamperfectoSe": [
+            "hubiese cantado",
+            "hubiese cantado",
+            "hubiese cantado",
+            "hubiésemos cantado",
+            "hubiesen cantado",
+            "hubiesen cantado"
+          ],
+          "FuturoPerfecto": [
+            "hubiere cantado",
+            "hubiere cantado",
+            "hubiere cantado",
+            "hubiéremos cantado",
+            "hubieren cantado",
+            "hubieren cantado"
+          ]
+        },
+        "Imperativo": {
+          "Afirmativo": [
+            "-",
+            "cante",
+            "-",
+            "cantemos",
+            "canten",
+            "-"
+          ],
+          "Negativo": [
+            "-",
+            "no cante",
+            "-",
+            "no cantemos",
+            "no canten",
+            "-"
+          ]
+        }
+      },
+      "source_results": [
+        {
+          "info": {
+            "model": "hablar",
+            "region": "formal"
+          },
+          "conjugation": {
+            "Impersonal": {
+              "Infinitivo": "cantar",
+              "Gerundio": "cantando",
+              "Participio": "cantado"
+            },
+            "Indicativo": {
+              "Presente": [
+                "canto",
+                "canta",
+                "canta",
+                "cantamos",
+                "cantan",
+                "cantan"
+              ],
+              "PreteritoImperfecto": [
+                "cantaba",
+                "cantaba",
+                "cantaba",
+                "cantábamos",
+                "cantaban",
+                "cantaban"
+              ],
+              "PreteritoIndefinido": [
+                "canté",
+                "cantó",
+                "cantó",
+                "cantamos",
+                "cantaron",
+                "cantaron"
+              ],
+              "FuturoImperfecto": [
+                "cantaré",
+                "cantará",
+                "cantará",
+                "cantaremos",
+                "cantarán",
+                "cantarán"
+              ],
+              "CondicionalSimple": [
+                "cantaría",
+                "cantaría",
+                "cantaría",
+                "cantaríamos",
+                "cantarían",
+                "cantarían"
+              ],
+              "PreteritoPerfecto": [
+                "he cantado",
+                "ha cantado",
+                "ha cantado",
+                "hemos cantado",
+                "han cantado",
+                "han cantado"
+              ],
+              "PreteritoPluscuamperfecto": [
+                "había cantado",
+                "había cantado",
+                "había cantado",
+                "habíamos cantado",
+                "habían cantado",
+                "habían cantado"
+              ],
+              "PreteritoAnterior": [
+                "hube cantado",
+                "hubo cantado",
+                "hubo cantado",
+                "hubimos cantado",
+                "hubieron cantado",
+                "hubieron cantado"
+              ],
+              "FuturoPerfecto": [
+                "habré cantado",
+                "habrá cantado",
+                "habrá cantado",
+                "habremos cantado",
+                "habrán cantado",
+                "habrán cantado"
+              ],
+              "CondicionalCompuesto": [
+                "habría cantado",
+                "habría cantado",
+                "habría cantado",
+                "habríamos cantado",
+                "habrían cantado",
+                "habrían cantado"
+              ]
+            },
+            "Subjuntivo": {
+              "Presente": [
+                "cante",
+                "cante",
+                "cante",
+                "cantemos",
+                "canten",
+                "canten"
+              ],
+              "PreteritoImperfectoRa": [
+                "cantara",
+                "cantara",
+                "cantara",
+                "cantáramos",
+                "cantaran",
+                "cantaran"
+              ],
+              "PreteritoImperfectoSe": [
+                "cantase",
+                "cantase",
+                "cantase",
+                "cantásemos",
+                "cantasen",
+                "cantasen"
+              ],
+              "FuturoImperfecto": [
+                "cantare",
+                "cantare",
+                "cantare",
+                "cantáremos",
+                "cantaren",
+                "cantaren"
+              ],
+              "PreteritoPerfecto": [
+                "haya cantado",
+                "haya cantado",
+                "haya cantado",
+                "hayamos cantado",
+                "hayan cantado",
+                "hayan cantado"
+              ],
+              "PreteritoPluscuamperfectoRa": [
+                "hubiera cantado",
+                "hubiera cantado",
+                "hubiera cantado",
+                "hubiéramos cantado",
+                "hubieran cantado",
+                "hubieran cantado"
+              ],
+              "PreteritoPluscuamperfectoSe": [
+                "hubiese cantado",
+                "hubiese cantado",
+                "hubiese cantado",
+                "hubiésemos cantado",
+                "hubiesen cantado",
+                "hubiesen cantado"
+              ],
+              "FuturoPerfecto": [
+                "hubiere cantado",
+                "hubiere cantado",
+                "hubiere cantado",
+                "hubiéremos cantado",
+                "hubieren cantado",
+                "hubieren cantado"
+              ]
+            },
+            "Imperativo": {
+              "Afirmativo": [
+                "-",
+                "cante",
+                "-",
+                "cantemos",
+                "canten",
+                "-"
+              ],
+              "Negativo": [
+                "-",
+                "no cante",
+                "-",
+                "no cantemos",
+                "no canten",
+                "-"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "bailar": {
+    "castellano": {
+      "info": {
+        "model": "hablar",
+        "region": "castellano"
+      },
+      "conjugation": {
+        "Impersonal": {
+          "Infinitivo": "bailar",
+          "Gerundio": "bailando",
+          "Participio": "bailado"
+        },
+        "Indicativo": {
+          "Presente": [
+            "bailo",
+            "bailas",
+            "baila",
+            "bailamos",
+            "bailáis",
+            "bailan"
+          ],
+          "PreteritoImperfecto": [
+            "bailaba",
+            "bailabas",
+            "bailaba",
+            "bailábamos",
+            "bailabais",
+            "bailaban"
+          ],
+          "PreteritoIndefinido": [
+            "bailé",
+            "bailaste",
+            "bailó",
+            "bailamos",
+            "bailasteis",
+            "bailaron"
+          ],
+          "FuturoImperfecto": [
+            "bailaré",
+            "bailarás",
+            "bailará",
+            "bailaremos",
+            "bailaréis",
+            "bailarán"
+          ],
+          "CondicionalSimple": [
+            "bailaría",
+            "bailarías",
+            "bailaría",
+            "bailaríamos",
+            "bailaríais",
+            "bailarían"
+          ],
+          "PreteritoPerfecto": [
+            "he bailado",
+            "has bailado",
+            "ha bailado",
+            "hemos bailado",
+            "habéis bailado",
+            "han bailado"
+          ],
+          "PreteritoPluscuamperfecto": [
+            "había bailado",
+            "habías bailado",
+            "había bailado",
+            "habíamos bailado",
+            "habíais bailado",
+            "habían bailado"
+          ],
+          "PreteritoAnterior": [
+            "hube bailado",
+            "hubiste bailado",
+            "hubo bailado",
+            "hubimos bailado",
+            "hubisteis bailado",
+            "hubieron bailado"
+          ],
+          "FuturoPerfecto": [
+            "habré bailado",
+            "habrás bailado",
+            "habrá bailado",
+            "habremos bailado",
+            "habréis bailado",
+            "habrán bailado"
+          ],
+          "CondicionalCompuesto": [
+            "habría bailado",
+            "habrías bailado",
+            "habría bailado",
+            "habríamos bailado",
+            "habríais bailado",
+            "habrían bailado"
+          ]
+        },
+        "Subjuntivo": {
+          "Presente": [
+            "baile",
+            "bailes",
+            "baile",
+            "bailemos",
+            "bailéis",
+            "bailen"
+          ],
+          "PreteritoImperfectoRa": [
+            "bailara",
+            "bailaras",
+            "bailara",
+            "bailáramos",
+            "bailarais",
+            "bailaran"
+          ],
+          "PreteritoImperfectoSe": [
+            "bailase",
+            "bailases",
+            "bailase",
+            "bailásemos",
+            "bailaseis",
+            "bailasen"
+          ],
+          "FuturoImperfecto": [
+            "bailare",
+            "bailares",
+            "bailare",
+            "bailáremos",
+            "bailareis",
+            "bailaren"
+          ],
+          "PreteritoPerfecto": [
+            "haya bailado",
+            "hayas bailado",
+            "haya bailado",
+            "hayamos bailado",
+            "hayáis bailado",
+            "hayan bailado"
+          ],
+          "PreteritoPluscuamperfectoRa": [
+            "hubiera bailado",
+            "hubieras bailado",
+            "hubiera bailado",
+            "hubiéramos bailado",
+            "hubierais bailado",
+            "hubieran bailado"
+          ],
+          "PreteritoPluscuamperfectoSe": [
+            "hubiese bailado",
+            "hubieses bailado",
+            "hubiese bailado",
+            "hubiésemos bailado",
+            "hubieseis bailado",
+            "hubiesen bailado"
+          ],
+          "FuturoPerfecto": [
+            "hubiere bailado",
+            "hubieres bailado",
+            "hubiere bailado",
+            "hubiéremos bailado",
+            "hubiereis bailado",
+            "hubieren bailado"
+          ]
+        },
+        "Imperativo": {
+          "Afirmativo": [
+            "-",
+            "baila",
+            "-",
+            "bailemos",
+            "bailad",
+            "-"
+          ],
+          "Negativo": [
+            "-",
+            "no bailes",
+            "-",
+            "no bailemos",
+            "no bailéis",
+            "-"
+          ]
+        }
+      },
+      "source_results": [
+        {
+          "info": {
+            "model": "hablar",
+            "region": "castellano"
+          },
+          "conjugation": {
+            "Impersonal": {
+              "Infinitivo": "bailar",
+              "Gerundio": "bailando",
+              "Participio": "bailado"
+            },
+            "Indicativo": {
+              "Presente": [
+                "bailo",
+                "bailas",
+                "baila",
+                "bailamos",
+                "bailáis",
+                "bailan"
+              ],
+              "PreteritoImperfecto": [
+                "bailaba",
+                "bailabas",
+                "bailaba",
+                "bailábamos",
+                "bailabais",
+                "bailaban"
+              ],
+              "PreteritoIndefinido": [
+                "bailé",
+                "bailaste",
+                "bailó",
+                "bailamos",
+                "bailasteis",
+                "bailaron"
+              ],
+              "FuturoImperfecto": [
+                "bailaré",
+                "bailarás",
+                "bailará",
+                "bailaremos",
+                "bailaréis",
+                "bailarán"
+              ],
+              "CondicionalSimple": [
+                "bailaría",
+                "bailarías",
+                "bailaría",
+                "bailaríamos",
+                "bailaríais",
+                "bailarían"
+              ],
+              "PreteritoPerfecto": [
+                "he bailado",
+                "has bailado",
+                "ha bailado",
+                "hemos bailado",
+                "habéis bailado",
+                "han bailado"
+              ],
+              "PreteritoPluscuamperfecto": [
+                "había bailado",
+                "habías bailado",
+                "había bailado",
+                "habíamos bailado",
+                "habíais bailado",
+                "habían bailado"
+              ],
+              "PreteritoAnterior": [
+                "hube bailado",
+                "hubiste bailado",
+                "hubo bailado",
+                "hubimos bailado",
+                "hubisteis bailado",
+                "hubieron bailado"
+              ],
+              "FuturoPerfecto": [
+                "habré bailado",
+                "habrás bailado",
+                "habrá bailado",
+                "habremos bailado",
+                "habréis bailado",
+                "habrán bailado"
+              ],
+              "CondicionalCompuesto": [
+                "habría bailado",
+                "habrías bailado",
+                "habría bailado",
+                "habríamos bailado",
+                "habríais bailado",
+                "habrían bailado"
+              ]
+            },
+            "Subjuntivo": {
+              "Presente": [
+                "baile",
+                "bailes",
+                "baile",
+                "bailemos",
+                "bailéis",
+                "bailen"
+              ],
+              "PreteritoImperfectoRa": [
+                "bailara",
+                "bailaras",
+                "bailara",
+                "bailáramos",
+                "bailarais",
+                "bailaran"
+              ],
+              "PreteritoImperfectoSe": [
+                "bailase",
+                "bailases",
+                "bailase",
+                "bailásemos",
+                "bailaseis",
+                "bailasen"
+              ],
+              "FuturoImperfecto": [
+                "bailare",
+                "bailares",
+                "bailare",
+                "bailáremos",
+                "bailareis",
+                "bailaren"
+              ],
+              "PreteritoPerfecto": [
+                "haya bailado",
+                "hayas bailado",
+                "haya bailado",
+                "hayamos bailado",
+                "hayáis bailado",
+                "hayan bailado"
+              ],
+              "PreteritoPluscuamperfectoRa": [
+                "hubiera bailado",
+                "hubieras bailado",
+                "hubiera bailado",
+                "hubiéramos bailado",
+                "hubierais bailado",
+                "hubieran bailado"
+              ],
+              "PreteritoPluscuamperfectoSe": [
+                "hubiese bailado",
+                "hubieses bailado",
+                "hubiese bailado",
+                "hubiésemos bailado",
+                "hubieseis bailado",
+                "hubiesen bailado"
+              ],
+              "FuturoPerfecto": [
+                "hubiere bailado",
+                "hubieres bailado",
+                "hubiere bailado",
+                "hubiéremos bailado",
+                "hubiereis bailado",
+                "hubieren bailado"
+              ]
+            },
+            "Imperativo": {
+              "Afirmativo": [
+                "-",
+                "baila",
+                "-",
+                "bailemos",
+                "bailad",
+                "-"
+              ],
+              "Negativo": [
+                "-",
+                "no bailes",
+                "-",
+                "no bailemos",
+                "no bailéis",
+                "-"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "voseo": {
+      "info": {
+        "model": "hablar",
+        "region": "voseo"
+      },
+      "conjugation": {
+        "Impersonal": {
+          "Infinitivo": "bailar",
+          "Gerundio": "bailando",
+          "Participio": "bailado"
+        },
+        "Indicativo": {
+          "Presente": [
+            "bailo",
+            "bailás",
+            "baila",
+            "bailamos",
+            "bailan",
+            "bailan"
+          ],
+          "PreteritoImperfecto": [
+            "bailaba",
+            "bailabas",
+            "bailaba",
+            "bailábamos",
+            "bailaban",
+            "bailaban"
+          ],
+          "PreteritoIndefinido": [
+            "bailé",
+            "bailaste",
+            "bailó",
+            "bailamos",
+            "bailaron",
+            "bailaron"
+          ],
+          "FuturoImperfecto": [
+            "bailaré",
+            "bailarás",
+            "bailará",
+            "bailaremos",
+            "bailarán",
+            "bailarán"
+          ],
+          "CondicionalSimple": [
+            "bailaría",
+            "bailarías",
+            "bailaría",
+            "bailaríamos",
+            "bailarían",
+            "bailarían"
+          ],
+          "PreteritoPerfecto": [
+            "he bailado",
+            "has bailado",
+            "ha bailado",
+            "hemos bailado",
+            "han bailado",
+            "han bailado"
+          ],
+          "PreteritoPluscuamperfecto": [
+            "había bailado",
+            "habías bailado",
+            "había bailado",
+            "habíamos bailado",
+            "habían bailado",
+            "habían bailado"
+          ],
+          "PreteritoAnterior": [
+            "hube bailado",
+            "hubiste bailado",
+            "hubo bailado",
+            "hubimos bailado",
+            "hubieron bailado",
+            "hubieron bailado"
+          ],
+          "FuturoPerfecto": [
+            "habré bailado",
+            "habrás bailado",
+            "habrá bailado",
+            "habremos bailado",
+            "habrán bailado",
+            "habrán bailado"
+          ],
+          "CondicionalCompuesto": [
+            "habría bailado",
+            "habrías bailado",
+            "habría bailado",
+            "habríamos bailado",
+            "habrían bailado",
+            "habrían bailado"
+          ]
+        },
+        "Subjuntivo": {
+          "Presente": [
+            "baile",
+            "bailes",
+            "baile",
+            "bailemos",
+            "bailen",
+            "bailen"
+          ],
+          "PreteritoImperfectoRa": [
+            "bailara",
+            "bailaras",
+            "bailara",
+            "bailáramos",
+            "bailaran",
+            "bailaran"
+          ],
+          "PreteritoImperfectoSe": [
+            "bailase",
+            "bailases",
+            "bailase",
+            "bailásemos",
+            "bailasen",
+            "bailasen"
+          ],
+          "FuturoImperfecto": [
+            "bailare",
+            "bailares",
+            "bailare",
+            "bailáremos",
+            "bailaren",
+            "bailaren"
+          ],
+          "PreteritoPerfecto": [
+            "haya bailado",
+            "hayas bailado",
+            "haya bailado",
+            "hayamos bailado",
+            "hayan bailado",
+            "hayan bailado"
+          ],
+          "PreteritoPluscuamperfectoRa": [
+            "hubiera bailado",
+            "hubieras bailado",
+            "hubiera bailado",
+            "hubiéramos bailado",
+            "hubieran bailado",
+            "hubieran bailado"
+          ],
+          "PreteritoPluscuamperfectoSe": [
+            "hubiese bailado",
+            "hubieses bailado",
+            "hubiese bailado",
+            "hubiésemos bailado",
+            "hubiesen bailado",
+            "hubiesen bailado"
+          ],
+          "FuturoPerfecto": [
+            "hubiere bailado",
+            "hubieres bailado",
+            "hubiere bailado",
+            "hubiéremos bailado",
+            "hubieren bailado",
+            "hubieren bailado"
+          ]
+        },
+        "Imperativo": {
+          "Afirmativo": [
+            "-",
+            "bailá",
+            "-",
+            "bailemos",
+            "bailen",
+            "-"
+          ],
+          "Negativo": [
+            "-",
+            "no bailes",
+            "-",
+            "no bailemos",
+            "no bailen",
+            "-"
+          ]
+        }
+      },
+      "source_results": [
+        {
+          "info": {
+            "model": "hablar",
+            "region": "voseo"
+          },
+          "conjugation": {
+            "Impersonal": {
+              "Infinitivo": "bailar",
+              "Gerundio": "bailando",
+              "Participio": "bailado"
+            },
+            "Indicativo": {
+              "Presente": [
+                "bailo",
+                "bailás",
+                "baila",
+                "bailamos",
+                "bailan",
+                "bailan"
+              ],
+              "PreteritoImperfecto": [
+                "bailaba",
+                "bailabas",
+                "bailaba",
+                "bailábamos",
+                "bailaban",
+                "bailaban"
+              ],
+              "PreteritoIndefinido": [
+                "bailé",
+                "bailaste",
+                "bailó",
+                "bailamos",
+                "bailaron",
+                "bailaron"
+              ],
+              "FuturoImperfecto": [
+                "bailaré",
+                "bailarás",
+                "bailará",
+                "bailaremos",
+                "bailarán",
+                "bailarán"
+              ],
+              "CondicionalSimple": [
+                "bailaría",
+                "bailarías",
+                "bailaría",
+                "bailaríamos",
+                "bailarían",
+                "bailarían"
+              ],
+              "PreteritoPerfecto": [
+                "he bailado",
+                "has bailado",
+                "ha bailado",
+                "hemos bailado",
+                "han bailado",
+                "han bailado"
+              ],
+              "PreteritoPluscuamperfecto": [
+                "había bailado",
+                "habías bailado",
+                "había bailado",
+                "habíamos bailado",
+                "habían bailado",
+                "habían bailado"
+              ],
+              "PreteritoAnterior": [
+                "hube bailado",
+                "hubiste bailado",
+                "hubo bailado",
+                "hubimos bailado",
+                "hubieron bailado",
+                "hubieron bailado"
+              ],
+              "FuturoPerfecto": [
+                "habré bailado",
+                "habrás bailado",
+                "habrá bailado",
+                "habremos bailado",
+                "habrán bailado",
+                "habrán bailado"
+              ],
+              "CondicionalCompuesto": [
+                "habría bailado",
+                "habrías bailado",
+                "habría bailado",
+                "habríamos bailado",
+                "habrían bailado",
+                "habrían bailado"
+              ]
+            },
+            "Subjuntivo": {
+              "Presente": [
+                "baile",
+                "bailes",
+                "baile",
+                "bailemos",
+                "bailen",
+                "bailen"
+              ],
+              "PreteritoImperfectoRa": [
+                "bailara",
+                "bailaras",
+                "bailara",
+                "bailáramos",
+                "bailaran",
+                "bailaran"
+              ],
+              "PreteritoImperfectoSe": [
+                "bailase",
+                "bailases",
+                "bailase",
+                "bailásemos",
+                "bailasen",
+                "bailasen"
+              ],
+              "FuturoImperfecto": [
+                "bailare",
+                "bailares",
+                "bailare",
+                "bailáremos",
+                "bailaren",
+                "bailaren"
+              ],
+              "PreteritoPerfecto": [
+                "haya bailado",
+                "hayas bailado",
+                "haya bailado",
+                "hayamos bailado",
+                "hayan bailado",
+                "hayan bailado"
+              ],
+              "PreteritoPluscuamperfectoRa": [
+                "hubiera bailado",
+                "hubieras bailado",
+                "hubiera bailado",
+                "hubiéramos bailado",
+                "hubieran bailado",
+                "hubieran bailado"
+              ],
+              "PreteritoPluscuamperfectoSe": [
+                "hubiese bailado",
+                "hubieses bailado",
+                "hubiese bailado",
+                "hubiésemos bailado",
+                "hubiesen bailado",
+                "hubiesen bailado"
+              ],
+              "FuturoPerfecto": [
+                "hubiere bailado",
+                "hubieres bailado",
+                "hubiere bailado",
+                "hubiéremos bailado",
+                "hubieren bailado",
+                "hubieren bailado"
+              ]
+            },
+            "Imperativo": {
+              "Afirmativo": [
+                "-",
+                "bailá",
+                "-",
+                "bailemos",
+                "bailen",
+                "-"
+              ],
+              "Negativo": [
+                "-",
+                "no bailes",
+                "-",
+                "no bailemos",
+                "no bailen",
+                "-"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "formal": {
+      "info": {
+        "model": "hablar",
+        "region": "formal"
+      },
+      "conjugation": {
+        "Impersonal": {
+          "Infinitivo": "bailar",
+          "Gerundio": "bailando",
+          "Participio": "bailado"
+        },
+        "Indicativo": {
+          "Presente": [
+            "bailo",
+            "baila",
+            "baila",
+            "bailamos",
+            "bailan",
+            "bailan"
+          ],
+          "PreteritoImperfecto": [
+            "bailaba",
+            "bailaba",
+            "bailaba",
+            "bailábamos",
+            "bailaban",
+            "bailaban"
+          ],
+          "PreteritoIndefinido": [
+            "bailé",
+            "bailó",
+            "bailó",
+            "bailamos",
+            "bailaron",
+            "bailaron"
+          ],
+          "FuturoImperfecto": [
+            "bailaré",
+            "bailará",
+            "bailará",
+            "bailaremos",
+            "bailarán",
+            "bailarán"
+          ],
+          "CondicionalSimple": [
+            "bailaría",
+            "bailaría",
+            "bailaría",
+            "bailaríamos",
+            "bailarían",
+            "bailarían"
+          ],
+          "PreteritoPerfecto": [
+            "he bailado",
+            "ha bailado",
+            "ha bailado",
+            "hemos bailado",
+            "han bailado",
+            "han bailado"
+          ],
+          "PreteritoPluscuamperfecto": [
+            "había bailado",
+            "había bailado",
+            "había bailado",
+            "habíamos bailado",
+            "habían bailado",
+            "habían bailado"
+          ],
+          "PreteritoAnterior": [
+            "hube bailado",
+            "hubo bailado",
+            "hubo bailado",
+            "hubimos bailado",
+            "hubieron bailado",
+            "hubieron bailado"
+          ],
+          "FuturoPerfecto": [
+            "habré bailado",
+            "habrá bailado",
+            "habrá bailado",
+            "habremos bailado",
+            "habrán bailado",
+            "habrán bailado"
+          ],
+          "CondicionalCompuesto": [
+            "habría bailado",
+            "habría bailado",
+            "habría bailado",
+            "habríamos bailado",
+            "habrían bailado",
+            "habrían bailado"
+          ]
+        },
+        "Subjuntivo": {
+          "Presente": [
+            "baile",
+            "baile",
+            "baile",
+            "bailemos",
+            "bailen",
+            "bailen"
+          ],
+          "PreteritoImperfectoRa": [
+            "bailara",
+            "bailara",
+            "bailara",
+            "bailáramos",
+            "bailaran",
+            "bailaran"
+          ],
+          "PreteritoImperfectoSe": [
+            "bailase",
+            "bailase",
+            "bailase",
+            "bailásemos",
+            "bailasen",
+            "bailasen"
+          ],
+          "FuturoImperfecto": [
+            "bailare",
+            "bailare",
+            "bailare",
+            "bailáremos",
+            "bailaren",
+            "bailaren"
+          ],
+          "PreteritoPerfecto": [
+            "haya bailado",
+            "haya bailado",
+            "haya bailado",
+            "hayamos bailado",
+            "hayan bailado",
+            "hayan bailado"
+          ],
+          "PreteritoPluscuamperfectoRa": [
+            "hubiera bailado",
+            "hubiera bailado",
+            "hubiera bailado",
+            "hubiéramos bailado",
+            "hubieran bailado",
+            "hubieran bailado"
+          ],
+          "PreteritoPluscuamperfectoSe": [
+            "hubiese bailado",
+            "hubiese bailado",
+            "hubiese bailado",
+            "hubiésemos bailado",
+            "hubiesen bailado",
+            "hubiesen bailado"
+          ],
+          "FuturoPerfecto": [
+            "hubiere bailado",
+            "hubiere bailado",
+            "hubiere bailado",
+            "hubiéremos bailado",
+            "hubieren bailado",
+            "hubieren bailado"
+          ]
+        },
+        "Imperativo": {
+          "Afirmativo": [
+            "-",
+            "baile",
+            "-",
+            "bailemos",
+            "bailen",
+            "-"
+          ],
+          "Negativo": [
+            "-",
+            "no baile",
+            "-",
+            "no bailemos",
+            "no bailen",
+            "-"
+          ]
+        }
+      },
+      "source_results": [
+        {
+          "info": {
+            "model": "hablar",
+            "region": "formal"
+          },
+          "conjugation": {
+            "Impersonal": {
+              "Infinitivo": "bailar",
+              "Gerundio": "bailando",
+              "Participio": "bailado"
+            },
+            "Indicativo": {
+              "Presente": [
+                "bailo",
+                "baila",
+                "baila",
+                "bailamos",
+                "bailan",
+                "bailan"
+              ],
+              "PreteritoImperfecto": [
+                "bailaba",
+                "bailaba",
+                "bailaba",
+                "bailábamos",
+                "bailaban",
+                "bailaban"
+              ],
+              "PreteritoIndefinido": [
+                "bailé",
+                "bailó",
+                "bailó",
+                "bailamos",
+                "bailaron",
+                "bailaron"
+              ],
+              "FuturoImperfecto": [
+                "bailaré",
+                "bailará",
+                "bailará",
+                "bailaremos",
+                "bailarán",
+                "bailarán"
+              ],
+              "CondicionalSimple": [
+                "bailaría",
+                "bailaría",
+                "bailaría",
+                "bailaríamos",
+                "bailarían",
+                "bailarían"
+              ],
+              "PreteritoPerfecto": [
+                "he bailado",
+                "ha bailado",
+                "ha bailado",
+                "hemos bailado",
+                "han bailado",
+                "han bailado"
+              ],
+              "PreteritoPluscuamperfecto": [
+                "había bailado",
+                "había bailado",
+                "había bailado",
+                "habíamos bailado",
+                "habían bailado",
+                "habían bailado"
+              ],
+              "PreteritoAnterior": [
+                "hube bailado",
+                "hubo bailado",
+                "hubo bailado",
+                "hubimos bailado",
+                "hubieron bailado",
+                "hubieron bailado"
+              ],
+              "FuturoPerfecto": [
+                "habré bailado",
+                "habrá bailado",
+                "habrá bailado",
+                "habremos bailado",
+                "habrán bailado",
+                "habrán bailado"
+              ],
+              "CondicionalCompuesto": [
+                "habría bailado",
+                "habría bailado",
+                "habría bailado",
+                "habríamos bailado",
+                "habrían bailado",
+                "habrían bailado"
+              ]
+            },
+            "Subjuntivo": {
+              "Presente": [
+                "baile",
+                "baile",
+                "baile",
+                "bailemos",
+                "bailen",
+                "bailen"
+              ],
+              "PreteritoImperfectoRa": [
+                "bailara",
+                "bailara",
+                "bailara",
+                "bailáramos",
+                "bailaran",
+                "bailaran"
+              ],
+              "PreteritoImperfectoSe": [
+                "bailase",
+                "bailase",
+                "bailase",
+                "bailásemos",
+                "bailasen",
+                "bailasen"
+              ],
+              "FuturoImperfecto": [
+                "bailare",
+                "bailare",
+                "bailare",
+                "bailáremos",
+                "bailaren",
+                "bailaren"
+              ],
+              "PreteritoPerfecto": [
+                "haya bailado",
+                "haya bailado",
+                "haya bailado",
+                "hayamos bailado",
+                "hayan bailado",
+                "hayan bailado"
+              ],
+              "PreteritoPluscuamperfectoRa": [
+                "hubiera bailado",
+                "hubiera bailado",
+                "hubiera bailado",
+                "hubiéramos bailado",
+                "hubieran bailado",
+                "hubieran bailado"
+              ],
+              "PreteritoPluscuamperfectoSe": [
+                "hubiese bailado",
+                "hubiese bailado",
+                "hubiese bailado",
+                "hubiésemos bailado",
+                "hubiesen bailado",
+                "hubiesen bailado"
+              ],
+              "FuturoPerfecto": [
+                "hubiere bailado",
+                "hubiere bailado",
+                "hubiere bailado",
+                "hubiéremos bailado",
+                "hubieren bailado",
+                "hubieren bailado"
+              ]
+            },
+            "Imperativo": {
+              "Afirmativo": [
+                "-",
+                "baile",
+                "-",
+                "bailemos",
+                "bailen",
+                "-"
+              ],
+              "Negativo": [
+                "-",
+                "no baile",
+                "-",
+                "no bailemos",
+                "no bailen",
+                "-"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "beber": {
+    "castellano": {
+      "info": {
+        "model": "temer",
+        "region": "castellano"
+      },
+      "conjugation": {
+        "Impersonal": {
+          "Infinitivo": "beber",
+          "Gerundio": "bebiendo",
+          "Participio": "bebido"
+        },
+        "Indicativo": {
+          "Presente": [
+            "bebo",
+            "bebes",
+            "bebe",
+            "bebemos",
+            "bebéis",
+            "beben"
+          ],
+          "PreteritoImperfecto": [
+            "bebía",
+            "bebías",
+            "bebía",
+            "bebíamos",
+            "bebíais",
+            "bebían"
+          ],
+          "PreteritoIndefinido": [
+            "bebí",
+            "bebiste",
+            "bebió",
+            "bebimos",
+            "bebisteis",
+            "bebieron"
+          ],
+          "FuturoImperfecto": [
+            "beberé",
+            "beberás",
+            "beberá",
+            "beberemos",
+            "beberéis",
+            "beberán"
+          ],
+          "CondicionalSimple": [
+            "bebería",
+            "beberías",
+            "bebería",
+            "beberíamos",
+            "beberíais",
+            "beberían"
+          ],
+          "PreteritoPerfecto": [
+            "he bebido",
+            "has bebido",
+            "ha bebido",
+            "hemos bebido",
+            "habéis bebido",
+            "han bebido"
+          ],
+          "PreteritoPluscuamperfecto": [
+            "había bebido",
+            "habías bebido",
+            "había bebido",
+            "habíamos bebido",
+            "habíais bebido",
+            "habían bebido"
+          ],
+          "PreteritoAnterior": [
+            "hube bebido",
+            "hubiste bebido",
+            "hubo bebido",
+            "hubimos bebido",
+            "hubisteis bebido",
+            "hubieron bebido"
+          ],
+          "FuturoPerfecto": [
+            "habré bebido",
+            "habrás bebido",
+            "habrá bebido",
+            "habremos bebido",
+            "habréis bebido",
+            "habrán bebido"
+          ],
+          "CondicionalCompuesto": [
+            "habría bebido",
+            "habrías bebido",
+            "habría bebido",
+            "habríamos bebido",
+            "habríais bebido",
+            "habrían bebido"
+          ]
+        },
+        "Subjuntivo": {
+          "Presente": [
+            "beba",
+            "bebas",
+            "beba",
+            "bebamos",
+            "bebáis",
+            "beban"
+          ],
+          "PreteritoImperfectoRa": [
+            "bebiera",
+            "bebieras",
+            "bebiera",
+            "bebiéramos",
+            "bebierais",
+            "bebieran"
+          ],
+          "PreteritoImperfectoSe": [
+            "bebiese",
+            "bebieses",
+            "bebiese",
+            "bebiésemos",
+            "bebieseis",
+            "bebiesen"
+          ],
+          "FuturoImperfecto": [
+            "bebiere",
+            "bebieres",
+            "bebiere",
+            "bebiéremos",
+            "bebiereis",
+            "bebieren"
+          ],
+          "PreteritoPerfecto": [
+            "haya bebido",
+            "hayas bebido",
+            "haya bebido",
+            "hayamos bebido",
+            "hayáis bebido",
+            "hayan bebido"
+          ],
+          "PreteritoPluscuamperfectoRa": [
+            "hubiera bebido",
+            "hubieras bebido",
+            "hubiera bebido",
+            "hubiéramos bebido",
+            "hubierais bebido",
+            "hubieran bebido"
+          ],
+          "PreteritoPluscuamperfectoSe": [
+            "hubiese bebido",
+            "hubieses bebido",
+            "hubiese bebido",
+            "hubiésemos bebido",
+            "hubieseis bebido",
+            "hubiesen bebido"
+          ],
+          "FuturoPerfecto": [
+            "hubiere bebido",
+            "hubieres bebido",
+            "hubiere bebido",
+            "hubiéremos bebido",
+            "hubiereis bebido",
+            "hubieren bebido"
+          ]
+        },
+        "Imperativo": {
+          "Afirmativo": [
+            "-",
+            "bebe",
+            "-",
+            "bebamos",
+            "bebed",
+            "-"
+          ],
+          "Negativo": [
+            "-",
+            "no bebas",
+            "-",
+            "no bebamos",
+            "no bebáis",
+            "-"
+          ]
+        }
+      },
+      "source_results": [
+        {
+          "info": {
+            "model": "temer",
+            "region": "castellano"
+          },
+          "conjugation": {
+            "Impersonal": {
+              "Infinitivo": "beber",
+              "Gerundio": "bebiendo",
+              "Participio": "bebido"
+            },
+            "Indicativo": {
+              "Presente": [
+                "bebo",
+                "bebes",
+                "bebe",
+                "bebemos",
+                "bebéis",
+                "beben"
+              ],
+              "PreteritoImperfecto": [
+                "bebía",
+                "bebías",
+                "bebía",
+                "bebíamos",
+                "bebíais",
+                "bebían"
+              ],
+              "PreteritoIndefinido": [
+                "bebí",
+                "bebiste",
+                "bebió",
+                "bebimos",
+                "bebisteis",
+                "bebieron"
+              ],
+              "FuturoImperfecto": [
+                "beberé",
+                "beberás",
+                "beberá",
+                "beberemos",
+                "beberéis",
+                "beberán"
+              ],
+              "CondicionalSimple": [
+                "bebería",
+                "beberías",
+                "bebería",
+                "beberíamos",
+                "beberíais",
+                "beberían"
+              ],
+              "PreteritoPerfecto": [
+                "he bebido",
+                "has bebido",
+                "ha bebido",
+                "hemos bebido",
+                "habéis bebido",
+                "han bebido"
+              ],
+              "PreteritoPluscuamperfecto": [
+                "había bebido",
+                "habías bebido",
+                "había bebido",
+                "habíamos bebido",
+                "habíais bebido",
+                "habían bebido"
+              ],
+              "PreteritoAnterior": [
+                "hube bebido",
+                "hubiste bebido",
+                "hubo bebido",
+                "hubimos bebido",
+                "hubisteis bebido",
+                "hubieron bebido"
+              ],
+              "FuturoPerfecto": [
+                "habré bebido",
+                "habrás bebido",
+                "habrá bebido",
+                "habremos bebido",
+                "habréis bebido",
+                "habrán bebido"
+              ],
+              "CondicionalCompuesto": [
+                "habría bebido",
+                "habrías bebido",
+                "habría bebido",
+                "habríamos bebido",
+                "habríais bebido",
+                "habrían bebido"
+              ]
+            },
+            "Subjuntivo": {
+              "Presente": [
+                "beba",
+                "bebas",
+                "beba",
+                "bebamos",
+                "bebáis",
+                "beban"
+              ],
+              "PreteritoImperfectoRa": [
+                "bebiera",
+                "bebieras",
+                "bebiera",
+                "bebiéramos",
+                "bebierais",
+                "bebieran"
+              ],
+              "PreteritoImperfectoSe": [
+                "bebiese",
+                "bebieses",
+                "bebiese",
+                "bebiésemos",
+                "bebieseis",
+                "bebiesen"
+              ],
+              "FuturoImperfecto": [
+                "bebiere",
+                "bebieres",
+                "bebiere",
+                "bebiéremos",
+                "bebiereis",
+                "bebieren"
+              ],
+              "PreteritoPerfecto": [
+                "haya bebido",
+                "hayas bebido",
+                "haya bebido",
+                "hayamos bebido",
+                "hayáis bebido",
+                "hayan bebido"
+              ],
+              "PreteritoPluscuamperfectoRa": [
+                "hubiera bebido",
+                "hubieras bebido",
+                "hubiera bebido",
+                "hubiéramos bebido",
+                "hubierais bebido",
+                "hubieran bebido"
+              ],
+              "PreteritoPluscuamperfectoSe": [
+                "hubiese bebido",
+                "hubieses bebido",
+                "hubiese bebido",
+                "hubiésemos bebido",
+                "hubieseis bebido",
+                "hubiesen bebido"
+              ],
+              "FuturoPerfecto": [
+                "hubiere bebido",
+                "hubieres bebido",
+                "hubiere bebido",
+                "hubiéremos bebido",
+                "hubiereis bebido",
+                "hubieren bebido"
+              ]
+            },
+            "Imperativo": {
+              "Afirmativo": [
+                "-",
+                "bebe",
+                "-",
+                "bebamos",
+                "bebed",
+                "-"
+              ],
+              "Negativo": [
+                "-",
+                "no bebas",
+                "-",
+                "no bebamos",
+                "no bebáis",
+                "-"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "voseo": {
+      "info": {
+        "model": "temer",
+        "region": "voseo"
+      },
+      "conjugation": {
+        "Impersonal": {
+          "Infinitivo": "beber",
+          "Gerundio": "bebiendo",
+          "Participio": "bebido"
+        },
+        "Indicativo": {
+          "Presente": [
+            "bebo",
+            "bebés",
+            "bebe",
+            "bebemos",
+            "beben",
+            "beben"
+          ],
+          "PreteritoImperfecto": [
+            "bebía",
+            "bebías",
+            "bebía",
+            "bebíamos",
+            "bebían",
+            "bebían"
+          ],
+          "PreteritoIndefinido": [
+            "bebí",
+            "bebiste",
+            "bebió",
+            "bebimos",
+            "bebieron",
+            "bebieron"
+          ],
+          "FuturoImperfecto": [
+            "beberé",
+            "beberás",
+            "beberá",
+            "beberemos",
+            "beberán",
+            "beberán"
+          ],
+          "CondicionalSimple": [
+            "bebería",
+            "beberías",
+            "bebería",
+            "beberíamos",
+            "beberían",
+            "beberían"
+          ],
+          "PreteritoPerfecto": [
+            "he bebido",
+            "has bebido",
+            "ha bebido",
+            "hemos bebido",
+            "han bebido",
+            "han bebido"
+          ],
+          "PreteritoPluscuamperfecto": [
+            "había bebido",
+            "habías bebido",
+            "había bebido",
+            "habíamos bebido",
+            "habían bebido",
+            "habían bebido"
+          ],
+          "PreteritoAnterior": [
+            "hube bebido",
+            "hubiste bebido",
+            "hubo bebido",
+            "hubimos bebido",
+            "hubieron bebido",
+            "hubieron bebido"
+          ],
+          "FuturoPerfecto": [
+            "habré bebido",
+            "habrás bebido",
+            "habrá bebido",
+            "habremos bebido",
+            "habrán bebido",
+            "habrán bebido"
+          ],
+          "CondicionalCompuesto": [
+            "habría bebido",
+            "habrías bebido",
+            "habría bebido",
+            "habríamos bebido",
+            "habrían bebido",
+            "habrían bebido"
+          ]
+        },
+        "Subjuntivo": {
+          "Presente": [
+            "beba",
+            "bebas",
+            "beba",
+            "bebamos",
+            "beban",
+            "beban"
+          ],
+          "PreteritoImperfectoRa": [
+            "bebiera",
+            "bebieras",
+            "bebiera",
+            "bebiéramos",
+            "bebieran",
+            "bebieran"
+          ],
+          "PreteritoImperfectoSe": [
+            "bebiese",
+            "bebieses",
+            "bebiese",
+            "bebiésemos",
+            "bebiesen",
+            "bebiesen"
+          ],
+          "FuturoImperfecto": [
+            "bebiere",
+            "bebieres",
+            "bebiere",
+            "bebiéremos",
+            "bebieren",
+            "bebieren"
+          ],
+          "PreteritoPerfecto": [
+            "haya bebido",
+            "hayas bebido",
+            "haya bebido",
+            "hayamos bebido",
+            "hayan bebido",
+            "hayan bebido"
+          ],
+          "PreteritoPluscuamperfectoRa": [
+            "hubiera bebido",
+            "hubieras bebido",
+            "hubiera bebido",
+            "hubiéramos bebido",
+            "hubieran bebido",
+            "hubieran bebido"
+          ],
+          "PreteritoPluscuamperfectoSe": [
+            "hubiese bebido",
+            "hubieses bebido",
+            "hubiese bebido",
+            "hubiésemos bebido",
+            "hubiesen bebido",
+            "hubiesen bebido"
+          ],
+          "FuturoPerfecto": [
+            "hubiere bebido",
+            "hubieres bebido",
+            "hubiere bebido",
+            "hubiéremos bebido",
+            "hubieren bebido",
+            "hubieren bebido"
+          ]
+        },
+        "Imperativo": {
+          "Afirmativo": [
+            "-",
+            "bebé",
+            "-",
+            "bebamos",
+            "beban",
+            "-"
+          ],
+          "Negativo": [
+            "-",
+            "no bebas",
+            "-",
+            "no bebamos",
+            "no beban",
+            "-"
+          ]
+        }
+      },
+      "source_results": [
+        {
+          "info": {
+            "model": "temer",
+            "region": "voseo"
+          },
+          "conjugation": {
+            "Impersonal": {
+              "Infinitivo": "beber",
+              "Gerundio": "bebiendo",
+              "Participio": "bebido"
+            },
+            "Indicativo": {
+              "Presente": [
+                "bebo",
+                "bebés",
+                "bebe",
+                "bebemos",
+                "beben",
+                "beben"
+              ],
+              "PreteritoImperfecto": [
+                "bebía",
+                "bebías",
+                "bebía",
+                "bebíamos",
+                "bebían",
+                "bebían"
+              ],
+              "PreteritoIndefinido": [
+                "bebí",
+                "bebiste",
+                "bebió",
+                "bebimos",
+                "bebieron",
+                "bebieron"
+              ],
+              "FuturoImperfecto": [
+                "beberé",
+                "beberás",
+                "beberá",
+                "beberemos",
+                "beberán",
+                "beberán"
+              ],
+              "CondicionalSimple": [
+                "bebería",
+                "beberías",
+                "bebería",
+                "beberíamos",
+                "beberían",
+                "beberían"
+              ],
+              "PreteritoPerfecto": [
+                "he bebido",
+                "has bebido",
+                "ha bebido",
+                "hemos bebido",
+                "han bebido",
+                "han bebido"
+              ],
+              "PreteritoPluscuamperfecto": [
+                "había bebido",
+                "habías bebido",
+                "había bebido",
+                "habíamos bebido",
+                "habían bebido",
+                "habían bebido"
+              ],
+              "PreteritoAnterior": [
+                "hube bebido",
+                "hubiste bebido",
+                "hubo bebido",
+                "hubimos bebido",
+                "hubieron bebido",
+                "hubieron bebido"
+              ],
+              "FuturoPerfecto": [
+                "habré bebido",
+                "habrás bebido",
+                "habrá bebido",
+                "habremos bebido",
+                "habrán bebido",
+                "habrán bebido"
+              ],
+              "CondicionalCompuesto": [
+                "habría bebido",
+                "habrías bebido",
+                "habría bebido",
+                "habríamos bebido",
+                "habrían bebido",
+                "habrían bebido"
+              ]
+            },
+            "Subjuntivo": {
+              "Presente": [
+                "beba",
+                "bebas",
+                "beba",
+                "bebamos",
+                "beban",
+                "beban"
+              ],
+              "PreteritoImperfectoRa": [
+                "bebiera",
+                "bebieras",
+                "bebiera",
+                "bebiéramos",
+                "bebieran",
+                "bebieran"
+              ],
+              "PreteritoImperfectoSe": [
+                "bebiese",
+                "bebieses",
+                "bebiese",
+                "bebiésemos",
+                "bebiesen",
+                "bebiesen"
+              ],
+              "FuturoImperfecto": [
+                "bebiere",
+                "bebieres",
+                "bebiere",
+                "bebiéremos",
+                "bebieren",
+                "bebieren"
+              ],
+              "PreteritoPerfecto": [
+                "haya bebido",
+                "hayas bebido",
+                "haya bebido",
+                "hayamos bebido",
+                "hayan bebido",
+                "hayan bebido"
+              ],
+              "PreteritoPluscuamperfectoRa": [
+                "hubiera bebido",
+                "hubieras bebido",
+                "hubiera bebido",
+                "hubiéramos bebido",
+                "hubieran bebido",
+                "hubieran bebido"
+              ],
+              "PreteritoPluscuamperfectoSe": [
+                "hubiese bebido",
+                "hubieses bebido",
+                "hubiese bebido",
+                "hubiésemos bebido",
+                "hubiesen bebido",
+                "hubiesen bebido"
+              ],
+              "FuturoPerfecto": [
+                "hubiere bebido",
+                "hubieres bebido",
+                "hubiere bebido",
+                "hubiéremos bebido",
+                "hubieren bebido",
+                "hubieren bebido"
+              ]
+            },
+            "Imperativo": {
+              "Afirmativo": [
+                "-",
+                "bebé",
+                "-",
+                "bebamos",
+                "beban",
+                "-"
+              ],
+              "Negativo": [
+                "-",
+                "no bebas",
+                "-",
+                "no bebamos",
+                "no beban",
+                "-"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "formal": {
+      "info": {
+        "model": "temer",
+        "region": "formal"
+      },
+      "conjugation": {
+        "Impersonal": {
+          "Infinitivo": "beber",
+          "Gerundio": "bebiendo",
+          "Participio": "bebido"
+        },
+        "Indicativo": {
+          "Presente": [
+            "bebo",
+            "bebe",
+            "bebe",
+            "bebemos",
+            "beben",
+            "beben"
+          ],
+          "PreteritoImperfecto": [
+            "bebía",
+            "bebía",
+            "bebía",
+            "bebíamos",
+            "bebían",
+            "bebían"
+          ],
+          "PreteritoIndefinido": [
+            "bebí",
+            "bebió",
+            "bebió",
+            "bebimos",
+            "bebieron",
+            "bebieron"
+          ],
+          "FuturoImperfecto": [
+            "beberé",
+            "beberá",
+            "beberá",
+            "beberemos",
+            "beberán",
+            "beberán"
+          ],
+          "CondicionalSimple": [
+            "bebería",
+            "bebería",
+            "bebería",
+            "beberíamos",
+            "beberían",
+            "beberían"
+          ],
+          "PreteritoPerfecto": [
+            "he bebido",
+            "ha bebido",
+            "ha bebido",
+            "hemos bebido",
+            "han bebido",
+            "han bebido"
+          ],
+          "PreteritoPluscuamperfecto": [
+            "había bebido",
+            "había bebido",
+            "había bebido",
+            "habíamos bebido",
+            "habían bebido",
+            "habían bebido"
+          ],
+          "PreteritoAnterior": [
+            "hube bebido",
+            "hubo bebido",
+            "hubo bebido",
+            "hubimos bebido",
+            "hubieron bebido",
+            "hubieron bebido"
+          ],
+          "FuturoPerfecto": [
+            "habré bebido",
+            "habrá bebido",
+            "habrá bebido",
+            "habremos bebido",
+            "habrán bebido",
+            "habrán bebido"
+          ],
+          "CondicionalCompuesto": [
+            "habría bebido",
+            "habría bebido",
+            "habría bebido",
+            "habríamos bebido",
+            "habrían bebido",
+            "habrían bebido"
+          ]
+        },
+        "Subjuntivo": {
+          "Presente": [
+            "beba",
+            "beba",
+            "beba",
+            "bebamos",
+            "beban",
+            "beban"
+          ],
+          "PreteritoImperfectoRa": [
+            "bebiera",
+            "bebiera",
+            "bebiera",
+            "bebiéramos",
+            "bebieran",
+            "bebieran"
+          ],
+          "PreteritoImperfectoSe": [
+            "bebiese",
+            "bebiese",
+            "bebiese",
+            "bebiésemos",
+            "bebiesen",
+            "bebiesen"
+          ],
+          "FuturoImperfecto": [
+            "bebiere",
+            "bebiere",
+            "bebiere",
+            "bebiéremos",
+            "bebieren",
+            "bebieren"
+          ],
+          "PreteritoPerfecto": [
+            "haya bebido",
+            "haya bebido",
+            "haya bebido",
+            "hayamos bebido",
+            "hayan bebido",
+            "hayan bebido"
+          ],
+          "PreteritoPluscuamperfectoRa": [
+            "hubiera bebido",
+            "hubiera bebido",
+            "hubiera bebido",
+            "hubiéramos bebido",
+            "hubieran bebido",
+            "hubieran bebido"
+          ],
+          "PreteritoPluscuamperfectoSe": [
+            "hubiese bebido",
+            "hubiese bebido",
+            "hubiese bebido",
+            "hubiésemos bebido",
+            "hubiesen bebido",
+            "hubiesen bebido"
+          ],
+          "FuturoPerfecto": [
+            "hubiere bebido",
+            "hubiere bebido",
+            "hubiere bebido",
+            "hubiéremos bebido",
+            "hubieren bebido",
+            "hubieren bebido"
+          ]
+        },
+        "Imperativo": {
+          "Afirmativo": [
+            "-",
+            "beba",
+            "-",
+            "bebamos",
+            "beban",
+            "-"
+          ],
+          "Negativo": [
+            "-",
+            "no beba",
+            "-",
+            "no bebamos",
+            "no beban",
+            "-"
+          ]
+        }
+      },
+      "source_results": [
+        {
+          "info": {
+            "model": "temer",
+            "region": "formal"
+          },
+          "conjugation": {
+            "Impersonal": {
+              "Infinitivo": "beber",
+              "Gerundio": "bebiendo",
+              "Participio": "bebido"
+            },
+            "Indicativo": {
+              "Presente": [
+                "bebo",
+                "bebe",
+                "bebe",
+                "bebemos",
+                "beben",
+                "beben"
+              ],
+              "PreteritoImperfecto": [
+                "bebía",
+                "bebía",
+                "bebía",
+                "bebíamos",
+                "bebían",
+                "bebían"
+              ],
+              "PreteritoIndefinido": [
+                "bebí",
+                "bebió",
+                "bebió",
+                "bebimos",
+                "bebieron",
+                "bebieron"
+              ],
+              "FuturoImperfecto": [
+                "beberé",
+                "beberá",
+                "beberá",
+                "beberemos",
+                "beberán",
+                "beberán"
+              ],
+              "CondicionalSimple": [
+                "bebería",
+                "bebería",
+                "bebería",
+                "beberíamos",
+                "beberían",
+                "beberían"
+              ],
+              "PreteritoPerfecto": [
+                "he bebido",
+                "ha bebido",
+                "ha bebido",
+                "hemos bebido",
+                "han bebido",
+                "han bebido"
+              ],
+              "PreteritoPluscuamperfecto": [
+                "había bebido",
+                "había bebido",
+                "había bebido",
+                "habíamos bebido",
+                "habían bebido",
+                "habían bebido"
+              ],
+              "PreteritoAnterior": [
+                "hube bebido",
+                "hubo bebido",
+                "hubo bebido",
+                "hubimos bebido",
+                "hubieron bebido",
+                "hubieron bebido"
+              ],
+              "FuturoPerfecto": [
+                "habré bebido",
+                "habrá bebido",
+                "habrá bebido",
+                "habremos bebido",
+                "habrán bebido",
+                "habrán bebido"
+              ],
+              "CondicionalCompuesto": [
+                "habría bebido",
+                "habría bebido",
+                "habría bebido",
+                "habríamos bebido",
+                "habrían bebido",
+                "habrían bebido"
+              ]
+            },
+            "Subjuntivo": {
+              "Presente": [
+                "beba",
+                "beba",
+                "beba",
+                "bebamos",
+                "beban",
+                "beban"
+              ],
+              "PreteritoImperfectoRa": [
+                "bebiera",
+                "bebiera",
+                "bebiera",
+                "bebiéramos",
+                "bebieran",
+                "bebieran"
+              ],
+              "PreteritoImperfectoSe": [
+                "bebiese",
+                "bebiese",
+                "bebiese",
+                "bebiésemos",
+                "bebiesen",
+                "bebiesen"
+              ],
+              "FuturoImperfecto": [
+                "bebiere",
+                "bebiere",
+                "bebiere",
+                "bebiéremos",
+                "bebieren",
+                "bebieren"
+              ],
+              "PreteritoPerfecto": [
+                "haya bebido",
+                "haya bebido",
+                "haya bebido",
+                "hayamos bebido",
+                "hayan bebido",
+                "hayan bebido"
+              ],
+              "PreteritoPluscuamperfectoRa": [
+                "hubiera bebido",
+                "hubiera bebido",
+                "hubiera bebido",
+                "hubiéramos bebido",
+                "hubieran bebido",
+                "hubieran bebido"
+              ],
+              "PreteritoPluscuamperfectoSe": [
+                "hubiese bebido",
+                "hubiese bebido",
+                "hubiese bebido",
+                "hubiésemos bebido",
+                "hubiesen bebido",
+                "hubiesen bebido"
+              ],
+              "FuturoPerfecto": [
+                "hubiere bebido",
+                "hubiere bebido",
+                "hubiere bebido",
+                "hubiéremos bebido",
+                "hubieren bebido",
+                "hubieren bebido"
+              ]
+            },
+            "Imperativo": {
+              "Afirmativo": [
+                "-",
+                "beba",
+                "-",
+                "bebamos",
+                "beban",
+                "-"
+              ],
+              "Negativo": [
+                "-",
+                "no beba",
+                "-",
+                "no bebamos",
+                "no beban",
+                "-"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

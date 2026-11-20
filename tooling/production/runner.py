@@ -1,18 +1,86 @@
 """Saved compact decisions to offline app data; no provider calls or benchmark gates."""
 from pathlib import Path
+import inspect
+import os
+import tempfile
 
 from tooling.benchmark.expand import expand_entry
 from tooling.benchmark.runner import input_units as benchmark_input_units, mechanical
-from tooling.corpus.common import fingerprint, read, require, write
+from tooling.corpus.common import canonical, fingerprint, read, require, write
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
+TECHNICAL_ATTEMPTS = 3
+
+
+def boundary(operation, path, action):
+    """Retry only failed local I/O, never expansion or linguistic judgments."""
+    for attempt in range(1, TECHNICAL_ATTEMPTS + 1):
+        try:
+            return action()
+        except OSError as error:
+            if attempt == TECHNICAL_ATTEMPTS:
+                raise OSError(f'{operation} {path}: exhausted {attempt} attempts: {error}') from error
+
+
+def atomic_write(path, value):
+    """Publish complete canonical bytes, then durably commit the directory entry."""
+    path = Path(path)
+    def save():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        temporary = None
+        try:
+            with tempfile.NamedTemporaryFile(dir=path.parent, prefix='.' + path.name,
+                                             suffix='.tmp', delete=False) as stream:
+                temporary = Path(stream.name)
+                stream.write(canonical(value))
+                stream.flush()
+                os.fsync(stream.fileno())
+            os.replace(temporary, path)
+            directory = os.open(path.parent, os.O_RDONLY)
+            try:
+                os.fsync(directory)
+            finally:
+                os.close(directory)
+        finally:
+            if temporary is not None:
+                temporary.unlink(missing_ok=True)
+    return boundary('write', path, save)
+
+
+def save_state(path, row):
+    """Keep exhausted state-write failures visible without stopping the batch."""
+    try:
+        atomic_write(path, row)
+    except OSError as error:
+        row.update(status='technical-error', usable=False, unresolved=[str(error)],
+                   technicalFailure={'entryId': row['id'], 'scope': str(error)})
+
+
+def cached_entry(state_path, candidate_path, entry, units, uses):
+    """A state commits its candidate hash; interrupted pairs are rebuilt locally."""
+    try:
+        if not state_path.exists() or not candidate_path.exists():
+            return None
+        state = boundary('read', state_path, lambda: read(state_path))
+        candidate = boundary('read', candidate_path, lambda: read(candidate_path))
+        if (isinstance(state['unresolved'], list) and
+                all(isinstance(reason, str) for reason in state['unresolved']) and
+                state['inputs'] == units and state['id'] == entry['id'] and
+                state['candidateHash'] == fingerprint(candidate) and
+                not mechanical(entry, candidate, uses)):
+            return {'candidate': candidate, 'unresolved': state['unresolved']}
+    except (ValueError, KeyError, TypeError, IndexError, AttributeError):
+        pass
+    return None
 
 
 def input_units(record, rules, templates, requirements):
     """Bind restricted meaning expansion without invalidating earlier lexical work."""
     units = benchmark_input_units(record, rules, templates, requirements)
     if record['lemma'] == 'llover':
-        units['shared:production-expansion'] = fingerprint(Path(__file__).read_text())
+        units['shared:production-expansion'] = fingerprint(inspect.getsource(expand_production_entry))
         units['lexical:' + record['entry_id']] = fingerprint({'record': record, 'contextHashes':
             {unit: digest for unit, digest in units.items() if unit.startswith('shared:')}})
     return units
@@ -38,21 +106,28 @@ def reviews_for(inputs, units):
     decisions, invalid = [], []
     for path in sorted((inputs / 'review-evidence').glob('*.json')):
         try:
-            review = read(path)
+            review = boundary('read', path, lambda: read(path))
             reviewer = review['reviewer']
-            require(reviewer['kind'] == 'account-subagent' and reviewer['model'] and reviewer['effort'], 'Unidentified reviewer')
+            require(reviewer['kind'] == 'account-subagent' and
+                    all(isinstance(reviewer[field], str) and reviewer[field].strip()
+                        for field in ('model', 'effort')), 'Unidentified reviewer')
             require(isinstance(review['decisions'], list), 'Missing decisions')
             for decision in review['decisions']:
                 unit = decision.get('unit') if isinstance(decision, dict) else None
                 try:
                     require(isinstance(unit, str) and unit, 'Missing review scope')
-                    require(decision['verdict'] in ('pass', 'dispute') and decision['reason'] and decision['evidence'], 'Incomplete review')
-                    require(isinstance(decision['inputHash'], str) and len(decision['inputHash']) == 64, 'Missing input binding')
+                    require(decision['verdict'] in ('pass', 'dispute') and
+                            isinstance(decision['reason'], str) and decision['reason'].strip() and
+                            isinstance(decision['evidence'], list) and decision['evidence'] and
+                            all(isinstance(item, str) and item.strip() for item in decision['evidence']),
+                            'Incomplete review')
+                    require(isinstance(decision['inputHash'], str) and len(decision['inputHash']) == 64 and
+                            all(char in '0123456789abcdef' for char in decision['inputHash']), 'Missing input binding')
                     decisions.append({**decision, 'artifact': path.name, 'reviewer': reviewer})
-                except (ValueError, KeyError, TypeError) as error:
+                except (ValueError, KeyError, TypeError, AttributeError) as error:
                     scope = unit if isinstance(unit, str) and unit else None
                     invalid.append({'artifact': path.name, 'unit': scope, 'reason': str(error)})
-        except (ValueError, KeyError, TypeError) as error:
+        except (ValueError, KeyError, TypeError, AttributeError, OSError) as error:
             invalid.append({'artifact': path.name, 'unit': None, 'reason': str(error)})
     invalid = [item for item in invalid if item['unit'] is None or item['unit'] in units]
     missing, stale, disputes = [], [], []
@@ -109,17 +184,22 @@ def run(inputs, output, inventory_path=None, requirements_path=None):
                'status': 'lexical-input-missing'}
         if identity in duplicates:
             row.update(status='input-error', unresolved=['Duplicate lexical identity'])
-            write(output / 'states' / (identity.replace(':', '-') + '.json'), row)
+            save_state(output / 'states' / (identity.replace(':', '-') + '.json'), row)
             rows.append(row)
             continue
         if identity not in lexicon:
             rows.append(row)
             continue
         record = lexicon[identity]
+        state_path = output / 'states' / (identity.replace(':', '-') + '.json')
+        candidate_path = output / 'entries' / (identity.replace(':', '-') + '.json')
         try:
             require(record['lemma'] == entry['lemma'], 'Lexical lemma differs from source identity')
             units = input_units(record, rules, templates, requirements)
-            result = expand_production_entry(record, requirements, rules, templates)
+            result = cached_entry(state_path, candidate_path, entry, units, uses)
+            reused = result is not None
+            if not reused:
+                result = expand_production_entry(record, requirements, rules, templates)
             candidate = result['candidate']
             errors = mechanical(entry, candidate, uses)
             review = reviews_for(inputs, units)
@@ -139,11 +219,16 @@ def run(inputs, output, inventory_path=None, requirements_path=None):
                        inputs=units, candidateHash=fingerprint(candidate), mechanicalErrors=errors,
                        unresolved=result['unresolved'], lexicalUnresolved=lexical_unresolved,
                        review=review)
-            write(output / 'entries' / (identity.replace(':', '-') + '.json'), candidate)
-            write(output / 'states' / (identity.replace(':', '-') + '.json'), row)
-        except (ValueError, KeyError, TypeError, IndexError) as error:
+            if not reused:
+                atomic_write(candidate_path, candidate)
+            save_state(state_path, row)
+        except OSError as error:
+            row.update(status='technical-error', usable=False, unresolved=[str(error)],
+                       technicalFailure={'entryId': identity, 'scope': str(error)})
+            save_state(state_path, row)
+        except (ValueError, KeyError, TypeError, IndexError, AttributeError) as error:
             row.update(status='input-error', unresolved=[str(error)])
-            write(output / 'states' / (identity.replace(':', '-') + '.json'), row)
+            save_state(output / 'states' / (identity.replace(':', '-') + '.json'), row)
         rows.append(row)
     report = {'schemaVersion': 1, 'partialDevelopmentData': True, 'releaseAuthorized': False,
               'inventoryHash': fingerprint(inventory), 'requirementsHash': fingerprint(requirements),
@@ -155,7 +240,7 @@ def run(inputs, output, inventory_path=None, requirements_path=None):
               'missingLexicalInputs': sum(r['status'] == 'lexical-input-missing' for r in rows),
               'unresolvedEntries': sum(not r['usable'] for r in rows),
               'inputExceptions': exceptions, 'entries': rows}
-    write(output / 'report.json', report)
+    atomic_write(output / 'report.json', report)
     return report
 
 
