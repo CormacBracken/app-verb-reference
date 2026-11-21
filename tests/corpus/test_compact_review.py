@@ -149,6 +149,73 @@ class CompactReviewTests(unittest.TestCase):
         with patch.object(review.paid,'_pinned_dictionary',side_effect=FileNotFoundError('offline')):
             self.assertTrue(self.gate(review.review_artifact(self.name))['passed'])
 
+    def test_new_contract_reduces_routine_diagnostics_and_preserves_old_reviews(self):
+        self.record['gloss_overrides'] = {}
+        self.configure('es:entry-00001')
+        old = self.payload[0]['diagnostics']
+        self.job['reviewVersion'] = 2
+        self.job['body']['messages'][0]['content'] = review.PROMPT_V2
+        self.payload[0] = review.review_material(self.record,self.evidence,
+            expand_production_entry(self.record,self.context['requirements'],self.context['rules'],self.context['templates']),
+            self.job['reviewBindings']['units'][self.record['entry_id']],self.context['requirements'],version=2)
+        self.assertLess(len(self.payload[0]['diagnostics']),len(old))
+        self.job['body']['messages'][1]['content'] = json.dumps(self.payload)
+        self.save()
+        self.assertTrue(self.gate(review.review_artifact(self.name))['passed'])
+        self.configure('es:entry-00001')
+        self.assertTrue(self.gate(review.review_artifact(self.name))['passed'])
+
+    def test_real_imported_routine_records_receive_small_review_batches(self):
+        root = Path(__file__).resolve().parents[2]
+        records = [r for r in read(root/'corpus/production/lexicon.json')['records']
+                   if r['lemma'] in ('redactar','datar')]
+        self.assertEqual(2,len(records))
+        self.assertEqual([2],[len(group) for group in review.review_groups(records)])
+        for record in records:
+            result = expand_production_entry(record,self.context['requirements'],self.context['rules'],self.context['templates'])
+            units = input_units(record,self.context['rules'],self.context['templates'],self.context['requirements'])
+            evidence = {'entries':{record['lemma']:[{'sourceEntry':{'senses':[]}}]}}
+            material = review.review_material(record,evidence,result,units,self.context['requirements'],version=2)
+            self.assertEqual(8,len(material['diagnostics']))
+            commands = {(d['category'],d['subject']) for d in material['diagnostics']}
+            self.assertIn(('es:affirmative-command','es:vos'),commands)
+            self.assertIn(('es:negative-command','es:tu'),commands)
+
+    def test_stem_changing_source_forms_retain_broad_diagnostics(self):
+        root = Path(__file__).resolve().parents[2]
+        record = next(r for r in read(root/'corpus/production/lexicon.json')['records'] if r['lemma']=='pensar')
+        self.assertTrue(review.broad_diagnostics(record))
+
+    def test_output_budget_keeps_complex_reviews_singleton(self):
+        routine = {**self.record,'gloss_overrides':{}}
+        restricted = {**routine,'usage_restrictions':['Subjectless weather only']}
+        records = [routine,routine,restricted,routine]
+        groups = list(review.review_groups(records))
+        self.assertEqual([2,1,1],[len(group) for group in groups])
+        self.assertEqual(records,[record for group in groups for record in group])
+
+    def test_restricted_records_keep_broad_diagnostics(self):
+        self.record['usage_restrictions'] = ['Subjectless weather only']
+        result = expand_production_entry(self.record,self.context['requirements'],self.context['rules'],self.context['templates'])
+        units = self.job['reviewBindings']['units'][self.record['entry_id']]
+        old = review.review_material(self.record,self.evidence,result,units,self.context['requirements'])
+        new = review.review_material(self.record,self.evidence,result,units,self.context['requirements'],version=2)
+        self.assertEqual(old['diagnostics'],new['diagnostics'])
+
+    def test_preflight_rejects_bad_worker_metadata_before_rebuild(self):
+        from tooling.production.runner import preflight_review
+        artifact = review.review_artifact(self.name)
+        self.assertEqual(artifact,preflight_review(artifact,self.dest.parent))
+        artifact = {'reviewer':{'kind':'account-subagent','model':'gpt-6.1-terra','effort':'low'},
+                    'decisions':[{'unit':self.unit,'inputHash':self.digest,'verdict':'pass',
+                                  'reason':'Source supports this sense.','evidence':['sense 1']}]}
+        preflight_review(artifact,self.dest.parent)
+        artifact['decisions'][0]['verdict'] = 'accept'
+        with self.assertRaises(ValueError): preflight_review(artifact,self.dest.parent)
+        artifact['decisions'][0]['verdict'] = 'pass'
+        del artifact['reviewer']['effort']
+        with self.assertRaises(KeyError): preflight_review(artifact,self.dest.parent)
+
     def test_sampling_uses_stable_identity(self):
         self.assertEqual(1,sum(review.sampled('es:entry-'+str(i).zfill(5)) for i in range(1,21)))
 

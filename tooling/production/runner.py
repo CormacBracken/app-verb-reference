@@ -102,31 +102,49 @@ def expand_production_entry(record, requirements, rules, templates):
     return result
 
 
+def validate_review_decision(decision):
+    unit = decision.get('unit') if isinstance(decision, dict) else None
+    require(isinstance(unit, str) and unit, 'Missing review scope')
+    require(decision['verdict'] in ('pass', 'dispute') and
+            isinstance(decision['reason'], str) and decision['reason'].strip() and
+            isinstance(decision['evidence'], list) and decision['evidence'] and
+            all(isinstance(item, str) and item.strip() for item in decision['evidence']),
+            'Incomplete review')
+    require(isinstance(decision['inputHash'], str) and len(decision['inputHash']) == 64 and
+            all(char in '0123456789abcdef' for char in decision['inputHash']), 'Missing input binding')
+
+
+def validate_review_header(review, inputs):
+    """Validate one artifact before saving it or starting a corpus rebuild."""
+    reviewer = review['reviewer']
+    if reviewer['kind'] == 'external-api':
+        from tooling.production.compact_review import review_artifact
+        require(review == review_artifact(review['paidReview'], inputs/'highest-frequency'), 'Unbound paid review')
+    require(reviewer['kind'] in ('account-subagent', 'external-api') and
+            all(isinstance(reviewer[field], str) and reviewer[field].strip()
+                for field in ('model', 'effort')), 'Unidentified reviewer')
+    require(isinstance(review['decisions'], list), 'Missing decisions')
+
+
+def preflight_review(review, inputs):
+    validate_review_header(review, inputs)
+    for decision in review['decisions']:
+        validate_review_decision(decision)
+    return review
+
+
 def review_records(inputs):
     """Validate saved judgments once for a consistent build snapshot."""
     decisions, invalid = [], []
     for path in sorted((inputs / 'review-evidence').glob('*.json')):
         try:
             review = boundary('read', path, lambda: read(path))
+            validate_review_header(review, inputs)
             reviewer = review['reviewer']
-            if reviewer['kind'] == 'external-api':
-                from tooling.production.compact_review import review_artifact
-                require(review == review_artifact(review['paidReview'], inputs/'highest-frequency'), 'Unbound paid review')
-            require(reviewer['kind'] in ('account-subagent', 'external-api') and
-                    all(isinstance(reviewer[field], str) and reviewer[field].strip()
-                        for field in ('model', 'effort')), 'Unidentified reviewer')
-            require(isinstance(review['decisions'], list), 'Missing decisions')
             for decision in review['decisions']:
                 unit = decision.get('unit') if isinstance(decision, dict) else None
                 try:
-                    require(isinstance(unit, str) and unit, 'Missing review scope')
-                    require(decision['verdict'] in ('pass', 'dispute') and
-                            isinstance(decision['reason'], str) and decision['reason'].strip() and
-                            isinstance(decision['evidence'], list) and decision['evidence'] and
-                            all(isinstance(item, str) and item.strip() for item in decision['evidence']),
-                            'Incomplete review')
-                    require(isinstance(decision['inputHash'], str) and len(decision['inputHash']) == 64 and
-                            all(char in '0123456789abcdef' for char in decision['inputHash']), 'Missing input binding')
+                    validate_review_decision(decision)
                     decisions.append({**decision, 'artifact': path.name, 'reviewer': reviewer})
                 except (ValueError, KeyError, TypeError, AttributeError) as error:
                     scope = unit if isinstance(unit, str) and unit else None

@@ -43,3 +43,11 @@ Final source delta review (Terra low, separate Standards/Spec agents): no findin
 Final delta rechecks: both source reviewers found no new issues in explicit subjectless predicates and inference provenance. The Spec reviewer found that the new lookup test omitted learner scope suffixes in its exact English expectations; those expectations were corrected and the reviewer confirmed resolution. Linguistic evidence reviews separately approved ser/estar and resolved poder command scope from Manual 42.2.2f; earlier pending/dispute outcomes remain saved. Haber is still unresolved after an independent targeted source review.
 
 Final checks on the stable 947-entry bundle: full npm check passed with 8 GB Node heap; all 62 Python tests and 21 individual JavaScript tests passed. New ser/estar and corrected poder lookup expectations went from red before integration to green afterward. Final saved report and every bundle file replayed byte-identically without network or original archives.
+
+## Efficiency revision (app-70s, 2026-11-21)
+
+Standards: Terra low found no actionable standards or maintainability findings, including a narrow recheck of the selector and deterministic supervisor.
+
+Spec: Terra low found that ordinary imported records were incorrectly treated as exceptional, and that deterministic waits were only documented. Corrected the selector using meaningful scope, principal parts and actual simple forms; added a real subprocess supervisor with logs and completion checkpoints. A second review found missed stem-changing irregulars; fixed against the existing regular rules and added a real pensar regression. Final narrow recheck found no further gaps.
+
+Validation: `NODE_OPTIONS=--max-old-space-size=8192 npm run check` passed (TypeScript, imports, JavaScript and 70 Python tests). Targeted tests cover actual redactar/datar compact diagnostics, pensar broad coverage, old/new approval contracts, grouping, preflight metadata, separate US$6 caps, uncertain exposure and real subprocess success/failure. No token benchmark or paid measurement pilot was added.

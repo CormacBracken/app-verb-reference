@@ -2,20 +2,19 @@
 import json,traceback
 from pathlib import Path
 from tooling.production import enrichment as paid,compact_review as review,enrichment_import as importer
-from tooling.production.runner import atomic_write
+from tooling.production.runner import atomic_write, preflight_review
+from tooling.production.budget import remaining as budget_remaining
 p=paid.DEST; inputs=p.parent; events=p/'continuation-events.jsonl'
 class BudgetStop(Exception):pass
 
 def event(kind,**data):
  row={'kind':kind,**data}
  with events.open('a') as f:f.write(json.dumps(row,ensure_ascii=False)+'\n')
+ atomic_write(p/'continuation-status.json',row)
  print(json.dumps(row,ensure_ascii=False),flush=True)
 
 def remaining():
- ledger=json.loads((p/'paid-usage.json').read_text());known={c['name'] for c in ledger['calls']}
- charged=ledger['priorTicketSpendUSD']+sum(c.get('actualCostUSD',c['reservedMaxCostUSD']) for c in ledger['calls'])
- charged+=sum(float(f.read_text()) for f in p.glob('*.reserved') if f.stem not in known)
- return 2-charged
+ return budget_remaining(p, 'app-5u1.2.2.5')
 
 def command(name):
  try:paid.dispatch(name)
@@ -40,12 +39,12 @@ def seen():
 def review_batch(batch):
  snapshot=json.loads((p/(batch+'-records.json')).read_text());judged=seen()
  pending=[r for r in snapshot['records'] if snapshot['inputUnits'][r['lemma']]['lexical:'+r['entry_id']] not in judged.get('lexical:'+r['entry_id'],set())]
- for offset in range(0,len(pending),3):
-  group=pending[offset:offset+3]; ids=[r['entry_id'] for r in group]
+ for group in review.review_groups(pending):
+  ids=[r['entry_id'] for r in group]
   name='review-run-'+batch.removeprefix('batch-')+'-'+paid.fingerprint(ids)[:10]
   if (p/(name+'.reserved')).exists():
    if (p/(name+'-decisions.json')).exists():
-    try:atomic_write(inputs/'review-evidence'/(name+'.json'),review.review_artifact(name))
+    try:atomic_write(inputs/'review-evidence'/(name+'.json'),preflight_review(review.review_artifact(name),inputs))
     except Exception as e:event('review-import-pending',name=name,error=str(e))
    continue
   try:
@@ -55,38 +54,43 @@ def review_batch(batch):
    if job['maxCostUSD']>remaining():raise BudgetStop('Next bounded review exceeds remaining budget')
    if not command(name):continue
    artifact=review.review_artifact(name)
+   preflight_review(artifact,inputs)
    atomic_write(inputs/'review-evidence'/(name+'.json'),artifact)
    event('review-saved',name=name,passCount=sum(d['verdict']=='pass' for d in artifact['decisions']),disputes=sum(d['verdict']=='dispute' for d in artifact['decisions']),pending=len(artifact['pending']),remainingUSD=remaining())
   except BudgetStop:raise
   except Exception as e:event('review-local-pending',name=name,error=str(e))
 
-try:
- # Recover successful generation whose local import had not run.
- for job in sorted(p.glob('batch-*-decisions.json')):
-  batch=job.name.removesuffix('-decisions.json')
-  if not (p/(batch+'-records.json')).exists():
-   try:importer.integrate(batch);event('saved-generation-imported',name=batch)
-   except Exception as e:event('import-pending',name=batch,error=str(e))
- for f in sorted(p.glob('batch-*-records.json')):review_batch(f.name.removesuffix('-records.json'))
- event('saved-review-backlog-processed',remainingUSD=remaining())
- queue=json.loads((p/'routine-selection.json').read_text())['entries']
- for number in range(86,1000):
-  name=f'batch-{number:03}'
-  if (p/(name+'.reserved')).exists():continue
-  attempted=set()
-  for reservation in p.glob('*.reserved'):
-   job=json.loads((p/(reservation.stem+'-job.json')).read_text())
-   if job.get('purpose')=='independent-compact-review':continue
-   attempted.update(r['entry_id'] for r in json.loads(job['body']['messages'][1]['content']))
-  batch=[r for r in queue if r['id'] not in attempted][:10]
-  if not batch:event('routine-eligible-scope-exhausted');break
-  if not (p/(name+'-job.json')).exists():paid.prepare([r['lemma'] for r in batch],name)
-  if not command(name):continue
-  try:importer.integrate(name)
-  except Exception as e:event('import-pending',name=name,error=str(e));continue
-  event('generated-imported',name=name,remainingUSD=remaining())
-  review_batch(name)
- event('routine-execution-ended',remainingUSD=remaining())
-except BudgetStop as e:event('budget-block',reason=str(e),remainingUSD=remaining())
-except Exception as e:
- event('execution-error',error=str(e));traceback.print_exc();raise
+def main():
+ try:
+  # Recover successful generation whose local import had not run.
+  for job in sorted(p.glob('batch-*-decisions.json')):
+   batch=job.name.removesuffix('-decisions.json')
+   if not (p/(batch+'-records.json')).exists():
+    try:importer.integrate(batch);event('saved-generation-imported',name=batch)
+    except Exception as e:event('import-pending',name=batch,error=str(e))
+  for f in sorted(p.glob('batch-*-records.json')):review_batch(f.name.removesuffix('-records.json'))
+  event('saved-review-backlog-processed',remainingUSD=remaining())
+  queue=json.loads((p/'routine-selection.json').read_text())['entries']
+  for number in range(86,1000):
+   name=f'batch-{number:03}'
+   if (p/(name+'.reserved')).exists():continue
+   attempted=set()
+   for reservation in p.glob('*.reserved'):
+    job=json.loads((p/(reservation.stem+'-job.json')).read_text())
+    if job.get('purpose')=='independent-compact-review':continue
+    attempted.update(r['entry_id'] for r in json.loads(job['body']['messages'][1]['content']))
+   batch=[r for r in queue if r['id'] not in attempted][:10]
+   if not batch:event('routine-eligible-scope-exhausted');break
+   if not (p/(name+'-job.json')).exists():paid.prepare([r['lemma'] for r in batch],name)
+   if not command(name):continue
+   try:importer.integrate(name)
+   except Exception as e:event('import-pending',name=name,error=str(e));continue
+   event('generated-imported',name=name,remainingUSD=remaining())
+   review_batch(name)
+  event('routine-execution-ended',remainingUSD=remaining())
+ except BudgetStop as e:event('budget-block',reason=str(e),remainingUSD=remaining())
+ except Exception as e:
+  event('execution-error',error=str(e));traceback.print_exc();raise
+
+if __name__ == '__main__':
+ main()

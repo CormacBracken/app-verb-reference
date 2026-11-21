@@ -18,6 +18,7 @@ from urllib.request import Request, HTTPRedirectHandler, build_opener
 
 from tooling.corpus.common import fingerprint, read, write, canonical
 from tooling.corpus.credentials import umans_key
+from tooling.production.budget import remaining
 
 ROOT = Path(__file__).resolve().parents[2]
 DEST = ROOT / 'corpus/production/highest-frequency'
@@ -155,10 +156,7 @@ def dispatch_locked(name):
     verify_dictionary_evidence(evidence)
     ledger_path = DEST/'paid-usage.json'
     ledger = read(ledger_path)
-    known = {c['name'] for c in ledger['calls']}
-    orphaned = sum(float(p.read_text()) for p in DEST.glob('*.reserved') if p.stem not in known)
-    charged = ledger['priorTicketSpendUSD'] + orphaned + sum(c.get('actualCostUSD', c['reservedMaxCostUSD']) for c in ledger['calls'])
-    if charged + job['maxCostUSD'] > 2:
+    if job['maxCostUSD'] > remaining(DEST, job['ticket']):
         raise ValueError('Ticket cap exceeded')
     reservation = DEST/(name+'.reserved')
     with reservation.open('x') as handle:
