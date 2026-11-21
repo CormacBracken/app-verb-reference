@@ -19,3 +19,21 @@ Final reviewer report: “The two remaining blockers are fixed in the live code:
 The cohort remains incomplete: 45 usable entries and 3,386 unfinished identities. Difficult cases remain pending for Sol under the maintainer's explicit instruction; the saved source extracts for ser, estar, poder and haber are not completed lexical entries. No reduction of inventory or release authorization is inferred.
 
 Remaining findings: Standards 0; Spec 0 within the delivered checkpoint. Whole-cohort acceptance remains unmet.
+
+
+## 21 November continuation review
+
+Baseline: 4ad4a45; focused production source changes through the current worktree.
+Independent fresh GPT-6.1 Terra low agents reviewed Standards and Spec separately.
+
+Standards: no documented violations; one judgment-call duplicated required-use
+count was replaced by the loaded requirements count.
+
+Spec: request/record/source binding, deterministic sample holds, response receipt
+binding, diagnostic bypass through an extra unit, and incomplete dictionary
+source lists were corrected. Targeted rechecks confirmed the reported gaps
+closed. Dispatch verifies original source lists; saved receipts retain offline
+rebuild independence from the archives. Historical receipt migration is explicit.
+Thirteen focused approval-boundary tests pass, including malicious paid material,
+changed responses, empty sources, sample holds and offline admission. Full cohort
+completion remains unfinished; this review does not approve missing corpus data.

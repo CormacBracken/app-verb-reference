@@ -5,9 +5,9 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from tooling.corpus.common import fingerprint, write
+from tooling.corpus.common import fingerprint, read, write
 from tooling.production import compact_review as review
-from tooling.production.runner import reviews_for
+from tooling.production.runner import reviews_for, input_units, expand_production_entry
 
 
 class CompactReviewTests(unittest.TestCase):
@@ -15,32 +15,53 @@ class CompactReviewTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.base = Path(self.temp.name)
-        self.dest = self.base/'paid'
-        self.dest.mkdir()
+        self.dest = self.base/'inputs/highest-frequency'
+        self.dest.mkdir(parents=True)
         self.patch = patch.object(review.paid, 'DEST', self.dest)
         self.patch.start(); self.addCleanup(self.patch.stop)
         self.name = 'independent-test'
-        self.unit = 'lexical:es:entry-00001'
-        self.digest = 'a'*64
-        self.payload = [{'entry_id':'es:entry-00001','inputHash':self.digest,
-                         'targetedReviewRequired':False}]
-        self.answer = {'records':[{'entry_id':'es:entry-00001','inputHash':self.digest,
+        root = Path(__file__).resolve().parents[2]
+        self.record = next(r for r in read(root/'corpus/production/lexicon.json')['records'] if r['lemma']=='hablar')
+        self.context = {k:read(root/'corpus/production'/(k+'.json')) for k in ('rules','templates')}
+        self.context['requirements'] = read(root/'corpus/requirements.json')
+        archive = next(s['archive'] for s in read(root/'corpus/production/sources.json')['sources'] if s['id']=='kaikki-Spanish-local')
+        entry = {'word':'hablar','pos':'verb','senses':[{'glosses':['to speak']}],'head_templates':[]}
+        write(self.dest.parent/'sources.json',read(root/'corpus/production/sources.json'))
+        self.evidence = {'archive':archive,'entries':{'hablar':[{'jsonlLine':1,
+            'lineSha256':fingerprint(entry),'sourceEntry':entry}]}}
+        self.source_hash = fingerprint(self.evidence)
+        source_patch = patch.object(review.paid,'_pinned_dictionary',return_value=json.loads(json.dumps(self.evidence)))
+        source_patch.start(); self.addCleanup(source_patch.stop)
+        self.configure('es:entry-00001')
+
+    def configure(self, identity):
+        self.record['entry_id'] = identity
+        self.unit = 'lexical:'+identity
+        units = input_units(self.record,self.context['rules'],self.context['templates'],self.context['requirements'])
+        self.digest = units[self.unit]
+        result = expand_production_entry(self.record,self.context['requirements'],self.context['rules'],self.context['templates'])
+        self.payload = [review.review_material(self.record,self.evidence,result,units,self.context['requirements'])]
+        self.answer = {'records':[{'entry_id':identity,'inputHash':self.digest,
                         'verdict':'pass','reason':'Selected sense and diagnostic forms agree.',
                         'evidence':['Supplied dictionary sense and command diagnostics.']}]}
         self.job = {'purpose':'independent-compact-review','ticket':'app-5u1.2.2.5',
                     'endpoint':review.paid.ENDPOINT,'body':{
             'model':review.paid.MODEL,'reasoning_effort':'low','messages':[
                 {'role':'system','content':review.PROMPT},
-                {'role':'user','content':json.dumps(self.payload)}]},'evidenceHash':fingerprint({})}
+                {'role':'user','content':json.dumps(self.payload)}]},'evidenceHash':fingerprint(self.evidence),
+            'reviewBindings':{'records':[self.record],'context':self.context,'units':{identity:units}}}
         self.save()
 
     def save(self):
+        response = {'model':review.paid.MODEL,'choices':[
+            {'finish_reason':'stop','message':{'content':json.dumps(self.answer)}}]}
         write(self.dest/(self.name+'-job.json'),self.job)
-        write(self.dest/'paid-usage.json',{'calls':[{'name':self.name,'requestHash':fingerprint(self.job)}]})
-        write(self.dest/(self.name+'-evidence.json'),{})
+        write(self.dest/'paid-usage.json',{'calls':[{'name':self.name,'requestHash':fingerprint(self.job),
+                                                  'responseHash':fingerprint(response),'verifiedSourceHash':self.source_hash,
+                                                  'sourceArchiveHash':self.evidence['archive']['sha256']}]})
+        write(self.dest/(self.name+'-evidence.json'),self.evidence)
         write(self.dest/(self.name+'-decisions.json'),self.answer)
-        write(self.dest/(self.name+'-response.json'),{'model':review.paid.MODEL,'choices':[
-            {'finish_reason':'stop','message':{'content':json.dumps(self.answer)}}]})
+        write(self.dest/(self.name+'-response.json'),response)
 
     def gate(self, artifact):
         folder = self.base/'inputs/review-evidence'
@@ -62,9 +83,7 @@ class CompactReviewTests(unittest.TestCase):
         with self.assertRaises(ValueError): review.review_artifact(self.name)
 
     def test_sampled_pass_waits_for_targeted_review(self):
-        self.payload[0]['targetedReviewRequired'] = True
-        self.job['body']['messages'][1]['content'] = json.dumps(self.payload)
-        self.save()
+        self.configure('es:entry-00020')
         artifact = review.review_artifact(self.name)
         self.assertFalse(self.gate(artifact)['passed'])
         self.assertEqual([],artifact['decisions'])
@@ -84,6 +103,51 @@ class CompactReviewTests(unittest.TestCase):
                 self.save()
                 with self.assertRaises(ValueError): review.review_artifact(self.name)
                 self.answer = original
+
+    def test_paid_request_cannot_misrepresent_record_or_sample_hold(self):
+        for defect in ('record','sample'):
+            with self.subTest(defect=defect):
+                self.configure('es:entry-00020')
+                if defect == 'record': self.payload[0]['record']['english'] = {'base':'fabricated'}
+                else: self.payload[0]['targetedReviewRequired'] = False
+                self.job['body']['messages'][1]['content'] = json.dumps(self.payload)
+                self.save()
+                with self.assertRaises(ValueError): review.review_artifact(self.name)
+
+    def test_response_and_decisions_cannot_both_be_replaced(self):
+        self.answer['records'][0]['reason'] = 'Fabricated approval'
+        write(self.dest/(self.name+'-decisions.json'),self.answer)
+        write(self.dest/(self.name+'-response.json'),{'model':review.paid.MODEL,'choices':[
+            {'finish_reason':'stop','message':{'content':json.dumps(self.answer)}}]})
+        with self.assertRaises(ValueError): review.review_artifact(self.name)
+
+    def test_extra_unit_cannot_disable_current_diagnostic_check(self):
+        self.job['reviewBindings']['units'][self.record['entry_id']]['irrelevant'] = 'extra'
+        self.payload[0]['diagnostics'][0]['english'] = {'glosses':['fabricated']}
+        self.job['body']['messages'][1]['content'] = json.dumps(self.payload)
+        self.save()
+        with self.assertRaises(ValueError): review.review_artifact(self.name)
+
+    def test_paid_request_cannot_fabricate_dictionary_evidence(self):
+        self.evidence['entries']['hablar'][0]['sourceEntry']['senses'][0]['glosses'] = ['fabricated']
+        self.job['evidenceHash'] = fingerprint(self.evidence)
+        self.payload[0]['dictionary'][0]['senses'][0]['glosses'] = ['fabricated']
+        self.job['body']['messages'][1]['content'] = json.dumps(self.payload)
+        self.save()
+        with self.assertRaises(ValueError): review.paid.verify_dictionary_evidence(self.evidence)
+        with self.assertRaises(ValueError): review.review_artifact(self.name)
+
+    def test_empty_dictionary_evidence_is_not_approval_evidence(self):
+        self.evidence['entries']['hablar'] = []
+        self.job['evidenceHash'] = fingerprint(self.evidence)
+        self.payload[0]['dictionary'] = []
+        self.job['body']['messages'][1]['content'] = json.dumps(self.payload)
+        self.save()
+        with self.assertRaises(ValueError): review.review_artifact(self.name)
+
+    def test_offline_approval_does_not_need_original_archive(self):
+        with patch.object(review.paid,'_pinned_dictionary',side_effect=FileNotFoundError('offline')):
+            self.assertTrue(self.gate(review.review_artifact(self.name))['passed'])
 
     def test_sampling_uses_stable_identity(self):
         self.assertEqual(1,sum(review.sampled('es:entry-'+str(i).zfill(5)) for i in range(1,21)))

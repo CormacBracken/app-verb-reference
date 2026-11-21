@@ -102,8 +102,8 @@ def expand_production_entry(record, requirements, rules, templates):
     return result
 
 
-def reviews_for(inputs, units):
-    """Keep original independent judgments; a changed dependency requires fresh review."""
+def review_records(inputs):
+    """Validate saved judgments once for a consistent build snapshot."""
     decisions, invalid = [], []
     for path in sorted((inputs / 'review-evidence').glob('*.json')):
         try:
@@ -111,7 +111,7 @@ def reviews_for(inputs, units):
             reviewer = review['reviewer']
             if reviewer['kind'] == 'external-api':
                 from tooling.production.compact_review import review_artifact
-                require(review == review_artifact(review['paidReview']), 'Unbound paid review')
+                require(review == review_artifact(review['paidReview'], inputs/'highest-frequency'), 'Unbound paid review')
             require(reviewer['kind'] in ('account-subagent', 'external-api') and
                     all(isinstance(reviewer[field], str) and reviewer[field].strip()
                         for field in ('model', 'effort')), 'Unidentified reviewer')
@@ -133,6 +133,12 @@ def reviews_for(inputs, units):
                     invalid.append({'artifact': path.name, 'unit': scope, 'reason': str(error)})
         except (ValueError, KeyError, TypeError, AttributeError, OSError) as error:
             invalid.append({'artifact': path.name, 'unit': None, 'reason': str(error)})
+    return decisions, invalid
+
+
+def reviews_for(inputs, units, snapshot=None):
+    """Keep original judgments; changed dependencies require fresh review."""
+    decisions, invalid = snapshot if snapshot is not None else review_records(inputs)
     invalid = [item for item in invalid if item['unit'] is None or item['unit'] in units]
     missing, stale, disputes = [], [], []
     for unit, digest in units.items():
@@ -185,6 +191,7 @@ def run(inputs, output, inventory_path=None, requirements_path=None):
     matches = {entry['id']: entry for entry in read(matches_path)['entries']}
     output.mkdir(parents=True, exist_ok=True)
     rows = []
+    review_snapshot = review_records(inputs)
     for entry in entries:
         identity = entry['id']
         row = {**entry, 'requiredCells': len(uses), 'renderedCells': 0,
@@ -227,12 +234,14 @@ def run(inputs, output, inventory_path=None, requirements_path=None):
                 result = expand_production_entry(record, requirements, rules, templates)
             candidate = result['candidate']
             errors = mechanical(entry, candidate, uses)
-            review = reviews_for(inputs, units)
+            review = reviews_for(inputs, units, review_snapshot)
             lexical_unresolved = list(record.get('unresolved', []))
+            realized_uses = {cell['useId']:cell['realization']['kind'] for cell in candidate['detail']['cells']}
             for scope in templates.get('required_lexical_gloss_overrides', []):
                 for use in uses:
                     if (use['categoryId'] == 'es:' + scope['category'] and
                             use.get('subjectId') == 'es:' + scope['subject'] and
+                            realized_uses.get(use['useId']) != 'absence' and
                             not record.get('gloss_overrides', {}).get(use['useId'])):
                         lexical_unresolved.append(use['useId'] + ': required scoped English gloss missing')
             complete = not (errors or result['unresolved'] or lexical_unresolved)
@@ -286,11 +295,12 @@ def bundle(output, destination, requirements_path=None, inputs=None):
     require(bool(rows), 'No complete reviewed entries to bundle')
     build = {**requirements['build'], 'contentVersion': 'production-partial-' + fingerprint([r['candidateHash'] for r in rows])[:12]}
     validated = []
+    review_snapshot = review_records(inputs)
     for row in rows:
         require(row['id'] in records, 'Rebuild required: lexical input removed')
         units = input_units(records[row['id']], rules, templates, requirements)
         require(units == row['inputs'], 'Rebuild required: compact inputs changed')
-        require(reviews_for(inputs, units)['passed'], 'Rebuild required: independent review changed')
+        require(reviews_for(inputs, units, review_snapshot)['passed'], 'Rebuild required: independent review changed')
         candidate = read(output / 'entries' / (row['id'].replace(':', '-') + '.json'))
         require(fingerprint(candidate) == row['candidateHash'], 'Changed candidate; rebuild required')
         require(not mechanical(row, candidate, build['requiredUses']), 'Invalid candidate')

@@ -24,6 +24,24 @@ test('highest-frequency production adds routine and irregular tables with region
   }
 });
 
+test('bundled poder distinguishes modal commands from impersonal possibility', async () => {
+  const { detail, content } = await bundledData.loadEntry('es:entry-07412', 'en');
+  const present = detail.cells.find(c => c.categoryId === 'es:present' && c.subjectId === 'es:yo');
+  assert.ok(present);
+  assert.deepEqual(present.realization, { kind: 'forms', alternatives: ['puedo'] });
+  assert.ok(content.cells[present.id]?.glosses.includes('I can …'));
+  assert.deepEqual(detail.cells.find(c => c.categoryId === 'es:present' && c.subjectId === 'es:vos')?.realization,
+    { kind: 'forms', alternatives: ['podés'] });
+  const command = detail.cells.find(c => c.categoryId === 'es:affirmative-command' && c.subjectId === 'es:vosotros');
+  assert.ok(command);
+  assert.deepEqual(command.realization, { kind: 'absence' });
+  assert.match(content.cells[command.id]?.absenceExplanation ?? '', /modal.*poder/i);
+  const subjectless = detail.cells.find(c => c.categoryId === 'es:present' && !c.subjectId);
+  assert.ok(subjectless);
+  assert.deepEqual(subjectless.realization, { kind: 'forms', alternatives: ['puede'] });
+  assert.ok(content.cells[subjectless.id]?.glosses.some(g => /possible.*there to be/.test(g)));
+});
+
 test('bundled pronominal table retains clitics, stress and subject meanings in grouped alternatives', async () => {
   const { detail, content } = await bundledData.loadEntry('es:entry-00879', 'en');
   const forms = (category: string, subject?: string) => detail.cells.find(c => c.categoryId === `es:${category}` && c.subjectId === (subject && `es:${subject}`))?.realization;
@@ -134,7 +152,11 @@ test('bundled glosses retain hortatives, stative possession and genuine imperson
   for (const item of bundledData.catalogue) {
     const { detail, content } = await bundledData.loadEntry(item.id, 'en');
     for (const cell of detail.cells.filter(c => c.subjectId === 'es:nosotros' && c.categoryId === 'es:negative-command')) {
-      assert.ok(content.cells[cell.id]?.glosses[0]?.startsWith('let us not '));
+      if (cell.realization.kind === 'absence') {
+        assert.ok(content.cells[cell.id]?.absenceExplanation);
+      } else {
+        assert.ok(content.cells[cell.id]?.glosses[0]?.startsWith('let us not '));
+      }
     }
   }
   const tener = await bundledData.loadEntry('es:entry-09734', 'en');
