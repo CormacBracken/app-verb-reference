@@ -1,0 +1,64 @@
+{
+  "reviewer": {
+    "kind": "account-subagent",
+    "model": "gpt-6.1-terra",
+    "effort": "low"
+  },
+  "decisions": [
+    {
+      "unit": "lexical:es:entry-09060",
+      "inputHash": "103ff2283860a01a3d62830622a89a1d8c2dc3de772a5d1f828536849c3585ca",
+      "verdict": "pass",
+      "reason": "The selected kidnapping sense, transitive argument, regular forms and English inflections are consistent.",
+      "evidence": [
+        "Dictionary identifies kidnap/abduct; English kidnap someone, kidnapped, kidnapping and kidnaps preserve that sense and argument.",
+        "Secuestro, secuestré, secuestrado and secuestrando agree with the paradigm; secuestrá and no secuestres match the stated voseo pattern.",
+        "Imperfect glosses express progressive and habitual readings; subjectless absence is appropriate for the selected personal use."
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-02420",
+      "inputHash": "1a0eb0219de49d6ebb26989a58bf0892fd066df531db22277573814968ddb4e2",
+      "verdict": "pass",
+      "reason": "The selected devote/dedicate sense and its transitive complement fit the source and paradigm.",
+      "evidence": [
+        "Dictionary identifies devote/dedicate; devote something to something preserves both arguments and devotes/devoted/devoting are correct.",
+        "Consagro, consagré, consagrado, consagrá and no consagres follow the regular pattern; imperfect offers progressive and habitual readings.",
+        "A subject is required for the selected personal sense; subjectless absence is appropriate."
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-04100",
+      "inputHash": "4ac4e00f41fd05de18bbcfe68fcdd3059e6d964a66870716626eaf64cf62bf7f",
+      "verdict": "pass",
+      "reason": "The disclosure sense, English transitive inflections and spelling-changing Spanish forms are consistent.",
+      "evidence": [
+        "Dictionary identifies divulge/disclose; disclose something, discloses, disclosed and disclosing preserve the information object.",
+        "Divulgué and divulgue/divulguemos retain hard g before e; divulgá and no divulgues match the stated voseo pattern.",
+        "Imperfect glosses cover progressive and habitual readings; subjectless absence is appropriate for this personal use."
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-07720",
+      "inputHash": "ccf5d4670ee4183a4b9b43711077cc73c744a57c79846757dc9b0a7ca155160b",
+      "verdict": "pass",
+      "reason": "The selected attempt sense takes an infinitive and its Spanish and English forms are consistent.",
+      "evidence": [
+        "Dictionary marks try/attempt as catenative; try to do something, tries, tried and trying preserve its infinitival complement.",
+        "Procuro, procuré, procurado, procurá and no procures follow the regular paradigm.",
+        "Imperfect glosses offer progressive and habitual readings; subjectless absence is appropriate for the selected personal sense."
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-04460",
+      "inputHash": "3463726791fec5da6262b4af86637e11706ff9cee3bc3bcda8d638c4075619d3",
+      "verdict": "pass",
+      "reason": "The selected switch-on sense, stem alternation and English phrasal verb are consistent.",
+      "evidence": [
+        "Dictionary identifies turn on/switch on; turns, turned and turning something on keep the object and particle.",
+        "Enciendo/encienda contrast with encendamos, encendé and no enciendas as expected for the stem-changing and Rioplatense patterns; encendí and encendido are correct.",
+        "Imperfect glosses cover progressive and habitual readings; subjectless absence is appropriate for this transitive personal use."
+      ]
+    }
+  ]
+}

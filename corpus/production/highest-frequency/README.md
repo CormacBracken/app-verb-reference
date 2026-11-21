@@ -95,3 +95,34 @@ preserved. Review compact forms and diagnostic English examples; full 279-use
 coverage remains a deterministic build-time check. The existing paid dispatcher
 is scoped to this ticket; `.6` and `.7` must initialize their own cohort directory
 and ledger before paid execution, never reuse this ticket's budget.
+
+Source reuse during this run is an in-memory cache populated from a fresh scan
+of the SHA-pinned original archive, including exact full entries and original
+line hashes. It does not read the old on-disk cache. Dispatch validates complete
+source lists and records their fingerprint in the spending ledger. Admission
+checks that receipt, the pinned source identity, frozen full-record/context
+bindings and the recorded provider-response fingerprint. Saved-input offline
+rebuilding therefore needs neither provider access nor the original archives.
+Legacy receipts explicitly record their after-dispatch verification migration.
+
+## Budget-bound checkpoint, 21 November 2026
+
+The authorized paid run has stopped. All 3,431 cohort identities remain in
+`report.json`: 1,163 have complete morphology and English content; 945 have
+current independent approval and are bundled for lookup. The other 2,486 remain
+unresolved. This is not cohort completion. The original 45 committed lexical
+records are unchanged. Sol corrections for ser and estar and the remaining
+haber scope decision are pending; poder is independently approved and bundled.
+
+Known external API charges total $1.968326742. Three uncertain reservations
+($0.031279650) remain charged at their maximum, bringing charged exposure to
+$1.999606392 against the $2 cap, with $0.000393608 remaining. A final singleton
+review failed on DNS and remains uncertain. No useful bounded call fits the
+remainder. `paid-usage.json` retains every request receipt and reservation;
+`continuation-events.jsonl` retains execution stops and local outcomes.
+
+`continuation.py` and `recover-small-reviews.py` preserve the actual operational
+scripts. They are explicit paid execution tools, not part of offline rebuilding;
+do not run them to reproduce the saved bundle. Resume requires fresh budget
+authorization and inspection of saved pending work. The current ticket is blocked
+by its external API cap. There is no paid production process left running.

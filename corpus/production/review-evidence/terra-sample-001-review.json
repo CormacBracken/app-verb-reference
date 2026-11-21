@@ -1,0 +1,42 @@
+{
+  "reviewer": {
+    "kind": "account-subagent",
+    "model": "gpt-6.1-terra",
+    "effort": "low"
+  },
+  "decisions": [
+    {
+      "unit": "lexical:es:entry-06400",
+      "inputHash": "8301202b6c8e004cce7d1f9eb94dc41defc999bd31aee0f30a917b665d94f0a7",
+      "verdict": "pass",
+      "reason": "The selected transitive lift sense and its regular paradigm, translations, and absence decision are consistent.",
+      "evidence": [
+        "Dictionary sense en-levantar-es-verb-BHgkj6hh is “to lift”; the reflexive get-up sense is separate.",
+        "Source principal parts levanto, levanté, levantado match the regular -ar forms; levantá and no levantes are valid voseo commands.",
+        "The imperfect permits ongoing or habitual lifting; the selected transitive sense has a grammatical subject."
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-06660",
+      "inputHash": "dfb067412ab431ebddfb7bb7d981f8c9aca349917b80c58cc60def20f24a3708",
+      "verdict": "pass",
+      "reason": "The selected transitive improve sense, regular paradigm, English argument and aspect, and subjectless absence are coherent.",
+      "evidence": [
+        "The selected sense makes something better; English improve something retains its direct object.",
+        "Regular forms include mejoro, mejoré, mejorado, mejorá and no mejores; imperfect subjunctive mejorara/mejorase supplies both alternatives.",
+        "The imperfect can describe an ongoing or habitual act of improving; the selected transitive use has a subject."
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-06900",
+      "inputHash": "3f52050fc93a74e416b58f1c58e9c5d73c407c0781d5001f5a010f44de01a2fa",
+      "verdict": "pass",
+      "reason": "The transitive deny sense is distinguished from reflexive negarse a; the spelling and stem changes, translations, and absence decision are consistent.",
+      "evidence": [
+        "Dictionary gives niego, negué, negado and e–ie and g–gu alternations; present niegas, subjunctive niegue/neguemos and preterite negué reflect them.",
+        "Commands niega, niegue, negad, negá and no niegues are appropriate; negará and negáramos/negásemos preserve the unstressed stem.",
+        "Deny something retains the direct object, the imperfect allows ongoing or habitual denial, and this selected use has a grammatical subject."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "checks": [
+    {
+      "lemma": "ser",
+      "expandedUseCount": 279,
+      "full279MechanicalErrors": [],
+      "expandedSubsetMechanicalErrors": []
+    },
+    {
+      "lemma": "estar",
+      "expandedUseCount": 279,
+      "full279MechanicalErrors": [],
+      "expandedSubsetMechanicalErrors": []
+    },
+    {
+      "lemma": "poder",
+      "expandedUseCount": 279,
+      "full279MechanicalErrors": [],
+      "expandedSubsetMechanicalErrors": []
+    },
+    {
+      "lemma": "haber",
+      "expandedUseCount": 159,
+      "full279MechanicalErrors": [
+        "Missing or duplicate required cells"
+      ],
+      "expandedSubsetMechanicalErrors": []
+    }
+  ],
+  "independentApproval": false,
+  "reviewRequired": true,
+  "savedBatch008ArchiveRequestAnswerBindingPassed": true
+}

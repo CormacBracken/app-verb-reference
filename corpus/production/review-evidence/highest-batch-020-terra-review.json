@@ -1,0 +1,31 @@
+{
+  "reviewer": {
+    "kind": "account-subagent",
+    "model": "gpt-6.1-terra",
+    "effort": "low"
+  },
+  "decisions": [
+    {
+      "unit": "lexical:es:entry-05441",
+      "inputHash": "5044f3f2adeadb64c515a66cdfd50c05bf7c26113564572bf54d5c78a6108aa4",
+      "verdict": "pass",
+      "reason": "firmar has a suitable selected transitive sense and regular personal paradigm; the English argument and aspect choices fit that sense, and subjectless dedicated uses are genuinely absent.",
+      "evidence": [
+        "Current lexicon record equals batch-020 snapshot as Python values; current digest computed using tooling.production.runner.input_units.",
+        "Kaikki batch-020 evidence identifies the selected sense as to sign; source tables support regular forms across castellano, formal and voseo.",
+        "Expanded 279 uses passed mechanical validation. Inspected present, preterite, imperfect, future, perfect, preterite anterior, subjunctive alternatives and rare futures, both-profile hortatives, compound infinitive and subjectless absence. Examples: firmo, firmabais, has firmado, firmara/firmase, firmemos, haber firmado."
+      ]
+    }
+  ],
+  "pending": [
+    "obligar",
+    "correr",
+    "promover",
+    "solicitar",
+    "regresar",
+    "traer",
+    "adquirir",
+    "exponer"
+  ],
+  "scope": "Partial independent review; remaining imported and escalated entries are not judged."
+}

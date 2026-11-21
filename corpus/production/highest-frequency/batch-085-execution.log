@@ -1,0 +1,15 @@
+0.00912615
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/cormac/Projects/verb-reference/app/tooling/production/enrichment.py", line 218, in <module>
+    main()
+    ~~~~^^
+  File "/home/cormac/Projects/verb-reference/app/tooling/production/enrichment.py", line 214, in main
+    dispatch(args.name)
+    ~~~~~~~~^^^^^^^^^^^
+  File "/home/cormac/Projects/verb-reference/app/tooling/production/enrichment.py", line 102, in dispatch
+    return dispatch_locked(name)
+  File "/home/cormac/Projects/verb-reference/app/tooling/production/enrichment.py", line 148, in dispatch_locked
+    raise ValueError('Unexpected model or incomplete response; saved for escalation')
+ValueError: Unexpected model or incomplete response; saved for escalation

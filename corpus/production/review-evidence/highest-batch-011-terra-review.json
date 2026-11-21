@@ -1,0 +1,105 @@
+{
+  "reviewer": {
+    "kind": "account-subagent",
+    "model": "gpt-6.1-terra",
+    "effort": "low"
+  },
+  "decisions": [
+    {
+      "unit": "lexical:es:entry-08247",
+      "inputHash": "1c72eed28b06d5b8acd9e51034c7b4e1298dd4c0565375e52eb6d5da20ab0369",
+      "verdict": "pass",
+      "reason": "Selected dictionary sense and transitivity fit the English forms and explicit object where applicable. Diagnostic Spanish forms and English tense, aspect, compound, command and nonfinite glosses are suitable for this sense; dedicated subjectless uses are genuinely absent for this personal lexical use.",
+      "evidence": [
+        "batch-011-evidence.json#entries/reducir: selected sense en-reducir-es-verb-YwHykGiw",
+        "batch-011-source-tables.json#reducir: castellano, voseo and formal source paradigms; diagnostic expansion: reduzco, redujo, reduzcamos, reducís and habéis reducido; reduce/reduced/reducing something",
+        "expand_production_entry: both profiles, hortatives and negative commands, compound and nonfinite forms checked; subjectless uses explain absence",
+        "mechanical check: 279 required uses, no errors"
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-09558",
+      "inputHash": "5b4b234bc33e5cd820425319b0b3736fa38c74522caee154857b6974132a3b15",
+      "verdict": "pass",
+      "reason": "Selected dictionary sense and transitivity fit the English forms and explicit object where applicable. Diagnostic Spanish forms and English tense, aspect, compound, command and nonfinite glosses are suitable for this sense; dedicated subjectless uses are genuinely absent for this personal lexical use.",
+      "evidence": [
+        "batch-011-evidence.json#entries/superar: selected sense en-superar-es-verb-dPuoHZ5S",
+        "batch-011-source-tables.json#superar: castellano, voseo and formal source paradigms; diagnostic expansion: supero, superó, superemos, superás and habéis superado; overcome/overcame/overcoming something",
+        "expand_production_entry: both profiles, hortatives and negative commands, compound and nonfinite forms checked; subjectless uses explain absence",
+        "mechanical check: 279 required uses, no errors"
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-06819",
+      "inputHash": "016e6b0da6f22c20026bd71bd0130a25792f778971bbbf8934a66929426fd4e5",
+      "verdict": "pass",
+      "reason": "Selected dictionary sense and transitivity fit the English forms and explicit object where applicable. Diagnostic Spanish forms and English tense, aspect, compound, command and nonfinite glosses are suitable for this sense; dedicated subjectless uses are genuinely absent for this personal lexical use.",
+      "evidence": [
+        "batch-011-evidence.json#entries/morir: selected sense en-morir-es-verb-km26FjU3",
+        "batch-011-source-tables.json#morir: castellano, voseo and formal source paradigms; diagnostic expansion: muero, murió, muriendo, muerto, morís and habéis muerto; die/died/dying",
+        "expand_production_entry: both profiles, hortatives and negative commands, compound and nonfinite forms checked; subjectless uses explain absence",
+        "mechanical check: 279 required uses, no errors"
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-09004",
+      "inputHash": "a2c3a23bc79b90625062ad14db84837a6c43b1ccd7d8d99054aa9fd0a9873263",
+      "verdict": "pass",
+      "reason": "Selected dictionary sense and transitivity fit the English forms and explicit object where applicable. Diagnostic Spanish forms and English tense, aspect, compound, command and nonfinite glosses are suitable for this sense; dedicated subjectless uses are genuinely absent for this personal lexical use.",
+      "evidence": [
+        "batch-011-evidence.json#entries/sacar: selected sense en-sacar-es-verb-h9cIQlVg",
+        "batch-011-source-tables.json#sacar: castellano, voseo and formal source paradigms; diagnostic expansion: saqué, saquemos, sacás, no saquéis and habéis sacado; take/took/taken something out",
+        "expand_production_entry: both profiles, hortatives and negative commands, compound and nonfinite forms checked; subjectless uses explain absence",
+        "mechanical check: 279 required uses, no errors"
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-08343",
+      "inputHash": "77ddcad969da6bfa01ebf44d92f9e8d6212252cf3fae7ed8fa84e9f88ad40817",
+      "verdict": "dispute",
+      "reason": "The selected dictionary sense is explicitly reflexive referirse a, but the record sets pronominal false and expands bare refiero, refiriendo and haber referido as “refer to something”. This omits the required agreeing clitic and misrepresents the selected construction. Escalate for source-informed correction and review.",
+      "evidence": [
+        "batch-011-evidence.json#entries/referir: selected sense en-referir-es-verb-Z27JSHlZ is tagged reflexive",
+        "lexicon.json#es:entry-08343: pronominal false while usage restriction specifies referirse a",
+        "expand_production_entry: es:use-001 refiero, es:use-260 refiriendo, es:use-262 haber referido; each gloss selects refer to something",
+        "mechanical 279-use check passed; structural completeness does not establish sense alignment"
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-01925",
+      "inputHash": "719c96e3f60cc8eca5b95eba6d62b652f29a92b5d25a502b3fab6d7a30104c4f",
+      "verdict": "pass",
+      "reason": "Selected dictionary sense and transitivity fit the English forms and explicit object where applicable. Diagnostic Spanish forms and English tense, aspect, compound, command and nonfinite glosses are suitable for this sense; dedicated subjectless uses are genuinely absent for this personal lexical use.",
+      "evidence": [
+        "batch-011-evidence.json#entries/celebrar: selected sense en-celebrar-es-verb-cr4863UF",
+        "batch-011-source-tables.json#celebrar: castellano, voseo and formal source paradigms; diagnostic expansion: celebro, celebró, celebremos, celebrás and habéis celebrado; celebrate/celebrated/celebrating something",
+        "expand_production_entry: both profiles, hortatives and negative commands, compound and nonfinite forms checked; subjectless uses explain absence",
+        "mechanical check: 279 required uses, no errors"
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-01768",
+      "inputHash": "835efd144d756597235f3fa32c43a1bdac21d5a785f7fe81c1decb59eec40fb3",
+      "verdict": "pass",
+      "reason": "Selected dictionary sense and transitivity fit the English forms and explicit object where applicable. Diagnostic Spanish forms and English tense, aspect, compound, command and nonfinite glosses are suitable for this sense; dedicated subjectless uses are genuinely absent for this personal lexical use.",
+      "evidence": [
+        "batch-011-evidence.json#entries/caer: selected sense en-caer-es-verb-SVwnfeYx",
+        "batch-011-source-tables.json#caer: castellano, voseo and formal source paradigms; diagnostic expansion: caigo, cayó, cayendo, caído, caés and habéis caído; fall/fell/fallen",
+        "expand_production_entry: both profiles, hortatives and negative commands, compound and nonfinite forms checked; subjectless uses explain absence",
+        "mechanical check: 279 required uses, no errors"
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-02441",
+      "inputHash": "c1f7fc335eab63f98ecd2f8bca6d7c87f294ae3a13b98c790ba055e80bbfc90c",
+      "verdict": "pass",
+      "reason": "Selected dictionary sense and transitivity fit the English forms and explicit object where applicable. Diagnostic Spanish forms and English tense, aspect, compound, command and nonfinite glosses are suitable for this sense; dedicated subjectless uses are genuinely absent for this personal lexical use.",
+      "evidence": [
+        "batch-011-evidence.json#entries/construir: selected sense en-construir-es-verb-D9q-mEa7",
+        "batch-011-source-tables.json#construir: castellano, voseo and formal source paradigms; diagnostic expansion: construyo, construyó, construyendo, construís, construyamos and habéis construido; build/built/building something",
+        "expand_production_entry: both profiles, hortatives and negative commands, compound and nonfinite forms checked; subjectless uses explain absence",
+        "mechanical check: 279 required uses, no errors"
+      ]
+    }
+  ]
+}

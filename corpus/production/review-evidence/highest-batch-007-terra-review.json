@@ -1,0 +1,98 @@
+{
+  "reviewer": {
+    "kind": "account-subagent",
+    "model": "gpt-6.1-terra",
+    "effort": "low"
+  },
+  "decisions": [
+    {
+      "unit": "lexical:es:entry-04328",
+      "inputHash": "853e80754f3ac0ec3a6c22bf9aa8e93b36c45196a5133b6195792862fc931ba5",
+      "verdict": "pass",
+      "reason": "Empiezo, empecé, empiece/empecemos and vos empezás/empezá show the diphthong and z/c changes in their appropriate environments. Start/started works for the selected beginning sense and aspect templates; complements are documented. Subjectless absence is appropriate. Expansion and mechanical validation returned 279 required uses, no errors and no unresolved items.",
+      "evidence": [
+        "corpus/production/highest-frequency/batch-007-source-tables.json#empezar",
+        "corpus/production/highest-frequency/batch-007-evidence.json#entries/empezar",
+        "corpus/production/highest-frequency/batch-007-records.json#empezar"
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-05598",
+      "inputHash": "d96236524e970984888563045a3fdc20f0fc2598e76eb94cdc3029fc67278bb0",
+      "verdict": "pass",
+      "reason": "Genero, generé, genere, vos generás/generá and generated fit the regular source paradigm and selected generate sense; omitted objects can be understood in context. Subjectless absence is appropriate. Expansion and mechanical validation returned 279 required uses, no errors and no unresolved items.",
+      "evidence": [
+        "corpus/production/highest-frequency/batch-007-source-tables.json#generar",
+        "corpus/production/highest-frequency/batch-007-evidence.json#entries/generar",
+        "corpus/production/highest-frequency/batch-007-records.json#generar"
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-03838",
+      "inputHash": "73c2a33d0e44b3198807501b811e6acd05bc570d554cc385926c8e60c001a9af",
+      "verdict": "pass",
+      "reason": "Destaco, destaqué, destaque/destaquemos and vos destacás/destacá reflect the c/qu spelling pattern. Highlight/highlighted matches the selected transitive emphasis sense; the standing-out sense is distinguished. Subjectless absence is appropriate. Expansion and mechanical validation returned 279 required uses, no errors and no unresolved items.",
+      "evidence": [
+        "corpus/production/highest-frequency/batch-007-source-tables.json#destacar",
+        "corpus/production/highest-frequency/batch-007-evidence.json#entries/destacar",
+        "corpus/production/highest-frequency/batch-007-records.json#destacar"
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-06046",
+      "inputHash": "dfcace06cef5bc8c641a765f5f17192ba2a10337fec40da41d493551bb40ce15",
+      "verdict": "dispute",
+      "reason": "Dispute: the selected English sense “inform (someone)” requires a direct object, yet expansion produces “I inform” and “let us inform!” without one. Cambridge Grammar explicitly requires the direct object for this sense; the unrelated intransitive inform-on sense cannot rescue it. Informo, informé, informe and vos informás/informá match the regular paradigm; subjectless absence is appropriate. Expansion and mechanical validation returned 279 required uses, no errors and no unresolved items.",
+      "evidence": [
+        "corpus/production/highest-frequency/batch-007-source-tables.json#informar",
+        "corpus/production/highest-frequency/batch-007-evidence.json#entries/informar",
+        "corpus/production/highest-frequency/batch-007-records.json#informar",
+        "https://dictionary.cambridge.org/grammar/british-grammar/word-patterns-inform"
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-07164",
+      "inputHash": "65b7713bd28e7c0227d1f55ef9d97e2276108000705e83ea6e1aa5d0d6ffbde6",
+      "verdict": "pass",
+      "reason": "Participo, participé, participe and vos participás/participá match the regular paradigm. Participate/participated works without an overt complement and the usual en/in complement is documented; progressive and perfect forms suit the activity sense. Subjectless absence is appropriate. Expansion and mechanical validation returned 279 required uses, no errors and no unresolved items.",
+      "evidence": [
+        "corpus/production/highest-frequency/batch-007-source-tables.json#participar",
+        "corpus/production/highest-frequency/batch-007-evidence.json#entries/participar",
+        "corpus/production/highest-frequency/batch-007-records.json#participar"
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-09745",
+      "inputHash": "17567032913b32732ea30058cc468145b9172b4916dbf2d88dd9c42a76958617",
+      "verdict": "pass",
+      "reason": "Termino, terminé, termine and vos terminás/terminá match the regular paradigm. Finish/finished supports the selected finishing sense and finite aspects; the record identifies transitive and intransitive uses and restricted complements. Subjectless absence is appropriate. Expansion and mechanical validation returned 279 required uses, no errors and no unresolved items.",
+      "evidence": [
+        "corpus/production/highest-frequency/batch-007-source-tables.json#terminar",
+        "corpus/production/highest-frequency/batch-007-evidence.json#entries/terminar",
+        "corpus/production/highest-frequency/batch-007-records.json#terminar"
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-00060",
+      "inputHash": "5c91937d13fcae0d4c4db826eb075c5e2c3e5f72226c92919550db15954204a1",
+      "verdict": "pass",
+      "reason": "Abro, abrió, abra, vos abrís/abrí and irregular participle abierto match the source; compound forms use abierto. Open/opened fits the selected opening sense and aspect constructions, with separate pronominal meanings qualified. Subjectless absence is appropriate. Expansion and mechanical validation returned 279 required uses, no errors and no unresolved items.",
+      "evidence": [
+        "corpus/production/highest-frequency/batch-007-source-tables.json#abrir",
+        "corpus/production/highest-frequency/batch-007-evidence.json#entries/abrir",
+        "corpus/production/highest-frequency/batch-007-records.json#abrir"
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-05483",
+      "inputHash": "c1718aa558402d0c5cfbe300b656b3a408a3481c4b7e94b26a75786cee328c1a",
+      "verdict": "pass",
+      "reason": "Formo, formé, forme and vos formás/formá match the regular paradigm. Form/formed fits the selected creating sense, and other meanings are qualified; implied objects can be supplied in context. Subjectless absence is appropriate. Expansion and mechanical validation returned 279 required uses, no errors and no unresolved items.",
+      "evidence": [
+        "corpus/production/highest-frequency/batch-007-source-tables.json#formar",
+        "corpus/production/highest-frequency/batch-007-evidence.json#entries/formar",
+        "corpus/production/highest-frequency/batch-007-records.json#formar"
+      ]
+    }
+  ]
+}

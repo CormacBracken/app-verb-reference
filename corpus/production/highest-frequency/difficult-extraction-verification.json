@@ -1,0 +1,49 @@
+{
+  "configuredWorker": {
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "medium",
+    "proof": "Parent confirmed explicit spawn arguments in collaboration message. Runtime model metadata is unavailable in child tools."
+  },
+  "scope": "Extraction prefilter only; no budget, dispatch, settings or prompt changes. No caches. Original-line import validation unchanged.",
+  "archive": {
+    "bytes": 102536460,
+    "path": "corpus/lexicon/sources/kaikki-Spanish.jsonl.gz",
+    "sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427"
+  },
+  "cohortLemmas": 3431,
+  "originalSeconds": 78.43334006900022,
+  "optimizedSeconds": 60.962452390999715,
+  "completeOriginalAndOptimizedEntriesEqual": true,
+  "entriesFingerprint": "7f6bffb9bcfbc3435a36bf48e3dd7499b6881986e576ede342e62ceab40197cf",
+  "matchedIdentities": 3428,
+  "savedEvidenceFilesCompared": [
+    "batch-002-evidence.json",
+    "batch-003-evidence.json",
+    "batch-004-evidence.json",
+    "batch-005-evidence.json",
+    "batch-005-retry1-evidence.json",
+    "batch-006-evidence.json",
+    "batch-007-evidence.json",
+    "batch-008-evidence.json",
+    "batch-009-evidence.json",
+    "batch-010-evidence.json",
+    "batch-011-evidence.json",
+    "batch-012-evidence.json",
+    "batch-013-evidence.json",
+    "batch-014-evidence.json",
+    "batch-015-evidence.json",
+    "batch-016-evidence.json",
+    "batch-017-evidence.json",
+    "batch-018-evidence.json",
+    "batch-019-evidence.json",
+    "representative-evidence.json"
+  ],
+  "escapedUnicodeAndQuoteCasesPassed": true,
+  "noExternalAPICalls": true,
+  "accountUsage": "Unknown, not zero.",
+  "actualTenEntryBatch": {
+    "name": "batch-008",
+    "optimizedSeconds": 27.52225324200026,
+    "completeEvidenceEqual": true
+  }
+}

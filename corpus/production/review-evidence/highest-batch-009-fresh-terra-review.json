@@ -1,0 +1,82 @@
+{
+  "reviewer": {
+    "kind": "account-subagent",
+    "model": "gpt-6.1-terra",
+    "effort": "low"
+  },
+  "decisions": [
+    {
+      "unit": "lexical:es:entry-00298",
+      "inputHash": "0fc084d27ff58797bc77e398b6ce305ca2ee8d8f848bace6c29749726fe1571e",
+      "verdict": "pass",
+      "reason": "The selected effect-on sense and affect inflections fit; the transitive scope and subjectless absence are appropriate. Diagnostic afectás, ha afectado, afectáramos/afectásemos and no afectes agree with the source profiles; affectaba allows ongoing and habitual readings.",
+      "evidence": [
+        "corpus/production/highest-frequency/batch-009-evidence.json#entries/afectar",
+        "corpus/production/highest-frequency/batch-009-source-tables.json#afectar",
+        "Current lexicon expanded with tooling.production.runner.expand_production_entry; mechanical check found 279 uses and no errors; sampled European, voseo, formal, compounds, commands, alternatives and absence."
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-04805",
+      "inputHash": "3f8bd32f1f982cbfe1c92e940374f0818d326a7d22f7298441529856b5d01c18",
+      "verdict": "dispute",
+      "reason": "The default imperfect English includes “I was understanding”, an unsuitable unqualified progressive for the ordinary stative understand sense; “I used to understand” does not cover a continuing past state such as “I understood”. Review aspect-specific overrides across both profiles. Morphology including entiendo, entendés, entendiéramos/entendiésemos and no entiendas agrees with the source and RAE.",
+      "evidence": [
+        "corpus/production/highest-frequency/batch-009-evidence.json#entries/entender",
+        "corpus/production/highest-frequency/batch-009-source-tables.json#entender",
+        "Current lexicon expanded with tooling.production.runner.expand_production_entry; mechanical check found 279 uses and no errors; sampled European, voseo, formal, compounds, commands, alternatives and absence.",
+        "https://www.rae.es/diccionario-estudiante/docs/conjugaciones-verbales.pdf"
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-06081",
+      "inputHash": "be24b7411b89d0c3b35b88c49f9faefcce692c9c72cad4b209b3be3dd87ce845",
+      "verdict": "pass",
+      "reason": "The selected transitive begin/initiate sense is supported, with compatible English begin forms; context supplies the object. Source profile diagnostics iniciás, ha iniciado, iniciáramos/iniciásemos and no inicies agree. Subjectless absence is appropriate for this personal use.",
+      "evidence": [
+        "corpus/production/highest-frequency/batch-009-evidence.json#entries/iniciar",
+        "corpus/production/highest-frequency/batch-009-source-tables.json#iniciar",
+        "Current lexicon expanded with tooling.production.runner.expand_production_entry; mechanical check found 279 uses and no errors; sampled European, voseo, formal, compounds, commands, alternatives and absence."
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-00671",
+      "inputHash": "c34e19757040f74b671005a4d90878920ef6782fbba0464f3d9622b0eaedf561",
+      "verdict": "pass",
+      "reason": "Announce matches the selected transitive sense, and its English tense forms fit. Source profile diagnostics anunciás, ha anunciado, anunciáramos/anunciásemos and no anuncies agree. The subjectless absence and separation of pronominal uses are appropriate.",
+      "evidence": [
+        "corpus/production/highest-frequency/batch-009-evidence.json#entries/anunciar",
+        "corpus/production/highest-frequency/batch-009-source-tables.json#anunciar",
+        "Current lexicon expanded with tooling.production.runner.expand_production_entry; mechanical check found 279 uses and no errors; sampled European, voseo, formal, compounds, commands, alternatives and absence."
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-07063",
+      "inputHash": "5ddc2e5e97720fb0ae6ed46c043bdb54ecf4d96b83de829ce8de206669ca9361",
+      "verdict": "dispute",
+      "reason": "The usage restriction asserts both that a person paid is marked by indirect le and that a person paid is marked by direct lo, without distinguishing constructions or regional variation. This contradictory argument guidance needs correction and review; morphology pagué, pagás, paguemos and no pagues and English pay/paid otherwise fit the source.",
+      "evidence": [
+        "corpus/production/highest-frequency/batch-009-evidence.json#entries/pagar",
+        "corpus/production/highest-frequency/batch-009-source-tables.json#pagar",
+        "Current lexicon expanded with tooling.production.runner.expand_production_entry; mechanical check found 279 uses and no errors; sampled European, voseo, formal, compounds, commands, alternatives and absence."
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-05310",
+      "inputHash": "51d5679052c4453ad553807965c191c8b77c625128493f422ca0879df4506c62",
+      "verdict": "pass",
+      "reason": "Express matches the selected transitive sense and its English inflections; context supplies the object. Source profile diagnostics expresás, ha expresado, expresáramos/expresásemos and no expreses agree. The subjectless absence and separate reflexive meaning are appropriate.",
+      "evidence": [
+        "corpus/production/highest-frequency/batch-009-evidence.json#entries/expresar",
+        "corpus/production/highest-frequency/batch-009-source-tables.json#expresar",
+        "Current lexicon expanded with tooling.production.runner.expand_production_entry; mechanical check found 279 uses and no errors; sampled European, voseo, formal, compounds, commands, alternatives and absence."
+      ]
+    }
+  ],
+  "pending": [
+    "dirigir",
+    "representar",
+    "publicar",
+    "acabar"
+  ]
+}

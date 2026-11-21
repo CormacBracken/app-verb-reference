@@ -1,0 +1,3 @@
+0.01078125
+{"name": "batch-069", "usage": {"prompt_tokens": 9667, "completion_tokens": 6127, "total_tokens": 15794, "prompt_tokens_details": {"cached_tokens": 256}, "completion_tokens_details": {"reasoning_tokens": 4791}}, "costUSD": 0.005095018}
+[{'lemma': 'lavar', 'candidateHash': 'c2784dcbacfe5a95de50aa85be3056ee36a9f4a412e7d541d7177982a818f8f3'}, {'lemma': 'saludar', 'candidateHash': '8e483a4d15bb4d36722e6bbf5535e84e947747864470e284bc8c75ce07c464cc'}, {'lemma': 'donar', 'candidateHash': '155ec370c9eb147095042c494ed52208ffbd961e08468675d8d9af61810093c9'}, {'lemma': 'encarnar', 'candidateHash': '3ba8daf8b040d326c562f059d93ec32148875d7c72c7ee4f51e549f7c4d4fcf6'}, {'lemma': 'obedecer', 'candidateHash': '12a0ad64be346ea63f2c17f71a26c62d1db68fcb1aba342871a5f165cf160cad'}]

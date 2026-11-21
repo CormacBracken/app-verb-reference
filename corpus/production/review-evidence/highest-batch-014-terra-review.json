@@ -1,0 +1,112 @@
+{
+  "reviewer": {
+    "kind": "account-subagent",
+    "model": "gpt-6.1-terra",
+    "effort": "low"
+  },
+  "decisions": [
+    {
+      "unit": "lexical:es:entry-00596",
+      "inputHash": "35c6751e82dd35574731a90bba5e6214b846f8433407f6b072bdeb8058914ebe",
+      "verdict": "pass",
+      "reason": "Analyze something is directly attested; orthographic c/qu alternation appears in analicé, analice and commands. Sampled present, imperfect, compound, subjunctive, command and nonfinite output across profiles; the dedicated subjectless impersonal absence fits this personal use.",
+      "evidence": [
+        "corpus/production/highest-frequency/batch-014-evidence.json#entries/analizar",
+        "corpus/production/highest-frequency/batch-014-source-tables.json#analizar",
+        "Current lexicon record expanded using tooling.production.runner.expand_production_entry: 279 distinct required uses, mechanical validation returned no errors and unresolved was empty; checked diagnostic forms and glosses across profiles and constructions."
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-08873",
+      "inputHash": "4f0d265b37f2766fcd6036bd030f22f567fbcc0d7bd5eddd83b6fc363a211293",
+      "verdict": "pass",
+      "reason": "Bring people or things together represents the attested transitive gather sense; reúno/reúnes, reunimos/reunís, reuniendo, reuní and reuní/reúna command patterns agree with source profiles. Sampled present, imperfect, compound, subjunctive, command and nonfinite output across profiles; the dedicated subjectless impersonal absence fits this personal use.",
+      "evidence": [
+        "corpus/production/highest-frequency/batch-014-evidence.json#entries/reunir",
+        "corpus/production/highest-frequency/batch-014-source-tables.json#reunir",
+        "Current lexicon record expanded using tooling.production.runner.expand_production_entry: 279 distinct required uses, mechanical validation returned no errors and unresolved was empty; checked diagnostic forms and glosses across profiles and constructions."
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-06975",
+      "inputHash": "4f1cad8e4a92a87f135d40c025dbe6fa87dda1a156627970eaadfaf205edea9f",
+      "verdict": "pass",
+      "reason": "Occupy space is the attested space-taking sense; personal agents and progressive uses are possible and the object is explicit. Sampled present, imperfect, compound, subjunctive, command and nonfinite output across profiles; the dedicated subjectless impersonal absence fits this personal use.",
+      "evidence": [
+        "corpus/production/highest-frequency/batch-014-evidence.json#entries/ocupar",
+        "corpus/production/highest-frequency/batch-014-source-tables.json#ocupar",
+        "Current lexicon record expanded using tooling.production.runner.expand_production_entry: 279 distinct required uses, mechanical validation returned no errors and unresolved was empty; checked diagnostic forms and glosses across profiles and constructions."
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-00778",
+      "inputHash": "a77cdaf4c6e18cb360d66c657a0474145680f42c70f21d173f7e4e646c54d577",
+      "verdict": "pass",
+      "reason": "Support someone or something captures attested backing; the English complement and progressive can express the selected support activity. Sampled present, imperfect, compound, subjunctive, command and nonfinite output across profiles; the dedicated subjectless impersonal absence fits this personal use.",
+      "evidence": [
+        "corpus/production/highest-frequency/batch-014-evidence.json#entries/apoyar",
+        "corpus/production/highest-frequency/batch-014-source-tables.json#apoyar",
+        "Current lexicon record expanded using tooling.production.runner.expand_production_entry: 279 distinct required uses, mechanical validation returned no errors and unresolved was empty; checked diagnostic forms and glosses across profiles and constructions."
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-02376",
+      "inputHash": "fbf0b5e8cf070dce0aaf5394fe006765672874cf1aea5591664a4ec14f13b08e",
+      "verdict": "pass",
+      "reason": "Confirm something matches the source and has an appropriate object; English principal parts and progressive can express confirmation. Sampled present, imperfect, compound, subjunctive, command and nonfinite output across profiles; the dedicated subjectless impersonal absence fits this personal use.",
+      "evidence": [
+        "corpus/production/highest-frequency/batch-014-evidence.json#entries/confirmar",
+        "corpus/production/highest-frequency/batch-014-source-tables.json#confirmar",
+        "Current lexicon record expanded using tooling.production.runner.expand_production_entry: 279 distinct required uses, mechanical validation returned no errors and unresolved was empty; checked diagnostic forms and glosses across profiles and constructions."
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-07385",
+      "inputHash": "6fc3373ad084ac9940f07fb1691f5f528abf065bf8e5725640c1e8a856a717d3",
+      "verdict": "pass",
+      "reason": "Raise a question or issue is an attested scoped sense, with appropriate English complements and aspect. Sampled present, imperfect, compound, subjunctive, command and nonfinite output across profiles; the dedicated subjectless impersonal absence fits this personal use.",
+      "evidence": [
+        "corpus/production/highest-frequency/batch-014-evidence.json#entries/plantear",
+        "corpus/production/highest-frequency/batch-014-source-tables.json#plantear",
+        "Current lexicon record expanded using tooling.production.runner.expand_production_entry: 279 distinct required uses, mechanical validation returned no errors and unresolved was empty; checked diagnostic forms and glosses across profiles and constructions."
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-05545",
+      "inputHash": "909de6d3c9947ca0f47bba01e702427274d8929479e7b1e8f4c24a58e0241db9",
+      "verdict": "dispute",
+      "reason": "The source gloss is “to work, to function”, but every generated English form adds “properly”. This narrows operation to correct operation: a device can funcionar mal (function badly), and “funciona” alone does not say it functions properly. Request adjudication of whether the added manner is justified by the selected sense.",
+      "evidence": [
+        "corpus/production/highest-frequency/batch-014-evidence.json#entries/funcionar",
+        "corpus/production/highest-frequency/batch-014-source-tables.json#funcionar",
+        "Current lexicon record expanded using tooling.production.runner.expand_production_entry: 279 distinct required uses, mechanical validation returned no errors and unresolved was empty; checked diagnostic forms and glosses across profiles and constructions.",
+        "The selected source dictionary evidence explicitly glosses funcionar as “to work, to function” with intransitive tag; no “properly” qualifier appears."
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-07600",
+      "inputHash": "b3ea32848e93e522e269dba5c6680bd14ea8d7cd86c2bc25b3f6829e8a64d308",
+      "verdict": "pass",
+      "reason": "Ask someone a question supplies a natural recipient and question for the attested ask sense; English past and participle are asked. Sampled present, imperfect, compound, subjunctive, command and nonfinite output across profiles; the dedicated subjectless impersonal absence fits this personal use.",
+      "evidence": [
+        "corpus/production/highest-frequency/batch-014-evidence.json#entries/preguntar",
+        "corpus/production/highest-frequency/batch-014-source-tables.json#preguntar",
+        "Current lexicon record expanded using tooling.production.runner.expand_production_entry: 279 distinct required uses, mechanical validation returned no errors and unresolved was empty; checked diagnostic forms and glosses across profiles and constructions."
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-05024",
+      "inputHash": "11d03229eedd69e549a1edc965021ac20de0d5d384f149116e62666d5152f8ea",
+      "verdict": "pass",
+      "reason": "Listen to someone or something correctly supplies the English preposition and complement for the attested listen sense. Sampled present, imperfect, compound, subjunctive, command and nonfinite output across profiles; the dedicated subjectless impersonal absence fits this personal use.",
+      "evidence": [
+        "corpus/production/highest-frequency/batch-014-evidence.json#entries/escuchar",
+        "corpus/production/highest-frequency/batch-014-source-tables.json#escuchar",
+        "Current lexicon record expanded using tooling.production.runner.expand_production_entry: 279 distinct required uses, mechanical validation returned no errors and unresolved was empty; checked diagnostic forms and glosses across profiles and constructions."
+      ]
+    }
+  ],
+  "pending": [
+    "significar: unimported escalation; no lexical judgment issued"
+  ]
+}

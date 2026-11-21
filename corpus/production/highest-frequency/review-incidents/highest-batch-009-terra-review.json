@@ -1,0 +1,75 @@
+{
+  "reviewer": {
+    "kind": "account-subagent",
+    "model": "gpt-6.1-terra",
+    "effort": "low"
+  },
+  "decisions": [
+    {
+      "unit": "lexical:es:entry-00298",
+      "inputHash": "0fc084d27ff58797bc77e398b6ce305ca2ee8d8f848bace6c29749726fe1571e",
+      "verdict": "pass",
+      "reason": "Afecto, afecté, afecte, afecta and vos afectás/afectá fit the regular source paradigm. Affect/affecting/affected matches the selected transitive effect sense; its object is supplied by context. Personal use has no dedicated subjectless form. Expansion covers 279 distinct required uses with no mechanical errors or unresolved items.",
+      "evidence": [
+        "corpus/production/highest-frequency/batch-009-source-tables.json#afectar",
+        "corpus/production/highest-frequency/batch-009-evidence.json#entries/afectar",
+        "corpus/production/lexicon.json#es:entry-00298"
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-04805",
+      "inputHash": "3f8bd32f1f982cbfe1c92e940374f0818d326a7d22f7298441529856b5d01c18",
+      "verdict": "dispute",
+      "reason": "The selected understanding sense is ordinarily stative, but imperfect entendía expands to “I was understanding” alongside “I used to understand”; the progressive is unnatural for the ordinary comprehension sense and needs aspect-sensitive adjudication. Entiendo/entienda, entendí, entiende and vos entendés/entendé fit the source; the selected personal use has no dedicated subjectless form. All 279 uses pass mechanical checks.",
+      "evidence": [
+        "corpus/production/highest-frequency/batch-009-source-tables.json#entender",
+        "corpus/production/highest-frequency/batch-009-evidence.json#entries/entender",
+        "corpus/production/lexicon.json#es:entry-04805"
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-06081",
+      "inputHash": "be24b7411b89d0c3b35b88c49f9faefcce692c9c72cad4b209b3be3dd87ce845",
+      "verdict": "pass",
+      "reason": "Inicio, inicié, inicie, inicia and vos iniciás/iniciá follow the source paradigm. Begin/beginning/began/begun fits the selected transitive initiation sense with an object supplied contextually, including progressive and habitual imperfect alternatives. Personal use has no dedicated subjectless form. All 279 uses pass mechanical checks.",
+      "evidence": [
+        "corpus/production/highest-frequency/batch-009-source-tables.json#iniciar",
+        "corpus/production/highest-frequency/batch-009-evidence.json#entries/iniciar",
+        "corpus/production/lexicon.json#es:entry-06081"
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-00671",
+      "inputHash": "c34e19757040f74b671005a4d90878920ef6782fbba0464f3d9622b0eaedf561",
+      "verdict": "pass",
+      "reason": "Anuncio, anuncié, anuncie, anuncia and vos anunciás/anunciá follow the source paradigm. Announce/announcing/announced fits the transitive announcement sense, with its content supplied contextually; progressive and habitual imperfect readings are possible. Personal use has no dedicated subjectless form. All 279 uses pass mechanical checks.",
+      "evidence": [
+        "corpus/production/highest-frequency/batch-009-source-tables.json#anunciar",
+        "corpus/production/highest-frequency/batch-009-evidence.json#entries/anunciar",
+        "corpus/production/lexicon.json#es:entry-00671"
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-07063",
+      "inputHash": "5ddc2e5e97720fb0ae6ed46c043bdb54ecf4d96b83de829ce8de206669ca9361",
+      "verdict": "dispute",
+      "reason": "The restriction states that the person paid is marked as indirect object le but also that a person paid can be direct object lo; the selected source explicitly permits lo for someone as well as le. This categorical object guidance needs clarification. Pagué/pague preserve g before e; paga, pagá and paguemos fit the profiles. Pay/paying/paid matches the selected sense and subjectless absence is appropriate. All 279 uses pass mechanical checks.",
+      "evidence": [
+        "corpus/production/highest-frequency/batch-009-source-tables.json#pagar",
+        "corpus/production/highest-frequency/batch-009-evidence.json#entries/pagar",
+        "corpus/production/lexicon.json#es:entry-07063"
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-05310",
+      "inputHash": "51d5679052c4453ad553807965c191c8b77c625128493f422ca0879df4506c62",
+      "verdict": "pass",
+      "reason": "Expreso, expresé, exprese, expresa and vos expresás/expresá follow the source paradigm. Express/expressing/expressed matches the selected transitive sense, with the expressed content supplied contextually, including progressive and habitual imperfect. Personal use has no dedicated subjectless form. All 279 uses pass mechanical checks.",
+      "evidence": [
+        "corpus/production/highest-frequency/batch-009-source-tables.json#expresar",
+        "corpus/production/highest-frequency/batch-009-evidence.json#entries/expresar",
+        "corpus/production/lexicon.json#es:entry-05310"
+      ]
+    }
+  ]
+}

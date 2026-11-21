@@ -1,0 +1,1467 @@
+{
+  "scope": "This implementation root thread and all recorded descendants; external API ticket ledger snapshot. Cumulative runtime token deltas attributed by turn model; cached input is included within input; reasoning is included within output. Not subscription quota units.",
+  "models": {
+    "gpt-6.1-sol": {
+      "input_tokens": 51086504,
+      "cached_input_tokens": 50201344,
+      "output_tokens": 215862,
+      "reasoning_output_tokens": 98713,
+      "total_tokens": 51302366
+    },
+    "gpt-6.1-terra": {
+      "input_tokens": 23435059,
+      "cached_input_tokens": 22128000,
+      "output_tokens": 97309,
+      "reasoning_output_tokens": 4162,
+      "total_tokens": 23532368
+    }
+  },
+  "threads": [
+    {
+      "id": "01a1f94f-ff9b-7f12-ac5b-d9e22f9cafce",
+      "agent": "/root",
+      "models": {
+        "gpt-6.1-sol": {
+          "input_tokens": 39820209,
+          "cached_input_tokens": 39311488,
+          "output_tokens": 164574,
+          "reasoning_output_tokens": 86709,
+          "total_tokens": 39984783
+        }
+      },
+      "runtimeTokensUsed": 39984783
+    },
+    {
+      "id": "01a1f951-c6f0-7da1-bde0-526e88e39e2f",
+      "agent": "/root/production",
+      "models": {
+        "gpt-6.1-sol": {
+          "input_tokens": 3763344,
+          "cached_input_tokens": 3677312,
+          "output_tokens": 13714,
+          "reasoning_output_tokens": 1882,
+          "total_tokens": 3777058
+        }
+      },
+      "runtimeTokensUsed": 3777058
+    },
+    {
+      "id": "01a1f957-7eef-74f3-a7b1-57a8fcc5205a",
+      "agent": "/root/difficult_entries",
+      "models": {
+        "gpt-6.1-sol": {
+          "input_tokens": 641552,
+          "cached_input_tokens": 575616,
+          "output_tokens": 3103,
+          "reasoning_output_tokens": 998,
+          "total_tokens": 644655
+        }
+      },
+      "runtimeTokensUsed": 644655
+    },
+    {
+      "id": "01a1fafe-303a-7a73-b8f9-89dccb88294d",
+      "agent": "/root/terra_review",
+      "models": {
+        "gpt-6.1-terra": {
+          "input_tokens": 1559201,
+          "cached_input_tokens": 1490560,
+          "output_tokens": 8320,
+          "reasoning_output_tokens": 341,
+          "total_tokens": 1567521
+        }
+      },
+      "runtimeTokensUsed": 1567521
+    },
+    {
+      "id": "01a1fb03-1c9c-7df0-a10a-cd407519498a",
+      "agent": "/root/standards_review",
+      "models": {
+        "gpt-6.1-terra": {
+          "input_tokens": 436770,
+          "cached_input_tokens": 407424,
+          "output_tokens": 1259,
+          "reasoning_output_tokens": 81,
+          "total_tokens": 438029
+        }
+      },
+      "runtimeTokensUsed": 438029
+    },
+    {
+      "id": "01a1fb03-42ae-7ec1-946d-7bea3ff3c75e",
+      "agent": "/root/spec_review",
+      "models": {
+        "gpt-6.1-terra": {
+          "input_tokens": 504035,
+          "cached_input_tokens": 476416,
+          "output_tokens": 1806,
+          "reasoning_output_tokens": 172,
+          "total_tokens": 505841
+        }
+      },
+      "runtimeTokensUsed": 505841
+    },
+    {
+      "id": "01a1fb22-f0d9-74e0-8ae1-28330e6348cc",
+      "agent": "/root/routine_production",
+      "models": {
+        "gpt-6.1-sol": {
+          "input_tokens": 1934839,
+          "cached_input_tokens": 1882880,
+          "output_tokens": 5544,
+          "reasoning_output_tokens": 749,
+          "total_tokens": 1940383
+        }
+      },
+      "runtimeTokensUsed": 1940383
+    },
+    {
+      "id": "01a1fb29-04ac-7e21-b3c3-b1698de2f9ad",
+      "agent": "/root/review_005",
+      "models": {
+        "gpt-6.1-terra": {
+          "input_tokens": 626747,
+          "cached_input_tokens": 564352,
+          "output_tokens": 2480,
+          "reasoning_output_tokens": 170,
+          "total_tokens": 629227
+        }
+      },
+      "runtimeTokensUsed": 629227
+    },
+    {
+      "id": "01a1fb2a-e895-72d2-8b3f-3503cb7ca84b",
+      "agent": "/root/review_006",
+      "models": {
+        "gpt-6.1-terra": {
+          "input_tokens": 483003,
+          "cached_input_tokens": 448128,
+          "output_tokens": 2380,
+          "reasoning_output_tokens": 107,
+          "total_tokens": 485383
+        }
+      },
+      "runtimeTokensUsed": 485383
+    },
+    {
+      "id": "01a1fb2b-f045-74a2-a373-9eec53fa831a",
+      "agent": "/root/review_coordinator",
+      "models": {
+        "gpt-6.1-terra": {
+          "input_tokens": 5617396,
+          "cached_input_tokens": 5566720,
+          "output_tokens": 10774,
+          "reasoning_output_tokens": 145,
+          "total_tokens": 5628170
+        }
+      },
+      "runtimeTokensUsed": 5628170
+    },
+    {
+      "id": "01a1fb31-e966-71a1-b411-1b66c4143862",
+      "agent": "/root/sol_pending",
+      "models": {
+        "gpt-6.1-sol": {
+          "input_tokens": 4497858,
+          "cached_input_tokens": 4366720,
+          "output_tokens": 25159,
+          "reasoning_output_tokens": 8158,
+          "total_tokens": 4523017
+        }
+      },
+      "runtimeTokensUsed": 4523017
+    },
+    {
+      "id": "01a1fe24-f597-77c0-bf02-648279f2afa0",
+      "agent": "/root/standards_checkpoint",
+      "models": {
+        "gpt-6.1-terra": {
+          "input_tokens": 125092,
+          "cached_input_tokens": 88448,
+          "output_tokens": 679,
+          "reasoning_output_tokens": 29,
+          "total_tokens": 125771
+        }
+      },
+      "runtimeTokensUsed": 125771
+    },
+    {
+      "id": "01a1fe25-1972-74b3-b447-11655bef89ac",
+      "agent": "/root/spec_checkpoint",
+      "models": {
+        "gpt-6.1-terra": {
+          "input_tokens": 700865,
+          "cached_input_tokens": 656256,
+          "output_tokens": 1952,
+          "reasoning_output_tokens": 236,
+          "total_tokens": 702817
+        }
+      },
+      "runtimeTokensUsed": 702817
+    },
+    {
+      "id": "01a1fe2f-3ef0-7bb3-92a9-3f78c346149f",
+      "agent": "/root/terra_sample_001",
+      "models": {
+        "gpt-6.1-terra": {
+          "input_tokens": 220659,
+          "cached_input_tokens": 201216,
+          "output_tokens": 1460,
+          "reasoning_output_tokens": 47,
+          "total_tokens": 222119
+        }
+      },
+      "runtimeTokensUsed": 222119
+    },
+    {
+      "id": "01a1fe31-72eb-7a10-9146-11304bc88c7d",
+      "agent": "/root/review_ser_poder",
+      "models": {
+        "gpt-6.1-terra": {
+          "input_tokens": 895230,
+          "cached_input_tokens": 844800,
+          "output_tokens": 3394,
+          "reasoning_output_tokens": 182,
+          "total_tokens": 898624
+        }
+      },
+      "runtimeTokensUsed": 898624
+    },
+    {
+      "id": "01a1fe3b-8093-7091-bff9-acef14003756",
+      "agent": "/root/terra_sample_002",
+      "models": {
+        "gpt-6.1-terra": {
+          "input_tokens": 442347,
+          "cached_input_tokens": 411392,
+          "output_tokens": 2174,
+          "reasoning_output_tokens": 51,
+          "total_tokens": 444521
+        }
+      },
+      "runtimeTokensUsed": 444521
+    },
+    {
+      "id": "01a1fe46-d039-7670-8db8-a81b8bdcc93b",
+      "agent": "/root/terra_sample_003",
+      "models": {
+        "gpt-6.1-terra": {
+          "input_tokens": 403713,
+          "cached_input_tokens": 380160,
+          "output_tokens": 2346,
+          "reasoning_output_tokens": 75,
+          "total_tokens": 406059
+        }
+      },
+      "runtimeTokensUsed": 406059
+    },
+    {
+      "id": "01a1fe4b-6f07-72d1-95ac-cfc2d8e02e4d",
+      "agent": "/root/terra_sample_004",
+      "models": {
+        "gpt-6.1-terra": {
+          "input_tokens": 412560,
+          "cached_input_tokens": 385152,
+          "output_tokens": 1619,
+          "reasoning_output_tokens": 73,
+          "total_tokens": 414179
+        }
+      },
+      "runtimeTokensUsed": 414179
+    },
+    {
+      "id": "01a1fe4c-6821-7281-9fb1-b24f3a1859bd",
+      "agent": "/root/terra_sample_005",
+      "models": {
+        "gpt-6.1-terra": {
+          "input_tokens": 347072,
+          "cached_input_tokens": 324224,
+          "output_tokens": 1706,
+          "reasoning_output_tokens": 43,
+          "total_tokens": 348778
+        }
+      },
+      "runtimeTokensUsed": 348778
+    },
+    {
+      "id": "01a1fe51-0695-7dd1-9f91-5725946d69c2",
+      "agent": "/root/terra_sample_006",
+      "models": {
+        "gpt-6.1-terra": {
+          "input_tokens": 328747,
+          "cached_input_tokens": 285824,
+          "output_tokens": 1701,
+          "reasoning_output_tokens": 50,
+          "total_tokens": 330448
+        }
+      },
+      "runtimeTokensUsed": 330448
+    },
+    {
+      "id": "01a1fe58-2d72-7fb2-abb7-c7b8dc2b4f59",
+      "agent": "/root/terra_sample_007",
+      "models": {
+        "gpt-6.1-terra": {
+          "input_tokens": 292148,
+          "cached_input_tokens": 253184,
+          "output_tokens": 1331,
+          "reasoning_output_tokens": 30,
+          "total_tokens": 293479
+        }
+      },
+      "runtimeTokensUsed": 293479
+    },
+    {
+      "id": "01a1fe64-431f-75c0-9c4d-10975012bb8c",
+      "agent": "/root/terra_sample_008",
+      "models": {
+        "gpt-6.1-terra": {
+          "input_tokens": 417625,
+          "cached_input_tokens": 396544,
+          "output_tokens": 1708,
+          "reasoning_output_tokens": 81,
+          "total_tokens": 419333
+        }
+      },
+      "runtimeTokensUsed": 419333
+    },
+    {
+      "id": "01a1fe67-fd59-79b2-bd4f-4369b40082d9",
+      "agent": "/root/terra_sample_009",
+      "models": {
+        "gpt-6.1-terra": {
+          "input_tokens": 413988,
+          "cached_input_tokens": 391552,
+          "output_tokens": 1614,
+          "reasoning_output_tokens": 61,
+          "total_tokens": 415602
+        }
+      },
+      "runtimeTokensUsed": 415602
+    },
+    {
+      "id": "01a1fe6b-5459-7cd2-b9de-342ff6a7c2cc",
+      "agent": "/root/terra_sample_010",
+      "models": {
+        "gpt-6.1-terra": {
+          "input_tokens": 354787,
+          "cached_input_tokens": 331264,
+          "output_tokens": 1391,
+          "reasoning_output_tokens": 41,
+          "total_tokens": 356178
+        }
+      },
+      "runtimeTokensUsed": 356178
+    },
+    {
+      "id": "01a1f955-e9d1-7202-b852-3304590b0c2e",
+      "agent": "/root/production/initial_review",
+      "models": {
+        "gpt-6.1-sol": {
+          "input_tokens": 428702,
+          "cached_input_tokens": 387328,
+          "output_tokens": 3768,
+          "reasoning_output_tokens": 217,
+          "total_tokens": 432470
+        }
+      },
+      "runtimeTokensUsed": 432470
+    },
+    {
+      "id": "01a1fb2c-349b-7972-9bcf-555cf3e49ce3",
+      "agent": "/root/review_coordinator/review_007",
+      "models": {
+        "gpt-6.1-terra": {
+          "input_tokens": 538937,
+          "cached_input_tokens": 508032,
+          "output_tokens": 2520,
+          "reasoning_output_tokens": 67,
+          "total_tokens": 541457
+        }
+      },
+      "runtimeTokensUsed": 541457
+    },
+    {
+      "id": "01a1fb2c-92e0-7560-b4cf-e78c3dad31bf",
+      "agent": "/root/review_coordinator/review_008",
+      "models": {
+        "gpt-6.1-terra": {
+          "input_tokens": 710435,
+          "cached_input_tokens": 668416,
+          "output_tokens": 2979,
+          "reasoning_output_tokens": 154,
+          "total_tokens": 713414
+        }
+      },
+      "runtimeTokensUsed": 713414
+    },
+    {
+      "id": "01a1fb2d-e9cf-7b21-9cfa-5e879a5c24aa",
+      "agent": "/root/review_coordinator/review_009",
+      "models": {
+        "gpt-6.1-terra": {
+          "input_tokens": 345251,
+          "cached_input_tokens": 315520,
+          "output_tokens": 2354,
+          "reasoning_output_tokens": 95,
+          "total_tokens": 347605
+        }
+      },
+      "runtimeTokensUsed": 347605
+    },
+    {
+      "id": "01a1fb2e-f3ac-7290-93fd-9ecf107ab78c",
+      "agent": "/root/review_coordinator/review_009_fresh",
+      "models": {
+        "gpt-6.1-terra": {
+          "input_tokens": 585622,
+          "cached_input_tokens": 549120,
+          "output_tokens": 3029,
+          "reasoning_output_tokens": 154,
+          "total_tokens": 588651
+        }
+      },
+      "runtimeTokensUsed": 588651
+    },
+    {
+      "id": "01a1fb32-1703-7d20-93cf-f0d3f8676d1b",
+      "agent": "/root/review_coordinator/review_011",
+      "models": {
+        "gpt-6.1-terra": {
+          "input_tokens": 492812,
+          "cached_input_tokens": 452736,
+          "output_tokens": 2704,
+          "reasoning_output_tokens": 60,
+          "total_tokens": 495516
+        }
+      },
+      "runtimeTokensUsed": 495516
+    },
+    {
+      "id": "01a1fb33-5630-71f1-8d32-f855fec5efce",
+      "agent": "/root/review_coordinator/review_012",
+      "models": {
+        "gpt-6.1-terra": {
+          "input_tokens": 423784,
+          "cached_input_tokens": 390272,
+          "output_tokens": 2583,
+          "reasoning_output_tokens": 54,
+          "total_tokens": 426367
+        }
+      },
+      "runtimeTokensUsed": 426367
+    },
+    {
+      "id": "01a1fb35-01c7-7450-a11f-8ade24f12941",
+      "agent": "/root/review_coordinator/review_013",
+      "models": {
+        "gpt-6.1-terra": {
+          "input_tokens": 355167,
+          "cached_input_tokens": 316928,
+          "output_tokens": 2110,
+          "reasoning_output_tokens": 72,
+          "total_tokens": 357277
+        }
+      },
+      "runtimeTokensUsed": 357277
+    },
+    {
+      "id": "01a1fb36-091d-7323-b76d-d03b6b07b72b",
+      "agent": "/root/review_coordinator/review_014",
+      "models": {
+        "gpt-6.1-terra": {
+          "input_tokens": 618149,
+          "cached_input_tokens": 578816,
+          "output_tokens": 2748,
+          "reasoning_output_tokens": 163,
+          "total_tokens": 620897
+        }
+      },
+      "runtimeTokensUsed": 620897
+    },
+    {
+      "id": "01a1fb37-3fcd-7002-9e28-2e328a2b1450",
+      "agent": "/root/review_coordinator/review_015",
+      "models": {
+        "gpt-6.1-terra": {
+          "input_tokens": 410392,
+          "cached_input_tokens": 374144,
+          "output_tokens": 2242,
+          "reasoning_output_tokens": 50,
+          "total_tokens": 412634
+        }
+      },
+      "runtimeTokensUsed": 412634
+    },
+    {
+      "id": "01a1fb38-470c-7013-81b2-d48d0ca69c7e",
+      "agent": "/root/review_coordinator/review_016",
+      "models": {
+        "gpt-6.1-terra": {
+          "input_tokens": 436964,
+          "cached_input_tokens": 406400,
+          "output_tokens": 3254,
+          "reasoning_output_tokens": 148,
+          "total_tokens": 440218
+        }
+      },
+      "runtimeTokensUsed": 440218
+    },
+    {
+      "id": "01a1fb39-9bdf-77a1-ab7c-a2877c3e163a",
+      "agent": "/root/review_coordinator/review_017",
+      "models": {
+        "gpt-6.1-terra": {
+          "input_tokens": 432150,
+          "cached_input_tokens": 402048,
+          "output_tokens": 2554,
+          "reasoning_output_tokens": 95,
+          "total_tokens": 434704
+        }
+      },
+      "runtimeTokensUsed": 434704
+    },
+    {
+      "id": "01a1fb3a-c3e7-7c93-8447-803cba013fe1",
+      "agent": "/root/review_coordinator/review_018_020",
+      "models": {
+        "gpt-6.1-terra": {
+          "input_tokens": 490117,
+          "cached_input_tokens": 456448,
+          "output_tokens": 2563,
+          "reasoning_output_tokens": 135,
+          "total_tokens": 492680
+        }
+      },
+      "runtimeTokensUsed": 492680
+    },
+    {
+      "id": "01a1fb3b-eeba-7c23-81b2-c24e27aa97bb",
+      "agent": "/root/review_coordinator/review_019_020",
+      "models": {
+        "gpt-6.1-terra": {
+          "input_tokens": 462096,
+          "cached_input_tokens": 434688,
+          "output_tokens": 2496,
+          "reasoning_output_tokens": 131,
+          "total_tokens": 464592
+        }
+      },
+      "runtimeTokensUsed": 464592
+    },
+    {
+      "id": "01a1fb3d-17d5-7d30-a4d3-76432a9cec83",
+      "agent": "/root/review_coordinator/review_019_remainder",
+      "models": {
+        "gpt-6.1-terra": {
+          "input_tokens": 614460,
+          "cached_input_tokens": 569344,
+          "output_tokens": 3920,
+          "reasoning_output_tokens": 166,
+          "total_tokens": 618380
+        }
+      },
+      "runtimeTokensUsed": 618380
+    },
+    {
+      "id": "01a1fb3d-365a-7ff2-a16e-c3c72bf6cf38",
+      "agent": "/root/review_coordinator/review_020_remainder",
+      "models": {
+        "gpt-6.1-terra": {
+          "input_tokens": 526906,
+          "cached_input_tokens": 493568,
+          "output_tokens": 2673,
+          "reasoning_output_tokens": 99,
+          "total_tokens": 529579
+        }
+      },
+      "runtimeTokensUsed": 529579
+    },
+    {
+      "id": "01a1fb3e-61d2-7690-befc-5a10fb7b19ef",
+      "agent": "/root/review_coordinator/review_difficult",
+      "models": {
+        "gpt-6.1-terra": {
+          "input_tokens": 530601,
+          "cached_input_tokens": 496640,
+          "output_tokens": 2456,
+          "reasoning_output_tokens": 375,
+          "total_tokens": 533057
+        }
+      },
+      "runtimeTokensUsed": 533057
+    },
+    {
+      "id": "01a1fb3e-a2bf-7c61-9372-61f08d2e58a5",
+      "agent": "/root/review_coordinator/review_021",
+      "models": {
+        "gpt-6.1-terra": {
+          "input_tokens": 627066,
+          "cached_input_tokens": 584064,
+          "output_tokens": 2816,
+          "reasoning_output_tokens": 56,
+          "total_tokens": 629882
+        }
+      },
+      "runtimeTokensUsed": 629882
+    },
+    {
+      "id": "01a1fb3f-9300-7512-b814-67da036bfd5d",
+      "agent": "/root/review_coordinator/review_difficult_remaining",
+      "models": {
+        "gpt-6.1-terra": {
+          "input_tokens": 252165,
+          "cached_input_tokens": 227200,
+          "output_tokens": 1214,
+          "reasoning_output_tokens": 73,
+          "total_tokens": 253379
+        }
+      },
+      "runtimeTokensUsed": 253379
+    }
+  ],
+  "externalAPI": {
+    "prompt_tokens": 2854549,
+    "completion_tokens": 2574403,
+    "total_tokens": 5428952,
+    "cached_input_tokens": 36864,
+    "reasoning_tokens": 2164183,
+    "costUSD": 1.9683267419999981
+  },
+  "apiCalls": 498,
+  "uniqueAttemptedVerbs": 1374,
+  "successfulResponseVerbs": 1354,
+  "lexicalRecords": 1163,
+  "failedOrPendingCalls": [
+    {
+      "name": "batch-005",
+      "usage": {},
+      "status": "reserved; failure remains uncertain until reconciled"
+    },
+    {
+      "name": "batch-010",
+      "usage": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 8192
+        },
+        "prompt_tokens": 10018,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 18210
+      },
+      "status": "response saved"
+    },
+    {
+      "name": "batch-085",
+      "usage": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 7357
+        },
+        "prompt_tokens": 6338,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "total_tokens": 14530
+      },
+      "status": "response saved"
+    },
+    {
+      "name": "review-deepseek-024",
+      "usage": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 6863
+        },
+        "prompt_tokens": 32501,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 40693
+      },
+      "status": "response saved"
+    },
+    {
+      "name": "review-compact-027-1",
+      "usage": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 8085
+        },
+        "prompt_tokens": 7859,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 16051
+      },
+      "status": "response saved"
+    },
+    {
+      "name": "review-compact-027-2",
+      "usage": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 8192
+        },
+        "prompt_tokens": 8480,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 16672
+      },
+      "status": "response saved"
+    },
+    {
+      "name": "review-compact-029-2",
+      "usage": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 8192
+        },
+        "prompt_tokens": 7627,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 15819
+      },
+      "status": "response saved"
+    },
+    {
+      "name": "review-compact-031-1",
+      "usage": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 7632
+        },
+        "prompt_tokens": 7709,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 15901
+      },
+      "status": "response saved"
+    },
+    {
+      "name": "review-compact-031-2",
+      "usage": {},
+      "status": "reserved; failure remains uncertain until reconciled"
+    },
+    {
+      "name": "review-run-032-10d1c18d56",
+      "usage": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 8192
+        },
+        "prompt_tokens": 5012,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 13204
+      },
+      "status": "response saved"
+    },
+    {
+      "name": "review-run-035-7a952bff79",
+      "usage": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 7646
+        },
+        "prompt_tokens": 4923,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 13115
+      },
+      "status": "response saved"
+    },
+    {
+      "name": "review-run-036-e4ef1187d5",
+      "usage": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 7511
+        },
+        "prompt_tokens": 4906,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 13098
+      },
+      "status": "response saved"
+    },
+    {
+      "name": "review-run-039-d20a388abf",
+      "usage": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 7393
+        },
+        "prompt_tokens": 4883,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 13075
+      },
+      "status": "response saved"
+    },
+    {
+      "name": "review-run-042-4551b4e7fc",
+      "usage": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 8192
+        },
+        "prompt_tokens": 4676,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 12868
+      },
+      "status": "response saved"
+    },
+    {
+      "name": "review-run-048-6caba150c8",
+      "usage": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 8192
+        },
+        "prompt_tokens": 4919,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 13111
+      },
+      "status": "response saved"
+    },
+    {
+      "name": "review-run-053-a77ba72f39",
+      "usage": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 7559
+        },
+        "prompt_tokens": 4623,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 12815
+      },
+      "status": "response saved"
+    },
+    {
+      "name": "review-run-060-cae4c6207e",
+      "usage": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 7793
+        },
+        "prompt_tokens": 4691,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 12883
+      },
+      "status": "response saved"
+    },
+    {
+      "name": "review-run-062-6805441541",
+      "usage": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 8192
+        },
+        "prompt_tokens": 5043,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 13235
+      },
+      "status": "response saved"
+    },
+    {
+      "name": "review-run-070-88e6464db5",
+      "usage": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 8192
+        },
+        "prompt_tokens": 4688,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 12880
+      },
+      "status": "response saved"
+    },
+    {
+      "name": "review-run-071-1fa1073bba",
+      "usage": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 8192
+        },
+        "prompt_tokens": 4698,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 12890
+      },
+      "status": "response saved"
+    },
+    {
+      "name": "review-run-071-398f38a9f6",
+      "usage": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 8192
+        },
+        "prompt_tokens": 4797,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 12989
+      },
+      "status": "response saved"
+    },
+    {
+      "name": "review-run-075-4b8da24186",
+      "usage": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 8192
+        },
+        "prompt_tokens": 3222,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 11414
+      },
+      "status": "response saved"
+    },
+    {
+      "name": "review-run-076-9cf9f2604e",
+      "usage": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 8192
+        },
+        "prompt_tokens": 4727,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 12919
+      },
+      "status": "response saved"
+    },
+    {
+      "name": "review-run-076-88f5d099e3",
+      "usage": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 7819
+        },
+        "prompt_tokens": 4752,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 12944
+      },
+      "status": "response saved"
+    },
+    {
+      "name": "review-run-081-9848ea48aa",
+      "usage": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 8192
+        },
+        "prompt_tokens": 5195,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 13387
+      },
+      "status": "response saved"
+    },
+    {
+      "name": "review-run-086-08cf693023",
+      "usage": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 7456
+        },
+        "prompt_tokens": 5047,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 13239
+      },
+      "status": "response saved"
+    },
+    {
+      "name": "review-run-087-e5690a0524",
+      "usage": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 8192
+        },
+        "prompt_tokens": 4572,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 12764
+      },
+      "status": "response saved"
+    },
+    {
+      "name": "review-run-089-1a102ab06f",
+      "usage": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 7876
+        },
+        "prompt_tokens": 4968,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 13160
+      },
+      "status": "response saved"
+    },
+    {
+      "name": "review-run-090-9c02c8ee36",
+      "usage": {
+        "completion_tokens": 3304,
+        "completion_tokens_details": {
+          "reasoning_tokens": 2446
+        },
+        "prompt_tokens": 4809,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 8113
+      },
+      "status": "response saved"
+    },
+    {
+      "name": "review-run-093-d7c65c71ae",
+      "usage": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 8192
+        },
+        "prompt_tokens": 5155,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 13347
+      },
+      "status": "response saved"
+    },
+    {
+      "name": "review-run-093-9858a24564",
+      "usage": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 7804
+        },
+        "prompt_tokens": 4754,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 12946
+      },
+      "status": "response saved"
+    },
+    {
+      "name": "review-run-095-e85b100994",
+      "usage": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 8036
+        },
+        "prompt_tokens": 4880,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 13072
+      },
+      "status": "response saved"
+    },
+    {
+      "name": "review-run-098-b6a0ece0ec",
+      "usage": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 7784
+        },
+        "prompt_tokens": 4719,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 12911
+      },
+      "status": "response saved"
+    },
+    {
+      "name": "batch-102",
+      "usage": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 8192
+        },
+        "prompt_tokens": 7330,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "total_tokens": 15522
+      },
+      "status": "response saved"
+    },
+    {
+      "name": "review-run-106-c82b79d92d",
+      "usage": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 8192
+        },
+        "prompt_tokens": 4822,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 13014
+      },
+      "status": "response saved"
+    },
+    {
+      "name": "review-run-110-11a061edcf",
+      "usage": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 8192
+        },
+        "prompt_tokens": 4809,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 13001
+      },
+      "status": "response saved"
+    },
+    {
+      "name": "review-run-111-3636156a4f",
+      "usage": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 7929
+        },
+        "prompt_tokens": 4833,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 13025
+      },
+      "status": "response saved"
+    },
+    {
+      "name": "review-run-113-14d29ea46b",
+      "usage": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 8192
+        },
+        "prompt_tokens": 3320,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 11512
+      },
+      "status": "response saved"
+    },
+    {
+      "name": "review-run-115-42a5e5c1d8",
+      "usage": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 8192
+        },
+        "prompt_tokens": 4696,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 12888
+      },
+      "status": "response saved"
+    },
+    {
+      "name": "review-run-116-2a75655149",
+      "usage": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 7713
+        },
+        "prompt_tokens": 4895,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 13087
+      },
+      "status": "response saved"
+    },
+    {
+      "name": "review-run-116-c6f4ea9fe4",
+      "usage": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 8192
+        },
+        "prompt_tokens": 4755,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 12947
+      },
+      "status": "response saved"
+    },
+    {
+      "name": "review-run-119-cfdbb91fc7",
+      "usage": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 8192
+        },
+        "prompt_tokens": 5009,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 13201
+      },
+      "status": "response saved"
+    },
+    {
+      "name": "review-run-119-19ef482a91",
+      "usage": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 7702
+        },
+        "prompt_tokens": 4892,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 13084
+      },
+      "status": "response saved"
+    },
+    {
+      "name": "review-run-120-62205f3ebc",
+      "usage": {
+        "completion_tokens": 7894,
+        "completion_tokens_details": {
+          "reasoning_tokens": 6588
+        },
+        "prompt_tokens": 4883,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 12777
+      },
+      "status": "response saved"
+    },
+    {
+      "name": "review-run-121-a3ad653586",
+      "usage": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 8192
+        },
+        "prompt_tokens": 4785,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 12977
+      },
+      "status": "response saved"
+    },
+    {
+      "name": "review-run-122-188a90f019",
+      "usage": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 8192
+        },
+        "prompt_tokens": 4883,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 13075
+      },
+      "status": "response saved"
+    },
+    {
+      "name": "review-run-126-b61a63e719",
+      "usage": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 8192
+        },
+        "prompt_tokens": 4824,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 13016
+      },
+      "status": "response saved"
+    },
+    {
+      "name": "review-run-127-ef7ff8f6e5",
+      "usage": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 8192
+        },
+        "prompt_tokens": 4652,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 12844
+      },
+      "status": "response saved"
+    },
+    {
+      "name": "review-run-128-f757a8fbd4",
+      "usage": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 8192
+        },
+        "prompt_tokens": 4919,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 13111
+      },
+      "status": "response saved"
+    },
+    {
+      "name": "review-run-130-1dd2151f5f",
+      "usage": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 7707
+        },
+        "prompt_tokens": 5090,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 13282
+      },
+      "status": "response saved"
+    },
+    {
+      "name": "review-run-131-4f40e82e3f",
+      "usage": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 7471
+        },
+        "prompt_tokens": 4784,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 12976
+      },
+      "status": "response saved"
+    },
+    {
+      "name": "review-run-131-20b17f680d",
+      "usage": {
+        "completion_tokens": 6122,
+        "completion_tokens_details": {
+          "reasoning_tokens": 5178
+        },
+        "prompt_tokens": 4716,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 10838
+      },
+      "status": "response saved"
+    },
+    {
+      "name": "review-run-133-26c588279f",
+      "usage": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 7612
+        },
+        "prompt_tokens": 4720,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 12912
+      },
+      "status": "response saved"
+    },
+    {
+      "name": "review-run-135-fb49e4328f",
+      "usage": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 7963
+        },
+        "prompt_tokens": 4895,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 13087
+      },
+      "status": "response saved"
+    },
+    {
+      "name": "review-run-136-55bf2f5efd",
+      "usage": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 8192
+        },
+        "prompt_tokens": 4695,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 12887
+      },
+      "status": "response saved"
+    },
+    {
+      "name": "review-budget-single-es-entry-02929",
+      "usage": {},
+      "status": "reserved; failure remains uncertain until reconciled"
+    }
+  ],
+  "externalAPIByPurpose": {
+    "generation": {
+      "calls": 141,
+      "knownActualCostUSD": 0.6391735680000002,
+      "inputTokens": 1105328,
+      "outputTokens": 795516,
+      "reasoningTokens": 628046,
+      "totalTokens": 1900844
+    },
+    "independent-review": {
+      "calls": 357,
+      "knownActualCostUSD": 1.3291531740000009,
+      "inputTokens": 1749221,
+      "outputTokens": 1778887,
+      "reasoningTokens": 1536137,
+      "totalTokens": 3528108
+    }
+  },
+  "capturedAtUTC": "2026-11-21T14:13:01.340333+00:00",
+  "snapshotNote": "Account runtime audit captured before final checks/commit; external API ledger is final for this budget. Cached context is counted repeatedly in raw input totals, not subscription quota units."
+}

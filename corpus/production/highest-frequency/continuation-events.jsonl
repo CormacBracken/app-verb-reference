@@ -1,0 +1,744 @@
+{"kind": "saved-generation-imported", "name": "batch-010-split-b"}
+{"kind": "review-saved", "name": "review-compact-010-split-b-1", "passCount": 4, "disputes": 0, "pending": 0, "remainingUSD": 1.521477436}
+{"kind": "review-saved", "name": "review-compact-024-1", "passCount": 4, "disputes": 0, "pending": 1, "remainingUSD": 1.517669536}
+{"kind": "review-saved", "name": "review-compact-024-2", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 1.513597486}
+{"kind": "review-saved", "name": "review-compact-025-1", "passCount": 5, "disputes": 0, "pending": 0, "remainingUSD": 1.508381836}
+{"kind": "review-saved", "name": "review-compact-025-2", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 1.505457286}
+{"kind": "review-saved", "name": "review-compact-026-1", "passCount": 5, "disputes": 0, "pending": 0, "remainingUSD": 1.5002387860000002}
+{"kind": "review-saved", "name": "review-compact-026-2", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.497973636}
+{"kind": "technical-call-pending", "name": "review-compact-027-1", "error": "Unexpected model or incomplete response; saved for escalation"}
+{"kind": "technical-call-pending", "name": "review-compact-027-2", "error": "Unexpected model or incomplete response; saved for escalation"}
+{"kind": "review-saved", "name": "review-compact-028-1", "passCount": 5, "disputes": 0, "pending": 0, "remainingUSD": 1.4809102360000002}
+{"kind": "review-saved", "name": "review-compact-028-2", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.477515136}
+{"kind": "review-saved", "name": "review-compact-029-1", "passCount": 5, "disputes": 0, "pending": 0, "remainingUSD": 1.474718086}
+{"kind": "technical-call-pending", "name": "review-compact-029-2", "error": "Unexpected model or incomplete response; saved for escalation"}
+{"kind": "review-saved", "name": "review-compact-030-1", "passCount": 5, "disputes": 0, "pending": 0, "remainingUSD": 1.462833586}
+{"kind": "review-saved", "name": "review-compact-030-2", "passCount": 3, "disputes": 1, "pending": 0, "remainingUSD": 1.459275886}
+{"kind": "technical-call-pending", "name": "review-compact-031-1", "error": "Unexpected model or incomplete response; saved for escalation"}
+{"kind": "review-start", "name": "review-run-027-3b83ecd0ed", "entries": 3}
+{"kind": "review-saved", "name": "review-run-027-3b83ecd0ed", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.4404403860000001}
+{"kind": "review-start", "name": "review-run-027-3baf55a9ab", "entries": 3}
+{"kind": "review-saved", "name": "review-run-027-3baf55a9ab", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.438233886}
+{"kind": "review-start", "name": "review-run-027-62b01cf51e", "entries": 3}
+{"kind": "review-saved", "name": "review-run-027-62b01cf51e", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.4335454859999999}
+{"kind": "review-start", "name": "review-run-027-c6d0eac656", "entries": 1}
+{"kind": "review-saved", "name": "review-run-027-c6d0eac656", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 1.4324921860000002}
+{"kind": "review-start", "name": "review-run-029-7927c0b0c6", "entries": 3}
+{"kind": "review-saved", "name": "review-run-029-7927c0b0c6", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.428917062}
+{"kind": "review-start", "name": "review-run-029-01e37eaa3b", "entries": 2}
+{"kind": "review-saved", "name": "review-run-029-01e37eaa3b", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 1.4249662120000002}
+{"kind": "review-start", "name": "review-run-031-24c722f290", "entries": 3}
+{"kind": "review-saved", "name": "review-run-031-24c722f290", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.4225707120000002}
+{"kind": "review-start", "name": "review-run-031-9006e417b1", "entries": 3}
+{"kind": "review-saved", "name": "review-run-031-9006e417b1", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.418357512}
+{"kind": "review-start", "name": "review-run-031-16b05155e2", "entries": 3}
+{"kind": "review-saved", "name": "review-run-031-16b05155e2", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.413220762}
+{"kind": "review-start", "name": "review-run-032-df120e0ec7", "entries": 3}
+{"kind": "review-saved", "name": "review-run-032-df120e0ec7", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.408878262}
+{"kind": "review-start", "name": "review-run-032-c5b09e5869", "entries": 3}
+{"kind": "review-saved", "name": "review-run-032-c5b09e5869", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.4062402120000002}
+{"kind": "review-start", "name": "review-run-032-10d1c18d56", "entries": 3}
+{"kind": "technical-call-pending", "name": "review-run-032-10d1c18d56", "error": "Unexpected model or incomplete response; saved for escalation"}
+{"kind": "review-start", "name": "review-run-033-30eadbab9c", "entries": 3}
+{"kind": "review-saved", "name": "review-run-033-30eadbab9c", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.397001412}
+{"kind": "review-start", "name": "review-run-033-38a3e4f043", "entries": 3}
+{"kind": "review-saved", "name": "review-run-033-38a3e4f043", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.394277412}
+{"kind": "review-start", "name": "review-run-033-6a5852118b", "entries": 2}
+{"kind": "review-saved", "name": "review-run-033-6a5852118b", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 1.3909484619999999}
+{"kind": "review-start", "name": "review-run-034-515ec0a8d4", "entries": 3}
+{"kind": "review-saved", "name": "review-run-034-515ec0a8d4", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.388218462}
+{"kind": "review-start", "name": "review-run-034-7a52fd1e4a", "entries": 3}
+{"kind": "review-saved", "name": "review-run-034-7a52fd1e4a", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.383810862}
+{"kind": "review-start", "name": "review-run-034-b6e248fec4", "entries": 3}
+{"kind": "review-saved", "name": "review-run-034-b6e248fec4", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.380333112}
+{"kind": "review-start", "name": "review-run-035-580955ae9b", "entries": 3}
+{"kind": "review-saved", "name": "review-run-035-580955ae9b", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.377689062}
+{"kind": "review-start", "name": "review-run-035-7a952bff79", "entries": 3}
+{"kind": "technical-call-pending", "name": "review-run-035-7a952bff79", "error": "Unexpected model or incomplete response; saved for escalation"}
+{"kind": "review-start", "name": "review-run-035-39f6f8fa47", "entries": 3}
+{"kind": "review-start", "name": "review-run-035-39f6f8fa47", "entries": 3}
+{"kind": "review-saved", "name": "review-run-035-39f6f8fa47", "passCount": 1, "disputes": 1, "pending": 1, "remainingUSD": 1.3687339120000002}
+{"kind": "review-start", "name": "review-run-036-cf7063e21a", "entries": 3}
+{"kind": "review-saved", "name": "review-run-036-cf7063e21a", "passCount": 2, "disputes": 1, "pending": 0, "remainingUSD": 1.366651462}
+{"kind": "review-start", "name": "review-run-036-fb20aa4260", "entries": 3}
+{"kind": "review-saved", "name": "review-run-036-fb20aa4260", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.3642070620000002}
+{"kind": "review-start", "name": "review-run-036-e4ef1187d5", "entries": 3}
+{"kind": "technical-call-pending", "name": "review-run-036-e4ef1187d5", "error": "Unexpected model or incomplete response; saved for escalation"}
+{"kind": "review-start", "name": "review-run-036-825a2470cc", "entries": 1}
+{"kind": "review-saved", "name": "review-run-036-825a2470cc", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 1.355412262}
+{"kind": "review-start", "name": "review-run-037-41d1a8127c", "entries": 3}
+{"kind": "review-saved", "name": "review-run-037-41d1a8127c", "passCount": 2, "disputes": 0, "pending": 1, "remainingUSD": 1.350896512}
+{"kind": "review-start", "name": "review-run-037-105372119a", "entries": 3}
+{"kind": "review-saved", "name": "review-run-037-105372119a", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.347106912}
+{"kind": "review-start", "name": "review-run-037-f54af5e130", "entries": 1}
+{"kind": "review-saved", "name": "review-run-037-f54af5e130", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 1.344285712}
+{"kind": "review-start", "name": "review-run-038-f17d39795c", "entries": 3}
+{"kind": "review-saved", "name": "review-run-038-f17d39795c", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.341442012}
+{"kind": "review-start", "name": "review-run-038-0a7d4b3ad0", "entries": 3}
+{"kind": "review-saved", "name": "review-run-038-0a7d4b3ad0", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.339441912}
+{"kind": "review-start", "name": "review-run-038-85fe5ab8e3", "entries": 2}
+{"kind": "review-saved", "name": "review-run-038-85fe5ab8e3", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 1.336988512}
+{"kind": "review-start", "name": "review-run-039-3521ca6331", "entries": 3}
+{"kind": "review-saved", "name": "review-run-039-3521ca6331", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.334368012}
+{"kind": "review-start", "name": "review-run-039-0b60527722", "entries": 3}
+{"kind": "review-saved", "name": "review-run-039-0b60527722", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.3319578120000002}
+{"kind": "review-start", "name": "review-run-039-d20a388abf", "entries": 3}
+{"kind": "technical-call-pending", "name": "review-run-039-d20a388abf", "error": "Unexpected model or incomplete response; saved for escalation"}
+{"kind": "review-start", "name": "review-run-039-fc8b44d946", "entries": 1}
+{"kind": "review-saved", "name": "review-run-039-fc8b44d946", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 1.324546762}
+{"kind": "review-start", "name": "review-run-040-97452d48f1", "entries": 3}
+{"kind": "review-saved", "name": "review-run-040-97452d48f1", "passCount": 2, "disputes": 1, "pending": 0, "remainingUSD": 1.319171362}
+{"kind": "review-start", "name": "review-run-040-1061df6eed", "entries": 3}
+{"kind": "review-saved", "name": "review-run-040-1061df6eed", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.315190362}
+{"kind": "review-start", "name": "review-run-041-f86d4b4ef8", "entries": 3}
+{"kind": "review-saved", "name": "review-run-041-f86d4b4ef8", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.313132812}
+{"kind": "review-start", "name": "review-run-041-84ffed8447", "entries": 3}
+{"kind": "review-saved", "name": "review-run-041-84ffed8447", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.310136562}
+{"kind": "review-start", "name": "review-run-041-228983a954", "entries": 3}
+{"kind": "review-saved", "name": "review-run-041-228983a954", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.3060879120000002}
+{"kind": "review-start", "name": "review-run-042-4551b4e7fc", "entries": 3}
+{"kind": "technical-call-pending", "name": "review-run-042-4551b4e7fc", "error": "Unexpected model or incomplete response; saved for escalation"}
+{"kind": "review-start", "name": "review-run-042-5a8c5c7872", "entries": 3}
+{"kind": "review-saved", "name": "review-run-042-5a8c5c7872", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.297349362}
+{"kind": "review-start", "name": "review-run-042-a7984819cc", "entries": 3}
+{"kind": "review-saved", "name": "review-run-042-a7984819cc", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.293148912}
+{"kind": "review-start", "name": "review-run-043-720e0f6259", "entries": 3}
+{"kind": "review-saved", "name": "review-run-043-720e0f6259", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.2883139620000001}
+{"kind": "review-start", "name": "review-run-043-f790c9017c", "entries": 3}
+{"kind": "review-saved", "name": "review-run-043-f790c9017c", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.283948062}
+{"kind": "review-start", "name": "review-run-043-50c50cda3c", "entries": 2}
+{"kind": "review-saved", "name": "review-run-043-50c50cda3c", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 1.2818063620000002}
+{"kind": "review-start", "name": "review-run-044-431046d90b", "entries": 3}
+{"kind": "review-saved", "name": "review-run-044-431046d90b", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.2766915120000002}
+{"kind": "review-start", "name": "review-run-044-f3ca1ee8e1", "entries": 3}
+{"kind": "review-saved", "name": "review-run-044-f3ca1ee8e1", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.2725005120000001}
+{"kind": "review-start", "name": "review-run-044-c3c30fd264", "entries": 2}
+{"kind": "review-saved", "name": "review-run-044-c3c30fd264", "passCount": 1, "disputes": 1, "pending": 0, "remainingUSD": 1.270706512}
+{"kind": "review-start", "name": "review-run-045-3fff0fb9c8", "entries": 3}
+{"kind": "review-saved", "name": "review-run-045-3fff0fb9c8", "passCount": 2, "disputes": 0, "pending": 1, "remainingUSD": 1.268352862}
+{"kind": "review-start", "name": "review-run-045-563603078e", "entries": 3}
+{"kind": "review-saved", "name": "review-run-045-563603078e", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.2633562120000001}
+{"kind": "review-start", "name": "review-run-045-49c52fbb87", "entries": 2}
+{"kind": "review-saved", "name": "review-run-045-49c52fbb87", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 1.261667812}
+{"kind": "review-start", "name": "review-run-046-3cbce5dd3a", "entries": 3}
+{"kind": "review-saved", "name": "review-run-046-3cbce5dd3a", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.257408262}
+{"kind": "review-start", "name": "review-run-046-34b899f0a8", "entries": 3}
+{"kind": "review-saved", "name": "review-run-046-34b899f0a8", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.253616712}
+{"kind": "review-start", "name": "review-run-046-50f561f213", "entries": 3}
+{"kind": "review-saved", "name": "review-run-046-50f561f213", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.250780662}
+{"kind": "review-start", "name": "review-run-047-0545a55f3e", "entries": 3}
+{"kind": "review-saved", "name": "review-run-047-0545a55f3e", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.247218012}
+{"kind": "review-start", "name": "review-run-047-dac23f2738", "entries": 3}
+{"kind": "review-saved", "name": "review-run-047-dac23f2738", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.243278262}
+{"kind": "review-start", "name": "review-run-047-a263b012dc", "entries": 2}
+{"kind": "review-saved", "name": "review-run-047-a263b012dc", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 1.2400511619999999}
+{"kind": "review-start", "name": "review-run-048-f9f4feb33d", "entries": 3}
+{"kind": "review-saved", "name": "review-run-048-f9f4feb33d", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.237646062}
+{"kind": "review-start", "name": "review-run-048-2835c846b6", "entries": 3}
+{"kind": "review-start", "name": "review-run-048-2835c846b6", "entries": 3}
+{"kind": "review-saved", "name": "review-run-048-2835c846b6", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.234480612}
+{"kind": "review-start", "name": "review-run-048-6caba150c8", "entries": 3}
+{"kind": "technical-call-pending", "name": "review-run-048-6caba150c8", "error": "Unexpected model or incomplete response; saved for escalation"}
+{"kind": "review-start", "name": "review-run-049-a2846a85b9", "entries": 3}
+{"kind": "review-saved", "name": "review-run-049-a2846a85b9", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.224972562}
+{"kind": "review-start", "name": "review-run-049-06bbc86c07", "entries": 3}
+{"kind": "review-saved", "name": "review-run-049-06bbc86c07", "passCount": 2, "disputes": 0, "pending": 1, "remainingUSD": 1.222597162}
+{"kind": "review-start", "name": "review-run-049-ee183b4fbf", "entries": 2}
+{"kind": "review-saved", "name": "review-run-049-ee183b4fbf", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 1.218201262}
+{"kind": "review-start", "name": "review-run-050-b2f175af86", "entries": 3}
+{"kind": "review-saved", "name": "review-run-050-b2f175af86", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.214073412}
+{"kind": "review-start", "name": "review-run-050-7669c2b795", "entries": 3}
+{"kind": "review-saved", "name": "review-run-050-7669c2b795", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.210594312}
+{"kind": "review-start", "name": "review-run-050-bec731f9e1", "entries": 3}
+{"kind": "review-saved", "name": "review-run-050-bec731f9e1", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.2050824119999999}
+{"kind": "review-start", "name": "review-run-050-238adae837", "entries": 1}
+{"kind": "review-saved", "name": "review-run-050-238adae837", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 1.202013712}
+{"kind": "review-start", "name": "review-run-051-aeb887024e", "entries": 3}
+{"kind": "review-saved", "name": "review-run-051-aeb887024e", "passCount": 2, "disputes": 0, "pending": 1, "remainingUSD": 1.1982767619999999}
+{"kind": "review-start", "name": "review-run-051-0821f4a95e", "entries": 3}
+{"kind": "review-saved", "name": "review-run-051-0821f4a95e", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.196173912}
+{"kind": "review-start", "name": "review-run-052-2d844c2227", "entries": 3}
+{"kind": "review-saved", "name": "review-run-052-2d844c2227", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.1925664120000001}
+{"kind": "review-start", "name": "review-run-052-d372e6bdb5", "entries": 3}
+{"kind": "review-saved", "name": "review-run-052-d372e6bdb5", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.189786312}
+{"kind": "review-start", "name": "review-run-052-a33ce0e89b", "entries": 2}
+{"kind": "review-saved", "name": "review-run-052-a33ce0e89b", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 1.187602312}
+{"kind": "review-start", "name": "review-run-053-94b4d9f7f9", "entries": 3}
+{"kind": "review-saved", "name": "review-run-053-94b4d9f7f9", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.183542112}
+{"kind": "review-start", "name": "review-run-053-a77ba72f39", "entries": 3}
+{"kind": "technical-call-pending", "name": "review-run-053-a77ba72f39", "error": "Unexpected model or incomplete response; saved for escalation"}
+{"kind": "review-start", "name": "review-run-053-93e5595126", "entries": 2}
+{"kind": "review-saved", "name": "review-run-053-93e5595126", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 1.174286662}
+{"kind": "review-start", "name": "review-run-054-c297ec3245", "entries": 3}
+{"kind": "review-saved", "name": "review-run-054-c297ec3245", "passCount": 0, "disputes": 3, "pending": 0, "remainingUSD": 1.169758012}
+{"kind": "review-start", "name": "review-run-054-451102a808", "entries": 3}
+{"kind": "review-saved", "name": "review-run-054-451102a808", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.165865362}
+{"kind": "review-start", "name": "review-run-054-b023eba2b0", "entries": 3}
+{"kind": "review-saved", "name": "review-run-054-b023eba2b0", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.160318812}
+{"kind": "review-start", "name": "review-run-054-e033ace0a3", "entries": 1}
+{"kind": "review-saved", "name": "review-run-054-e033ace0a3", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 1.1573701120000002}
+{"kind": "review-start", "name": "review-run-055-76e9920500", "entries": 3}
+{"kind": "review-saved", "name": "review-run-055-76e9920500", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.155066112}
+{"kind": "review-start", "name": "review-run-055-29409ec181", "entries": 3}
+{"kind": "review-saved", "name": "review-run-055-29409ec181", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.1521930120000001}
+{"kind": "review-start", "name": "review-run-055-36216cf306", "entries": 2}
+{"kind": "review-saved", "name": "review-run-055-36216cf306", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 1.1494168120000001}
+{"kind": "review-start", "name": "review-run-056-91522b767d", "entries": 3}
+{"kind": "review-saved", "name": "review-run-056-91522b767d", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.144435612}
+{"kind": "review-start", "name": "review-run-056-de95ba9a09", "entries": 3}
+{"kind": "review-saved", "name": "review-run-056-de95ba9a09", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.141713712}
+{"kind": "review-start", "name": "review-run-056-85abf1d419", "entries": 2}
+{"kind": "review-saved", "name": "review-run-056-85abf1d419", "passCount": 1, "disputes": 1, "pending": 0, "remainingUSD": 1.137630712}
+{"kind": "review-start", "name": "review-run-057-325088dde7", "entries": 3}
+{"kind": "review-saved", "name": "review-run-057-325088dde7", "passCount": 1, "disputes": 2, "pending": 0, "remainingUSD": 1.1319944620000002}
+{"kind": "review-start", "name": "review-run-057-505360ef29", "entries": 3}
+{"kind": "review-saved", "name": "review-run-057-505360ef29", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.129381162}
+{"kind": "review-start", "name": "review-run-057-e859ff903e", "entries": 3}
+{"kind": "review-saved", "name": "review-run-057-e859ff903e", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.1249437119999999}
+{"kind": "review-start", "name": "review-run-057-988114213e", "entries": 1}
+{"kind": "review-saved", "name": "review-run-057-988114213e", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 1.122826912}
+{"kind": "review-start", "name": "review-run-058-7c56cbeefe", "entries": 3}
+{"kind": "review-saved", "name": "review-run-058-7c56cbeefe", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.1197703620000001}
+{"kind": "review-start", "name": "review-run-058-70c50f1d12", "entries": 3}
+{"kind": "review-saved", "name": "review-run-058-70c50f1d12", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.117807312}
+{"kind": "review-start", "name": "review-run-058-ee6dbf6f4a", "entries": 3}
+{"kind": "review-saved", "name": "review-run-058-ee6dbf6f4a", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.115259262}
+{"kind": "review-start", "name": "review-run-058-3533e5c56e", "entries": 1}
+{"kind": "review-saved", "name": "review-run-058-3533e5c56e", "passCount": 0, "disputes": 1, "pending": 0, "remainingUSD": 1.111569862}
+{"kind": "review-start", "name": "review-run-059-988e187a7c", "entries": 3}
+{"kind": "review-saved", "name": "review-run-059-988e187a7c", "passCount": 2, "disputes": 0, "pending": 1, "remainingUSD": 1.107801712}
+{"kind": "review-start", "name": "review-run-059-f3f1b8d668", "entries": 3}
+{"kind": "review-local-pending", "name": "review-run-059-f3f1b8d668", "error": "Missing, extra or duplicate review identity"}
+{"kind": "review-start", "name": "review-run-059-844500cb45", "entries": 2}
+{"kind": "review-saved", "name": "review-run-059-844500cb45", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 1.102240012}
+{"kind": "review-start", "name": "review-run-060-f3e39f2300", "entries": 3}
+{"kind": "review-saved", "name": "review-run-060-f3e39f2300", "passCount": 1, "disputes": 1, "pending": 1, "remainingUSD": 1.098689212}
+{"kind": "review-start", "name": "review-run-060-cae4c6207e", "entries": 3}
+{"kind": "technical-call-pending", "name": "review-run-060-cae4c6207e", "error": "Unexpected model or incomplete response; saved for escalation"}
+{"kind": "review-start", "name": "review-run-061-b0c61ad6dd", "entries": 2}
+{"kind": "review-saved", "name": "review-run-061-b0c61ad6dd", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 1.088348962}
+{"kind": "review-start", "name": "review-run-062-814497eb47", "entries": 3}
+{"kind": "review-saved", "name": "review-run-062-814497eb47", "passCount": 2, "disputes": 1, "pending": 0, "remainingUSD": 1.085383612}
+{"kind": "review-start", "name": "review-run-062-8fdd28f7e4", "entries": 3}
+{"kind": "review-saved", "name": "review-run-062-8fdd28f7e4", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.082060962}
+{"kind": "review-start", "name": "review-run-062-6805441541", "entries": 3}
+{"kind": "technical-call-pending", "name": "review-run-062-6805441541", "error": "Unexpected model or incomplete response; saved for escalation"}
+{"kind": "review-start", "name": "review-run-062-8f6e14d276", "entries": 1}
+{"kind": "review-saved", "name": "review-run-062-8f6e14d276", "passCount": 0, "disputes": 1, "pending": 0, "remainingUSD": 1.0722616120000001}
+{"kind": "review-start", "name": "review-run-063-a187265647", "entries": 3}
+{"kind": "review-saved", "name": "review-run-063-a187265647", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.070001262}
+{"kind": "review-start", "name": "review-run-063-543a122c4f", "entries": 3}
+{"kind": "review-saved", "name": "review-run-063-543a122c4f", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.066582012}
+{"kind": "review-start", "name": "review-run-063-b08e217252", "entries": 3}
+{"kind": "review-saved", "name": "review-run-063-b08e217252", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.064928412}
+{"kind": "review-start", "name": "review-run-063-e86b656f3b", "entries": 1}
+{"kind": "review-saved", "name": "review-run-063-e86b656f3b", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 1.0624241620000001}
+{"kind": "review-start", "name": "review-run-064-8b10fc6319", "entries": 3}
+{"kind": "review-saved", "name": "review-run-064-8b10fc6319", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.059186412}
+{"kind": "review-start", "name": "review-run-064-21575e06dc", "entries": 3}
+{"kind": "review-saved", "name": "review-run-064-21575e06dc", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.0564991620000002}
+{"kind": "review-start", "name": "review-run-064-b3e5a16d73", "entries": 3}
+{"kind": "review-saved", "name": "review-run-064-b3e5a16d73", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.054125562}
+{"kind": "review-start", "name": "review-run-065-173c4d2539", "entries": 3}
+{"kind": "review-saved", "name": "review-run-065-173c4d2539", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.0504607620000002}
+{"kind": "review-start", "name": "review-run-065-0b20b21ee9", "entries": 3}
+{"kind": "review-saved", "name": "review-run-065-0b20b21ee9", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.047124012}
+{"kind": "review-start", "name": "review-run-065-0cceb9f769", "entries": 3}
+{"kind": "review-saved", "name": "review-run-065-0cceb9f769", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.044712912}
+{"kind": "review-start", "name": "review-run-066-9546344cc3", "entries": 3}
+{"kind": "review-saved", "name": "review-run-066-9546344cc3", "passCount": 2, "disputes": 0, "pending": 1, "remainingUSD": 1.042660912}
+{"kind": "review-start", "name": "review-run-066-ba73077a54", "entries": 3}
+{"kind": "review-saved", "name": "review-run-066-ba73077a54", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.038688762}
+{"kind": "review-start", "name": "review-run-066-9b0603db77", "entries": 2}
+{"kind": "review-saved", "name": "review-run-066-9b0603db77", "passCount": 1, "disputes": 0, "pending": 1, "remainingUSD": 1.0343032120000002}
+{"kind": "review-start", "name": "review-run-067-10200085fc", "entries": 3}
+{"kind": "review-saved", "name": "review-run-067-10200085fc", "passCount": 2, "disputes": 0, "pending": 1, "remainingUSD": 1.0301291620000002}
+{"kind": "review-start", "name": "review-run-067-1a0e332f7f", "entries": 3}
+{"kind": "review-saved", "name": "review-run-067-1a0e332f7f", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.027396162}
+{"kind": "review-start", "name": "review-run-067-5c61ed7147", "entries": 3}
+{"kind": "review-saved", "name": "review-run-067-5c61ed7147", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.023442012}
+{"kind": "review-start", "name": "review-run-067-aaf6d709a8", "entries": 1}
+{"kind": "review-saved", "name": "review-run-067-aaf6d709a8", "passCount": 0, "disputes": 1, "pending": 0, "remainingUSD": 1.0208453620000002}
+{"kind": "review-start", "name": "review-run-068-dac611c261", "entries": 3}
+{"kind": "review-saved", "name": "review-run-068-dac611c261", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.019086312}
+{"kind": "review-start", "name": "review-run-068-1df18ea3cb", "entries": 3}
+{"kind": "review-saved", "name": "review-run-068-1df18ea3cb", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.017107362}
+{"kind": "review-start", "name": "review-run-068-480242a554", "entries": 3}
+{"kind": "review-saved", "name": "review-run-068-480242a554", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.014633412}
+{"kind": "review-start", "name": "review-run-069-ade95a5241", "entries": 3}
+{"kind": "review-saved", "name": "review-run-069-ade95a5241", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.012528912}
+{"kind": "review-start", "name": "review-run-069-329b8acbf8", "entries": 2}
+{"kind": "review-saved", "name": "review-run-069-329b8acbf8", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 1.008664312}
+{"kind": "review-start", "name": "review-run-070-bbeb996e6d", "entries": 3}
+{"kind": "review-saved", "name": "review-run-070-bbeb996e6d", "passCount": 2, "disputes": 0, "pending": 1, "remainingUSD": 1.006085512}
+{"kind": "review-start", "name": "review-run-070-3c056e9f7c", "entries": 3}
+{"kind": "review-saved", "name": "review-run-070-3c056e9f7c", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 1.0037506120000002}
+{"kind": "review-start", "name": "review-run-070-88e6464db5", "entries": 3}
+{"kind": "technical-call-pending", "name": "review-run-070-88e6464db5", "error": "Unexpected model or incomplete response; saved for escalation"}
+{"kind": "review-start", "name": "review-run-071-1fa1073bba", "entries": 3}
+{"kind": "technical-call-pending", "name": "review-run-071-1fa1073bba", "error": "Unexpected model or incomplete response; saved for escalation"}
+{"kind": "review-start", "name": "review-run-071-398f38a9f6", "entries": 3}
+{"kind": "technical-call-pending", "name": "review-run-071-398f38a9f6", "error": "Unexpected model or incomplete response; saved for escalation"}
+{"kind": "review-start", "name": "review-run-071-5417616492", "entries": 3}
+{"kind": "review-saved", "name": "review-run-071-5417616492", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.9829046620000002}
+{"kind": "review-start", "name": "review-run-071-4f626c0f9c", "entries": 1}
+{"kind": "review-saved", "name": "review-run-071-4f626c0f9c", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 0.9811900120000001}
+{"kind": "review-start", "name": "review-run-072-7a989a0453", "entries": 3}
+{"kind": "review-saved", "name": "review-run-072-7a989a0453", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.976740862}
+{"kind": "review-start", "name": "review-run-072-655131243a", "entries": 3}
+{"kind": "review-saved", "name": "review-run-072-655131243a", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.9733388620000001}
+{"kind": "review-start", "name": "review-run-072-3a02a6159f", "entries": 3}
+{"kind": "review-saved", "name": "review-run-072-3a02a6159f", "passCount": 2, "disputes": 1, "pending": 0, "remainingUSD": 0.9708536620000001}
+{"kind": "review-start", "name": "review-run-072-364b94424d", "entries": 1}
+{"kind": "review-saved", "name": "review-run-072-364b94424d", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 0.968028412}
+{"kind": "review-start", "name": "review-run-073-7705443497", "entries": 3}
+{"kind": "review-saved", "name": "review-run-073-7705443497", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.9641632120000001}
+{"kind": "review-start", "name": "review-run-073-60d7e2e7fc", "entries": 3}
+{"kind": "review-saved", "name": "review-run-073-60d7e2e7fc", "passCount": 2, "disputes": 1, "pending": 0, "remainingUSD": 0.959531962}
+{"kind": "review-start", "name": "review-run-074-76d4eaaf90", "entries": 3}
+{"kind": "review-saved", "name": "review-run-074-76d4eaaf90", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.9561004120000001}
+{"kind": "review-start", "name": "review-run-074-5196b46fdd", "entries": 3}
+{"kind": "review-saved", "name": "review-run-074-5196b46fdd", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.954161662}
+{"kind": "review-start", "name": "review-run-074-20409f6f20", "entries": 2}
+{"kind": "review-saved", "name": "review-run-074-20409f6f20", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 0.9522524620000001}
+{"kind": "review-start", "name": "review-run-075-55cc542127", "entries": 3}
+{"kind": "review-saved", "name": "review-run-075-55cc542127", "passCount": 2, "disputes": 0, "pending": 1, "remainingUSD": 0.9478081120000001}
+{"kind": "review-start", "name": "review-run-075-10e9162a7a", "entries": 3}
+{"kind": "review-saved", "name": "review-run-075-10e9162a7a", "passCount": 2, "disputes": 1, "pending": 0, "remainingUSD": 0.9435461620000001}
+{"kind": "review-start", "name": "review-run-075-4b8da24186", "entries": 2}
+{"kind": "technical-call-pending", "name": "review-run-075-4b8da24186", "error": "Unexpected model or incomplete response; saved for escalation"}
+{"kind": "review-start", "name": "review-run-076-6ad93efa11", "entries": 3}
+{"kind": "review-saved", "name": "review-run-076-6ad93efa11", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.9347968120000001}
+{"kind": "review-start", "name": "review-run-076-9cf9f2604e", "entries": 3}
+{"kind": "technical-call-pending", "name": "review-run-076-9cf9f2604e", "error": "Unexpected model or incomplete response; saved for escalation"}
+{"kind": "review-start", "name": "review-run-076-88f5d099e3", "entries": 3}
+{"kind": "technical-call-pending", "name": "review-run-076-88f5d099e3", "error": "Unexpected model or incomplete response; saved for escalation"}
+{"kind": "review-start", "name": "review-run-076-d1a72ccb75", "entries": 1}
+{"kind": "review-saved", "name": "review-run-076-d1a72ccb75", "passCount": 0, "disputes": 1, "pending": 0, "remainingUSD": 0.9195685120000001}
+{"kind": "review-start", "name": "review-run-077-9ae0087249", "entries": 3}
+{"kind": "review-saved", "name": "review-run-077-9ae0087249", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.914887912}
+{"kind": "review-start", "name": "review-run-078-e2f60e6b15", "entries": 3}
+{"kind": "review-saved", "name": "review-run-078-e2f60e6b15", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.9129232120000002}
+{"kind": "review-start", "name": "review-run-078-2f0bd1ecf1", "entries": 3}
+{"kind": "review-saved", "name": "review-run-078-2f0bd1ecf1", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.9105917620000001}
+{"kind": "review-start", "name": "review-run-079-91f445d046", "entries": 3}
+{"kind": "review-saved", "name": "review-run-079-91f445d046", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.9068639620000001}
+{"kind": "review-start", "name": "review-run-079-02f6bba0ad", "entries": 3}
+{"kind": "review-saved", "name": "review-run-079-02f6bba0ad", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.903075412}
+{"kind": "review-start", "name": "review-run-079-08b78b16ba", "entries": 3}
+{"kind": "review-saved", "name": "review-run-079-08b78b16ba", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.8992795120000001}
+{"kind": "review-start", "name": "review-run-079-a4e5cfc09b", "entries": 1}
+{"kind": "review-saved", "name": "review-run-079-a4e5cfc09b", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 0.8960330620000001}
+{"kind": "review-start", "name": "review-run-080-0525a77445", "entries": 3}
+{"kind": "review-saved", "name": "review-run-080-0525a77445", "passCount": 1, "disputes": 1, "pending": 1, "remainingUSD": 0.891039862}
+{"kind": "review-start", "name": "review-run-080-cca92939c7", "entries": 3}
+{"kind": "review-saved", "name": "review-run-080-cca92939c7", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.887299762}
+{"kind": "review-start", "name": "review-run-080-e6a5784ab8", "entries": 2}
+{"kind": "review-saved", "name": "review-run-080-e6a5784ab8", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 0.8836007620000002}
+{"kind": "review-start", "name": "review-run-081-4283a248f4", "entries": 3}
+{"kind": "review-saved", "name": "review-run-081-4283a248f4", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.8806672120000001}
+{"kind": "review-start", "name": "review-run-081-ec912c5602", "entries": 3}
+{"kind": "review-saved", "name": "review-run-081-ec912c5602", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.8768803119999999}
+{"kind": "review-start", "name": "review-run-081-9848ea48aa", "entries": 3}
+{"kind": "technical-call-pending", "name": "review-run-081-9848ea48aa", "error": "Unexpected model or incomplete response; saved for escalation"}
+{"kind": "review-start", "name": "review-run-081-0976896d86", "entries": 1}
+{"kind": "review-saved", "name": "review-run-081-0976896d86", "passCount": 0, "disputes": 1, "pending": 0, "remainingUSD": 0.867716062}
+{"kind": "review-start", "name": "review-run-082-2629851ee0", "entries": 1}
+{"kind": "review-saved", "name": "review-run-082-2629851ee0", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 0.865535962}
+{"kind": "review-start", "name": "review-run-083-5013f93e31", "entries": 3}
+{"kind": "review-saved", "name": "review-run-083-5013f93e31", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.862940662}
+{"kind": "review-start", "name": "review-run-083-88d802dd4d", "entries": 3}
+{"kind": "review-saved", "name": "review-run-083-88d802dd4d", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.8612446120000001}
+{"kind": "review-start", "name": "review-run-083-c9d68f4b0b", "entries": 2}
+{"kind": "review-saved", "name": "review-run-083-c9d68f4b0b", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 0.8596333120000001}
+{"kind": "review-start", "name": "review-run-084-c00537774d", "entries": 3}
+{"kind": "review-saved", "name": "review-run-084-c00537774d", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.8579327620000001}
+{"kind": "review-start", "name": "review-run-084-651eaf3e4b", "entries": 3}
+{"kind": "review-saved", "name": "review-run-084-651eaf3e4b", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.854221012}
+{"kind": "review-start", "name": "review-run-084-6f9a1dc5b5", "entries": 3}
+{"kind": "review-saved", "name": "review-run-084-6f9a1dc5b5", "passCount": 2, "disputes": 1, "pending": 0, "remainingUSD": 0.850069162}
+{"kind": "review-start", "name": "review-run-084-09a1121acd", "entries": 1}
+{"kind": "review-saved", "name": "review-run-084-09a1121acd", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 0.849140062}
+{"kind": "saved-review-backlog-processed", "remainingUSD": 0.849140062}
+{"kind": "generated-imported", "name": "batch-086", "remainingUSD": 0.8442830940000001}
+{"kind": "review-start", "name": "review-run-086-08cf693023", "entries": 3}
+{"kind": "technical-call-pending", "name": "review-run-086-08cf693023", "error": "Unexpected model or incomplete response; saved for escalation"}
+{"kind": "review-start", "name": "review-run-086-f04beb94f6", "entries": 3}
+{"kind": "review-saved", "name": "review-run-086-f04beb94f6", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.8359618440000001}
+{"kind": "review-start", "name": "review-run-086-7adaa08d40", "entries": 3}
+{"kind": "review-saved", "name": "review-run-086-7adaa08d40", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.8321437440000001}
+{"kind": "generated-imported", "name": "batch-087", "remainingUSD": 0.8288476760000001}
+{"kind": "review-start", "name": "review-run-087-e5690a0524", "entries": 3}
+{"kind": "technical-call-pending", "name": "review-run-087-e5690a0524", "error": "Unexpected model or incomplete response; saved for escalation"}
+{"kind": "review-start", "name": "review-run-087-2d870c4a99", "entries": 3}
+{"kind": "review-saved", "name": "review-run-087-2d870c4a99", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.8199249260000001}
+{"kind": "review-start", "name": "review-run-087-5d4680877b", "entries": 1}
+{"kind": "review-saved", "name": "review-run-087-5d4680877b", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 0.8181705260000001}
+{"kind": "generated-imported", "name": "batch-088", "remainingUSD": 0.8130494080000001}
+{"kind": "review-start", "name": "review-run-088-aa032f1932", "entries": 3}
+{"kind": "review-saved", "name": "review-run-088-aa032f1932", "passCount": 2, "disputes": 0, "pending": 1, "remainingUSD": 0.808721308}
+{"kind": "review-start", "name": "review-run-088-62673df82c", "entries": 3}
+{"kind": "review-saved", "name": "review-run-088-62673df82c", "passCount": 2, "disputes": 1, "pending": 0, "remainingUSD": 0.804265708}
+{"kind": "review-start", "name": "review-run-088-1080776d56", "entries": 2}
+{"kind": "review-saved", "name": "review-run-088-1080776d56", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 0.801564658}
+{"kind": "generated-imported", "name": "batch-089", "remainingUSD": 0.79772979}
+{"kind": "review-start", "name": "review-run-089-1a102ab06f", "entries": 3}
+{"kind": "technical-call-pending", "name": "review-run-089-1a102ab06f", "error": "Unexpected model or incomplete response; saved for escalation"}
+{"kind": "review-start", "name": "review-run-089-b430953f59", "entries": 3}
+{"kind": "review-saved", "name": "review-run-089-b430953f59", "passCount": 2, "disputes": 1, "pending": 0, "remainingUSD": 0.7873895399999999}
+{"kind": "review-start", "name": "review-run-089-b82776947f", "entries": 3}
+{"kind": "review-saved", "name": "review-run-089-b82776947f", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.78467574}
+{"kind": "review-start", "name": "review-run-089-53ce52ec1e", "entries": 1}
+{"kind": "review-saved", "name": "review-run-089-53ce52ec1e", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 0.7805031900000001}
+{"kind": "generated-imported", "name": "batch-090", "remainingUSD": 0.7763900720000001}
+{"kind": "review-start", "name": "review-run-090-9c02c8ee36", "entries": 3}
+{"kind": "technical-call-pending", "name": "review-run-090-9c02c8ee36", "error": "Expecting ',' delimiter: line 1 column 3396 (char 3395)"}
+{"kind": "review-start", "name": "review-run-090-3f4abb33f9", "entries": 3}
+{"kind": "review-saved", "name": "review-run-090-3f4abb33f9", "passCount": 2, "disputes": 0, "pending": 1, "remainingUSD": 0.770987672}
+{"kind": "review-start", "name": "review-run-090-47a5be65f3", "entries": 3}
+{"kind": "review-saved", "name": "review-run-090-47a5be65f3", "passCount": 2, "disputes": 0, "pending": 1, "remainingUSD": 0.7667599220000001}
+{"kind": "generated-imported", "name": "batch-091", "remainingUSD": 0.761558554}
+{"kind": "review-start", "name": "review-run-091-54c335194b", "entries": 3}
+{"kind": "review-saved", "name": "review-run-091-54c335194b", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.7571296540000001}
+{"kind": "review-start", "name": "review-run-091-ed64016e6c", "entries": 3}
+{"kind": "review-saved", "name": "review-run-091-ed64016e6c", "passCount": 2, "disputes": 1, "pending": 0, "remainingUSD": 0.7538208040000001}
+{"kind": "review-start", "name": "review-run-091-58b1d80597", "entries": 3}
+{"kind": "review-saved", "name": "review-run-091-58b1d80597", "passCount": 2, "disputes": 0, "pending": 1, "remainingUSD": 0.7491985540000001}
+{"kind": "generated-imported", "name": "batch-092", "remainingUSD": 0.7444288860000001}
+{"kind": "review-start", "name": "review-run-092-716bfc3440", "entries": 3}
+{"kind": "review-saved", "name": "review-run-092-716bfc3440", "passCount": 2, "disputes": 1, "pending": 0, "remainingUSD": 0.7391947860000001}
+{"kind": "review-start", "name": "review-run-092-c538168645", "entries": 3}
+{"kind": "review-saved", "name": "review-run-092-c538168645", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.7354536360000001}
+{"kind": "review-start", "name": "review-run-092-374898403b", "entries": 3}
+{"kind": "review-saved", "name": "review-run-092-374898403b", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.732321936}
+{"kind": "generated-imported", "name": "batch-093", "remainingUSD": 0.727560518}
+{"kind": "review-start", "name": "review-run-093-d0e152da25", "entries": 3}
+{"kind": "review-saved", "name": "review-run-093-d0e152da25", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.7238615180000001}
+{"kind": "review-start", "name": "review-run-093-d7c65c71ae", "entries": 3}
+{"kind": "technical-call-pending", "name": "review-run-093-d7c65c71ae", "error": "Unexpected model or incomplete response; saved for escalation"}
+{"kind": "review-start", "name": "review-run-093-9858a24564", "entries": 3}
+{"kind": "technical-call-pending", "name": "review-run-093-9858a24564", "error": "Unexpected model or incomplete response; saved for escalation"}
+{"kind": "review-start", "name": "review-run-093-f4e6ab71b9", "entries": 1}
+{"kind": "review-saved", "name": "review-run-093-f4e6ab71b9", "passCount": 0, "disputes": 1, "pending": 0, "remainingUSD": 0.7089785180000001}
+{"kind": "generated-imported", "name": "batch-094", "remainingUSD": 0.70394275}
+{"kind": "review-start", "name": "review-run-094-ee739d385b", "entries": 3}
+{"kind": "review-saved", "name": "review-run-094-ee739d385b", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.70104145}
+{"kind": "review-start", "name": "review-run-094-5a34091227", "entries": 3}
+{"kind": "review-saved", "name": "review-run-094-5a34091227", "passCount": 2, "disputes": 1, "pending": 0, "remainingUSD": 0.69909055}
+{"kind": "review-start", "name": "review-run-094-25eb75d0e0", "entries": 3}
+{"kind": "review-saved", "name": "review-run-094-25eb75d0e0", "passCount": 2, "disputes": 1, "pending": 0, "remainingUSD": 0.695041}
+{"kind": "generated-imported", "name": "batch-095", "remainingUSD": 0.6913235820000001}
+{"kind": "review-start", "name": "review-run-095-72a2fab3a1", "entries": 3}
+{"kind": "review-saved", "name": "review-run-095-72a2fab3a1", "passCount": 2, "disputes": 0, "pending": 1, "remainingUSD": 0.687640182}
+{"kind": "review-start", "name": "review-run-095-e85b100994", "entries": 3}
+{"kind": "technical-call-pending", "name": "review-run-095-e85b100994", "error": "Unexpected model or incomplete response; saved for escalation"}
+{"kind": "review-start", "name": "review-run-095-5a663e88c5", "entries": 3}
+{"kind": "review-saved", "name": "review-run-095-5a663e88c5", "passCount": 2, "disputes": 1, "pending": 0, "remainingUSD": 0.6774959820000002}
+{"kind": "generated-imported", "name": "batch-096", "remainingUSD": 0.673343864}
+{"kind": "review-start", "name": "review-run-096-0e104f164f", "entries": 3}
+{"kind": "review-saved", "name": "review-run-096-0e104f164f", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.6709707140000001}
+{"kind": "generated-imported", "name": "batch-097", "remainingUSD": 0.667387846}
+{"kind": "review-start", "name": "review-run-097-2545644f74", "entries": 3}
+{"kind": "review-saved", "name": "review-run-097-2545644f74", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.6647343460000001}
+{"kind": "review-start", "name": "review-run-097-4c19db3773", "entries": 3}
+{"kind": "review-saved", "name": "review-run-097-4c19db3773", "passCount": 0, "disputes": 3, "pending": 0, "remainingUSD": 0.6611068959999999}
+{"kind": "review-start", "name": "review-run-097-5bb58fb8fa", "entries": 2}
+{"kind": "review-saved", "name": "review-run-097-5bb58fb8fa", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 0.658155496}
+{"kind": "generated-imported", "name": "batch-098", "remainingUSD": 0.652889928}
+{"kind": "review-start", "name": "review-run-098-b6a0ece0ec", "entries": 3}
+{"kind": "technical-call-pending", "name": "review-run-098-b6a0ece0ec", "error": "Unexpected model or incomplete response; saved for escalation"}
+{"kind": "review-start", "name": "review-run-098-ef1aaa5222", "entries": 3}
+{"kind": "review-saved", "name": "review-run-098-ef1aaa5222", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.643971828}
+{"kind": "review-start", "name": "review-run-098-ab96a82340", "entries": 2}
+{"kind": "review-saved", "name": "review-run-098-ab96a82340", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 0.6421889280000002}
+{"kind": "generated-imported", "name": "batch-099", "remainingUSD": 0.63733241}
+{"kind": "review-start", "name": "review-run-099-37f8b335a4", "entries": 3}
+{"kind": "review-saved", "name": "review-run-099-37f8b335a4", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.6336659600000001}
+{"kind": "review-start", "name": "review-run-099-48ef679a92", "entries": 3}
+{"kind": "review-saved", "name": "review-run-099-48ef679a92", "passCount": 2, "disputes": 0, "pending": 1, "remainingUSD": 0.63156206}
+{"kind": "review-start", "name": "review-run-099-f2df70f018", "entries": 2}
+{"kind": "review-saved", "name": "review-run-099-f2df70f018", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 0.6284401100000001}
+{"kind": "generated-imported", "name": "batch-100", "remainingUSD": 0.624696742}
+{"kind": "review-start", "name": "review-run-100-a528fadefb", "entries": 3}
+{"kind": "review-saved", "name": "review-run-100-a528fadefb", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.6217142920000001}
+{"kind": "generated-imported", "name": "batch-101", "remainingUSD": 0.616284024}
+{"kind": "review-start", "name": "review-run-101-a468ca6f1d", "entries": 3}
+{"kind": "review-saved", "name": "review-run-101-a468ca6f1d", "passCount": 2, "disputes": 1, "pending": 0, "remainingUSD": 0.6126663240000001}
+{"kind": "review-start", "name": "review-run-101-5103c4e216", "entries": 3}
+{"kind": "review-saved", "name": "review-run-101-5103c4e216", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.607528224}
+{"kind": "review-start", "name": "review-run-101-23cb889b06", "entries": 2}
+{"kind": "review-saved", "name": "review-run-101-23cb889b06", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 0.603465624}
+{"kind": "technical-call-pending", "name": "batch-102", "error": "Unexpected model or incomplete response; saved for escalation"}
+{"kind": "generated-imported", "name": "batch-103", "remainingUSD": 0.5924963380000001}
+{"kind": "review-start", "name": "review-run-103-2408f05ff7", "entries": 3}
+{"kind": "review-saved", "name": "review-run-103-2408f05ff7", "passCount": 2, "disputes": 1, "pending": 0, "remainingUSD": 0.588327388}
+{"kind": "review-start", "name": "review-run-103-7d62ddf075", "entries": 3}
+{"kind": "review-saved", "name": "review-run-103-7d62ddf075", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.5834427880000002}
+{"kind": "review-start", "name": "review-run-103-bf36e7227c", "entries": 2}
+{"kind": "review-saved", "name": "review-run-103-bf36e7227c", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 0.5797320880000001}
+{"kind": "generated-imported", "name": "batch-104", "remainingUSD": 0.5756368200000002}
+{"kind": "review-start", "name": "review-run-104-a3a4c56473", "entries": 3}
+{"kind": "review-saved", "name": "review-run-104-a3a4c56473", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.57251472}
+{"kind": "review-start", "name": "review-run-104-45658e33e3", "entries": 3}
+{"kind": "review-saved", "name": "review-run-104-45658e33e3", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.5689822200000001}
+{"kind": "review-start", "name": "review-run-104-33e9db602a", "entries": 3}
+{"kind": "review-saved", "name": "review-run-104-33e9db602a", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.56461692}
+{"kind": "review-start", "name": "review-run-104-92760cba78", "entries": 1}
+{"kind": "review-saved", "name": "review-run-104-92760cba78", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 0.56221692}
+{"kind": "generated-imported", "name": "batch-105", "remainingUSD": 0.5581914020000001}
+{"kind": "review-start", "name": "review-run-105-186d0014e7", "entries": 3}
+{"kind": "review-saved", "name": "review-run-105-186d0014e7", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.5529628520000001}
+{"kind": "review-start", "name": "review-run-105-ada9141680", "entries": 3}
+{"kind": "review-saved", "name": "review-run-105-ada9141680", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.549580052}
+{"kind": "review-start", "name": "review-run-105-7cbdfba4fd", "entries": 3}
+{"kind": "review-saved", "name": "review-run-105-7cbdfba4fd", "passCount": 2, "disputes": 1, "pending": 0, "remainingUSD": 0.547128002}
+{"kind": "generated-imported", "name": "batch-106", "remainingUSD": 0.542223034}
+{"kind": "review-start", "name": "review-run-106-7711fd33d5", "entries": 3}
+{"kind": "review-saved", "name": "review-run-106-7711fd33d5", "passCount": 1, "disputes": 1, "pending": 1, "remainingUSD": 0.5392756840000001}
+{"kind": "review-start", "name": "review-run-106-c82b79d92d", "entries": 3}
+{"kind": "technical-call-pending", "name": "review-run-106-c82b79d92d", "error": "Unexpected model or incomplete response; saved for escalation"}
+{"kind": "review-start", "name": "review-run-106-686f83533c", "entries": 3}
+{"kind": "review-saved", "name": "review-run-106-686f83533c", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.5303095840000001}
+{"kind": "generated-imported", "name": "batch-107", "remainingUSD": 0.526896816}
+{"kind": "review-start", "name": "review-run-107-0120eebff6", "entries": 3}
+{"kind": "review-saved", "name": "review-run-107-0120eebff6", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.522987066}
+{"kind": "review-start", "name": "review-run-107-b1fdc9681f", "entries": 3}
+{"kind": "review-saved", "name": "review-run-107-b1fdc9681f", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.520247616}
+{"kind": "review-start", "name": "review-run-107-c3172c5378", "entries": 3}
+{"kind": "review-saved", "name": "review-run-107-c3172c5378", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.517710366}
+{"kind": "generated-imported", "name": "batch-108", "remainingUSD": 0.5131631480000001}
+{"kind": "review-start", "name": "review-run-108-46f5b6e6e1", "entries": 3}
+{"kind": "review-saved", "name": "review-run-108-46f5b6e6e1", "passCount": 2, "disputes": 1, "pending": 0, "remainingUSD": 0.508286048}
+{"kind": "review-start", "name": "review-run-108-78d7a70646", "entries": 3}
+{"kind": "review-saved", "name": "review-run-108-78d7a70646", "passCount": 2, "disputes": 0, "pending": 1, "remainingUSD": 0.503131448}
+{"kind": "review-start", "name": "review-run-108-6b9b4274dc", "entries": 3}
+{"kind": "review-saved", "name": "review-run-108-6b9b4274dc", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.5013107480000001}
+{"kind": "generated-imported", "name": "batch-109", "remainingUSD": 0.4962625300000001}
+{"kind": "review-start", "name": "review-run-109-86d8c7a631", "entries": 3}
+{"kind": "review-saved", "name": "review-run-109-86d8c7a631", "passCount": 1, "disputes": 2, "pending": 0, "remainingUSD": 0.4929647800000001}
+{"kind": "review-start", "name": "review-run-109-1b1377aa61", "entries": 3}
+{"kind": "review-saved", "name": "review-run-109-1b1377aa61", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.4893530800000001}
+{"kind": "generated-imported", "name": "batch-110", "remainingUSD": 0.48605701200000007}
+{"kind": "review-start", "name": "review-run-110-11a061edcf", "entries": 3}
+{"kind": "technical-call-pending", "name": "review-run-110-11a061edcf", "error": "Unexpected model or incomplete response; saved for escalation"}
+{"kind": "review-start", "name": "review-run-110-273fd18bd1", "entries": 3}
+{"kind": "review-saved", "name": "review-run-110-273fd18bd1", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.477085212}
+{"kind": "review-start", "name": "review-run-110-1cc9f22864", "entries": 3}
+{"kind": "review-saved", "name": "review-run-110-1cc9f22864", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.4719028620000001}
+{"kind": "review-start", "name": "review-run-110-2b8e58d7c3", "entries": 1}
+{"kind": "review-saved", "name": "review-run-110-2b8e58d7c3", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 0.46910491200000015}
+{"kind": "generated-imported", "name": "batch-111", "remainingUSD": 0.4649406440000001}
+{"kind": "review-start", "name": "review-run-111-0aef39bd72", "entries": 3}
+{"kind": "review-saved", "name": "review-run-111-0aef39bd72", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.46212139399999996}
+{"kind": "review-start", "name": "review-run-111-7e2d5f7480", "entries": 3}
+{"kind": "review-saved", "name": "review-run-111-7e2d5f7480", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.458713994}
+{"kind": "review-start", "name": "review-run-111-3636156a4f", "entries": 3}
+{"kind": "technical-call-pending", "name": "review-run-111-3636156a4f", "error": "Unexpected model or incomplete response; saved for escalation"}
+{"kind": "generated-imported", "name": "batch-112", "remainingUSD": 0.449176276}
+{"kind": "review-start", "name": "review-run-112-21a889a934", "entries": 3}
+{"kind": "review-saved", "name": "review-run-112-21a889a934", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.44631877600000003}
+{"kind": "review-start", "name": "review-run-112-0b5e9c8a9b", "entries": 3}
+{"kind": "review-saved", "name": "review-run-112-0b5e9c8a9b", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.44158882600000005}
+{"kind": "review-start", "name": "review-run-112-7483edeaa7", "entries": 2}
+{"kind": "review-saved", "name": "review-run-112-7483edeaa7", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 0.43936897600000013}
+{"kind": "generated-imported", "name": "batch-113", "remainingUSD": 0.43562065800000016}
+{"kind": "review-start", "name": "review-run-113-a12ad4f0f7", "entries": 3}
+{"kind": "review-saved", "name": "review-run-113-a12ad4f0f7", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.43278460799999996}
+{"kind": "review-start", "name": "review-run-113-c1938cd5d1", "entries": 3}
+{"kind": "review-saved", "name": "review-run-113-c1938cd5d1", "passCount": 2, "disputes": 0, "pending": 1, "remainingUSD": 0.428029008}
+{"kind": "review-start", "name": "review-run-113-14d29ea46b", "entries": 2}
+{"kind": "technical-call-pending", "name": "review-run-113-14d29ea46b", "error": "Unexpected model or incomplete response; saved for escalation"}
+{"kind": "generated-imported", "name": "batch-114", "remainingUSD": 0.4180613900000001}
+{"kind": "review-start", "name": "review-run-114-4da1695013", "entries": 3}
+{"kind": "review-saved", "name": "review-run-114-4da1695013", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.41530694}
+{"kind": "review-start", "name": "review-run-114-538445501d", "entries": 3}
+{"kind": "review-saved", "name": "review-run-114-538445501d", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.41072264000000014}
+{"kind": "review-start", "name": "review-run-114-8f1c84cb1f", "entries": 1}
+{"kind": "review-saved", "name": "review-run-114-8f1c84cb1f", "passCount": 0, "disputes": 1, "pending": 0, "remainingUSD": 0.40781639000000003}
+{"kind": "generated-imported", "name": "batch-115", "remainingUSD": 0.40497452200000006}
+{"kind": "review-start", "name": "review-run-115-42a5e5c1d8", "entries": 3}
+{"kind": "technical-call-pending", "name": "review-run-115-42a5e5c1d8", "error": "Unexpected model or incomplete response; saved for escalation"}
+{"kind": "review-start", "name": "review-run-115-2f1f2599a5", "entries": 3}
+{"kind": "review-saved", "name": "review-run-115-2f1f2599a5", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.396020872}
+{"kind": "review-start", "name": "review-run-115-0ab34b2293", "entries": 3}
+{"kind": "review-saved", "name": "review-run-115-0ab34b2293", "passCount": 2, "disputes": 1, "pending": 0, "remainingUSD": 0.393861322}
+{"kind": "review-start", "name": "review-run-115-62da3b04e2", "entries": 1}
+{"kind": "review-saved", "name": "review-run-115-62da3b04e2", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 0.3919170220000001}
+{"kind": "generated-imported", "name": "batch-116", "remainingUSD": 0.38778845400000006}
+{"kind": "review-start", "name": "review-run-116-2a75655149", "entries": 3}
+{"kind": "technical-call-pending", "name": "review-run-116-2a75655149", "error": "Unexpected model or incomplete response; saved for escalation"}
+{"kind": "review-start", "name": "review-run-116-3334078bb1", "entries": 3}
+{"kind": "review-saved", "name": "review-run-116-3334078bb1", "passCount": 1, "disputes": 2, "pending": 0, "remainingUSD": 0.37696565400000015}
+{"kind": "review-start", "name": "review-run-116-c6f4ea9fe4", "entries": 3}
+{"kind": "technical-call-pending", "name": "review-run-116-c6f4ea9fe4", "error": "Unexpected model or incomplete response; saved for escalation"}
+{"kind": "generated-imported", "name": "batch-117", "remainingUSD": 0.367236836}
+{"kind": "review-start", "name": "review-run-117-ea4540654a", "entries": 3}
+{"kind": "review-saved", "name": "review-run-117-ea4540654a", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.36222173599999996}
+{"kind": "review-start", "name": "review-run-117-932042cf44", "entries": 3}
+{"kind": "review-saved", "name": "review-run-117-932042cf44", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.36007013600000004}
+{"kind": "review-start", "name": "review-run-117-e4de7083ca", "entries": 3}
+{"kind": "review-saved", "name": "review-run-117-e4de7083ca", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.35790473600000006}
+{"kind": "review-start", "name": "review-run-117-aa375781db", "entries": 1}
+{"kind": "review-saved", "name": "review-run-117-aa375781db", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 0.3560631860000001}
+{"kind": "generated-imported", "name": "batch-118", "remainingUSD": 0.35217611800000004}
+{"kind": "review-start", "name": "review-run-118-969d11960f", "entries": 3}
+{"kind": "review-saved", "name": "review-run-118-969d11960f", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.34950776800000005}
+{"kind": "review-start", "name": "review-run-118-d148739796", "entries": 3}
+{"kind": "review-saved", "name": "review-run-118-d148739796", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.34626836800000005}
+{"kind": "review-start", "name": "review-run-118-b741ce0289", "entries": 3}
+{"kind": "review-saved", "name": "review-run-118-b741ce0289", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.34113791800000004}
+{"kind": "review-start", "name": "review-run-118-10bc983b9b", "entries": 1}
+{"kind": "review-saved", "name": "review-run-118-10bc983b9b", "passCount": 0, "disputes": 1, "pending": 0, "remainingUSD": 0.33732806800000015}
+{"kind": "generated-imported", "name": "batch-119", "remainingUSD": 0.33328725000000015}
+{"kind": "review-start", "name": "review-run-119-cfdbb91fc7", "entries": 3}
+{"kind": "technical-call-pending", "name": "review-run-119-cfdbb91fc7", "error": "Unexpected model or incomplete response; saved for escalation"}
+{"kind": "review-start", "name": "review-run-119-19ef482a91", "entries": 3}
+{"kind": "technical-call-pending", "name": "review-run-119-19ef482a91", "error": "Unexpected model or incomplete response; saved for escalation"}
+{"kind": "review-start", "name": "review-run-119-72b7ad761c", "entries": 2}
+{"kind": "review-saved", "name": "review-run-119-72b7ad761c", "passCount": 0, "disputes": 2, "pending": 0, "remainingUSD": 0.3189061500000001}
+{"kind": "generated-imported", "name": "batch-120", "remainingUSD": 0.31511373200000015}
+{"kind": "review-start", "name": "review-run-120-973ba1356c", "entries": 3}
+{"kind": "review-saved", "name": "review-run-120-973ba1356c", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.31263558199999997}
+{"kind": "review-start", "name": "review-run-120-3b6cd28c14", "entries": 3}
+{"kind": "review-saved", "name": "review-run-120-3b6cd28c14", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.310593782}
+{"kind": "review-start", "name": "review-run-120-62205f3ebc", "entries": 3}
+{"kind": "technical-call-pending", "name": "review-run-120-62205f3ebc", "error": "Expecting property name enclosed in double quotes: line 1 column 1640 (char 1639)"}
+{"kind": "review-start", "name": "review-run-120-f3b77fd52b", "entries": 1}
+{"kind": "review-saved", "name": "review-run-120-f3b77fd52b", "passCount": 0, "disputes": 1, "pending": 0, "remainingUSD": 0.3041368820000001}
+{"kind": "generated-imported", "name": "batch-121", "remainingUSD": 0.30055806400000007}
+{"kind": "review-start", "name": "review-run-121-5e72d2434f", "entries": 3}
+{"kind": "review-saved", "name": "review-run-121-5e72d2434f", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.295632664}
+{"kind": "review-start", "name": "review-run-121-a3ad653586", "entries": 3}
+{"kind": "technical-call-pending", "name": "review-run-121-a3ad653586", "error": "Unexpected model or incomplete response; saved for escalation"}
+{"kind": "review-start", "name": "review-run-121-078d93e94b", "entries": 3}
+{"kind": "review-saved", "name": "review-run-121-078d93e94b", "passCount": 2, "disputes": 1, "pending": 0, "remainingUSD": 0.28462116400000004}
+{"kind": "generated-imported", "name": "batch-122", "remainingUSD": 0.2808171960000001}
+{"kind": "review-start", "name": "review-run-122-1d69730bd8", "entries": 3}
+{"kind": "review-saved", "name": "review-run-122-1d69730bd8", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.27790419600000016}
+{"kind": "review-start", "name": "review-run-122-5cb7af0dcf", "entries": 3}
+{"kind": "review-saved", "name": "review-run-122-5cb7af0dcf", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.27398484600000006}
+{"kind": "review-start", "name": "review-run-122-188a90f019", "entries": 3}
+{"kind": "technical-call-pending", "name": "review-run-122-188a90f019", "error": "Unexpected model or incomplete response; saved for escalation"}
+{"kind": "review-start", "name": "review-run-122-d0172b39ed", "entries": 1}
+{"kind": "review-saved", "name": "review-run-122-d0172b39ed", "passCount": 0, "disputes": 1, "pending": 0, "remainingUSD": 0.26468874600000003}
+{"kind": "generated-imported", "name": "batch-123", "remainingUSD": 0.26051772800000017}
+{"kind": "review-start", "name": "review-run-123-f2cfd2d637", "entries": 3}
+{"kind": "review-saved", "name": "review-run-123-f2cfd2d637", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.2561380280000001}
+{"kind": "review-start", "name": "review-run-123-4ca467f4cb", "entries": 3}
+{"kind": "review-saved", "name": "review-run-123-4ca467f4cb", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.252030878}
+{"kind": "review-start", "name": "review-run-123-1648059659", "entries": 3}
+{"kind": "review-saved", "name": "review-run-123-1648059659", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.24827202800000014}
+{"kind": "generated-imported", "name": "batch-124", "remainingUSD": 0.24355306}
+{"kind": "review-start", "name": "review-run-124-87f79b4c51", "entries": 3}
+{"kind": "review-saved", "name": "review-run-124-87f79b4c51", "passCount": 2, "disputes": 1, "pending": 0, "remainingUSD": 0.23928256000000014}
+{"kind": "review-start", "name": "review-run-124-7da58f7306", "entries": 3}
+{"kind": "review-saved", "name": "review-run-124-7da58f7306", "passCount": 2, "disputes": 0, "pending": 1, "remainingUSD": 0.23648596}
+{"kind": "review-start", "name": "review-run-124-6fbfd58a4c", "entries": 3}
+{"kind": "review-saved", "name": "review-run-124-6fbfd58a4c", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.23322226000000001}
+{"kind": "generated-imported", "name": "batch-125", "remainingUSD": 0.22935979200000012}
+{"kind": "review-start", "name": "review-run-125-ae3c085ed2", "entries": 3}
+{"kind": "review-saved", "name": "review-run-125-ae3c085ed2", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.22739119200000002}
+{"kind": "review-start", "name": "review-run-125-2c455037e6", "entries": 3}
+{"kind": "review-saved", "name": "review-run-125-2c455037e6", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.22375729200000016}
+{"kind": "review-start", "name": "review-run-125-6fee9a0c74", "entries": 3}
+{"kind": "review-saved", "name": "review-run-125-6fee9a0c74", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.22152109200000014}
+{"kind": "generated-imported", "name": "batch-126", "remainingUSD": 0.21615877400000016}
+{"kind": "review-start", "name": "review-run-126-634ca06750", "entries": 3}
+{"kind": "review-saved", "name": "review-run-126-634ca06750", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.21299887400000017}
+{"kind": "review-start", "name": "review-run-126-c353096e76", "entries": 3}
+{"kind": "review-saved", "name": "review-run-126-c353096e76", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.21010957400000008}
+{"kind": "review-start", "name": "review-run-126-b61a63e719", "entries": 3}
+{"kind": "technical-call-pending", "name": "review-run-126-b61a63e719", "error": "Unexpected model or incomplete response; saved for escalation"}
+{"kind": "review-start", "name": "review-run-126-b5805191e7", "entries": 1}
+{"kind": "review-saved", "name": "review-run-126-b5805191e7", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 0.202109474}
+{"kind": "generated-imported", "name": "batch-127", "remainingUSD": 0.1984516060000001}
+{"kind": "review-start", "name": "review-run-127-9c4a85c46b", "entries": 3}
+{"kind": "review-saved", "name": "review-run-127-9c4a85c46b", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.1938908560000001}
+{"kind": "review-start", "name": "review-run-127-ef7ff8f6e5", "entries": 3}
+{"kind": "technical-call-pending", "name": "review-run-127-ef7ff8f6e5", "error": "Unexpected model or incomplete response; saved for escalation"}
+{"kind": "review-start", "name": "review-run-127-12883eead0", "entries": 3}
+{"kind": "review-saved", "name": "review-run-127-12883eead0", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.18390445600000005}
+{"kind": "generated-imported", "name": "batch-128", "remainingUSD": 0.178073688}
+{"kind": "review-start", "name": "review-run-128-b415b02f56", "entries": 3}
+{"kind": "review-saved", "name": "review-run-128-b415b02f56", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.17445943799999997}
+{"kind": "review-start", "name": "review-run-128-4c9041dbb6", "entries": 3}
+{"kind": "review-saved", "name": "review-run-128-4c9041dbb6", "passCount": 2, "disputes": 1, "pending": 0, "remainingUSD": 0.16976023800000006}
+{"kind": "review-start", "name": "review-run-128-f757a8fbd4", "entries": 3}
+{"kind": "technical-call-pending", "name": "review-run-128-f757a8fbd4", "error": "Unexpected model or incomplete response; saved for escalation"}
+{"kind": "generated-imported", "name": "batch-129", "remainingUSD": 0.15999917000000008}
+{"kind": "review-start", "name": "review-run-129-cfcdc3e855", "entries": 3}
+{"kind": "review-saved", "name": "review-run-129-cfcdc3e855", "passCount": 2, "disputes": 0, "pending": 1, "remainingUSD": 0.15678992000000003}
+{"kind": "review-start", "name": "review-run-129-67b05740e8", "entries": 3}
+{"kind": "review-saved", "name": "review-run-129-67b05740e8", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.15429241999999999}
+{"kind": "review-start", "name": "review-run-129-a6b9b70556", "entries": 3}
+{"kind": "review-saved", "name": "review-run-129-a6b9b70556", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.14999222000000012}
+{"kind": "review-start", "name": "review-run-129-59fabacf1c", "entries": 1}
+{"kind": "review-saved", "name": "review-run-129-59fabacf1c", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 0.1478029700000001}
+{"kind": "generated-imported", "name": "batch-130", "remainingUSD": 0.143023852}
+{"kind": "review-start", "name": "review-run-130-1dd2151f5f", "entries": 3}
+{"kind": "technical-call-pending", "name": "review-run-130-1dd2151f5f", "error": "Unexpected model or incomplete response; saved for escalation"}
+{"kind": "review-start", "name": "review-run-130-b205b426d3", "entries": 3}
+{"kind": "review-saved", "name": "review-run-130-b205b426d3", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.13500365199999997}
+{"kind": "review-start", "name": "review-run-130-7546459a81", "entries": 3}
+{"kind": "review-saved", "name": "review-run-130-7546459a81", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.13265510199999997}
+{"kind": "review-start", "name": "review-run-130-03f44fe92c", "entries": 1}
+{"kind": "review-saved", "name": "review-run-130-03f44fe92c", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 0.13008380200000014}
+{"kind": "generated-imported", "name": "batch-131", "remainingUSD": 0.12686168400000009}
+{"kind": "review-start", "name": "review-run-131-bca3ae1751", "entries": 3}
+{"kind": "review-saved", "name": "review-run-131-bca3ae1751", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.12224153400000004}
+{"kind": "review-start", "name": "review-run-131-4f40e82e3f", "entries": 3}
+{"kind": "technical-call-pending", "name": "review-run-131-4f40e82e3f", "error": "Unexpected model or incomplete response; saved for escalation"}
+{"kind": "review-start", "name": "review-run-131-20b17f680d", "entries": 3}
+{"kind": "technical-call-pending", "name": "review-run-131-20b17f680d", "error": "Expecting ',' delimiter: line 1 column 3445 (char 3444)"}
+{"kind": "review-start", "name": "review-run-131-f9ee4f88f7", "entries": 1}
+{"kind": "review-saved", "name": "review-run-131-f9ee4f88f7", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 0.10864238400000015}
+{"kind": "generated-imported", "name": "batch-132", "remainingUSD": 0.10546046600000003}
+{"kind": "review-start", "name": "review-run-132-2908ea34e4", "entries": 3}
+{"kind": "review-saved", "name": "review-run-132-2908ea34e4", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.1004545160000001}
+{"kind": "review-start", "name": "review-run-132-79790e44e8", "entries": 3}
+{"kind": "review-saved", "name": "review-run-132-79790e44e8", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.09490901600000012}
+{"kind": "review-start", "name": "review-run-132-01ad9cfa7d", "entries": 3}
+{"kind": "review-saved", "name": "review-run-132-01ad9cfa7d", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.0914807660000001}
+{"kind": "generated-imported", "name": "batch-133", "remainingUSD": 0.08674394800000007}
+{"kind": "review-start", "name": "review-run-133-26c588279f", "entries": 3}
+{"kind": "technical-call-pending", "name": "review-run-133-26c588279f", "error": "Unexpected model or incomplete response; saved for escalation"}
+{"kind": "review-start", "name": "review-run-133-43dd87434f", "entries": 3}
+{"kind": "review-saved", "name": "review-run-133-43dd87434f", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.07799579800000012}
+{"kind": "review-start", "name": "review-run-133-20e940d491", "entries": 3}
+{"kind": "review-saved", "name": "review-run-133-20e940d491", "passCount": 1, "disputes": 1, "pending": 1, "remainingUSD": 0.07492544800000012}
+{"kind": "review-start", "name": "review-run-133-42bd9ce154", "entries": 1}
+{"kind": "review-saved", "name": "review-run-133-42bd9ce154", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 0.07292159799999998}
+{"kind": "generated-imported", "name": "batch-134", "remainingUSD": 0.06853398}
+{"kind": "review-start", "name": "review-run-134-7dec7849c2", "entries": 3}
+{"kind": "review-saved", "name": "review-run-134-7dec7849c2", "passCount": 2, "disputes": 0, "pending": 1, "remainingUSD": 0.06490728000000012}
+{"kind": "review-start", "name": "review-run-134-49132a424f", "entries": 3}
+{"kind": "review-saved", "name": "review-run-134-49132a424f", "passCount": 2, "disputes": 1, "pending": 0, "remainingUSD": 0.06313217999999998}
+{"kind": "review-start", "name": "review-run-134-831b17d406", "entries": 3}
+{"kind": "review-saved", "name": "review-run-134-831b17d406", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.05936688000000001}
+{"kind": "generated-imported", "name": "batch-135", "remainingUSD": 0.055834861999999985}
+{"kind": "review-start", "name": "review-run-135-6d848374b1", "entries": 3}
+{"kind": "review-saved", "name": "review-run-135-6d848374b1", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.052515811999999995}
+{"kind": "review-start", "name": "review-run-135-fb49e4328f", "entries": 3}
+{"kind": "technical-call-pending", "name": "review-run-135-fb49e4328f", "error": "Unexpected model or incomplete response; saved for escalation"}
+{"kind": "review-start", "name": "review-run-135-691ba1d2b1", "entries": 1}
+{"kind": "review-saved", "name": "review-run-135-691ba1d2b1", "passCount": 0, "disputes": 1, "pending": 0, "remainingUSD": 0.04502436200000015}
+{"kind": "generated-imported", "name": "batch-136", "remainingUSD": 0.04128474400000015}
+{"kind": "review-start", "name": "review-run-136-11c4005b5d", "entries": 3}
+{"kind": "review-saved", "name": "review-run-136-11c4005b5d", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.03895869400000018}
+{"kind": "review-start", "name": "review-run-136-55bf2f5efd", "entries": 3}
+{"kind": "technical-call-pending", "name": "review-run-136-55bf2f5efd", "error": "Unexpected model or incomplete response; saved for escalation"}
+{"kind": "review-start", "name": "review-run-136-bc0fef84e2", "entries": 1}
+{"kind": "review-saved", "name": "review-run-136-bc0fef84e2", "passCount": 0, "disputes": 1, "pending": 0, "remainingUSD": 0.031249744000000135}
+{"kind": "generated-imported", "name": "batch-137", "remainingUSD": 0.02685147600000004}
+{"kind": "review-start", "name": "review-run-137-ea7d84e0fc", "entries": 3}
+{"kind": "review-saved", "name": "review-run-137-ea7d84e0fc", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.024112326000000017}
+{"kind": "review-start", "name": "review-run-137-16eeab5906", "entries": 3}
+{"kind": "review-saved", "name": "review-run-137-16eeab5906", "passCount": 3, "disputes": 0, "pending": 0, "remainingUSD": 0.018799776000000046}
+{"kind": "review-start", "name": "review-run-137-14933378c5", "entries": 3}
+{"kind": "review-saved", "name": "review-run-137-14933378c5", "passCount": 2, "disputes": 1, "pending": 0, "remainingUSD": 0.01506627599999999}
+{"kind": "review-start", "name": "review-run-137-ff0ecd62db", "entries": 1}
+{"kind": "review-saved", "name": "review-run-137-ff0ecd62db", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 0.011047026000000182}
+{"kind": "generated-imported", "name": "batch-138", "remainingUSD": 0.006991358000000059}
+{"kind": "review-start", "name": "review-run-138-7e2c935ac7", "entries": 3}
+{"kind": "budget-block", "reason": "Next bounded review exceeds remaining budget", "remainingUSD": 0.006991358000000059}
+{"kind": "singleton-recovery-stopped", "name": "review-budget-single-es-entry-02929", "reason": "DNS failure; maximum reservation retained as uncertain", "remainingUSD": 0.00039360799999998974}

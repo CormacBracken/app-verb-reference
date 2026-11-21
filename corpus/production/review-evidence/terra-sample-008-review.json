@@ -1,0 +1,20 @@
+{
+  "reviewer": {
+    "kind": "account-subagent",
+    "model": "gpt-6.1-terra",
+    "effort": "low"
+  },
+  "decisions": [
+    {
+      "unit": "lexical:es:entry-00900",
+      "inputHash": "2cc4123fb9b2f99f7f24cda76610935eb248a24a3f946fb14271aca91ae863ab",
+      "verdict": "pass",
+      "reason": "The source sense is transitive “to ruin”; the compact meaning and English forms preserve its direct object. The diagnostic imperfect, perfect and subjunctive glosses preserve aspect and mood; commands include appropriate first-person plural and regional forms. A subjectless impersonal use is not indicated for this lexical sense.",
+      "evidence": [
+        "corpus/production/highest-frequency/terra-sample-008-input.json#entries/0/dictionary",
+        "corpus/production/highest-frequency/terra-sample-008-input.json#entries/0/diagnostics",
+        "corpus/production/highest-frequency/terra-sample-008-input.json#entries/0/record"
+      ]
+    }
+  ]
+}

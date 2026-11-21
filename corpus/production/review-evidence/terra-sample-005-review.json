@@ -1,0 +1,42 @@
+{
+  "reviewer": {
+    "kind": "account-subagent",
+    "model": "gpt-6.1-terra",
+    "effort": "low"
+  },
+  "decisions": [
+    {
+      "unit": "lexical:es:entry-07040",
+      "inputHash": "adf77ad78d6ffce894862e109a98e2dd9fd5dea806ada2ab73b0c3c5a438e892",
+      "verdict": "pass",
+      "reason": "The selected transitive display/flaunt sense and English object are aligned; the title-possession sense is explicitly excluded. Diagnostic aspect and commands are coherent, and a subject is expected for this use.",
+      "evidence": [
+        "Dictionary en-ostentar-es-verb-7O2pf8g0: to display, to flaunt; transitive",
+        "Record usage_restrictions excludes hold/possess a title",
+        "Diagnostics: ostentaba / I was displaying or used to display; ostentá and no ostentes"
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-00400",
+      "inputHash": "a12ec8238912952a03ebe4de9471da85126d909bb064593c58efa4e2131b4a91",
+      "verdict": "pass",
+      "reason": "The selected isolate/separate/quarantine sense takes an object in the modeled use, with material insulation excluded. English inflections, aspect and command diagnostics are coherent; this use requires a subject.",
+      "evidence": [
+        "Dictionary en-aislar-es-verb-HyoSiSWW: isolate, separate, quarantine",
+        "Record usage_restrictions excludes material insulation",
+        "Diagnostics: aislaba / I was isolating or used to isolate; aislá and no aísles"
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-00420",
+      "inputHash": "06fbd5d60ca6599bb7be9fa9706229a64764c8ef7e1b2de94cbc0dec518a056e",
+      "verdict": "pass",
+      "reason": "The selected causative lengthen sense supports the English object; inflections, aspect and regional command diagnostics are coherent, and this use requires a subject.",
+      "evidence": [
+        "Dictionary en-alargar-es-verb-OhvPvAgW: to lengthen",
+        "Record restricts the selected sense to making something longer",
+        "Diagnostics: alargaba / I was lengthening or used to lengthen; alargá and no alargues"
+      ]
+    }
+  ]
+}

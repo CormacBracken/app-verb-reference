@@ -1,0 +1,119 @@
+{
+  "reviewer": {
+    "kind": "account-subagent",
+    "model": "gpt-6.1-terra",
+    "effort": "low"
+  },
+  "decisions": [
+    {
+      "unit": "lexical:es:entry-04906",
+      "inputHash": "bb3c5d78c205707ceca12a3a20bd0f07be41c063494724f68baea1f61d18e6a4",
+      "verdict": "pass",
+      "reason": "The selected dictionary sense and English forms support send something to someone; envío/envías, enviamos, enviá and envíe reflect the stress alternation. The personal sense has a subject; subjectless cells are genuinely absent. Sampled imperfect, perfect, subjunctive, commands and nonfinites preserve sense and aspect.",
+      "evidence": [
+        "corpus/production/highest-frequency/batch-015-evidence.json#entries/enviar",
+        "corpus/production/highest-frequency/batch-015-source-tables.json#enviar",
+        "Current corpus/production/lexicon.json record es:entry-04906; input_units and expand_production_entry; mechanical check returned no errors for all 279 required uses."
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-00171",
+      "inputHash": "0e269f1c825db4d8a9be99d0cf5997f19866a273ca1e506061a958a2d304126a",
+      "verdict": "pass",
+      "reason": "The selected dictionary sense and English forms support accompany someone; acompaño, acompañás, acompañá and acompañe agree with profile forms. The personal sense has a subject; subjectless cells are genuinely absent. Sampled imperfect, perfect, subjunctive, commands and nonfinites preserve sense and aspect.",
+      "evidence": [
+        "corpus/production/highest-frequency/batch-015-evidence.json#entries/acompañar",
+        "corpus/production/highest-frequency/batch-015-source-tables.json#acompañar",
+        "Current corpus/production/lexicon.json record es:entry-00171; input_units and expand_production_entry; mechanical check returned no errors for all 279 required uses."
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-10036",
+      "inputHash": "e071212da44af9a195763a8e43e50e5bb74377b2c3fac7db4e43901114b6cf73",
+      "verdict": "pass",
+      "reason": "The selected dictionary sense and English forms support place something; ubiqué and ubique preserve c/qu spelling, with ubicá for vos. The personal sense has a subject; subjectless cells are genuinely absent. Sampled imperfect, perfect, subjunctive, commands and nonfinites preserve sense and aspect.",
+      "evidence": [
+        "corpus/production/highest-frequency/batch-015-evidence.json#entries/ubicar",
+        "corpus/production/highest-frequency/batch-015-source-tables.json#ubicar",
+        "Current corpus/production/lexicon.json record es:entry-10036; input_units and expand_production_entry; mechanical check returned no errors for all 279 required uses."
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-08405",
+      "inputHash": "73a9166036e3b9061b97490440edfc829f46353313080703a51c7336c128e819",
+      "verdict": "pass",
+      "reason": "The selected dictionary sense and English forms support register something; registro, registrás, registrá and registre agree with profile forms. The personal sense has a subject; subjectless cells are genuinely absent. Sampled imperfect, perfect, subjunctive, commands and nonfinites preserve sense and aspect.",
+      "evidence": [
+        "corpus/production/highest-frequency/batch-015-evidence.json#entries/registrar",
+        "corpus/production/highest-frequency/batch-015-source-tables.json#registrar",
+        "Current corpus/production/lexicon.json record es:entry-08405; input_units and expand_production_entry; mechanical check returned no errors for all 279 required uses."
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-06363",
+      "inputHash": "0413ed1bc874920427f746cd16d8ecf197f6b329eb57c8670cd81e35a14340ac",
+      "verdict": "pass",
+      "reason": "The selected dictionary sense and English forms support throw something; lancé and lance preserve z/c spelling, with lanzá for vos. The personal sense has a subject; subjectless cells are genuinely absent. Sampled imperfect, perfect, subjunctive, commands and nonfinites preserve sense and aspect.",
+      "evidence": [
+        "corpus/production/highest-frequency/batch-015-evidence.json#entries/lanzar",
+        "corpus/production/highest-frequency/batch-015-source-tables.json#lanzar",
+        "Current corpus/production/lexicon.json record es:entry-06363; input_units and expand_production_entry; mechanical check returned no errors for all 279 required uses."
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-00805",
+      "inputHash": "646f57fd4aec60ce3b0f4ee96124283b9dbb95b6333e65c06f45ea9f6c6515e5",
+      "verdict": "pass",
+      "reason": "The selected dictionary sense and English forms support write something down; wrote/written and particle placement are suitable, with apuntás and apuntá. The personal sense has a subject; subjectless cells are genuinely absent. Sampled imperfect, perfect, subjunctive, commands and nonfinites preserve sense and aspect.",
+      "evidence": [
+        "corpus/production/highest-frequency/batch-015-evidence.json#entries/apuntar",
+        "corpus/production/highest-frequency/batch-015-source-tables.json#apuntar",
+        "Current corpus/production/lexicon.json record es:entry-00805; input_units and expand_production_entry; mechanical check returned no errors for all 279 required uses."
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-06157",
+      "inputHash": "eab12d38930be1686c45541d64a78a1a54f5d7ead1d75be60e75fdd2e1821983",
+      "verdict": "pass",
+      "reason": "The selected dictionary sense and English forms support integrate something into something; the object and destination make the selected sense explicit, with integrás and integrá. The personal sense has a subject; subjectless cells are genuinely absent. Sampled imperfect, perfect, subjunctive, commands and nonfinites preserve sense and aspect.",
+      "evidence": [
+        "corpus/production/highest-frequency/batch-015-evidence.json#entries/integrar",
+        "corpus/production/highest-frequency/batch-015-source-tables.json#integrar",
+        "Current corpus/production/lexicon.json record es:entry-06157; input_units and expand_production_entry; mechanical check returned no errors for all 279 required uses."
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-00121",
+      "inputHash": "3ca804f092defd32d23c32200dbecf56b4a425d28fceebc0f1356f2a157af65d",
+      "verdict": "pass",
+      "reason": "The selected dictionary sense and English forms support accept something; accepting can describe an ongoing act, with aceptás and aceptá. The personal sense has a subject; subjectless cells are genuinely absent. Sampled imperfect, perfect, subjunctive, commands and nonfinites preserve sense and aspect.",
+      "evidence": [
+        "corpus/production/highest-frequency/batch-015-evidence.json#entries/aceptar",
+        "corpus/production/highest-frequency/batch-015-source-tables.json#aceptar",
+        "Current corpus/production/lexicon.json record es:entry-00121; input_units and expand_production_entry; mechanical check returned no errors for all 279 required uses."
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-02340",
+      "inputHash": "fe05ae40313ea4cc1019ccc01698cef81d2ef29cf3a5ec8f7870216bc5a500ee",
+      "verdict": "pass",
+      "reason": "The selected dictionary sense and English forms support conclude something in the transitive sense; concluyo, concluyeron, concluyamos and concluí show the relevant alternations. The personal sense has a subject; subjectless cells are genuinely absent. Sampled imperfect, perfect, subjunctive, commands and nonfinites preserve sense and aspect.",
+      "evidence": [
+        "corpus/production/highest-frequency/batch-015-evidence.json#entries/concluir",
+        "corpus/production/highest-frequency/batch-015-source-tables.json#concluir",
+        "Current corpus/production/lexicon.json record es:entry-02340; input_units and expand_production_entry; mechanical check returned no errors for all 279 required uses."
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-00794",
+      "inputHash": "4ef63d8113b14a7cb1421e9fe2582047cbbc2de040491b89aa02b29aa6e3e229",
+      "verdict": "pass",
+      "reason": "The selected dictionary sense and English forms support approve something; apruebo/apruebe alternate with aprobamos/aprobá, and the act can be ongoing. The personal sense has a subject; subjectless cells are genuinely absent. Sampled imperfect, perfect, subjunctive, commands and nonfinites preserve sense and aspect.",
+      "evidence": [
+        "corpus/production/highest-frequency/batch-015-evidence.json#entries/aprobar",
+        "corpus/production/highest-frequency/batch-015-source-tables.json#aprobar",
+        "Current corpus/production/lexicon.json record es:entry-00794; input_units and expand_production_entry; mechanical check returned no errors for all 279 required uses."
+      ]
+    }
+  ]
+}

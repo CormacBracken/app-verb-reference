@@ -1,0 +1,97 @@
+{
+  "reviewer": {
+    "kind": "account-subagent",
+    "model": "gpt-6.1-terra",
+    "effort": "low"
+  },
+  "decisions": [
+    {
+      "unit": "lexical:es:entry-06951",
+      "inputHash": "bdee82a522dc092b0d727e28dc1d0cd61e02620f143aa4accb98c24712e061f1",
+      "verdict": "pass",
+      "reason": "The force-someone-to-do-something sense and its complement are supported; obligué, obligue, obligá, perfects and English aspect examples are coherent.",
+      "evidence": [
+        "Current Python record equals batch-020-records.json snapshot; all current input units match snapshot; independently expanded candidate canonical hash matches batch-020-obligar-candidate.json.",
+        "expand_production_entry produced 279 cells and mechanical returned no errors; diagnostic samples covered European and Rioplatense forms, tense/aspect, commands, compounds, nonfinite forms and subjectless absence.",
+        "batch-020-evidence.json#entries/obligar supports the selected dictionary sense; batch-020-source-tables.json#obligar supplies conjugator forms. The selected personal sense has no dedicated subjectless impersonal use."
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-02596",
+      "inputHash": "cfc9a8b5c93a1b94c2f8a5fc45d3a775efa0dcbc3a386b1ac2d5d0f4a7f260bf",
+      "verdict": "pass",
+      "reason": "Intransitive run/jog is supported; corrés/corré, corrí, corra and run/ran/run with progressive and habitual glosses are coherent.",
+      "evidence": [
+        "Current Python record equals batch-020-records.json snapshot; all current input units match snapshot; independently expanded candidate canonical hash matches batch-020-correr-candidate.json.",
+        "expand_production_entry produced 279 cells and mechanical returned no errors; diagnostic samples covered European and Rioplatense forms, tense/aspect, commands, compounds, nonfinite forms and subjectless absence.",
+        "batch-020-evidence.json#entries/correr supports the selected dictionary sense; batch-020-source-tables.json#correr supplies conjugator forms. The selected personal sense has no dedicated subjectless impersonal use."
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-07754",
+      "inputHash": "ae719b54e711abf7cf1e6e858a3437eda17d92b657acfcc26383c6562a8b8f7c",
+      "verdict": "dispute",
+      "reason": "The record says the o–ue stem change in stressed forms is “not represented here”, yet its own forms include promuevo, promueve and promueva. This contradictory usage restriction needs correction or adjudication.",
+      "evidence": [
+        "Current Python record equals batch-020-records.json snapshot; all current input units match snapshot; independently expanded candidate canonical hash matches batch-020-promover-candidate.json.",
+        "expand_production_entry produced 279 cells and mechanical returned no errors; diagnostic samples covered European and Rioplatense forms, tense/aspect, commands, compounds, nonfinite forms and subjectless absence.",
+        "batch-020-evidence.json#entries/promover supports the selected dictionary sense; batch-020-source-tables.json#promover supplies conjugator forms. The selected personal sense has no dedicated subjectless impersonal use."
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-09403",
+      "inputHash": "af7f131bf1ba643ca9b57e6605ad4304968c4feb4dacfe70148f2bc96e9ca273",
+      "verdict": "pass",
+      "reason": "Request/ask for something is supported; solicité, solicite, solicitá and the transitive English prepositional phrase fit.",
+      "evidence": [
+        "Current Python record equals batch-020-records.json snapshot; all current input units match snapshot; independently expanded candidate canonical hash matches batch-020-solicitar-candidate.json.",
+        "expand_production_entry produced 279 cells and mechanical returned no errors; diagnostic samples covered European and Rioplatense forms, tense/aspect, commands, compounds, nonfinite forms and subjectless absence.",
+        "batch-020-evidence.json#entries/solicitar supports the selected dictionary sense; batch-020-source-tables.json#solicitar supplies conjugator forms. The selected personal sense has no dedicated subjectless impersonal use."
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-08412",
+      "inputHash": "8cde2adf63ca0c34e0ce3a3301d7d1ffdad772c408c3329ee030daf288c34771",
+      "verdict": "pass",
+      "reason": "Return/go back is supported, with the source tagging Latin American colloquial; regresás/regresá and go/went/gone back preserve tense and aspect.",
+      "evidence": [
+        "Current Python record equals batch-020-records.json snapshot; all current input units match snapshot; independently expanded candidate canonical hash matches batch-020-regresar-candidate.json.",
+        "expand_production_entry produced 279 cells and mechanical returned no errors; diagnostic samples covered European and Rioplatense forms, tense/aspect, commands, compounds, nonfinite forms and subjectless absence.",
+        "batch-020-evidence.json#entries/regresar supports the selected dictionary sense; batch-020-source-tables.json#regresar supplies conjugator forms. The selected personal sense has no dedicated subjectless impersonal use."
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-09834",
+      "inputHash": "938e1b7d4b802640a10811dd77d8b5b187b59ba8b8a52ea9f2883816c2d7b76e",
+      "verdict": "pass",
+      "reason": "Bring toward a reference point is supported; traigo, traje, trajere, traé, trayendo and traído and bring/brought preserve the sense.",
+      "evidence": [
+        "Current Python record equals batch-020-records.json snapshot; all current input units match snapshot; independently expanded candidate canonical hash matches batch-020-traer-candidate.json.",
+        "expand_production_entry produced 279 cells and mechanical returned no errors; diagnostic samples covered European and Rioplatense forms, tense/aspect, commands, compounds, nonfinite forms and subjectless absence.",
+        "batch-020-evidence.json#entries/traer supports the selected dictionary sense; batch-020-source-tables.json#traer supplies conjugator forms. The selected personal sense has no dedicated subjectless impersonal use."
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-00267",
+      "inputHash": "7248d94e599166c9c96741f4e6b392b13cbefc2490d73be61e7bce3b171c0681",
+      "verdict": "pass",
+      "reason": "Acquire is supported; adquiero/adquiera versus adquirís/adquirí and acquiring/acquired preserve the stem alternation and selected sense.",
+      "evidence": [
+        "Current Python record equals batch-020-records.json snapshot; all current input units match snapshot; independently expanded candidate canonical hash matches batch-020-adquirir-candidate.json.",
+        "expand_production_entry produced 279 cells and mechanical returned no errors; diagnostic samples covered European and Rioplatense forms, tense/aspect, commands, compounds, nonfinite forms and subjectless absence.",
+        "batch-020-evidence.json#entries/adquirir supports the selected dictionary sense; batch-020-source-tables.json#adquirir supplies conjugator forms. The selected personal sense has no dedicated subjectless impersonal use."
+      ]
+    },
+    {
+      "unit": "lexical:es:entry-05306",
+      "inputHash": "e3a72d22f0054de72e8f688e04c162aeeb7635bf8c1b54d67cb334f66ed393de",
+      "verdict": "pass",
+      "reason": "Expose is supported; expongo, expuse, expondr-, expón, exponé, expuesto and the English forms match the selected sense.",
+      "evidence": [
+        "Current Python record equals batch-020-records.json snapshot; all current input units match snapshot; independently expanded candidate canonical hash matches batch-020-exponer-candidate.json.",
+        "expand_production_entry produced 279 cells and mechanical returned no errors; diagnostic samples covered European and Rioplatense forms, tense/aspect, commands, compounds, nonfinite forms and subjectless absence.",
+        "batch-020-evidence.json#entries/exponer supports the selected dictionary sense; batch-020-source-tables.json#exponer supplies conjugator forms. The selected personal sense has no dedicated subjectless impersonal use."
+      ]
+    }
+  ]
+}
