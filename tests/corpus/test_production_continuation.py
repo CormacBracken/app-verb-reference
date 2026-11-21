@@ -71,6 +71,17 @@ class ContinuationTests(unittest.TestCase):
             with redirect_stdout(io.StringIO()):pending.main()
             integrate.assert_not_called()
 
+    def test_partial_records_without_packet_resume_import(self):
+        with tempfile.TemporaryDirectory() as directory, ExitStack() as stack:
+            dest=self.pending_fixture(directory,stack);name='pending-routine-001'
+            (dest/(name+'.reserved')).write_text('.01')
+            write(dest/(name+'-decisions.json'),{})
+            write(dest/(name+'-records.json'),{'records':[]})
+            integrate=stack.enter_context(patch.object(pending.importer,'integrate',side_effect=RuntimeError('resume reached')))
+            with redirect_stdout(io.StringIO()), self.assertRaisesRegex(RuntimeError,'resume reached'):
+                pending.main()
+            integrate.assert_called_once_with(name)
+
     def test_uncertain_reserved_call_stops_before_another_paid_call(self):
         with tempfile.TemporaryDirectory() as directory, ExitStack() as stack:
             dest=self.pending_fixture(directory,stack);name='pending-routine-001'

@@ -51,8 +51,7 @@ def main():
         if (DEST/(name+'.reserved')).exists():
             if (DEST/(name+'-decisions.json')).exists():
                 if not (DEST/(name+'-terra-input.json')).exists():
-                    if not (DEST/(name+'-records.json')).exists():
-                        importer.integrate(name)
+                    importer.integrate(name)
                     save_packet(name)
             else:
                 call = next((c for c in read(DEST/'paid-usage.json')['calls'] if c['name']==name),None)
