@@ -48,7 +48,28 @@ class ContinuationTests(unittest.TestCase):
         for name in ('rules','templates'):write(dest.parent/(name+'.json'),{})
         write(root/'corpus/requirements.json',{})
         stack.enter_context(patch.object(pending,'DEST',dest));stack.enter_context(patch.object(pending,'UPSTREAM',upstream));stack.enter_context(patch.object(pending.paid,'ROOT',root))
+        stack.enter_context(patch.object(pending.paid,'dictionary_evidence',return_value={'entries':{'hablar':[{}]}}))
         return dest
+
+    def test_missing_dictionary_is_held_without_dispatch(self):
+        with tempfile.TemporaryDirectory() as directory, ExitStack() as stack:
+            dest=self.pending_fixture(directory,stack)
+            stack.enter_context(patch.object(pending.paid,'dictionary_evidence',return_value={'entries':{}}))
+            dispatch=stack.enter_context(patch.object(pending.paid,'dispatch'))
+            with redirect_stdout(io.StringIO()):pending.main()
+            dispatch.assert_not_called()
+            self.assertEqual('hablar',read(dest/'pending-routine-missing-dictionary.json')['entries'][0]['lemma'])
+
+    def test_saved_packet_does_not_reimport_old_generation(self):
+        with tempfile.TemporaryDirectory() as directory, ExitStack() as stack:
+            dest=self.pending_fixture(directory,stack);name='pending-routine-001'
+            (dest/(name+'.reserved')).write_text('.01')
+            write(dest/(name+'-decisions.json'),{})
+            write(dest/(name+'-terra-input.json'),{'entries':[]})
+            write(dest.parent/'lexicon.json',{'records':[{'entry_id':'es:entry-00001'}]})
+            integrate=stack.enter_context(patch.object(pending.importer,'integrate'))
+            with redirect_stdout(io.StringIO()):pending.main()
+            integrate.assert_not_called()
 
     def test_uncertain_reserved_call_stops_before_another_paid_call(self):
         with tempfile.TemporaryDirectory() as directory, ExitStack() as stack:

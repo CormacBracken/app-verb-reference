@@ -29,6 +29,10 @@ def main():
     if read(UPSTREAM)['state'] != 'succeeded' or read(DEST/'continuation-status.json')['kind'] != 'routine-execution-ended':
         event('upstream-not-complete'); return
     queue = read(DEST/'pending-routine-selection.json')['entries']
+    evidence = paid.dictionary_evidence([entry['lemma'] for entry in queue])
+    missing = [entry for entry in queue if entry['lemma'] not in evidence['entries']]
+    atomic_write(DEST/'pending-routine-missing-dictionary.json', {'entries': missing})
+    queue = [entry for entry in queue if entry['lemma'] in evidence['entries']]
     inputs = DEST.parent
     rules, templates = [read(inputs/(name+'.json')) for name in ('rules','templates')]
     requirements = read(paid.ROOT/'corpus/requirements.json')
@@ -46,8 +50,9 @@ def main():
         name = f'pending-routine-{number:03}'
         if (DEST/(name+'.reserved')).exists():
             if (DEST/(name+'-decisions.json')).exists():
-                importer.integrate(name)
                 if not (DEST/(name+'-terra-input.json')).exists():
+                    if not (DEST/(name+'-records.json')).exists():
+                        importer.integrate(name)
                     save_packet(name)
             else:
                 call = next((c for c in read(DEST/'paid-usage.json')['calls'] if c['name']==name),None)
