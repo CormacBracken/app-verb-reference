@@ -37,3 +37,9 @@ rebuild independence from the archives. Historical receipt migration is explicit
 Thirteen focused approval-boundary tests pass, including malicious paid material,
 changed responses, empty sources, sample holds and offline admission. Full cohort
 completion remains unfinished; this review does not approve missing corpus data.
+
+Final source delta review (Terra low, separate Standards/Spec agents): no findings in the fixed 13-control fault-injection fixture or sourced difficult-case corrections. Complete Python suite: 62 tests pass. Typecheck/import lint/JS suite pass with 8 GB Node heap; default 4 GB heap exhausted. Linguistic approval remains separate and current-hash bound; new ser/estar/poder proposals are not approved by this source review.
+
+Final delta rechecks: both source reviewers found no new issues in explicit subjectless predicates and inference provenance. The Spec reviewer found that the new lookup test omitted learner scope suffixes in its exact English expectations; those expectations were corrected and the reviewer confirmed resolution. Linguistic evidence reviews separately approved ser/estar and resolved poder command scope from Manual 42.2.2f; earlier pending/dispute outcomes remain saved. Haber is still unresolved after an independent targeted source review.
+
+Final checks on the stable 947-entry bundle: full npm check passed with 8 GB Node heap; all 62 Python tests and 21 individual JavaScript tests passed. New ser/estar and corrected poder lookup expectations went from red before integration to green afterward. Final saved report and every bundle file replayed byte-identically without network or original archives.

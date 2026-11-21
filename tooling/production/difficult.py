@@ -199,11 +199,15 @@ def generate_records():
             record['senses'].append({'id':'impersonal-time' if lemma=='ser' else 'impersonal-weather',
                 'meaning':'to be late (impersonal chronological time)' if lemma=='ser' else 'to be cloudy (impersonal weather)'})
             record['usage_restrictions'] = [
-                ('Identity/classification/characteristics and event time/location use ser; location of an entity and states use estar. This is not a permanent/temporary rule.'),
-                'Open predicate … is supplied by context. Passive ser and result-state estar require an agreeing Spanish participle; haber perfect participles remain invariant. These tables conjugate the head verb, not additional periphrases.',
+                ('Ser commonly expresses identity, classification, characteristics and event time/location; estar commonly locates an entity or presents a condition in a situation or as the result of change. Both verbs can predicate states or properties; the predicate, intended meaning and context determine the choice. This is not a permanent/temporary rule.'),
+                'In personal cells the open predicate … is supplied by context. Passive ser and result-state estar require an agreeing Spanish participle; haber perfect participles remain invariant. Personal cells conjugate the head verb; subjectless cells display the selected chronological or weather predicate explicitly.',
             ]
             if lemma=='estar':
-                record['usage_restrictions'].append('Bare nonpronominal estar commands are less natural with singular subjects; pronominal estarse is often preferred but is a separate entry. The source forms are retained, with their restricted command usage, rather than replacing them with unmeasured pronominal forms.')
+                record['provenance']['additional_primary_references'] = {
+                    **PRIMARY, 'estar-commands': {'url':'https://www.rae.es/dpd/estar', 'section':'DPD estar(se) 1–2', 'accessed':'2026-11-21'},
+                }
+                record['provenance']['inferences'].append({'scope':'affirmative tú/vos command realization', 'method':'DPD estar(se) 1 attests estate and requires the second-person singular imperative to be pronominal. Apply the same rule to source tú/vos está, attaching te and applying ordinary enclitic spelling; the vos realization is an explicit grammatical inference, not a separately quoted example.', 'review_required':True})
+                record['usage_restrictions'].append('DPD estar(se) 1 requires the affirmative second-person singular imperative to be pronominal (estate). These tú/vos cells therefore show the required pronominal command construction, explicitly overriding the bare source está; they do not extend other estarse senses through the paradigm. Manual NGLE 42.2.2e supports plural nonpronominal commands and describes singular use as rare; the formal usted exhortative is marked accordingly. Negative commands use subjunctive forms (Manual 42.2.1c), so the affirmative tú/vos restriction is not generalized to them. Commands require a context in which the addressee can control the requested behavior.')
         elif lemma=='poder':
             record['senses'].append({'id':'impersonal-possibility', 'meaning':'to be possible (before a subjectless infinitive, exemplified by impersonal haber)'})
             record['usage_restrictions'] = [
@@ -236,8 +240,12 @@ def generate_records():
                 complement = {'ser':'late (impersonal chronological time)',
                               'estar':'cloudy (impersonal weather)',
                               'poder':'possible for there to be … (poder before impersonal haber)'}[lemma]
-                record['overrides'][uid] = {'forms':forms[category]['el'],
+                spanish_complement = {'ser':'tarde', 'estar':'nublado', 'poder':'haber …'}[lemma]
+                record['overrides'][uid] = {'forms':[f'{head} {spanish_complement}' for head in forms[category]['el']],
                     'glosses':be_gloss(category,'el',{**labels,'el':'it'},complement)}
+                continue
+            elif lemma=='estar' and category=='affirmative-command' and subject in ('tu','vos'):
+                record['overrides'][uid] = {'forms':['estate'], 'glosses':['stay/be …! (required pronominal command construction; a controlled state or location)']}
                 continue
             elif category in ('affirmative-command','negative-command') and lemma in ('poder','haber'):
                 explanation = ('The modal ability/permission/possibility sense of poder does not form ordinary direct commands. Its morphological imperative paradigm does not license an instruction to be able to do something; nonmodal lexical uses and rhetorical wishes require a separate scope.' if lemma=='poder' else 'Modern auxiliary and existential haber have no imperative. Historical possessive commands are outside this modern sense scope; their singular is habe, not the conjugator’s he. Exhortative subjunctive clauses are not direct auxiliary commands.')
@@ -259,8 +267,8 @@ def generate_records():
                 record['gloss_overrides'][uid] = [values[lemma][NONFINITE.index(category)]]
             elif lemma in ('ser','estar'):
                 record['gloss_overrides'][uid] = be_gloss(category,subject,labels)
-                if lemma=='estar' and category in ('affirmative-command','negative-command') and subject in ('tu','vos','usted'):
-                    record['gloss_overrides'][uid] = [g+' (bare nonpronominal estar; singular commands are less usual)' for g in record['gloss_overrides'][uid]]
+                if lemma=='estar' and category=='affirmative-command' and subject=='usted':
+                    record['gloss_overrides'][uid] = [g+' (formal singular exhortative; nonpronominal singular estar is rare)' for g in record['gloss_overrides'][uid]]
             elif lemma=='poder':
                 record['gloss_overrides'][uid] = poder_gloss(category,subject,labels)
             else:
@@ -272,6 +280,12 @@ def generate_records():
             'method':'Apply additional primary construction evidence to the source-attested third-singular paradigm; ser chronological late, estar weather cloudy, poder modal possibility before impersonal haber. Absence is restricted to modern modal/auxiliary command senses, supported by RAE grammatical descriptions.',
             'review_required':True,
         })
+        if lemma!='haber':
+            record['provenance']['inferences'].append({
+                'scope':'explicit subjectless construction realization',
+                'method':'Attach the selected construction complement to each source-attested third-singular head form: ser + tarde, estar + nublado (NGLE 41.6p–q), or poder + haber … (DPD haber 4). The open existential complement after haber is shown as an ellipsis in both Spanish and English. Generalizing the construction across rare and compound tenses is grammatical inference, not a claim of separate attestation for every cell. Personal head forms and original source tables remain unchanged.',
+                'review_required':True,
+            })
         records.append(record)
     return records
 

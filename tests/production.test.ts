@@ -38,8 +38,27 @@ test('bundled poder distinguishes modal commands from impersonal possibility', a
   assert.match(content.cells[command.id]?.absenceExplanation ?? '', /modal.*poder/i);
   const subjectless = detail.cells.find(c => c.categoryId === 'es:present' && !c.subjectId);
   assert.ok(subjectless);
-  assert.deepEqual(subjectless.realization, { kind: 'forms', alternatives: ['puede'] });
+  assert.deepEqual(subjectless.realization, { kind: 'forms', alternatives: ['puede haber …'] });
   assert.ok(content.cells[subjectless.id]?.glosses.some(g => /possible.*there to be/.test(g)));
+});
+
+test('bundled ser and estar preserve scoped subjectless predicates and clitic commands', async () => {
+  for (const [id, spanish, english] of [
+    ['es:entry-09157', 'es tarde', 'it is late (impersonal chronological time)'],
+    ['es:entry-05139', 'está nublado', 'it is cloudy (impersonal weather)'],
+  ] as const) {
+    const { detail, content } = await bundledData.loadEntry(id, 'en');
+    const subjectless = detail.cells.find(c => c.categoryId === 'es:present' && !c.subjectId);
+    assert.ok(subjectless);
+    assert.deepEqual(subjectless.realization, { kind: 'forms', alternatives: [spanish] });
+    assert.ok(content.cells[subjectless.id]?.glosses.includes(english));
+    if (id === 'es:entry-05139') {
+      for (const subject of ['es:tu', 'es:vos']) {
+        assert.deepEqual(detail.cells.find(c => c.categoryId === 'es:affirmative-command' && c.subjectId === subject)?.realization,
+          { kind: 'forms', alternatives: ['estate'] });
+      }
+    }
+  }
 });
 
 test('bundled pronominal table retains clitics, stress and subject meanings in grouped alternatives', async () => {

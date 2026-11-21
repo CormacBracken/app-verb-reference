@@ -1,5 +1,7 @@
 export const loaders = {
+  'es:entry-09157': () => import('./es-entry-09157.ts'),
   'es:entry-09734': () => import('./es-entry-09734.ts'),
+  'es:entry-05139': () => import('./es-entry-05139.ts'),
   'es:entry-07412': () => import('./es-entry-07412.ts'),
   'es:entry-05700': () => import('./es-entry-05700.ts'),
   'es:entry-02771': () => import('./es-entry-02771.ts'),

@@ -1,0 +1,29 @@
+✔ bundled lookup assembles forms and independent English content; unknown entry rejects (10.583351ms)
+✔ composition filters in catalogue order and derives groups preserving subject and meanings (10.118947ms)
+✔ grouping retains complete alternatives and never merges partial overlaps or folded forms (1.499054ms)
+✔ explicit absence stays distinct from missing content and async failure (6.442111ms)
+✔ saved empty selections survive relaunch; query and expansion reset (2.95333ms)
+✔ preference recovery prunes stale IDs, resets invalid records and persists unavailable language fallback (2.547958ms)
+✔ device locale resolution selects exact, then generic, then English; explicit choice is fixed (0.792994ms)
+✔ storage failures retain session settings with notice (1.490874ms)
+✔ late lookup cannot replace a newer query or selection (1.747917ms)
+✔ search folds ñ without changing entry identity; settings retain and refresh the expanded entry (2.300002ms)
+✔ highest-frequency production adds routine and irregular tables with regional forms offline (13.499709ms)
+✔ bundled poder distinguishes modal commands from impersonal possibility (6.696902ms)
+✔ bundled ser and estar preserve scoped subjectless predicates and clitic commands (13.111638ms)
+✔ bundled pronominal table retains clitics, stress and subject meanings in grouped alternatives (16.456644ms)
+✔ production bundle loads complete imported tables in source frequency order offline (5487.982959ms)
+✔ continued production entries load regional forms and English meanings from the offline bundle (1.268476ms)
+✔ bundled restricted uses retain weather meanings and explanations on their own display groups (1.707935ms)
+✔ bundled irregular forms, regional commands, alternatives and rare categories retain English meanings (1.58865ms)
+✔ bundled glosses retain hortatives, stative possession and genuine impersonal weather usage (133.2704ms)
+✔ bundled subjectless hacer glosses identify weather usage without inventing a complement (0.919994ms)
+✔ unmatched inventory verbs load reviewed diagnostics, regional forms and English meanings offline (2.550817ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5999.655223

@@ -1,0 +1,31 @@
+{
+  "verifiedAtUTC": "2026-11-21T14:53:34.898956+00:00",
+  "command": "NODE_OPTIONS=--max-old-space-size=8192 npm run check",
+  "exitCode": 0,
+  "pythonTests": 62,
+  "typescriptTestFiles": 2,
+  "offlineReplay": {
+    "offlineReplay": "byte-identical report and complete bundle",
+    "bundleFiles": 1898,
+    "network": "forbidden",
+    "originalArchive": "unavailable",
+    "replayDirectory": "/tmp/cohort-final-replay-8hzvl93z"
+  },
+  "cohort": {
+    "expected": 3431,
+    "morphologyComplete": 1165,
+    "englishComplete": 1165,
+    "usable": 947,
+    "unresolved": 2484
+  },
+  "original45Records": "semantically unchanged",
+  "reviewArtifacts": "all current approvals admitted; no invalid artifacts",
+  "membership": "All 10,291 identities exactly partitioned in pinned order (3,431 / 3,430 / 3,430)",
+  "limitations": [
+    "Default 4 GB Node heap exhausts during typechecking; app-52h tracks compiler memory.",
+    "External API cap is exhausted including uncertain reservations.",
+    "Haber has 120 personal compound uses unresolved after targeted independent source review."
+  ],
+  "individualJavaScriptTests": 21,
+  "individualJavaScriptCommand": "node --experimental-strip-types --test --test-isolation=none tests/*.test.ts"
+}

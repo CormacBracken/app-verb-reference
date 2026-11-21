@@ -4,19 +4,43 @@
       "lemma": "ser",
       "expandedUseCount": 279,
       "full279MechanicalErrors": [],
-      "expandedSubsetMechanicalErrors": []
+      "expandedSubsetMechanicalErrors": [],
+      "candidateHash": "b759285c831289a19cf57514483730dee631b31449ad6ae61ddb16d269a4b604",
+      "inputUnits": {
+        "shared:rules": "e4d8e0066822c098fdc23de8bff55f3cb4a2da5d970881d61418c3ab80cbc34e",
+        "shared:templates": "0364111dd5e8330a29074191a691eefd1bcc5de38bf0e885f5781a6de6389cf1",
+        "shared:requirements": "ee0969e8fbd343cb547b01078c8b4b2b7896756e5a563ad61cbe6ca5bceecc32",
+        "shared:expander": "691aea044557304aaf22871c06b87438d49674f3be9e27f4f4e2190854381ed3",
+        "lexical:es:entry-09157": "c99c89bdf83fab497f14874ca6731f332c8e3cd6aba98a8668e249b660e3ca7a"
+      }
     },
     {
       "lemma": "estar",
       "expandedUseCount": 279,
       "full279MechanicalErrors": [],
-      "expandedSubsetMechanicalErrors": []
+      "expandedSubsetMechanicalErrors": [],
+      "candidateHash": "a8b2f3aab12d87134172f7ee042f169bb2d62ca94b2d376a36e9bc80c2c95a60",
+      "inputUnits": {
+        "shared:rules": "e4d8e0066822c098fdc23de8bff55f3cb4a2da5d970881d61418c3ab80cbc34e",
+        "shared:templates": "0364111dd5e8330a29074191a691eefd1bcc5de38bf0e885f5781a6de6389cf1",
+        "shared:requirements": "ee0969e8fbd343cb547b01078c8b4b2b7896756e5a563ad61cbe6ca5bceecc32",
+        "shared:expander": "691aea044557304aaf22871c06b87438d49674f3be9e27f4f4e2190854381ed3",
+        "lexical:es:entry-05139": "865f518c2efd2577249dc993d793391e0afaefac122d8600a34c8eb4505bb4e5"
+      }
     },
     {
       "lemma": "poder",
       "expandedUseCount": 279,
       "full279MechanicalErrors": [],
-      "expandedSubsetMechanicalErrors": []
+      "expandedSubsetMechanicalErrors": [],
+      "candidateHash": "f3f1117f945302a4b5063f045d731e1634c78d508a020ad0bae69ed7d05caf2f",
+      "inputUnits": {
+        "shared:rules": "e4d8e0066822c098fdc23de8bff55f3cb4a2da5d970881d61418c3ab80cbc34e",
+        "shared:templates": "0364111dd5e8330a29074191a691eefd1bcc5de38bf0e885f5781a6de6389cf1",
+        "shared:requirements": "ee0969e8fbd343cb547b01078c8b4b2b7896756e5a563ad61cbe6ca5bceecc32",
+        "shared:expander": "691aea044557304aaf22871c06b87438d49674f3be9e27f4f4e2190854381ed3",
+        "lexical:es:entry-07412": "15704774af1b5e1a9f8aeda519fc7fabe00096c3ef18848bcff6c6cbf9609e9f"
+      }
     },
     {
       "lemma": "haber",
@@ -24,7 +48,15 @@
       "full279MechanicalErrors": [
         "Missing or duplicate required cells"
       ],
-      "expandedSubsetMechanicalErrors": []
+      "expandedSubsetMechanicalErrors": [],
+      "candidateHash": "3c35c070a6919374c9d3b1d32d831a30782a06032096ea808df6d44d3fdb09cb",
+      "inputUnits": {
+        "shared:rules": "e4d8e0066822c098fdc23de8bff55f3cb4a2da5d970881d61418c3ab80cbc34e",
+        "shared:templates": "0364111dd5e8330a29074191a691eefd1bcc5de38bf0e885f5781a6de6389cf1",
+        "shared:requirements": "ee0969e8fbd343cb547b01078c8b4b2b7896756e5a563ad61cbe6ca5bceecc32",
+        "shared:expander": "691aea044557304aaf22871c06b87438d49674f3be9e27f4f4e2190854381ed3",
+        "lexical:es:entry-05694": "b0a6b887f514991265d95f02cc52d068d7dc18d47dca8a92e6283e68f013e7f6"
+      }
     }
   ],
   "independentApproval": false,

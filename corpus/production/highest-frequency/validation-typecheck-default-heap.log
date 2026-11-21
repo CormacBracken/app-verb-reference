@@ -1,0 +1,29 @@
+
+> verb-reference@0.1.0 check
+> npm run typecheck && npm run lint && npm test && npm run test:corpus
+
+
+> verb-reference@0.1.0 typecheck
+> tsc --noEmit
+
+
+<--- Last few GCs --->
+
+[59:0x225a0000]   270982 ms: Scavenge 4066.9 (4111.8) -> 4051.8 (4112.1) MB, pooled: 0.0 MB, 6.27 / 0.00 ms (average mu = 0.315, current mu = 0.290) allocation failure;
+[59:0x225a0000]   275969 ms: Mark-Compact 4068.0 (4112.3) -> 4036.3 (4112.3) MB, pooled: 0.0 MB, 4910.01 / 0.00 ms (average mu = 0.272, current mu = 0.224) allocation failure; scavenge might not succeed
+
+FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory
+----- Native stack trace -----
+
+ 1: 0x841e50  [node]
+ 2: 0x8420bd node::OOMErrorHandler(char const*, v8::OOMDetails const&) [node]
+ 3: 0xcd4e4b  [node]
+ 4: 0xf44785  [node]
+ 5: 0xf4298c  [node]
+ 6: 0xf35a24  [node]
+ 7: 0xf3584c  [node]
+ 8: 0xf351df  [node]
+ 9: 0xf1136d  [node]
+10: 0x13ce531  [node]
+11: 0x78517be7ea76
+Aborted (core dumped)

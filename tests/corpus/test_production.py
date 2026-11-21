@@ -15,6 +15,29 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 class ProductionTests(unittest.TestCase):
+    def production_inputs(self, path):
+        """Fixed original controls; full-corpus coverage is checked by the saved build."""
+        source = ROOT / 'corpus/production'
+        path.mkdir()
+        for name in ('rules', 'templates', 'matches', 'sources'):
+            shutil.copyfile(source / (name + '.json'), path / (name + '.json'))
+        identities = {'es:entry-' + n for n in (
+            '09734', '05700', '05698', '10225', '02253', '00879', '06457',
+            '01828', '01525', '01588', '06797', '09922', '08871')}
+        records = [r for r in read(source / 'lexicon.json')['records'] if r['entry_id'] in identities]
+        self.assertEqual(13, len(records))
+        write(path / 'lexicon.json', {'records': records})
+        (path / 'review-evidence').mkdir()
+        for artifact in (source / 'review-evidence').glob('*.json'):
+            evidence = read(artifact)
+            if evidence.get('paidReview'):
+                continue
+            evidence['decisions'] = [d for d in evidence.get('decisions', [])
+                                     if d.get('unit', '').startswith('shared:') or
+                                     d.get('unit') in {'lexical:' + i for i in identities}]
+            if evidence['decisions']:
+                write(path / 'review-evidence' / artifact.name, evidence)
+
     def inputs(self, path):
         path.mkdir()
         for name in ('rules', 'templates'):
@@ -45,7 +68,7 @@ class ProductionTests(unittest.TestCase):
     def test_unmatched_assignments_produce_complete_candidates_but_require_independent_review(self):
         with tempfile.TemporaryDirectory() as directory:
             base = Path(directory)
-            shutil.copytree(ROOT / 'corpus/production', base / 'inputs', ignore=shutil.ignore_patterns('output'))
+            self.production_inputs(base / 'inputs')
             # Keep shared approvals; remove the new lexical reviews only.
             identities = {'es:entry-06797', 'es:entry-09922', 'es:entry-08871'}
             for path in (base / 'inputs/review-evidence').glob('*.json'):
@@ -69,7 +92,7 @@ class ProductionTests(unittest.TestCase):
     def test_resume_retains_atomic_entries_and_reevaluates_changed_reviews(self):
         with tempfile.TemporaryDirectory() as directory:
             base = Path(directory)
-            shutil.copytree(ROOT / 'corpus/production', base / 'inputs', ignore=shutil.ignore_patterns('output'))
+            self.production_inputs(base / 'inputs')
             real_replace = os.replace
             completed = []
 
@@ -136,7 +159,7 @@ class ProductionTests(unittest.TestCase):
     def test_corrupt_checkpoint_and_exhausted_local_write_leave_other_entries_usable(self):
         with tempfile.TemporaryDirectory() as directory:
             base = Path(directory)
-            shutil.copytree(ROOT / 'corpus/production', base / 'inputs', ignore=shutil.ignore_patterns('output'))
+            self.production_inputs(base / 'inputs')
             baseline = run(base / 'inputs', base / 'output')
             usable = [row for row in baseline['entries'] if row['usable']]
             affected, unaffected = usable[:2]
@@ -175,7 +198,7 @@ class ProductionTests(unittest.TestCase):
     def test_lexical_correction_rebuilds_only_affected_candidate_and_malformed_reviews_are_not_approval(self):
         with tempfile.TemporaryDirectory() as directory:
             base = Path(directory)
-            shutil.copytree(ROOT / 'corpus/production', base / 'inputs', ignore=shutil.ignore_patterns('output'))
+            self.production_inputs(base / 'inputs')
             baseline = run(base / 'inputs', base / 'output')
             hablar = next(row for row in baseline['entries'] if row['lemma'] == 'hablar')
             unaffected = next(row for row in baseline['entries'] if row['lemma'] == 'comer')
@@ -255,10 +278,7 @@ class ProductionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             base = Path(directory)
             inputs = base / 'inputs'
-            inputs.mkdir()
-            for name in ('lexicon', 'rules', 'templates'):
-                shutil.copyfile(ROOT / 'corpus/production' / (name + '.json'), inputs / (name + '.json'))
-            shutil.copytree(ROOT / 'corpus/production/review-evidence', inputs / 'review-evidence')
+            self.production_inputs(inputs)
             before = run(inputs, base / 'output')
             baseline = before['usableEntries']
             self.assertGreaterEqual(baseline, 5)
@@ -352,7 +372,7 @@ class ProductionTests(unittest.TestCase):
     def test_malformed_lexical_record_does_not_discard_valid_tables(self):
         with tempfile.TemporaryDirectory() as directory:
             base = Path(directory)
-            shutil.copytree(ROOT / 'corpus/production', base / 'inputs', ignore=shutil.ignore_patterns('output'))
+            self.production_inputs(base / 'inputs')
             lexicon = read(base / 'inputs/lexicon.json')
             baseline = run(base / 'inputs', base / 'output')['usableEntries']
             lexicon['records'].append({'lemma': 'malformed identity'})
@@ -365,7 +385,7 @@ class ProductionTests(unittest.TestCase):
     def test_malformed_lexical_review_isolated_to_its_entry(self):
         with tempfile.TemporaryDirectory() as directory:
             base = Path(directory)
-            shutil.copytree(ROOT / 'corpus/production', base / 'inputs', ignore=shutil.ignore_patterns('output'))
+            self.production_inputs(base / 'inputs')
             baseline = run(base / 'inputs', base / 'output')['usableEntries']
             write(base / 'inputs/review-evidence/bad-comer.json', {
                 'reviewer': {'kind': 'account-subagent', 'model': 'synthetic-test', 'effort': 'synthetic'},

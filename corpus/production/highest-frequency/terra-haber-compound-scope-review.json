@@ -1,0 +1,41 @@
+{
+  "review_type": "independent targeted source and scope review",
+  "lemma": "haber",
+  "scope": "Whether modern personal obligation haber de + infinitive supports generalizing all required personal compound indicative and subjunctive forms and compound nonfinite forms, with inference provenance.",
+  "conclusion": "pending",
+  "reason": "A university language service explicitly accepts one plural personal present perfect obligation example, but a corpus study describes compound modal auxiliaries as disfavored and an academic contrastive grammar states a categorical restriction. This supports neither declaring all such forms absent nor confidently inferring the complete required paradigm. The sources do not establish whether the disagreement reflects dialect, register, speaker judgments, or a broader grammatical distinction.",
+  "evidence": [
+    {
+      "source": "RAE-ASALE, Diccionario panhispánico de dudas, haber, section 3a",
+      "url": "https://www.rae.es/dpd/haber",
+      "finding": "Modern personal haber de + infinitive expresses obligation, convenience or necessity; tener que is preferred in everyday speech. Examples include he de reconocer and hubimos de aguantar. This establishes personal obligation use, not a compound-auxiliary paradigm. The same entry describes possessive haber as archaic or specialized, so that sense is not evidence for this scope."
+    },
+    {
+      "source": "Universidad de Piura, Castellano Actual, Duda resuelta: Han habido, 2018",
+      "url": "https://www.udep.edu.pe/castellanoactual/duda-resuelta-han-habido/",
+      "finding": "Explicitly accepts personal obligation 'han habido de tomar medidas drásticas', equating it with han tenido que, while rejecting plural existential han habido in the cultivated norm. This is direct normative evidence for one compound form in an appropriate context, not attestation or a rule for every tense and nonfinite."
+    },
+    {
+      "source": "Aijón Oliva, Dicenda 41 (2023), p. 16, section 3.2",
+      "url": "https://revistas.ucm.es/index.php/DICE/article/download/90715/4564456567696",
+      "finding": "Reports that haber-de does not usually admit a compound auxiliary and marks '?ha habido de irse'; it distinguishes ha de haberse ido, with compound principal infinitive and epistemic meaning. In its Salamanca media corpus haber-de occurs in present indicative except two future instances. Corpus absence alone cannot prove ungrammaticality. The author cites NGLE 28.6q in this discussion."
+    },
+    {
+      "source": "RAE-ASALE, Nueva gramática de la lengua española, Manual, sections 28.2.2c and 42.2.2f",
+      "url": "https://ifdcvm-slu.infd.edu.ar/sitio/upload/RAEManualdelaNuevaGramaticadelaLenguaEspanola.pdf",
+      "finding": "Describes radical obligation and epistemic haber de; the latter often uses a compound infinitive, as in le han de haber encargado. This is a different placement of perfect haber from ha habido de + infinitive. It also says another verbal periphrasis cannot precede haber de and excludes modal imperatives. Neither statement directly adjudicates all compound tenses and compound nonfinites of the modal auxiliary."
+    },
+    {
+      "source": "Gramática de referencia de español para italófonos (GREIT), chapter XXIII, section 2.1.1, p. 639",
+      "url": "https://cris.unibo.it/retrieve/e1dcb336-1ad7-7715-e053-1705fe0a6cc9/GREIT%20II%202015_05_27_a1_SN3.pdf",
+      "finding": "States that the modal auxiliary occurs only in simple, not compound, tenses, marking '*Ha habido de hacerse una reforma para haber ganado'. This stronger categorical analysis conflicts with the Piura acceptance; its example has an additional purpose clause and is not a direct test of each requested form."
+    }
+  ],
+  "limitations": [
+    "NGLE section 28.6q was identified through the 2023 article's citation but its full text was not independently accessed; the Manual is a distinct, abridged work and its section numbering differs.",
+    "The Piura example establishes an accepted construction for one present-perfect plural subject, not its frequency, cross-dialectal acceptance, or generalization to preterite anterior, future perfect subjunctive, compound infinitive, or compound gerund.",
+    "Neither the disfavor judgment nor the corpus's missing tokens proves the construction is categorically ungrammatical in every variety; conversely the existence of a single accepted example does not resolve competing categorical analyses or guarantee all 120 uses.",
+    "This review does not evaluate commands, existential constructions, or obsolete possessive haber as support for the personal obligation paradigm."
+  ],
+  "maintainer_question": "Given explicit acceptance of han habido de alongside published restrictions on compound modal haber, what evidence and acceptance threshold should govern generalizing the remaining personal compound tenses and nonfinite forms across varieties and registers?"
+}

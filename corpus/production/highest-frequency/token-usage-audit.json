@@ -1,19 +1,39 @@
 {
   "scope": "This implementation root thread and all recorded descendants; external API ticket ledger snapshot. Cumulative runtime token deltas attributed by turn model; cached input is included within input; reasoning is included within output. Not subscription quota units.",
+  "capturedAtUTC": "2026-11-21T14:46:32.107704+00:00",
+  "snapshotNote": "Account runtime snapshot before final verification/commit; external API ledger is final for this budget.",
+  "externalAPIByPurpose": {
+    "generation": {
+      "calls": 141,
+      "knownActualCostUSD": 0.6391735680000002,
+      "totalTokens": 1900844,
+      "inputTokens": 1105328,
+      "outputTokens": 795516,
+      "reasoningTokens": 628046
+    },
+    "independent-review": {
+      "calls": 357,
+      "knownActualCostUSD": 1.3291531740000009,
+      "totalTokens": 3528108,
+      "inputTokens": 1749221,
+      "outputTokens": 1778887,
+      "reasoningTokens": 1536137
+    }
+  },
   "models": {
     "gpt-6.1-sol": {
-      "input_tokens": 51086504,
-      "cached_input_tokens": 50201344,
-      "output_tokens": 215862,
-      "reasoning_output_tokens": 98713,
-      "total_tokens": 51302366
+      "input_tokens": 63735638,
+      "cached_input_tokens": 62720640,
+      "output_tokens": 263817,
+      "reasoning_output_tokens": 121780,
+      "total_tokens": 63999455
     },
     "gpt-6.1-terra": {
-      "input_tokens": 23435059,
-      "cached_input_tokens": 22128000,
-      "output_tokens": 97309,
-      "reasoning_output_tokens": 4162,
-      "total_tokens": 23532368
+      "input_tokens": 26398527,
+      "cached_input_tokens": 24936960,
+      "output_tokens": 109458,
+      "reasoning_output_tokens": 4766,
+      "total_tokens": 26507985
     }
   },
   "threads": [
@@ -22,14 +42,14 @@
       "agent": "/root",
       "models": {
         "gpt-6.1-sol": {
-          "input_tokens": 39820209,
-          "cached_input_tokens": 39311488,
-          "output_tokens": 164574,
-          "reasoning_output_tokens": 86709,
-          "total_tokens": 39984783
+          "input_tokens": 51254759,
+          "cached_input_tokens": 50692992,
+          "output_tokens": 204855,
+          "reasoning_output_tokens": 108742,
+          "total_tokens": 51459614
         }
       },
-      "runtimeTokensUsed": 39984783
+      "runtimeTokensUsed": 51315939
     },
     {
       "id": "01a1f951-c6f0-7da1-bde0-526e88e39e2f",
@@ -316,14 +336,14 @@
       "agent": "/root/terra_sample_008",
       "models": {
         "gpt-6.1-terra": {
-          "input_tokens": 417625,
-          "cached_input_tokens": 396544,
-          "output_tokens": 1708,
+          "input_tokens": 533774,
+          "cached_input_tokens": 512000,
+          "output_tokens": 1936,
           "reasoning_output_tokens": 81,
-          "total_tokens": 419333
+          "total_tokens": 535710
         }
       },
-      "runtimeTokensUsed": 419333
+      "runtimeTokensUsed": 535710
     },
     {
       "id": "01a1fe67-fd59-79b2-bd4f-4369b40082d9",
@@ -352,6 +372,90 @@
         }
       },
       "runtimeTokensUsed": 356178
+    },
+    {
+      "id": "01a1fe80-ad6d-7431-a1eb-015d1cd4ab99",
+      "agent": "/root/sol_difficult_corrections",
+      "models": {
+        "gpt-6.1-sol": {
+          "input_tokens": 1214584,
+          "cached_input_tokens": 1137792,
+          "output_tokens": 7674,
+          "reasoning_output_tokens": 1034,
+          "total_tokens": 1222258
+        }
+      },
+      "runtimeTokensUsed": 1222258
+    },
+    {
+      "id": "01a1fe84-b146-7a80-beb0-c4cf3f4446cd",
+      "agent": "/root/terra_corrected_difficult_review",
+      "models": {
+        "gpt-6.1-terra": {
+          "input_tokens": 841224,
+          "cached_input_tokens": 797184,
+          "output_tokens": 3987,
+          "reasoning_output_tokens": 270,
+          "total_tokens": 845211
+        }
+      },
+      "runtimeTokensUsed": 845211
+    },
+    {
+      "id": "01a1fe84-c7cd-7303-97ee-22569351c16a",
+      "agent": "/root/standards_final_delta",
+      "models": {
+        "gpt-6.1-terra": {
+          "input_tokens": 330126,
+          "cached_input_tokens": 311680,
+          "output_tokens": 868,
+          "reasoning_output_tokens": 16,
+          "total_tokens": 330994
+        }
+      },
+      "runtimeTokensUsed": 330994
+    },
+    {
+      "id": "01a1fe84-e876-7a12-abeb-423894a92e15",
+      "agent": "/root/spec_final_delta",
+      "models": {
+        "gpt-6.1-terra": {
+          "input_tokens": 472975,
+          "cached_input_tokens": 454784,
+          "output_tokens": 1176,
+          "reasoning_output_tokens": 123,
+          "total_tokens": 474151
+        }
+      },
+      "runtimeTokensUsed": 474151
+    },
+    {
+      "id": "01a1fe88-201f-7453-bdc8-d709cb747467",
+      "agent": "/root/terra_final_difficult",
+      "models": {
+        "gpt-6.1-terra": {
+          "input_tokens": 984617,
+          "cached_input_tokens": 938368,
+          "output_tokens": 3654,
+          "reasoning_output_tokens": 160,
+          "total_tokens": 988271
+        }
+      },
+      "runtimeTokensUsed": 988271
+    },
+    {
+      "id": "01a1fe8d-49c4-75b2-bd04-f21a03ea671d",
+      "agent": "/root/terra_haber_scope",
+      "models": {
+        "gpt-6.1-terra": {
+          "input_tokens": 218377,
+          "cached_input_tokens": 191488,
+          "output_tokens": 2236,
+          "reasoning_output_tokens": 35,
+          "total_tokens": 220613
+        }
+      },
+      "runtimeTokensUsed": 220613
     },
     {
       "id": "01a1f955-e9d1-7202-b852-3304590b0c2e",
@@ -631,7 +735,7 @@
   "apiCalls": 498,
   "uniqueAttemptedVerbs": 1374,
   "successfulResponseVerbs": 1354,
-  "lexicalRecords": 1163,
+  "lexicalRecords": 1165,
   "failedOrPendingCalls": [
     {
       "name": "batch-005",
@@ -1443,25 +1547,5 @@
       "usage": {},
       "status": "reserved; failure remains uncertain until reconciled"
     }
-  ],
-  "externalAPIByPurpose": {
-    "generation": {
-      "calls": 141,
-      "knownActualCostUSD": 0.6391735680000002,
-      "inputTokens": 1105328,
-      "outputTokens": 795516,
-      "reasoningTokens": 628046,
-      "totalTokens": 1900844
-    },
-    "independent-review": {
-      "calls": 357,
-      "knownActualCostUSD": 1.3291531740000009,
-      "inputTokens": 1749221,
-      "outputTokens": 1778887,
-      "reasoningTokens": 1536137,
-      "totalTokens": 3528108
-    }
-  },
-  "capturedAtUTC": "2026-11-21T14:13:01.340333+00:00",
-  "snapshotNote": "Account runtime audit captured before final checks/commit; external API ledger is final for this budget. Cached context is counted repeatedly in raw input totals, not subscription quota units."
+  ]
 }

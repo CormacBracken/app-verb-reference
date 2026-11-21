@@ -108,11 +108,12 @@ Legacy receipts explicitly record their after-dispatch verification migration.
 ## Budget-bound checkpoint, 21 November 2026
 
 The authorized paid run has stopped. All 3,431 cohort identities remain in
-`report.json`: 1,163 have complete morphology and English content; 945 have
-current independent approval and are bundled for lookup. The other 2,486 remain
+`report.json`: 1,165 have complete morphology and English content; 947 have
+current independent approval and are bundled for lookup. The other 2,484 remain
 unresolved. This is not cohort completion. The original 45 committed lexical
-records are unchanged. Sol corrections for ser and estar and the remaining
-haber scope decision are pending; poder is independently approved and bundled.
+records are unchanged. Ser, estar and poder have corrected, current independent
+approvals and are bundled. Haber still has 120 personal compound uses awaiting scope adjudication
+after targeted independent source review.
 
 Known external API charges total $1.968326742. Three uncertain reservations
 ($0.031279650) remain charged at their maximum, bringing charged exposure to
@@ -126,3 +127,21 @@ scripts. They are explicit paid execution tools, not part of offline rebuilding;
 do not run them to reproduce the saved bundle. Resume requires fresh budget
 authorization and inspection of saved pending work. The current ticket is blocked
 by its external API cap. There is no paid production process left running.
+
+Validation: the complete 945-entry saved report and bundle replayed byte for
+byte with network calls forbidden and original source archives unavailable.
+The default 4 GB Node heap failed during TypeScript checking; the 8 GB retry
+passed typechecking, import lint and both JavaScript test files. Production
+fault-injection tests now use their fixed original 13 controls instead of
+rebuilding the growing corpus repeatedly. All 62 Python tests passed in
+102 seconds; full production coverage is checked separately by the saved build.
+Earlier difficult-case disputes remain preserved. The corrected ser/estar/poder
+records now have current approvals, including explicit subjectless Spanish
+predicates and the sourced estate command. Haber remains unpublished.
+
+The final 947-entry report and complete bundle also replayed byte for byte
+offline. Compiler-memory follow-up: app-52h.
+
+Final validation: `NODE_OPTIONS=--max-old-space-size=8192 npm run check`
+passed, including 62 Python tests. See `validation-final.json` and
+`validation-full-check.log`. No network/model call is part of this check.

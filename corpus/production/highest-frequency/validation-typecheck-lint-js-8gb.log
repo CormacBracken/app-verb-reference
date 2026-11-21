@@ -1,0 +1,27 @@
+
+> verb-reference@0.1.0 check
+> npm run typecheck && npm run lint && npm test && npm run test:corpus
+
+
+> verb-reference@0.1.0 typecheck
+> tsc --noEmit
+
+
+> verb-reference@0.1.0 lint
+> node tooling/check-imports.mjs
+
+Module import checks passed; pure modules have no platform or tooling imports.
+
+> verb-reference@0.1.0 test
+> node --experimental-strip-types --test tests/*.test.ts
+
+✔ tests/foundation.test.ts (571.07229ms)
+✔ tests/production.test.ts (7302.298985ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7388.710302

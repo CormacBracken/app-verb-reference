@@ -1,0 +1,57 @@
+✔ highest-frequency production adds routine and irregular tables with regional forms offline (23.697525ms)
+✖ bundled poder distinguishes modal commands from impersonal possibility (15.239376ms)
+✖ bundled ser and estar preserve scoped subjectless predicates and clitic commands (1.331255ms)
+✔ bundled pronominal table retains clitics, stress and subject meanings in grouped alternatives (14.803123ms)
+✔ production bundle loads complete imported tables in source frequency order offline (5935.951995ms)
+✔ continued production entries load regional forms and English meanings from the offline bundle (1.465854ms)
+✔ bundled restricted uses retain weather meanings and explanations on their own display groups (2.154586ms)
+✔ bundled irregular forms, regional commands, alternatives and rare categories retain English meanings (1.694793ms)
+✔ bundled glosses retain hortatives, stative possession and genuine impersonal weather usage (94.848177ms)
+✔ bundled subjectless hacer glosses identify weather usage without inventing a complement (1.271809ms)
+✔ unmatched inventory verbs load reviewed diagnostics, regional forms and English meanings offline (4.392533ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 9
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6490.210558
+
+✖ failing tests:
+
+test at tests/production.test.ts:27:1
+✖ bundled poder distinguishes modal commands from impersonal possibility (15.239376ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    {
+      alternatives: [
+  +     'puede'
+  -     'puede haber …'
+      ],
+      kind: 'forms'
+    }
+
+      at TestContext.<anonymous> (file:///home/cormac/Projects/verb-reference/app/tests/production.test.ts:41:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Object],
+    expected: [Object],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/production.test.ts:45:1
+✖ bundled ser and estar preserve scoped subjectless predicates and clitic commands (1.331255ms)
+  Error: Bundled entry or language unavailable
+      at Object.loadEntry (file:///home/cormac/Projects/verb-reference/app/src/linguistic/index.ts:12:47)
+      at TestContext.<anonymous> (file:///home/cormac/Projects/verb-reference/app/tests/production.test.ts:50:51)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
