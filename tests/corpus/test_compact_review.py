@@ -165,6 +165,37 @@ class CompactReviewTests(unittest.TestCase):
         self.configure('es:entry-00001')
         self.assertTrue(self.gate(review.review_artifact(self.name))['passed'])
 
+    def test_source_examples_and_topic_labels_reach_new_review_contract(self):
+        self.record['senses'] = [{'id':'selected','meaning':'to speak'}]
+        source = self.evidence['entries']['hablar'][0]['sourceEntry']
+        source['senses'] = [
+            {'id':'selected','glosses':['to speak'], 'raw_glosses':['(formal) to speak'],
+             'topics':['linguistics'], 'examples':[{'text':'hablar claro','english':'speak clearly',
+                                                    'bold_text_offsets':[[0,6]]}]},
+            {'id':'other','glosses':['another sense'], 'examples':[{'text':'unselected example'}]}]
+        self.source_hash = fingerprint(self.evidence)
+        self.configure('es:entry-00001')
+        result = expand_production_entry(self.record,self.context['requirements'],self.context['rules'],self.context['templates'])
+        units = self.job['reviewBindings']['units'][self.record['entry_id']]
+        old = review.review_material(self.record,self.evidence,result,units,self.context['requirements'],version=2)
+        new = review.review_material(self.record,self.evidence,result,units,self.context['requirements'],version=3)
+        self.assertNotIn('examples',old['dictionary'][0]['senses'][0])
+        sense = new['dictionary'][0]['senses'][0]
+        self.assertEqual(['(formal) to speak'],sense['raw_glosses'])
+        self.assertEqual(['linguistics'],sense['topics'])
+        self.assertEqual([{'text':'hablar claro','english':'speak clearly'}],sense['examples'])
+        self.assertNotIn('examples',new['dictionary'][0]['senses'][1])
+        self.assertEqual(old['diagnostics'],new['diagnostics'])
+        self.job['reviewVersion'] = 3
+        self.job['body']['messages'][0]['content'] = review.PROMPT_V3
+        self.job['body']['messages'][1]['content'] = json.dumps([new])
+        self.save()
+        self.assertTrue(self.gate(review.review_artifact(self.name))['passed'])
+        new['dictionary'][0]['senses'][0]['examples'][0]['english'] = 'invented support'
+        self.job['body']['messages'][1]['content'] = json.dumps([new])
+        self.save()
+        with self.assertRaises(ValueError): review.review_artifact(self.name)
+
     def test_real_imported_routine_records_receive_small_review_batches(self):
         root = Path(__file__).resolve().parents[2]
         records = [r for r in read(root/'corpus/production/lexicon.json')['records']

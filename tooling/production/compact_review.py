@@ -16,6 +16,9 @@ Check: English sense, required arguments and five inflections; aspect compatibil
 Decide once per supplied identity: pass when supported, dispute for a concrete defect, pending when evidence is insufficient. Missing source fields establish uncertainty, never grammatical absence.
 Return only JSON {"records":[{"entry_id":"…","inputHash":"…","verdict":"pass|dispute|pending","reason":"one sentence naming the decisive check or defect","evidence":["specific supplied sense, restriction or diagnostic reference"]}]}. Cover every identity exactly once with its supplied hash. Keep each reason and evidence reference brief.'''
 
+PROMPT_V3 = PROMPT_V2 + '''
+Use supplied examples and topic labels as source evidence, preserving label conjunctions. Rioplatense negative commands may use tuteante subjunctive forms (RAE DPD, voseo 2.3.1).'''
+
 
 @lru_cache(maxsize=1)
 def diagnostic_rules():
@@ -84,7 +87,7 @@ def review_material(record, evidence, result, units, requirements, version=1, ru
     meanings = {cell_id:content for content in result['candidate']['contents']
                 for cell_id,content in content['cells'].items()}
     seen, diagnostics = set(), []
-    compact = version == 2 and not broad_diagnostics(record,rules)
+    compact = version >= 2 and not broad_diagnostics(record,rules)
     for cell in result['candidate']['detail']['cells']:
         category = cell['categoryId']
         if category not in categories:
@@ -101,13 +104,25 @@ def review_material(record, evidence, result, units, requirements, version=1, ru
             seen.add(key)
             diagnostics.append({'category':category, 'subject':cell.get('subjectId'),
                 'spanish':cell['realization'], 'english':meanings[cell['id']]})
+    selected = {sense['id'] for sense in record.get('senses',[])}
+    dictionary = []
+    for entry in evidence['entries'][record['lemma']]:
+        senses = []
+        for sense in entry['sourceEntry'].get('senses',[]):
+            fields = ('id','glosses','tags','raw_tags','form_of','alt_of')
+            if version >= 3:
+                fields += ('raw_glosses','topics')
+            compact_sense = {k:v for k,v in sense.items() if k in fields}
+            if version >= 3 and sense.get('id') in selected and sense.get('examples'):
+                compact_sense['examples'] = [{k:v for k,v in example.items()
+                    if k in ('text','english','translation','ref','type')}
+                    for example in sense['examples']]
+            senses.append(compact_sense)
+        dictionary.append({'senses':senses,
+                           'head_templates':entry['sourceEntry'].get('head_templates',[])})
     return {'entry_id':identity, 'inputHash':units['lexical:'+identity],
         'record':{k:v for k,v in record.items() if k not in ('forms','provenance','status','version')},
-        'dictionary':[{'senses':[{k:v for k,v in sense.items()
-                            if k in ('id','glosses','tags','raw_tags','form_of','alt_of')}
-                           for sense in x['sourceEntry'].get('senses',[])],
-                       'head_templates':x['sourceEntry'].get('head_templates',[])}
-                      for x in evidence['entries'][record['lemma']]],
+        'dictionary':dictionary,
         'diagnostics':diagnostics,
         'mechanical':{'requiredUses':len(requirements['build']['requiredUses']),'errors':[]},
         'targetedReviewRequired':sampled(identity) or record.get('pronominal',False)
@@ -136,11 +151,11 @@ def prepare(batch, name, identities=None):
         result = expand_production_entry(record, requirements, rules, templates)
         require(not mechanical(inventory[identity], result['candidate'], requirements['build']['requiredUses']), 'Mechanical failure')
         units = input_units(record, rules, templates, requirements)
-        payload.append(review_material(record,evidence,result,units,requirements,version=2,rules=rules))
+        payload.append(review_material(record,evidence,result,units,requirements,version=3,rules=rules))
     body = {'model':paid.MODEL,'reasoning_effort':'low','max_completion_tokens':8192,'stream':False,
-            'messages':[{'role':'system','content':PROMPT_V2},{'role':'user','content':canonical(payload).decode()}]}
+            'messages':[{'role':'system','content':PROMPT_V3},{'role':'user','content':canonical(payload).decode()}]}
     bound = len(canonical(body))+4096
-    job = {'reviewVersion':2,'ticket':'app-5u1.2.2.5','purpose':'independent-compact-review','body':body,
+    job = {'reviewVersion':3,'ticket':'app-5u1.2.2.5','purpose':'independent-compact-review','body':body,
            'endpoint':paid.ENDPOINT,'inputTokenBound':bound,
            'maxCostUSD':(bound*.15+8192*.60)/1e6,'ratesUSDPerMillion':paid.RATES,
            'evidenceHash':fingerprint(evidence),'generationBatch':batch,
@@ -196,8 +211,9 @@ def review_artifact(name, directory=None):
     require(job.get('purpose') == 'independent-compact-review', 'Generation is not review')
     require(job['ticket'] == 'app-5u1.2.2.5' and job['endpoint'] == paid.ENDPOINT,
             'Wrong review ticket or endpoint')
-    require(job.get('reviewVersion',1) in (1,2), 'Unknown review version')
-    prompt = PROMPT_V2 if job.get('reviewVersion',1) == 2 else PROMPT
+    prompts = {1:PROMPT,2:PROMPT_V2,3:PROMPT_V3}
+    require(job.get('reviewVersion',1) in prompts, 'Unknown review version')
+    prompt = prompts[job.get('reviewVersion',1)]
     require(job['body']['messages'][0] == {'role':'system','content':prompt}, 'Changed review contract')
     call = next((c for c in read(directory/'paid-usage.json')['calls']
                  if c['name'] == name and c['requestHash'] == fingerprint(job)), None)

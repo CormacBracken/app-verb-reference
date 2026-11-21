@@ -1,0 +1,15 @@
+{
+  "reason": "Compact review omitted examples and topic/raw labels present in generation evidence, causing unsupported-source disputes for recabar, acortar and saturar. Preserve those facts in version 3 without changing saved version 1/2 contracts.",
+  "affectedSeam": "tooling.production.compact_review.review_material",
+  "profileReference": {
+    "url": "https://www.rae.es/dpd/voseo",
+    "section": "2.3.1",
+    "summary": "Argentina permits both voseante and tuteante present subjunctive forms; Uruguay and Paraguay prefer tuteante forms. A tuteante negative-command form alone is not a defect."
+  },
+  "validation": {
+    "focusedTests": 20,
+    "standardsReview": "no actionable findings",
+    "specReview": "no concrete findings",
+    "oldCorpusReplay": "not run"
+  }
+}
