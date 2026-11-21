@@ -742,3 +742,561 @@
 {"kind": "review-start", "name": "review-run-138-7e2c935ac7", "entries": 3}
 {"kind": "budget-block", "reason": "Next bounded review exceeds remaining budget", "remainingUSD": 0.006991358000000059}
 {"kind": "singleton-recovery-stopped", "name": "review-budget-single-es-entry-02929", "reason": "DNS failure; maximum reservation retained as uncertain", "remainingUSD": 0.00039360799999998974}
+{"kind": "review-start", "name": "review-run-032-c26a4fa91a", "entries": 1}
+{"kind": "review-saved", "name": "review-run-032-c26a4fa91a", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.999559908}
+{"kind": "review-start", "name": "review-run-032-2d5dac61db", "entries": 1}
+{"kind": "review-saved", "name": "review-run-032-2d5dac61db", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.998780358}
+{"kind": "review-start", "name": "review-run-032-6a000ea1ee", "entries": 1}
+{"kind": "review-saved", "name": "review-run-032-6a000ea1ee", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.9968114580000003}
+{"kind": "review-start", "name": "review-run-035-7c1818dae4", "entries": 1}
+{"kind": "review-saved", "name": "review-run-035-7c1818dae4", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.995593908}
+{"kind": "review-start", "name": "review-run-035-5a996e7854", "entries": 2}
+{"kind": "review-saved", "name": "review-run-035-5a996e7854", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.994692558}
+{"kind": "review-start", "name": "review-run-036-037a0115d5", "entries": 2}
+{"kind": "review-saved", "name": "review-run-036-037a0115d5", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.993070308}
+{"kind": "review-start", "name": "review-run-036-65ff2b847e", "entries": 1}
+{"kind": "review-saved", "name": "review-run-036-65ff2b847e", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.992353758}
+{"kind": "review-start", "name": "review-run-039-246cd5520f", "entries": 1}
+{"kind": "review-saved", "name": "review-run-039-246cd5520f", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.991786308}
+{"kind": "review-start", "name": "review-run-039-951f6fceb6", "entries": 1}
+{"kind": "review-saved", "name": "review-run-039-951f6fceb6", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.990754758}
+{"kind": "review-start", "name": "review-run-039-d8e1e58c77", "entries": 1}
+{"kind": "review-saved", "name": "review-run-039-d8e1e58c77", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.990012558}
+{"kind": "review-start", "name": "review-run-042-becef95ea9", "entries": 2}
+{"kind": "review-saved", "name": "review-run-042-becef95ea9", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.988709808}
+{"kind": "review-start", "name": "review-run-042-c2934ce5cd", "entries": 1}
+{"kind": "review-saved", "name": "review-run-042-c2934ce5cd", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.987759708}
+{"kind": "review-start", "name": "review-run-048-af329eb72c", "entries": 1}
+{"kind": "review-saved", "name": "review-run-048-af329eb72c", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.986617158}
+{"kind": "review-start", "name": "review-run-048-6603a57b46", "entries": 2}
+{"kind": "review-saved", "name": "review-run-048-6603a57b46", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.9856184580000003}
+{"kind": "review-start", "name": "review-run-053-0392545712", "entries": 1}
+{"kind": "review-saved", "name": "review-run-053-0392545712", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.984833508}
+{"kind": "review-start", "name": "review-run-053-360f0afd84", "entries": 1}
+{"kind": "review-saved", "name": "review-run-053-360f0afd84", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.9838055580000002}
+{"kind": "review-start", "name": "review-run-053-34f86dc0f3", "entries": 1}
+{"kind": "review-saved", "name": "review-run-053-34f86dc0f3", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.983112708}
+{"kind": "review-start", "name": "review-run-059-bd6add97fe", "entries": 2}
+{"kind": "review-saved", "name": "review-run-059-bd6add97fe", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.981881958}
+{"kind": "review-start", "name": "review-run-059-0f5a4e3e73", "entries": 1}
+{"kind": "review-saved", "name": "review-run-059-0f5a4e3e73", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.981154008}
+{"kind": "review-start", "name": "review-run-060-25dc114617", "entries": 2}
+{"kind": "review-saved", "name": "review-run-060-25dc114617", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.980195658}
+{"kind": "review-start", "name": "review-run-060-1f259b02b4", "entries": 1}
+{"kind": "review-saved", "name": "review-run-060-1f259b02b4", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.979382508}
+{"kind": "review-start", "name": "review-run-062-c65f4c224a", "entries": 2}
+{"kind": "review-saved", "name": "review-run-062-c65f4c224a", "passCount": 1, "disputes": 1, "pending": 0, "remainingUSD": 3.974680758}
+{"kind": "review-start", "name": "review-run-062-ca076e6556", "entries": 1}
+{"kind": "review-saved", "name": "review-run-062-ca076e6556", "passCount": 0, "disputes": 0, "pending": 1, "remainingUSD": 3.973744608}
+{"kind": "review-start", "name": "review-run-070-f5e17ae2b0", "entries": 2}
+{"kind": "review-saved", "name": "review-run-070-f5e17ae2b0", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.972590808}
+{"kind": "review-start", "name": "review-run-070-7cb8983f72", "entries": 1}
+{"kind": "review-saved", "name": "review-run-070-7cb8983f72", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.971737758}
+{"kind": "review-start", "name": "review-run-071-e4a6c1b2ae", "entries": 2}
+{"kind": "review-saved", "name": "review-run-071-e4a6c1b2ae", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.970636608}
+{"kind": "review-start", "name": "review-run-071-74ab0b163c", "entries": 1}
+{"kind": "review-saved", "name": "review-run-071-74ab0b163c", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.969985458}
+{"kind": "review-start", "name": "review-run-071-5c3c69fb89", "entries": 1}
+{"kind": "review-saved", "name": "review-run-071-5c3c69fb89", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.968869458}
+{"kind": "review-start", "name": "review-run-071-cbf506c8b6", "entries": 2}
+{"kind": "review-saved", "name": "review-run-071-cbf506c8b6", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.967870608}
+{"kind": "review-start", "name": "review-run-075-3abba4bbaf", "entries": 1}
+{"kind": "review-saved", "name": "review-run-075-3abba4bbaf", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.966200058}
+{"kind": "review-start", "name": "review-run-075-18789b2873", "entries": 1}
+{"kind": "review-saved", "name": "review-run-075-18789b2873", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.965609058}
+{"kind": "review-start", "name": "review-run-076-84cd1ed8f7", "entries": 2}
+{"kind": "review-saved", "name": "review-run-076-84cd1ed8f7", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.962801208}
+{"kind": "review-start", "name": "review-run-076-7fe52d5b07", "entries": 2}
+{"kind": "review-saved", "name": "review-run-076-7fe52d5b07", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.961171608}
+{"kind": "review-start", "name": "review-run-076-d6c0dbaec9", "entries": 2}
+{"kind": "review-saved", "name": "review-run-076-d6c0dbaec9", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.959722458}
+{"kind": "review-start", "name": "review-run-081-f08ebdeb97", "entries": 2}
+{"kind": "review-saved", "name": "review-run-081-f08ebdeb97", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.957791808}
+{"kind": "review-start", "name": "review-run-081-dcb6e6cded", "entries": 1}
+{"kind": "review-saved", "name": "review-run-081-dcb6e6cded", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.9564179580000003}
+{"kind": "review-start", "name": "review-run-086-7d13514464", "entries": 2}
+{"kind": "review-saved", "name": "review-run-086-7d13514464", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.9547673580000002}
+{"kind": "review-start", "name": "review-run-086-34a5056a3d", "entries": 1}
+{"kind": "review-saved", "name": "review-run-086-34a5056a3d", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.953862408}
+{"kind": "review-start", "name": "review-run-087-e8c9095277", "entries": 1}
+{"kind": "review-saved", "name": "review-run-087-e8c9095277", "passCount": 0, "disputes": 0, "pending": 1, "remainingUSD": 3.952742808}
+{"kind": "review-start", "name": "review-run-087-52e7951c79", "entries": 2}
+{"kind": "review-saved", "name": "review-run-087-52e7951c79", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.951725958}
+{"kind": "review-start", "name": "review-run-089-9422914d27", "entries": 2}
+{"kind": "review-saved", "name": "review-run-089-9422914d27", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.948531258}
+{"kind": "review-start", "name": "review-run-089-39a0f648ac", "entries": 1}
+{"kind": "review-saved", "name": "review-run-089-39a0f648ac", "passCount": 0, "disputes": 0, "pending": 1, "remainingUSD": 3.947547108}
+{"kind": "review-start", "name": "review-run-090-ceba63f769", "entries": 1}
+{"kind": "review-saved", "name": "review-run-090-ceba63f769", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.9460574580000003}
+{"kind": "review-start", "name": "review-run-090-113c647732", "entries": 2}
+{"kind": "uncertain-call-stop", "name": "review-run-090-113c647732", "error": "HTTP Error 502: Bad Gateway"}
+{"kind": "review-local-pending", "name": "review-run-090-113c647732", "error": "HTTP Error 502: Bad Gateway"}
+{"kind": "review-start", "name": "review-run-093-e89311fcb2", "entries": 2}
+{"kind": "review-saved", "name": "review-run-093-e89311fcb2", "passCount": 0, "disputes": 2, "pending": 0, "remainingUSD": 3.9372202080000003}
+{"kind": "review-start", "name": "review-run-093-2977ac5317", "entries": 1}
+{"kind": "review-saved", "name": "review-run-093-2977ac5317", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.935931108}
+{"kind": "review-start", "name": "review-run-093-378efc2ff0", "entries": 2}
+{"kind": "review-saved", "name": "review-run-093-378efc2ff0", "passCount": 0, "disputes": 2, "pending": 0, "remainingUSD": 3.9346627080000003}
+{"kind": "review-start", "name": "review-run-093-1459724583", "entries": 1}
+{"kind": "review-saved", "name": "review-run-093-1459724583", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.933254958}
+{"kind": "review-start", "name": "review-run-095-5bdaf0b6d4", "entries": 1}
+{"kind": "review-saved", "name": "review-run-095-5bdaf0b6d4", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.932622258}
+{"kind": "review-start", "name": "review-run-095-e09b616b16", "entries": 2}
+{"kind": "review-saved", "name": "review-run-095-e09b616b16", "passCount": 0, "disputes": 2, "pending": 0, "remainingUSD": 3.929871408}
+{"kind": "review-start", "name": "review-run-098-7c23803e5a", "entries": 1}
+{"kind": "review-saved", "name": "review-run-098-7c23803e5a", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.929137608}
+{"kind": "review-start", "name": "review-run-098-3481cde689", "entries": 1}
+{"kind": "review-saved", "name": "review-run-098-3481cde689", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.928061208}
+{"kind": "review-start", "name": "review-run-098-81d030049d", "entries": 1}
+{"kind": "review-saved", "name": "review-run-098-81d030049d", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.926864058}
+{"kind": "review-start", "name": "review-run-106-3fe21608b4", "entries": 2}
+{"kind": "review-saved", "name": "review-run-106-3fe21608b4", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.925570158}
+{"kind": "review-start", "name": "review-run-106-13b0b6bc68", "entries": 1}
+{"kind": "review-saved", "name": "review-run-106-13b0b6bc68", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.923859408}
+{"kind": "review-start", "name": "review-run-110-5e216ee3c3", "entries": 1}
+{"kind": "review-saved", "name": "review-run-110-5e216ee3c3", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.923229408}
+{"kind": "review-start", "name": "review-run-110-2320349432", "entries": 2}
+{"kind": "review-saved", "name": "review-run-110-2320349432", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.922143108}
+{"kind": "review-start", "name": "review-run-111-316fe635b6", "entries": 1}
+{"kind": "review-saved", "name": "review-run-111-316fe635b6", "passCount": 0, "disputes": 1, "pending": 0, "remainingUSD": 3.919479258}
+{"kind": "review-start", "name": "review-run-111-105ea70335", "entries": 2}
+{"kind": "review-saved", "name": "review-run-111-105ea70335", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.917771508}
+{"kind": "review-start", "name": "review-run-113-e684bf25a8", "entries": 1}
+{"kind": "review-saved", "name": "review-run-113-e684bf25a8", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.917125458}
+{"kind": "review-start", "name": "review-run-113-0e53455891", "entries": 1}
+{"kind": "review-saved", "name": "review-run-113-0e53455891", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.916414908}
+{"kind": "review-start", "name": "review-run-115-1614ccb4ea", "entries": 2}
+{"kind": "review-saved", "name": "review-run-115-1614ccb4ea", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.915208458}
+{"kind": "review-start", "name": "review-run-115-fa0677c970", "entries": 1}
+{"kind": "review-saved", "name": "review-run-115-fa0677c970", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.914403708}
+{"kind": "review-start", "name": "review-run-116-fc03a0adbf", "entries": 1}
+{"kind": "review-saved", "name": "review-run-116-fc03a0adbf", "passCount": 0, "disputes": 0, "pending": 1, "remainingUSD": 3.913548558}
+{"kind": "review-start", "name": "review-run-116-1169d547d5", "entries": 1}
+{"kind": "review-saved", "name": "review-run-116-1169d547d5", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.911866158}
+{"kind": "review-start", "name": "review-run-116-04ea167d27", "entries": 1}
+{"kind": "review-saved", "name": "review-run-116-04ea167d27", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.9090716580000002}
+{"kind": "review-start", "name": "review-run-116-e208bde81d", "entries": 1}
+{"kind": "review-saved", "name": "review-run-116-e208bde81d", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.908342508}
+{"kind": "review-start", "name": "review-run-116-a940f86538", "entries": 1}
+{"kind": "review-saved", "name": "review-run-116-a940f86538", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.907208508}
+{"kind": "review-start", "name": "review-run-116-f568842dac", "entries": 1}
+{"kind": "review-saved", "name": "review-run-116-f568842dac", "passCount": 0, "disputes": 0, "pending": 1, "remainingUSD": 3.905376558}
+{"kind": "review-start", "name": "review-run-119-11a6bf8918", "entries": 2}
+{"kind": "review-saved", "name": "review-run-119-11a6bf8918", "passCount": 1, "disputes": 0, "pending": 1, "remainingUSD": 3.903495408}
+{"kind": "review-start", "name": "review-run-119-ea9979ab09", "entries": 2}
+{"kind": "review-saved", "name": "review-run-119-ea9979ab09", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.902546808}
+{"kind": "review-start", "name": "review-run-119-2fc9e46e73", "entries": 2}
+{"kind": "review-saved", "name": "review-run-119-2fc9e46e73", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.900711708}
+{"kind": "review-start", "name": "review-run-120-411d6d5b12", "entries": 2}
+{"kind": "review-saved", "name": "review-run-120-411d6d5b12", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.899404008}
+{"kind": "review-start", "name": "review-run-120-58ff47c218", "entries": 1}
+{"kind": "review-saved", "name": "review-run-120-58ff47c218", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.8985545580000003}
+{"kind": "review-start", "name": "review-run-121-8d31fb2afc", "entries": 1}
+{"kind": "review-saved", "name": "review-run-121-8d31fb2afc", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.896965758}
+{"kind": "review-start", "name": "review-run-121-f2c0543777", "entries": 2}
+{"kind": "review-saved", "name": "review-run-121-f2c0543777", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.895939908}
+{"kind": "review-start", "name": "review-run-122-69b76980e5", "entries": 1}
+{"kind": "review-saved", "name": "review-run-122-69b76980e5", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.894080808}
+{"kind": "review-start", "name": "review-run-122-7495a96af3", "entries": 1}
+{"kind": "review-saved", "name": "review-run-122-7495a96af3", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.892200258}
+{"kind": "review-start", "name": "review-run-122-8c665fac35", "entries": 1}
+{"kind": "review-saved", "name": "review-run-122-8c665fac35", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.890614758}
+{"kind": "review-start", "name": "review-run-126-8bdbbb4355", "entries": 2}
+{"kind": "review-saved", "name": "review-run-126-8bdbbb4355", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.888073308}
+{"kind": "review-start", "name": "review-run-126-ac32e36b57", "entries": 1}
+{"kind": "review-saved", "name": "review-run-126-ac32e36b57", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.887269008}
+{"kind": "review-start", "name": "review-run-127-d1c9f7ec0a", "entries": 1}
+{"kind": "review-saved", "name": "review-run-127-d1c9f7ec0a", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.882639408}
+{"kind": "review-start", "name": "review-run-127-1c14e98c56", "entries": 1}
+{"kind": "review-saved", "name": "review-run-127-1c14e98c56", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.880437708}
+{"kind": "review-start", "name": "review-run-127-e57dace72f", "entries": 1}
+{"kind": "review-saved", "name": "review-run-127-e57dace72f", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.879651708}
+{"kind": "review-start", "name": "review-run-128-fa8baf4295", "entries": 1}
+{"kind": "review-saved", "name": "review-run-128-fa8baf4295", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.878795358}
+{"kind": "review-start", "name": "review-run-128-c6db615b57", "entries": 1}
+{"kind": "review-saved", "name": "review-run-128-c6db615b57", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.8774612580000003}
+{"kind": "review-start", "name": "review-run-128-213ed04606", "entries": 1}
+{"kind": "review-saved", "name": "review-run-128-213ed04606", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.8767256580000002}
+{"kind": "review-start", "name": "review-run-130-a72be71581", "entries": 2}
+{"kind": "review-saved", "name": "review-run-130-a72be71581", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.874945908}
+{"kind": "review-start", "name": "review-run-130-1d18a53cc0", "entries": 1}
+{"kind": "review-saved", "name": "review-run-130-1d18a53cc0", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.874132908}
+{"kind": "review-start", "name": "review-run-131-a63f491426", "entries": 2}
+{"kind": "review-saved", "name": "review-run-131-a63f491426", "passCount": 1, "disputes": 0, "pending": 1, "remainingUSD": 3.872998608}
+{"kind": "review-start", "name": "review-run-131-58e81743b8", "entries": 1}
+{"kind": "review-saved", "name": "review-run-131-58e81743b8", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.872283108}
+{"kind": "review-start", "name": "review-run-131-cc521a3c3e", "entries": 1}
+{"kind": "review-saved", "name": "review-run-131-cc521a3c3e", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.871349958}
+{"kind": "review-start", "name": "review-run-131-4fb0c8283f", "entries": 1}
+{"kind": "review-saved", "name": "review-run-131-4fb0c8283f", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.870404958}
+{"kind": "review-start", "name": "review-run-131-9b7b3eb850", "entries": 1}
+{"kind": "review-saved", "name": "review-run-131-9b7b3eb850", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.8697520080000003}
+{"kind": "review-start", "name": "review-run-133-718df02d48", "entries": 1}
+{"kind": "review-saved", "name": "review-run-133-718df02d48", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.868712808}
+{"kind": "review-start", "name": "review-run-133-fc95078d0e", "entries": 2}
+{"kind": "review-saved", "name": "review-run-133-fc95078d0e", "passCount": 1, "disputes": 0, "pending": 1, "remainingUSD": 3.867507108}
+{"kind": "review-start", "name": "review-run-135-1d7b259949", "entries": 1}
+{"kind": "review-saved", "name": "review-run-135-1d7b259949", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.866790258}
+{"kind": "review-start", "name": "review-run-135-3332656f82", "entries": 2}
+{"kind": "review-saved", "name": "review-run-135-3332656f82", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.8655466080000003}
+{"kind": "review-start", "name": "review-run-136-7d7e26cd1a", "entries": 2}
+{"kind": "review-saved", "name": "review-run-136-7d7e26cd1a", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.864437058}
+{"kind": "review-start", "name": "review-run-136-46e29e2106", "entries": 1}
+{"kind": "review-saved", "name": "review-run-136-46e29e2106", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.863788908}
+{"kind": "review-start", "name": "review-run-138-a96bf92440", "entries": 2}
+{"kind": "review-saved", "name": "review-run-138-a96bf92440", "passCount": 1, "disputes": 1, "pending": 0, "remainingUSD": 3.860700408}
+{"kind": "review-start", "name": "review-run-138-3a38204cd3", "entries": 2}
+{"kind": "review-saved", "name": "review-run-138-3a38204cd3", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.859591758}
+{"kind": "review-start", "name": "review-run-138-30cbf2f387", "entries": 1}
+{"kind": "review-saved", "name": "review-run-138-30cbf2f387", "passCount": 0, "disputes": 0, "pending": 1, "remainingUSD": 3.858617358}
+{"kind": "review-start", "name": "review-run-138-695babc899", "entries": 1}
+{"kind": "review-saved", "name": "review-run-138-695babc899", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.855651108}
+{"kind": "review-start", "name": "review-run-138-ff587249ac", "entries": 1}
+{"kind": "review-saved", "name": "review-run-138-ff587249ac", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.854882658}
+{"kind": "review-start", "name": "review-run-138-82acb1d21b", "entries": 2}
+{"kind": "review-saved", "name": "review-run-138-82acb1d21b", "passCount": 1, "disputes": 0, "pending": 1, "remainingUSD": 3.853238508}
+{"kind": "review-start", "name": "review-run-138-49461d16da", "entries": 1}
+{"kind": "review-saved", "name": "review-run-138-49461d16da", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.852119058}
+{"kind": "saved-review-backlog-processed", "remainingUSD": 3.852119058}
+{"kind": "generated-imported", "name": "batch-139", "remainingUSD": 3.84769484}
+{"kind": "review-start", "name": "review-run-139-ac76c006e8", "entries": 1}
+{"kind": "review-saved", "name": "review-run-139-ac76c006e8", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.84697349}
+{"kind": "review-start", "name": "review-run-139-524fa6cfb2", "entries": 2}
+{"kind": "review-saved", "name": "review-run-139-524fa6cfb2", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.84590444}
+{"kind": "review-start", "name": "review-run-139-625b680d7b", "entries": 2}
+{"kind": "review-saved", "name": "review-run-139-625b680d7b", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.84523544}
+{"kind": "review-start", "name": "review-run-139-bb9e3a8a99", "entries": 2}
+{"kind": "review-saved", "name": "review-run-139-bb9e3a8a99", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.84419354}
+{"kind": "review-start", "name": "review-run-139-e8554a63c9", "entries": 2}
+{"kind": "review-saved", "name": "review-run-139-e8554a63c9", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.84294809}
+{"kind": "generated-imported", "name": "batch-140", "remainingUSD": 3.839115472}
+{"kind": "review-start", "name": "review-run-140-c5df49b571", "entries": 2}
+{"kind": "review-saved", "name": "review-run-140-c5df49b571", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.837371272}
+{"kind": "review-start", "name": "review-run-140-0d799954b9", "entries": 1}
+{"kind": "review-saved", "name": "review-run-140-0d799954b9", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.836587222}
+{"kind": "review-start", "name": "review-run-140-2fb998f191", "entries": 1}
+{"kind": "review-saved", "name": "review-run-140-2fb998f191", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.835918072}
+{"kind": "review-start", "name": "review-run-140-1c6ed29eef", "entries": 1}
+{"kind": "review-saved", "name": "review-run-140-1c6ed29eef", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.834288472}
+{"kind": "review-start", "name": "review-run-140-5ca423489a", "entries": 2}
+{"kind": "review-saved", "name": "review-run-140-5ca423489a", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.8332518220000003}
+{"kind": "review-start", "name": "review-run-140-0dfb2155f3", "entries": 1}
+{"kind": "review-saved", "name": "review-run-140-0dfb2155f3", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.831269122}
+{"kind": "review-start", "name": "review-run-140-624e78a04c", "entries": 1}
+{"kind": "review-saved", "name": "review-run-140-624e78a04c", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.830007922}
+{"kind": "review-start", "name": "review-run-140-7c525fe74f", "entries": 1}
+{"kind": "review-saved", "name": "review-run-140-7c525fe74f", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.829368472}
+{"kind": "generated-imported", "name": "batch-141", "remainingUSD": 3.824867754}
+{"kind": "review-start", "name": "review-run-141-46f93b973e", "entries": 1}
+{"kind": "review-saved", "name": "review-run-141-46f93b973e", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.824011704}
+{"kind": "review-start", "name": "review-run-141-b5bcde8b2b", "entries": 1}
+{"kind": "review-saved", "name": "review-run-141-b5bcde8b2b", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.823129104}
+{"kind": "review-start", "name": "review-run-141-a856d2798e", "entries": 1}
+{"kind": "review-saved", "name": "review-run-141-a856d2798e", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.821756904}
+{"kind": "review-start", "name": "review-run-141-1133e6286b", "entries": 2}
+{"kind": "review-saved", "name": "review-run-141-1133e6286b", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.8204760540000002}
+{"kind": "review-start", "name": "review-run-141-633d723a46", "entries": 1}
+{"kind": "review-saved", "name": "review-run-141-633d723a46", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.8195438040000003}
+{"kind": "review-start", "name": "review-run-141-5d9addaf71", "entries": 2}
+{"kind": "review-saved", "name": "review-run-141-5d9addaf71", "passCount": 1, "disputes": 0, "pending": 1, "remainingUSD": 3.8166314040000002}
+{"kind": "review-start", "name": "review-run-141-2d2234585b", "entries": 1}
+{"kind": "review-saved", "name": "review-run-141-2d2234585b", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.815256654}
+{"kind": "generated-imported", "name": "batch-142", "remainingUSD": 3.811505936}
+{"kind": "review-start", "name": "review-run-142-6d4664b286", "entries": 1}
+{"kind": "review-saved", "name": "review-run-142-6d4664b286", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.8099279360000002}
+{"kind": "review-start", "name": "review-run-142-92731a2e66", "entries": 2}
+{"kind": "review-saved", "name": "review-run-142-92731a2e66", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.808615586}
+{"kind": "review-start", "name": "review-run-142-776e8532f7", "entries": 1}
+{"kind": "review-saved", "name": "review-run-142-776e8532f7", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.807800936}
+{"kind": "review-start", "name": "review-run-142-0060603002", "entries": 2}
+{"kind": "review-saved", "name": "review-run-142-0060603002", "passCount": 1, "disputes": 0, "pending": 1, "remainingUSD": 3.8066372360000003}
+{"kind": "review-start", "name": "review-run-142-0d37e947ba", "entries": 1}
+{"kind": "review-saved", "name": "review-run-142-0d37e947ba", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.806062286}
+{"kind": "review-start", "name": "review-run-142-3b3a135517", "entries": 1}
+{"kind": "review-saved", "name": "review-run-142-3b3a135517", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.805234436}
+{"kind": "generated-imported", "name": "batch-143", "remainingUSD": 3.801115618}
+{"kind": "review-start", "name": "review-run-143-0463c1aa42", "entries": 1}
+{"kind": "review-saved", "name": "review-run-143-0463c1aa42", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.800207818}
+{"kind": "review-start", "name": "review-run-143-30bcf54c3e", "entries": 1}
+{"kind": "review-saved", "name": "review-run-143-30bcf54c3e", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.799122868}
+{"kind": "review-start", "name": "review-run-143-552110dfa5", "entries": 1}
+{"kind": "review-saved", "name": "review-run-143-552110dfa5", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.7982288680000003}
+{"kind": "review-start", "name": "review-run-143-67b67c5db1", "entries": 1}
+{"kind": "review-saved", "name": "review-run-143-67b67c5db1", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.797490718}
+{"kind": "review-start", "name": "review-run-143-78ba091a71", "entries": 1}
+{"kind": "review-saved", "name": "review-run-143-78ba091a71", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.7963052680000002}
+{"kind": "review-start", "name": "review-run-143-3ebf88ca17", "entries": 2}
+{"kind": "review-saved", "name": "review-run-143-3ebf88ca17", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.794292868}
+{"kind": "review-start", "name": "review-run-143-f04617ec8e", "entries": 2}
+{"kind": "review-saved", "name": "review-run-143-f04617ec8e", "passCount": 0, "disputes": 2, "pending": 0, "remainingUSD": 3.789718618}
+{"kind": "review-start", "name": "review-run-143-48c9e49386", "entries": 1}
+{"kind": "review-saved", "name": "review-run-143-48c9e49386", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.7890389680000003}
+{"kind": "generated-imported", "name": "batch-144", "remainingUSD": 3.78512175}
+{"kind": "review-start", "name": "review-run-144-569ba3197c", "entries": 1}
+{"kind": "review-saved", "name": "review-run-144-569ba3197c", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.78459255}
+{"kind": "review-start", "name": "review-run-144-df2ccf046e", "entries": 1}
+{"kind": "review-saved", "name": "review-run-144-df2ccf046e", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.7838247000000003}
+{"kind": "review-start", "name": "review-run-144-a4103f70b8", "entries": 2}
+{"kind": "review-saved", "name": "review-run-144-a4103f70b8", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.7829212500000002}
+{"kind": "review-start", "name": "review-run-144-ec980f824e", "entries": 1}
+{"kind": "review-saved", "name": "review-run-144-ec980f824e", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.7821393}
+{"kind": "review-start", "name": "review-run-144-785b984692", "entries": 1}
+{"kind": "review-saved", "name": "review-run-144-785b984692", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.7814079}
+{"kind": "review-start", "name": "review-run-144-e5b56812d2", "entries": 1}
+{"kind": "review-saved", "name": "review-run-144-e5b56812d2", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.7805851500000003}
+{"kind": "review-start", "name": "review-run-144-77feab678b", "entries": 1}
+{"kind": "review-saved", "name": "review-run-144-77feab678b", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.7795224000000003}
+{"kind": "generated-imported", "name": "batch-145", "remainingUSD": 3.774253682}
+{"kind": "review-start", "name": "review-run-145-528bb950ce", "entries": 2}
+{"kind": "review-saved", "name": "review-run-145-528bb950ce", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.771315032}
+{"kind": "review-start", "name": "review-run-145-bceb4f4589", "entries": 1}
+{"kind": "review-saved", "name": "review-run-145-bceb4f4589", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.770391032}
+{"kind": "review-start", "name": "review-run-145-8fc757168e", "entries": 1}
+{"kind": "review-saved", "name": "review-run-145-8fc757168e", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.768827132}
+{"kind": "review-start", "name": "review-run-145-651e8c4069", "entries": 1}
+{"kind": "review-saved", "name": "review-run-145-651e8c4069", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.767919482}
+{"kind": "review-start", "name": "review-run-145-4b4bbf715d", "entries": 1}
+{"kind": "review-saved", "name": "review-run-145-4b4bbf715d", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.766532732}
+{"kind": "review-start", "name": "review-run-145-a758601215", "entries": 2}
+{"kind": "review-saved", "name": "review-run-145-a758601215", "passCount": 1, "disputes": 1, "pending": 0, "remainingUSD": 3.765418532}
+{"kind": "generated-imported", "name": "batch-146", "remainingUSD": 3.761224564}
+{"kind": "review-start", "name": "review-run-146-6e13ae2376", "entries": 2}
+{"kind": "review-saved", "name": "review-run-146-6e13ae2376", "passCount": 0, "disputes": 2, "pending": 0, "remainingUSD": 3.758676814}
+{"kind": "review-start", "name": "review-run-146-eed2ef9d13", "entries": 1}
+{"kind": "review-saved", "name": "review-run-146-eed2ef9d13", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.7579290640000003}
+{"kind": "generated-imported", "name": "batch-147", "remainingUSD": 3.753072096}
+{"kind": "review-start", "name": "review-run-147-c7e6c43802", "entries": 1}
+{"kind": "review-saved", "name": "review-run-147-c7e6c43802", "passCount": 0, "disputes": 1, "pending": 0, "remainingUSD": 3.752405346}
+{"kind": "review-start", "name": "review-run-147-50074f859b", "entries": 2}
+{"kind": "review-saved", "name": "review-run-147-50074f859b", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.751685046}
+{"kind": "review-start", "name": "review-run-147-7353658323", "entries": 2}
+{"kind": "review-saved", "name": "review-run-147-7353658323", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.7498926960000003}
+{"kind": "review-start", "name": "review-run-147-1e1e5a3af0", "entries": 2}
+{"kind": "review-saved", "name": "review-run-147-1e1e5a3af0", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.748778496}
+{"kind": "review-start", "name": "review-run-147-10f32ba69b", "entries": 1}
+{"kind": "review-saved", "name": "review-run-147-10f32ba69b", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.7478666460000003}
+{"kind": "generated-imported", "name": "batch-148", "remainingUSD": 3.743532728}
+{"kind": "review-start", "name": "review-run-148-6d50ecda7c", "entries": 1}
+{"kind": "review-saved", "name": "review-run-148-6d50ecda7c", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.7422460280000003}
+{"kind": "review-start", "name": "review-run-148-df4a51c734", "entries": 1}
+{"kind": "review-saved", "name": "review-run-148-df4a51c734", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.741085628}
+{"kind": "review-start", "name": "review-run-148-5aa20ee8c3", "entries": 1}
+{"kind": "review-saved", "name": "review-run-148-5aa20ee8c3", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.740511128}
+{"kind": "review-start", "name": "review-run-148-cb00be22e3", "entries": 1}
+{"kind": "review-saved", "name": "review-run-148-cb00be22e3", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.739902578}
+{"kind": "review-start", "name": "review-run-148-03ae7c0bea", "entries": 2}
+{"kind": "review-saved", "name": "review-run-148-03ae7c0bea", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.7386398780000003}
+{"kind": "review-start", "name": "review-run-148-7774604d5e", "entries": 1}
+{"kind": "review-saved", "name": "review-run-148-7774604d5e", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.737547128}
+{"kind": "review-start", "name": "review-run-148-e9a76930ea", "entries": 1}
+{"kind": "review-saved", "name": "review-run-148-e9a76930ea", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.736723328}
+{"kind": "generated-imported", "name": "batch-149", "remainingUSD": 3.73350391}
+{"kind": "review-start", "name": "review-run-149-be8837d2c6", "entries": 1}
+{"kind": "review-saved", "name": "review-run-149-be8837d2c6", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.7325877100000002}
+{"kind": "review-start", "name": "review-run-149-70f0285ae7", "entries": 2}
+{"kind": "review-saved", "name": "review-run-149-70f0285ae7", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.73185316}
+{"kind": "review-start", "name": "review-run-149-fcf98d5473", "entries": 1}
+{"kind": "review-saved", "name": "review-run-149-fcf98d5473", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.73125271}
+{"kind": "review-start", "name": "review-run-149-b307f08b4d", "entries": 1}
+{"kind": "review-saved", "name": "review-run-149-b307f08b4d", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.7300614100000002}
+{"kind": "review-start", "name": "review-run-149-fd92a62a0c", "entries": 1}
+{"kind": "review-saved", "name": "review-run-149-fd92a62a0c", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.72908581}
+{"kind": "review-start", "name": "review-run-149-6e98723af1", "entries": 2}
+{"kind": "review-saved", "name": "review-run-149-6e98723af1", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.72745201}
+{"kind": "generated-imported", "name": "batch-150", "remainingUSD": 3.723345642}
+{"kind": "review-start", "name": "review-run-150-84aa7cc730", "entries": 1}
+{"kind": "review-saved", "name": "review-run-150-84aa7cc730", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.722708592}
+{"kind": "review-start", "name": "review-run-150-69a4905a7e", "entries": 1}
+{"kind": "review-saved", "name": "review-run-150-69a4905a7e", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.721779942}
+{"kind": "review-start", "name": "review-run-150-0053cd5f6f", "entries": 1}
+{"kind": "review-saved", "name": "review-run-150-0053cd5f6f", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.7201158420000002}
+{"kind": "review-start", "name": "review-run-150-3baee81e07", "entries": 2}
+{"kind": "review-saved", "name": "review-run-150-3baee81e07", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.7191832920000003}
+{"kind": "review-start", "name": "review-run-150-3484a78ec0", "entries": 1}
+{"kind": "review-saved", "name": "review-run-150-3484a78ec0", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.718655442}
+{"kind": "review-start", "name": "review-run-150-7bda244e39", "entries": 1}
+{"kind": "review-saved", "name": "review-run-150-7bda244e39", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.717731892}
+{"kind": "review-start", "name": "review-run-150-33b6ec7ad1", "entries": 1}
+{"kind": "review-saved", "name": "review-run-150-33b6ec7ad1", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.716574642}
+{"kind": "review-start", "name": "review-run-150-c42806dc9d", "entries": 1}
+{"kind": "review-saved", "name": "review-run-150-c42806dc9d", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.715098342}
+{"kind": "generated-imported", "name": "batch-151", "remainingUSD": 3.711535874}
+{"kind": "review-start", "name": "review-run-151-ad40fb25c9", "entries": 1}
+{"kind": "review-saved", "name": "review-run-151-ad40fb25c9", "passCount": 0, "disputes": 1, "pending": 0, "remainingUSD": 3.709623524}
+{"kind": "review-start", "name": "review-run-151-3ea2f8986b", "entries": 1}
+{"kind": "review-saved", "name": "review-run-151-3ea2f8986b", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.708714374}
+{"kind": "review-start", "name": "review-run-151-503527a906", "entries": 1}
+{"kind": "review-saved", "name": "review-run-151-503527a906", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.708137174}
+{"kind": "review-start", "name": "review-run-151-2742b08770", "entries": 1}
+{"kind": "review-saved", "name": "review-run-151-2742b08770", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.707287874}
+{"kind": "review-start", "name": "review-run-151-341c3700f5", "entries": 1}
+{"kind": "review-saved", "name": "review-run-151-341c3700f5", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.706549124}
+{"kind": "review-start", "name": "review-run-151-41ee9480d2", "entries": 2}
+{"kind": "review-saved", "name": "review-run-151-41ee9480d2", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.704658674}
+{"kind": "review-start", "name": "review-run-151-684c00a981", "entries": 1}
+{"kind": "review-saved", "name": "review-run-151-684c00a981", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.703923374}
+{"kind": "review-start", "name": "review-run-151-52d1643466", "entries": 1}
+{"kind": "review-saved", "name": "review-run-151-52d1643466", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.703060724}
+{"kind": "review-start", "name": "review-run-151-d57a61c22e", "entries": 1}
+{"kind": "review-saved", "name": "review-run-151-d57a61c22e", "passCount": 0, "disputes": 0, "pending": 1, "remainingUSD": 3.701936324}
+{"kind": "generated-imported", "name": "batch-152", "remainingUSD": 3.6984001060000002}
+{"kind": "review-start", "name": "review-run-152-ece82dd81d", "entries": 1}
+{"kind": "review-saved", "name": "review-run-152-ece82dd81d", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.6973256560000003}
+{"kind": "review-start", "name": "review-run-152-07f1e3bf87", "entries": 1}
+{"kind": "review-saved", "name": "review-run-152-07f1e3bf87", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.696520756}
+{"kind": "review-start", "name": "review-run-152-ce05e0eae1", "entries": 1}
+{"kind": "review-saved", "name": "review-run-152-ce05e0eae1", "passCount": 0, "disputes": 0, "pending": 1, "remainingUSD": 3.6949730560000003}
+{"kind": "review-start", "name": "review-run-152-ed1bf9d589", "entries": 1}
+{"kind": "review-saved", "name": "review-run-152-ed1bf9d589", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.694264756}
+{"kind": "review-start", "name": "review-run-152-602d6bd8d9", "entries": 2}
+{"kind": "review-saved", "name": "review-run-152-602d6bd8d9", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.693179056}
+{"kind": "review-start", "name": "review-run-152-f12cda027e", "entries": 1}
+{"kind": "review-saved", "name": "review-run-152-f12cda027e", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.6925747060000003}
+{"kind": "review-start", "name": "review-run-152-2140561ec9", "entries": 1}
+{"kind": "review-saved", "name": "review-run-152-2140561ec9", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.691820506}
+{"kind": "review-start", "name": "review-run-152-0b66c6f3a5", "entries": 1}
+{"kind": "review-saved", "name": "review-run-152-0b66c6f3a5", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.690661606}
+{"kind": "generated-imported", "name": "batch-153", "remainingUSD": 3.686246688}
+{"kind": "review-start", "name": "review-run-153-20016369bc", "entries": 2}
+{"kind": "review-saved", "name": "review-run-153-20016369bc", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.684582288}
+{"kind": "review-start", "name": "review-run-153-4bbc5f88bd", "entries": 1}
+{"kind": "review-saved", "name": "review-run-153-4bbc5f88bd", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.684013938}
+{"kind": "review-start", "name": "review-run-153-ea2255827f", "entries": 1}
+{"kind": "review-saved", "name": "review-run-153-ea2255827f", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.683335788}
+{"kind": "review-start", "name": "review-run-153-81d39e767f", "entries": 1}
+{"kind": "review-saved", "name": "review-run-153-81d39e767f", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.682369488}
+{"kind": "review-start", "name": "review-run-153-052b502860", "entries": 1}
+{"kind": "review-saved", "name": "review-run-153-052b502860", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.681400188}
+{"kind": "review-start", "name": "review-run-153-ef0bb8bced", "entries": 2}
+{"kind": "review-saved", "name": "review-run-153-ef0bb8bced", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.680566638}
+{"kind": "generated-imported", "name": "batch-154", "remainingUSD": 3.67599137}
+{"kind": "review-start", "name": "review-run-154-fbce9d31b2", "entries": 1}
+{"kind": "review-saved", "name": "review-run-154-fbce9d31b2", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.67501697}
+{"kind": "review-start", "name": "review-run-154-72e9e86345", "entries": 1}
+{"kind": "review-saved", "name": "review-run-154-72e9e86345", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.6742038200000002}
+{"kind": "review-start", "name": "review-run-154-8ae9a080ba", "entries": 1}
+{"kind": "review-saved", "name": "review-run-154-8ae9a080ba", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.6729790700000002}
+{"kind": "review-start", "name": "review-run-154-a4fa655b07", "entries": 1}
+{"kind": "review-saved", "name": "review-run-154-a4fa655b07", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.67207607}
+{"kind": "review-start", "name": "review-run-154-5ad7f3fbd8", "entries": 1}
+{"kind": "review-saved", "name": "review-run-154-5ad7f3fbd8", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.6710605700000003}
+{"kind": "review-start", "name": "review-run-154-01ccbc8c48", "entries": 1}
+{"kind": "review-saved", "name": "review-run-154-01ccbc8c48", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.6701484200000003}
+{"kind": "generated-imported", "name": "batch-155", "remainingUSD": 3.665729152}
+{"kind": "review-start", "name": "review-run-155-a8fd746cc8", "entries": 1}
+{"kind": "review-saved", "name": "review-run-155-a8fd746cc8", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.6650309020000003}
+{"kind": "review-start", "name": "review-run-155-1d9b398d55", "entries": 1}
+{"kind": "review-saved", "name": "review-run-155-1d9b398d55", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.663742702}
+{"kind": "review-start", "name": "review-run-155-0da9493f07", "entries": 1}
+{"kind": "review-saved", "name": "review-run-155-0da9493f07", "passCount": 0, "disputes": 1, "pending": 0, "remainingUSD": 3.662674102}
+{"kind": "review-start", "name": "review-run-155-55599efdae", "entries": 1}
+{"kind": "review-saved", "name": "review-run-155-55599efdae", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.662048452}
+{"kind": "review-start", "name": "review-run-155-4af1dd4dc7", "entries": 1}
+{"kind": "review-saved", "name": "review-run-155-4af1dd4dc7", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.6607230520000003}
+{"kind": "review-start", "name": "review-run-155-1bf56ea7a8", "entries": 1}
+{"kind": "review-saved", "name": "review-run-155-1bf56ea7a8", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.658966552}
+{"kind": "review-start", "name": "review-run-155-7d73e5ae8a", "entries": 1}
+{"kind": "review-saved", "name": "review-run-155-7d73e5ae8a", "passCount": 0, "disputes": 1, "pending": 0, "remainingUSD": 3.6583077520000002}
+{"kind": "review-start", "name": "review-run-155-26afb8f7d1", "entries": 1}
+{"kind": "review-saved", "name": "review-run-155-26afb8f7d1", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.6576140020000003}
+{"kind": "review-start", "name": "review-run-155-a358fd5189", "entries": 1}
+{"kind": "review-saved", "name": "review-run-155-a358fd5189", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.656749402}
+{"kind": "review-start", "name": "review-run-155-dd24010b02", "entries": 1}
+{"kind": "review-saved", "name": "review-run-155-dd24010b02", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.6557021020000002}
+{"kind": "generated-imported", "name": "batch-156", "remainingUSD": 3.651288084}
+{"kind": "review-start", "name": "review-run-156-4372ae9ab6", "entries": 2}
+{"kind": "review-saved", "name": "review-run-156-4372ae9ab6", "passCount": 1, "disputes": 0, "pending": 1, "remainingUSD": 3.649928934}
+{"kind": "review-start", "name": "review-run-156-4858d43250", "entries": 2}
+{"kind": "review-saved", "name": "review-run-156-4858d43250", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.646703934}
+{"kind": "review-start", "name": "review-run-156-25447ca174", "entries": 2}
+{"kind": "review-saved", "name": "review-run-156-25447ca174", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.645363384}
+{"kind": "review-start", "name": "review-run-156-b3b8e971fd", "entries": 1}
+{"kind": "review-saved", "name": "review-run-156-b3b8e971fd", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.643896234}
+{"kind": "review-start", "name": "review-run-156-341bf9f898", "entries": 1}
+{"kind": "review-saved", "name": "review-run-156-341bf9f898", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.642959634}
+{"kind": "technical-call-pending", "name": "batch-157", "error": "Unexpected model or incomplete response; saved for escalation"}
+{"kind": "generated-imported", "name": "batch-158", "remainingUSD": 3.6327188980000003}
+{"kind": "review-start", "name": "review-run-158-cd46bd394f", "entries": 2}
+{"kind": "review-saved", "name": "review-run-158-cd46bd394f", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.631804348}
+{"kind": "review-start", "name": "review-run-158-79c1551f0d", "entries": 1}
+{"kind": "review-saved", "name": "review-run-158-79c1551f0d", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.630552748}
+{"kind": "review-start", "name": "review-run-158-5fe0463157", "entries": 1}
+{"kind": "review-saved", "name": "review-run-158-5fe0463157", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.629662348}
+{"kind": "review-start", "name": "review-run-158-31f18543b7", "entries": 2}
+{"kind": "review-saved", "name": "review-run-158-31f18543b7", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.626812798}
+{"kind": "review-start", "name": "review-run-158-b0b5f52bf0", "entries": 1}
+{"kind": "review-saved", "name": "review-run-158-b0b5f52bf0", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.625885648}
+{"kind": "generated-imported", "name": "batch-159", "remainingUSD": 3.62101638}
+{"kind": "review-start", "name": "review-run-159-ebf0dbbf5c", "entries": 1}
+{"kind": "review-saved", "name": "review-run-159-ebf0dbbf5c", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.62017353}
+{"kind": "review-start", "name": "review-run-159-a3e358c9be", "entries": 1}
+{"kind": "review-saved", "name": "review-run-159-a3e358c9be", "passCount": 0, "disputes": 0, "pending": 1, "remainingUSD": 3.61916613}
+{"kind": "review-start", "name": "review-run-159-67e09255f9", "entries": 2}
+{"kind": "review-saved", "name": "review-run-159-67e09255f9", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.6179139300000003}
+{"kind": "review-start", "name": "review-run-159-a0133ede79", "entries": 1}
+{"kind": "review-saved", "name": "review-run-159-a0133ede79", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.61615848}
+{"kind": "review-start", "name": "review-run-159-7ee35fc226", "entries": 1}
+{"kind": "review-saved", "name": "review-run-159-7ee35fc226", "passCount": 0, "disputes": 1, "pending": 0, "remainingUSD": 3.61498008}
+{"kind": "review-start", "name": "review-run-159-3ebfd89114", "entries": 1}
+{"kind": "review-saved", "name": "review-run-159-3ebfd89114", "passCount": 0, "disputes": 1, "pending": 0, "remainingUSD": 3.61376013}
+{"kind": "generated-imported", "name": "batch-160", "remainingUSD": 3.609569612}
+{"kind": "review-start", "name": "review-run-160-faf44f68fc", "entries": 2}
+{"kind": "review-saved", "name": "review-run-160-faf44f68fc", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.607665512}
+{"kind": "review-start", "name": "review-run-160-2db71f8a1f", "entries": 1}
+{"kind": "review-saved", "name": "review-run-160-2db71f8a1f", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.6062292620000003}
+{"kind": "review-start", "name": "review-run-160-a433d06da4", "entries": 2}
+{"kind": "review-saved", "name": "review-run-160-a433d06da4", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.604294862}
+{"kind": "review-start", "name": "review-run-160-58ad431851", "entries": 2}
+{"kind": "review-saved", "name": "review-run-160-58ad431851", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.603310562}
+{"kind": "review-start", "name": "review-run-160-84a3ee3e6f", "entries": 1}
+{"kind": "review-saved", "name": "review-run-160-84a3ee3e6f", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.6026888120000002}
+{"kind": "review-start", "name": "review-run-160-b0d5ac2f5e", "entries": 1}
+{"kind": "review-saved", "name": "review-run-160-b0d5ac2f5e", "passCount": 0, "disputes": 0, "pending": 1, "remainingUSD": 3.601909412}
+{"kind": "generated-imported", "name": "batch-161", "remainingUSD": 3.587615344}
+{"kind": "review-start", "name": "review-run-161-15efd72a2c", "entries": 1}
+{"kind": "review-saved", "name": "review-run-161-15efd72a2c", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.591784026}
+{"kind": "review-start", "name": "review-run-161-66a97aba3c", "entries": 1}
+{"kind": "review-saved", "name": "review-run-161-66a97aba3c", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.590896176}
+{"kind": "review-start", "name": "review-run-161-1d80347290", "entries": 1}
+{"kind": "review-saved", "name": "review-run-161-1d80347290", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.589306176}
+{"kind": "review-start", "name": "review-run-161-d76e1b20be", "entries": 1}
+{"kind": "review-saved", "name": "review-run-161-d76e1b20be", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.5859911760000003}
+{"kind": "review-start", "name": "review-run-161-98af1b2b4e", "entries": 1}
+{"kind": "review-saved", "name": "review-run-161-98af1b2b4e", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.584788326}
+{"kind": "review-start", "name": "review-run-161-3eddc21559", "entries": 1}
+{"kind": "review-saved", "name": "review-run-161-3eddc21559", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.584084076}
+{"kind": "review-start", "name": "review-run-161-f1e0e4f8c9", "entries": 2}
+{"kind": "review-saved", "name": "review-run-161-f1e0e4f8c9", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.5823964260000003}
+{"kind": "generated-imported", "name": "batch-162", "remainingUSD": 3.5781030080000003}
+{"kind": "review-start", "name": "review-run-162-3663b2ee82", "entries": 2}
+{"kind": "review-saved", "name": "review-run-162-3663b2ee82", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.575424908}
+{"kind": "review-start", "name": "review-run-162-0814943eeb", "entries": 2}
+{"kind": "review-saved", "name": "review-run-162-0814943eeb", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.5746273580000003}
+{"kind": "review-start", "name": "review-run-162-330ec75284", "entries": 2}
+{"kind": "review-saved", "name": "review-run-162-330ec75284", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.571359008}
+{"kind": "review-start", "name": "review-run-162-90b6cf1359", "entries": 1}
+{"kind": "review-saved", "name": "review-run-162-90b6cf1359", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.570066308}
+{"kind": "review-start", "name": "review-run-162-71841f6cc0", "entries": 2}
+{"kind": "review-saved", "name": "review-run-162-71841f6cc0", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.568517108}
+{"kind": "generated-imported", "name": "batch-163", "remainingUSD": 3.56497594}
+{"kind": "review-start", "name": "review-run-163-552d104772", "entries": 1}
+{"kind": "review-saved", "name": "review-run-163-552d104772", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.56391379}
+{"kind": "review-start", "name": "review-run-163-8337d8c70a", "entries": 1}
+{"kind": "review-saved", "name": "review-run-163-8337d8c70a", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.56320069}
+{"kind": "review-start", "name": "review-run-163-8fbe3112b7", "entries": 2}
+{"kind": "review-saved", "name": "review-run-163-8fbe3112b7", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.56189014}
+{"kind": "review-start", "name": "review-run-163-a7bcaa825a", "entries": 1}
+{"kind": "review-saved", "name": "review-run-163-a7bcaa825a", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.5612092900000003}
+{"kind": "review-start", "name": "review-run-163-45a65ab274", "entries": 2}
+{"kind": "review-saved", "name": "review-run-163-45a65ab274", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.55858444}
+{"kind": "review-start", "name": "review-run-163-82c0b9ae44", "entries": 1}
+{"kind": "review-saved", "name": "review-run-163-82c0b9ae44", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.55775914}
+{"kind": "generated-imported", "name": "batch-164", "remainingUSD": 3.5530569720000003}
+{"kind": "review-start", "name": "review-run-164-a0ad4fa5b7", "entries": 1}
+{"kind": "review-saved", "name": "review-run-164-a0ad4fa5b7", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.551740872}
+{"kind": "review-start", "name": "review-run-164-3cbcd9f8c2", "entries": 2}
+{"kind": "review-saved", "name": "review-run-164-3cbcd9f8c2", "passCount": 2, "disputes": 0, "pending": 0, "remainingUSD": 3.5509370220000003}
+{"kind": "review-start", "name": "review-run-164-29bf6bcddb", "entries": 2}
+{"kind": "review-saved", "name": "review-run-164-29bf6bcddb", "passCount": 0, "disputes": 2, "pending": 0, "remainingUSD": 3.547940022}
+{"kind": "review-start", "name": "review-run-164-21fdc5683a", "entries": 1}
+{"kind": "review-saved", "name": "review-run-164-21fdc5683a", "passCount": 1, "disputes": 0, "pending": 0, "remainingUSD": 3.5469588720000003}
