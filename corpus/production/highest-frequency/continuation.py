@@ -30,21 +30,28 @@ def seen():
  for f in (inputs/'review-evidence').glob('*.json'):
   j=json.loads(f.read_text())
   for d in j.get('decisions',[]):judged.setdefault(d.get('unit'),set()).add(d.get('inputHash'))
-  if j.get('paidReview'):
+  if j.get('paidReview') and j.get('pending'):
    request=json.loads((p/(j['paidReview']+'-job.json')).read_text())
    hashes={x['entry_id']:x['inputHash'] for x in json.loads(request['body']['messages'][1]['content'])}
    for d in j.get('pending',[]):judged.setdefault('lexical:'+d['entry_id'],set()).add(hashes[d['entry_id']])
  return judged
 
-def review_batch(batch):
- snapshot=json.loads((p/(batch+'-records.json')).read_text());judged=seen()
+def review_batch(batch,judged=None):
+ snapshot=json.loads((p/(batch+'-records.json')).read_text())
+ if judged is None:judged=seen()
+ hashes={r['entry_id']:snapshot['inputUnits'][r['lemma']]['lexical:'+r['entry_id']] for r in snapshot['records']}
+ def remember(artifact):
+  for d in artifact['decisions']:judged.setdefault(d['unit'],set()).add(d['inputHash'])
+  for d in artifact.get('pending',[]):judged.setdefault('lexical:'+d['entry_id'],set()).add(hashes[d['entry_id']])
  pending=[r for r in snapshot['records'] if snapshot['inputUnits'][r['lemma']]['lexical:'+r['entry_id']] not in judged.get('lexical:'+r['entry_id'],set())]
  for group in review.review_groups(pending):
   ids=[r['entry_id'] for r in group]
   name='review-run-'+batch.removeprefix('batch-')+'-'+paid.fingerprint(ids)[:10]
   if (p/(name+'.reserved')).exists():
    if (p/(name+'-decisions.json')).exists():
-    try:atomic_write(inputs/'review-evidence'/(name+'.json'),preflight_review(review.review_artifact(name),inputs))
+    try:
+     artifact=preflight_review(review.review_artifact(name),inputs)
+     atomic_write(inputs/'review-evidence'/(name+'.json'),artifact);remember(artifact)
     except Exception as e:event('review-import-pending',name=name,error=str(e))
    continue
   try:
@@ -56,6 +63,7 @@ def review_batch(batch):
    artifact=review.review_artifact(name)
    preflight_review(artifact,inputs)
    atomic_write(inputs/'review-evidence'/(name+'.json'),artifact)
+   remember(artifact)
    event('review-saved',name=name,passCount=sum(d['verdict']=='pass' for d in artifact['decisions']),disputes=sum(d['verdict']=='dispute' for d in artifact['decisions']),pending=len(artifact['pending']),remainingUSD=remaining())
   except BudgetStop:raise
   except Exception as e:event('review-local-pending',name=name,error=str(e))
@@ -68,7 +76,8 @@ def main():
    if not (p/(batch+'-records.json')).exists():
     try:importer.integrate(batch);event('saved-generation-imported',name=batch)
     except Exception as e:event('import-pending',name=batch,error=str(e))
-  for f in sorted(p.glob('batch-*-records.json')):review_batch(f.name.removesuffix('-records.json'))
+  judged=seen()
+  for f in sorted(p.glob('batch-*-records.json')):review_batch(f.name.removesuffix('-records.json'),judged)
   event('saved-review-backlog-processed',remainingUSD=remaining())
   queue=json.loads((p/'routine-selection.json').read_text())['entries']
   for number in range(86,1000):
@@ -86,7 +95,7 @@ def main():
    try:importer.integrate(name)
    except Exception as e:event('import-pending',name=name,error=str(e));continue
    event('generated-imported',name=name,remainingUSD=remaining())
-   review_batch(name)
+   review_batch(name,judged)
   event('routine-execution-ended',remainingUSD=remaining())
  except BudgetStop as e:event('budget-block',reason=str(e),remainingUSD=remaining())
  except Exception as e:

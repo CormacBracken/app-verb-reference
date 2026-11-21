@@ -1,0 +1,678 @@
+{
+  "ticket": "app-5u1.2.2.5",
+  "method": "Revisit conservative dictionary prefilter exclusions through bounded DeepSeek evidence-based generation; preserve source-gap, pronominal-adapter and maintainer-assigned Sol work. New imports require fresh Terra review; generation never grants approval.",
+  "entries": [
+    {
+      "count": 445382,
+      "id": "es:entry-05694",
+      "lemma": "haber",
+      "line": 290111,
+      "position": 6,
+      "reason": "restricted dictionary evidence pending"
+    },
+    {
+      "count": 89994,
+      "id": "es:entry-07152",
+      "lemma": "parecer",
+      "line": 430794,
+      "position": 35,
+      "reason": "restricted dictionary evidence pending"
+    },
+    {
+      "count": 83494,
+      "id": "es:entry-05081",
+      "lemma": "esperar",
+      "line": 238517,
+      "position": 43,
+      "reason": "restricted dictionary evidence pending"
+    },
+    {
+      "count": 59141,
+      "id": "es:entry-03058",
+      "lemma": "desarrollar",
+      "line": 174840,
+      "position": 66,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 48656,
+      "id": "es:entry-06976",
+      "lemma": "ocurrir",
+      "line": 415883,
+      "position": 85,
+      "reason": "restricted dictionary evidence pending"
+    },
+    {
+      "count": 46147,
+      "id": "es:entry-00694",
+      "lemma": "aparecer",
+      "line": 44725,
+      "position": 91,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 43990,
+      "id": "es:entry-02463",
+      "lemma": "continuar",
+      "line": 143687,
+      "position": 97,
+      "reason": "restricted dictionary evidence pending"
+    },
+    {
+      "count": 29174,
+      "id": "es:entry-09536",
+      "lemma": "suceder",
+      "line": 559385,
+      "position": 152,
+      "reason": "restricted dictionary evidence pending"
+    },
+    {
+      "count": 28039,
+      "id": "es:entry-09801",
+      "lemma": "tocar",
+      "line": 581892,
+      "position": 161,
+      "reason": "restricted dictionary evidence pending"
+    },
+    {
+      "count": 27295,
+      "id": "es:entry-07641",
+      "lemma": "preparar",
+      "line": 468437,
+      "position": 164,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 12319,
+      "id": "es:entry-01593",
+      "lemma": "beneficiar",
+      "line": 77794,
+      "position": 347,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 11316,
+      "id": "es:entry-05489",
+      "lemma": "fortalecer",
+      "line": 269470,
+      "position": 372,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 11087,
+      "id": "es:entry-02305",
+      "lemma": "comprometer",
+      "line": 133789,
+      "position": 382,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 10001,
+      "id": "es:entry-01577",
+      "lemma": "bastar",
+      "line": 75944,
+      "position": 415,
+      "reason": "restricted dictionary evidence pending"
+    },
+    {
+      "count": 9073,
+      "id": "es:entry-04857",
+      "lemma": "entrenar",
+      "line": 228854,
+      "position": 448,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 8182,
+      "id": "es:entry-05008",
+      "lemma": "esconder",
+      "line": 234963,
+      "position": 478,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 6647,
+      "id": "es:entry-05373",
+      "lemma": "fallar",
+      "line": 258592,
+      "position": 548,
+      "reason": "restricted dictionary evidence pending"
+    },
+    {
+      "count": 5773,
+      "id": "es:entry-08931",
+      "lemma": "reír",
+      "line": 506536,
+      "position": 593,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 5260,
+      "id": "es:entry-07856",
+      "lemma": "quejar",
+      "line": 485767,
+      "position": 621,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 4990,
+      "id": "es:entry-01029",
+      "lemma": "atrever",
+      "line": 60569,
+      "position": 643,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 4194,
+      "id": "es:entry-05280",
+      "lemma": "expandir",
+      "line": 251885,
+      "position": 700,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 3952,
+      "id": "es:entry-09614",
+      "lemma": "suscribir",
+      "line": 567048,
+      "position": 724,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 3231,
+      "id": "es:entry-02449",
+      "lemma": "contactar",
+      "line": 142544,
+      "position": 808,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 2339,
+      "id": "es:entry-06833",
+      "lemma": "mudar",
+      "line": 395248,
+      "position": 944,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 2082,
+      "id": "es:entry-00238",
+      "lemma": "adherir",
+      "line": 10481,
+      "position": 998,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 2047,
+      "id": "es:entry-07765",
+      "lemma": "propagar",
+      "line": 476949,
+      "position": 1007,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 2029,
+      "id": "es:entry-00228",
+      "lemma": "adecuar",
+      "line": 9927,
+      "position": 1011,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 2008,
+      "id": "es:entry-02705",
+      "lemma": "culpar",
+      "line": 160645,
+      "position": 1017,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 1884,
+      "id": "es:entry-00070",
+      "lemma": "abstener",
+      "line": 3000,
+      "position": 1055,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 1787,
+      "id": "es:entry-00178",
+      "lemma": "acontecer",
+      "line": 7222,
+      "position": 1084,
+      "reason": "restricted dictionary evidence pending"
+    },
+    {
+      "count": 1772,
+      "id": "es:entry-09052",
+      "lemma": "secar",
+      "line": 532147,
+      "position": 1088,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 1618,
+      "id": "es:entry-04047",
+      "lemma": "disfrazar",
+      "line": 199165,
+      "position": 1134,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 1604,
+      "id": "es:entry-07926",
+      "lemma": "reabrir",
+      "line": 491932,
+      "position": 1141,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 1512,
+      "id": "es:entry-03954",
+      "lemma": "devenir",
+      "line": 193029,
+      "position": 1175,
+      "reason": "restricted dictionary evidence pending"
+    },
+    {
+      "count": 1347,
+      "id": "es:entry-06115",
+      "lemma": "inquietar",
+      "line": 322386,
+      "position": 1239,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 1088,
+      "id": "es:entry-03676",
+      "lemma": "desnudar",
+      "line": 186748,
+      "position": 1370,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 1066,
+      "id": "es:entry-04562",
+      "lemma": "endurecer",
+      "line": 222128,
+      "position": 1389,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 1054,
+      "id": "es:entry-00517",
+      "lemma": "amanecer",
+      "line": 26954,
+      "position": 1397,
+      "reason": "restricted dictionary evidence pending"
+    },
+    {
+      "count": 1003,
+      "id": "es:entry-03199",
+      "lemma": "descomponer",
+      "line": 177655,
+      "position": 1432,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 857,
+      "id": "es:entry-00731",
+      "lemma": "apetecer",
+      "line": 45774,
+      "position": 1538,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 803,
+      "id": "es:entry-00707",
+      "lemma": "apegar",
+      "line": 45258,
+      "position": 1593,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 778,
+      "id": "es:entry-05538",
+      "lemma": "fugar",
+      "line": 274173,
+      "position": 1614,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 735,
+      "id": "es:entry-02830",
+      "lemma": "deformar",
+      "line": 167372,
+      "position": 1652,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 691,
+      "id": "es:entry-00978",
+      "lemma": "atañer",
+      "line": 58351,
+      "position": 1696,
+      "reason": "restricted dictionary evidence pending"
+    },
+    {
+      "count": 568,
+      "id": "es:entry-05219",
+      "lemma": "evaporar",
+      "line": 247000,
+      "position": 1849,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 553,
+      "id": "es:entry-09644",
+      "lemma": "tambalear",
+      "line": 569526,
+      "position": 1874,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 478,
+      "id": "es:entry-06288",
+      "lemma": "jactar",
+      "line": 335584,
+      "position": 1967,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 475,
+      "id": "es:entry-00094",
+      "lemma": "acampar",
+      "line": 3937,
+      "position": 1971,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 442,
+      "id": "es:entry-07875",
+      "lemma": "radicalizar",
+      "line": 488619,
+      "position": 2031,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 429,
+      "id": "es:entry-00088",
+      "lemma": "acaecer",
+      "line": 3782,
+      "position": 2052,
+      "reason": "restricted dictionary evidence pending"
+    },
+    {
+      "count": 422,
+      "id": "es:entry-07522",
+      "lemma": "preciar",
+      "line": 463377,
+      "position": 2063,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 413,
+      "id": "es:entry-00299",
+      "lemma": "afeitar",
+      "line": 13784,
+      "position": 2083,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 386,
+      "id": "es:entry-05697",
+      "lemma": "habituar",
+      "line": 290481,
+      "position": 2146,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 369,
+      "id": "es:entry-00346",
+      "lemma": "agolpar",
+      "line": 16460,
+      "position": 2172,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 284,
+      "id": "es:entry-05849",
+      "lemma": "humedecer",
+      "line": 305232,
+      "position": 2393,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 275,
+      "id": "es:entry-08028",
+      "lemma": "rebosar",
+      "line": 494175,
+      "position": 2415,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 268,
+      "id": "es:entry-09406",
+      "lemma": "solidificar",
+      "line": 551670,
+      "position": 2430,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 247,
+      "id": "es:entry-04933",
+      "lemma": "erar",
+      "line": 231910,
+      "position": 2500,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 243,
+      "id": "es:entry-05394",
+      "lemma": "fatigar",
+      "line": 260382,
+      "position": 2512,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 242,
+      "id": "es:entry-10000",
+      "lemma": "tronar",
+      "line": 595105,
+      "position": 2517,
+      "reason": "restricted dictionary evidence pending"
+    },
+    {
+      "count": 236,
+      "id": "es:entry-09077",
+      "lemma": "semejar",
+      "line": 534500,
+      "position": 2535,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 229,
+      "id": "es:entry-06909",
+      "lemma": "nevar",
+      "line": 408497,
+      "position": 2568,
+      "reason": "restricted dictionary evidence pending"
+    },
+    {
+      "count": 220,
+      "id": "es:entry-00562",
+      "lemma": "amoldar",
+      "line": 29118,
+      "position": 2589,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 209,
+      "id": "es:entry-09878",
+      "lemma": "transmutar",
+      "line": 588243,
+      "position": 2638,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 208,
+      "id": "es:entry-00977",
+      "lemma": "ataviar",
+      "line": 58546,
+      "position": 2641,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 201,
+      "id": "es:entry-02267",
+      "lemma": "compadecer",
+      "line": 131548,
+      "position": 2670,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 189,
+      "id": "es:entry-04731",
+      "lemma": "enrarecer",
+      "line": 225652,
+      "position": 2724,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 176,
+      "id": "es:entry-01023",
+      "lemma": "atragantar",
+      "line": 60305,
+      "position": 2780,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 170,
+      "id": "es:entry-00361",
+      "lemma": "agrietar",
+      "line": 17436,
+      "position": 2807,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 154,
+      "id": "es:entry-00877",
+      "lemma": "arremolinar",
+      "line": 52880,
+      "position": 2891,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 145,
+      "id": "es:entry-03712",
+      "lemma": "desparecer",
+      "line": 187593,
+      "position": 2944,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 140,
+      "id": "es:entry-00631",
+      "lemma": "anochecer",
+      "line": 33808,
+      "position": 2975,
+      "reason": "restricted dictionary evidence pending"
+    },
+    {
+      "count": 135,
+      "id": "es:entry-09948",
+      "lemma": "trasvasar",
+      "line": 590644,
+      "position": 3015,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 126,
+      "id": "es:entry-02004",
+      "lemma": "checar",
+      "line": 113138,
+      "position": 3052,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 126,
+      "id": "es:entry-09933",
+      "lemma": "trasponer",
+      "line": 590313,
+      "position": 3060,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 126,
+      "id": "es:entry-09966",
+      "lemma": "triar",
+      "line": 592717,
+      "position": 3061,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 125,
+      "id": "es:entry-05719",
+      "lemma": "helar",
+      "line": 292373,
+      "position": 3063,
+      "reason": "restricted dictionary evidence pending"
+    },
+    {
+      "count": 120,
+      "id": "es:entry-03227",
+      "lemma": "descontinuar",
+      "line": 178545,
+      "position": 3091,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 117,
+      "id": "es:entry-00359",
+      "lemma": "agremiar",
+      "line": 17284,
+      "position": 3106,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 93,
+      "id": "es:entry-10185",
+      "lemma": "vigorizar",
+      "line": 612405,
+      "position": 3293,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 92,
+      "id": "es:entry-08537",
+      "lemma": "remedar",
+      "line": 508523,
+      "position": 3298,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 91,
+      "id": "es:entry-00584",
+      "lemma": "amueblar",
+      "line": 29954,
+      "position": 3300,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 88,
+      "id": "es:entry-05848",
+      "lemma": "humectar",
+      "line": 305203,
+      "position": 3330,
+      "reason": "no direct unrestricted personal gloss pending"
+    },
+    {
+      "count": 82,
+      "id": "es:entry-04880",
+      "lemma": "entubar",
+      "line": 229573,
+      "position": 3393,
+      "reason": "no direct unrestricted personal gloss pending"
+    }
+  ]
+}
