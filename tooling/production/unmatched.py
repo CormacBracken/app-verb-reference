@@ -13,9 +13,9 @@ from pathlib import Path
 from tooling.corpus.common import read, require
 
 
-def generate_records(root: Path) -> list[dict]:
+def generate_records(root: Path, assignments_path: Path | None = None) -> list[dict]:
     inputs = root / 'corpus/production'
-    saved = read(inputs / 'unmatched-assignments.json')
+    saved = read(assignments_path if assignments_path is not None else inputs / 'unmatched-assignments.json')
     inventory = {entry['id']: entry for entry in read(root / 'corpus/inventory.json')['entries']}
     matches = {entry['id']: entry for entry in read(inputs / 'matches.json')['entries']}
     require(saved['schemaVersion'] == 1 and isinstance(saved['assignments'], list),
