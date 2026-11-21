@@ -109,7 +109,10 @@ def reviews_for(inputs, units):
         try:
             review = boundary('read', path, lambda: read(path))
             reviewer = review['reviewer']
-            require(reviewer['kind'] == 'account-subagent' and
+            if reviewer['kind'] == 'external-api':
+                from tooling.production.compact_review import review_artifact
+                require(review == review_artifact(review['paidReview']), 'Unbound paid review')
+            require(reviewer['kind'] in ('account-subagent', 'external-api') and
                     all(isinstance(reviewer[field], str) and reviewer[field].strip()
                         for field in ('model', 'effort')), 'Unidentified reviewer')
             require(isinstance(review['decisions'], list), 'Missing decisions')

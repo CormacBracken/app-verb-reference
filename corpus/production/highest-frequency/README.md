@@ -61,3 +61,37 @@ python -m tooling.production.enrichment_import BATCH
 Successful generation and full morphological/English expansion do not themselves
 approve an entry. Independent review evidence is saved in `../review-evidence/`;
 the existing resumable production runner determines usability and bundling.
+
+## Worker policy from 21 November 2026
+
+The maintainer approved `../worker-policy.json` for the remainder of this ticket
+and for `.6` and `.7`. It supersedes the earlier requirement for Terra/Sol or a
+different model on every routine review. DeepSeek Flash 1017 low performs routine
+generation, separate fresh-context substantive review and triage. Review inputs
+exclude generator reasoning and prior verdicts. Deterministic code handles
+scheduling, full mechanical checks and accounting; no persistent account-model
+review coordinator is needed. Sol is reserved for narrowly assigned work.
+
+Terra low handles disputes, uncertain inferred assignments and a deterministic
+5% sample (stable numeric entry ID divisible by 20). Sampled passes remain
+pending Terra review. A substantive sample defect holds the affected pattern
+until correction and targeted review. Earlier valid reviews remain intact.
+Historical checker pins and the separate $2 cap per ticket are unchanged; paid
+review and retries use the same ledger as generation.
+
+For this highest-frequency ticket, prepare and execute a bounded review:
+
+```sh
+python -m tooling.production.compact_review prepare REVIEW --batch BATCH
+python -m tooling.production.enrichment dispatch REVIEW
+python -m tooling.production.compact_review import REVIEW
+```
+
+The dispatcher reserves the maximum request cost before network access. The
+review importer binds verdicts to the paid request, returned model, response,
+source evidence and exact lexical input hash. Generation responses cannot serve
+as review. Missing or uncertain judgments remain pending, and disputes are
+preserved. Review compact forms and diagnostic English examples; full 279-use
+coverage remains a deterministic build-time check. The existing paid dispatcher
+is scoped to this ticket; `.6` and `.7` must initialize their own cohort directory
+and ledger before paid execution, never reuse this ticket's budget.

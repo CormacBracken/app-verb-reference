@@ -1,0 +1,19 @@
+{
+  "effectiveDate": "2026-11-21",
+  "tickets": [
+    "app-5u1.2.2.5",
+    "app-5u1.2.2.6",
+    "app-5u1.2.2.7"
+  ],
+  "routineModel": "umans-deepseek-v4.1-flash-1017",
+  "routineEffort": "low",
+  "independentReview": "separate fresh request; no generator reasoning or other verdicts",
+  "targetedReviewer": {
+    "model": "gpt-6.1-terra",
+    "effort": "low",
+    "sampleModulo": 20,
+    "sampleRemainder": 0
+  },
+  "sol": "Only narrowly scoped implementation or difficult work explicitly assigned by maintainer; existing reserved difficult cases stay pending.",
+  "policy": "Use deterministic code for inventory matching, structured import, expansion, mechanical validation, scheduling and token/cost accounting. For model-assisted routine generation, independent review and triage, use Umans umans-deepseek-v4.1-flash-1017 with explicit low reasoning effort in bounded fresh requests. Generation and review may now use the same model, but must use separate fresh contexts: reviewers receive source evidence, compact lexical decisions and deterministic diagnostics, never generator reasoning or prior verdicts. Require a saved, current, substantive independent review for each completed entry; generation alone remains insufficient. Use GPT-6.1 Terra at low effort only for a small deterministic sample (initially 5%, one in twenty stable IDs), disputes, uncertain source-gap inferences and difficult cases requiring stronger independent review. Hold sampled or escalated entries pending that targeted review. If a Terra sample finds a substantive defect, hold the affected rule/sense pattern for correction and targeted review before further promotion. Avoid repeating unchanged linguistic reviews. Use GPT-6.1 Sol only for narrowly scoped implementation or difficult work explicitly assigned by the maintainer; keep the previously assigned difficult cases pending for Sol unless reassigned. Routine coordination must use code and saved outputs, not a persistent model coordinator or per-verb lead inspection. Review shared constructions once at their current hashes and compact decisions with representative diagnostics; do not send all 279 expanded cells for routine review. Preserve existing successful reviews and pinned historical checker identities/settings. Report measured usage by model, cached input, output/reasoning, retries and per-entry denominators. This maintainer-approved policy applies to the remainder of app-5u1.2.2.5 and to app-5u1.2.2.6 and app-5u1.2.2.7, superseding their earlier mandatory Sol/Terra-per-entry and different-model review requirements. Existing corpus coverage, evidence, mechanical checks, dispute preservation and separate US$2 per-ticket external API caps remain in force; paid review, failures and retries count against the same ticket cap. Do not transfer budgets. No remote push or Dolt sync is authorized."
+}
