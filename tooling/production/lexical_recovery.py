@@ -53,7 +53,7 @@ def routine_route(row, match, evidence):
     selected_notes=[note for note in notes if not re.search(
         r'not selected|not an issue',note,re.I)]
     text='; '.join(selected_notes)
-    if re.search(r'(?:source|gloss|English).*ambiguous|does not disambiguate|'
+    if re.search(r'(?:source|gloss|English).*ambiguous|(?:do|does) not (?:fully )?disambiguate|'
                  r'not fully disambiguated|exact.*(?:uncertain|unresolved)|'
                  r'nuance unresolved|valency.*(?:uncertain|mismatch)',text,re.I):
         return 'Selected source gloss or argument-frame ambiguity needs targeted evidence/adjudication'

@@ -13,7 +13,7 @@ from tooling.production import enrichment_import
 class LexicalRecoveryTests(unittest.TestCase):
     def test_source_triage_holds_missing_definitions_but_does_not_treat_unselected_aspect_as_defect(self):
         plan=read(recovery.paid.DEST/'lexical-recovery-plan.json')
-        for lemma,held in [('avaluar',True),('confabular',True),('cabrear',False),('conmutar',False),('amanecer',True),('pastar',True),('petrificar',True)]:
+        for lemma,held in [('avaluar',True),('confabular',True),('cabrear',False),('conmutar',False),('amanecer',True),('pastar',True),('petrificar',True),('compatibilizar',True)]:
             row=next(r for r in plan['entries'] if r['lemma']==lemma)
             evidence=read(recovery.paid.DEST/(row['originalBatch']+'-evidence.json'))['entries'][lemma]
             reason=recovery.routine_route(row,{'status':'exact-match'},evidence)
