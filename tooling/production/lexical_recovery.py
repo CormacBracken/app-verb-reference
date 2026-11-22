@@ -154,7 +154,7 @@ def run(max_batches):
                 verdicts['pending']+=len(artifact['pending'])
             escalation_path=paid.DEST/(name+'-escalations.json')
             checkpoint('reviewed',imported=len(records),verdicts=dict(verdicts),
-                       unresolved=len(read(escalation_path)['entries']) if escalation_path.exists() else 0,
+                       unresolved=len({row['entry_id'] for row in read(escalation_path)['entries']}) if escalation_path.exists() else 0,
                        remainingUSD=remaining(paid.DEST,'app-5u1.2.2.5'))
             completed.append(state.copy())
         except Exception as error:

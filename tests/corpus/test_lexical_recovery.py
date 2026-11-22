@@ -78,7 +78,7 @@ class LexicalRecoveryTests(unittest.TestCase):
             for name in ('first','second'):
                 write(root/(name+'-response.json'),{})
                 write(root/(name+'-records.json'),{'records':[]})
-                write(root/(name+'-escalations.json'),{'entries':[{'entry_id':'held'}]})
+                write(root/(name+'-escalations.json'),{'entries':[{'entry_id':'held'},{'entry_id':'held'}]})
             with patch.object(recovery.paid,'DEST',root),patch.object(recovery,'PLAN',root/'plan.json'),patch.object(recovery,'integrate') as integrate,patch.object(recovery,'remaining',return_value=1.0),patch.object(recovery.paid,'dispatch') as dispatch:
                 results=recovery.run(2)
                 self.assertEqual(['first','second'],[row['name'] for row in results])
