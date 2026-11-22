@@ -199,7 +199,7 @@ def apply(inputs, units, decisions, inventory=None, snapshot=None):
                                         fingerprint({'resolutionHash':digest,'member':member}))
             # A reviewed boundary establishes nonmembership but cannot erase a dispute.
             elif membership['kind'] == 'boundary':
-                if active_pass(decisions,'membership:'+resolution['id']+':'+member['entry_id'],
+                if member['inputHash'] == current and active_pass(decisions,'membership:'+resolution['id']+':'+member['entry_id'],
                                fingerprint({'resolutionHash':digest,'member':member})):
                     continue
             approval = any(d['unit'] == unit and d['inputHash'] == current and d['verdict'] == 'pass'

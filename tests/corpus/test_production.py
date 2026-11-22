@@ -157,6 +157,18 @@ class ProductionTests(unittest.TestCase):
             self.assertTrue(rows[boundary['id']]['usable'])
             self.assertTrue(rows[unrelated['id']]['usable'])
             self.assertEqual(279,rows[affected['id']]['renderedCells'])
+            lexicon = read(inputs/'lexicon.json')
+            changed = next(record for record in lexicon['records'] if record['entry_id'] == boundary['id'])
+            changed['usage_restrictions'].append('A changed selected-use restriction.')
+            write(inputs/'lexicon.json', lexicon)
+            requirements = read(ROOT/'corpus/requirements.json')
+            digest = input_units(changed,read(inputs/'rules.json'),read(inputs/'templates.json'),requirements)['lexical:'+boundary['id']]
+            lexical = {'unit':'lexical:'+boundary['id'], 'inputHash':digest, 'verdict':'pass',
+                       'reason':'The changed lexical record was independently reviewed.', 'evidence':['selected source sense']}
+            write(inputs/'review-evidence/changed-boundary-lexical.json', {'reviewer':reviewer, 'decisions':[lexical]})
+            revised = {row['id']:row for row in run(inputs,output)['entries']}
+            self.assertFalse(revised[boundary['id']]['usable'])
+            self.assertTrue(revised[boundary['id']]['review']['resolutionHolds'])
 
     def test_packaging_rejects_malformed_payload_even_when_checkpoint_hash_matches(self):
         with tempfile.TemporaryDirectory() as directory:
