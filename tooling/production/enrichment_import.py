@@ -13,7 +13,7 @@ from tooling.production.enrichment import DEST, ROOT, saved_batch
 from tooling.production.runner import input_units, expand_production_entry, atomic_write
 
 
-def integrate(name):
+def integrate(name, allow_missing=False):
     generated,evidence,expected=saved_batch(name)
     decisions = generated['records']
     disposition_path=DEST/(name+'-dispositions.json')
@@ -29,7 +29,10 @@ def integrate(name):
                         raise ValueError('Invalid disposition')
                     decision['unresolved']=disposition['unresolved']
     requested = __import__('json').loads(expected['body']['messages'][1]['content'])
-    if {(x['entry_id'],x['lemma']) for x in decisions} != {(x['entry_id'],x['lemma']) for x in requested} or len(decisions)!=len(requested):
+    actual={(x['entry_id'],x['lemma']) for x in decisions}
+    wanted={(x['entry_id'],x['lemma']) for x in requested}
+    if (len(actual)!=len(decisions) or not actual<=wanted
+            or (not allow_missing and actual!=wanted)):
         raise ValueError('Missing/extra/duplicate enrichment identity')
     lexicon = read(ROOT/'corpus/production/lexicon.json')
     existing = {x['entry_id']: x for x in lexicon['records']}
@@ -45,6 +48,10 @@ def integrate(name):
         return
     escalation_path=DEST/(name+'-escalations.json')
     escalations=read(escalation_path)['entries'] if escalation_path.exists() else []
+    for identity,lemma in wanted-actual:
+        if not any(e['entry_id']==identity for e in escalations):
+            escalations.append({'entry_id':identity,'lemma':lemma,
+                'reason':'Generation omitted requested identity; original response preserved, no automatic retry'})
     for item in list(new):
         if item['unresolved'] or item['lemma'].endswith('se') or matches[item['entry_id']]['status']!='exact-match':
             escalations.append({'entry_id':item['entry_id'],'lemma':item['lemma'],
