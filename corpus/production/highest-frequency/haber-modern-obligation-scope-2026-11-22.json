@@ -1,0 +1,38 @@
+{
+  "entry_id": "es:entry-05694",
+  "lemma": "haber",
+  "status": "pending-targeted-implementation-and-review",
+  "maintainerDecision": {
+    "date": "2026-11-22",
+    "scope": "Use marked modern obligation haber de where independently supported; keep unsupported uses pending."
+  },
+  "independentReview": {
+    "reviewer": {
+      "kind": "account-subagent",
+      "model": "gpt-6.1-terra",
+      "effort": "low"
+    },
+    "finding": "Some personal compound forms of haber de are attested as marked uses; evidence does not establish the entire required tense and person inventory. The construction requires de plus an infinitive. Do not confuse personal obligation with subjectless existential haber.",
+    "attestedExamples": [
+      "he habido de vivir",
+      "habíamos habido de acampar",
+      "habrán habido de enfrentarse",
+      "haya habido de ofrecer",
+      "hubiéramos habido de forzar"
+    ],
+    "limitations": "The proposed full paradigm extrapolates beyond attestations. The cited future-subjunctive example is existential, and the pretérito anterior example is unclear. Unsupported cells remain pending.",
+    "sources": [
+      {
+        "url": "https://editorial.redipe.org/index.php/1/catalog/download/174/305/6207?inline=1",
+        "locator": "pages 42–45",
+        "claim": "Quotes examples of personal compound haber de; proposed full paradigm extends beyond these attestations."
+      },
+      {
+        "url": "https://revistas.ucm.es/index.php/DICE/article/download/90715/4564456567696",
+        "locator": "page 16",
+        "claim": "Describes compound auxiliaries of haber de as normally disfavored and reports none in the corpus."
+      }
+    ]
+  },
+  "note": "Scope evidence and decision only; this record does not approve lexical inputs or any of the 279 use cells."
+}
