@@ -50,6 +50,48 @@ class ProductionTests(unittest.TestCase):
         write(path / 'lexicon.json', {'records': [record]})
         return record
 
+    def test_scoped_resolution_holds_new_cohort_entries_until_membership_is_reviewed(self):
+        from tooling.production.resolutions import save_resolution
+        from tooling.production import enrichment as paid
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            inputs, output = base/'inputs', base/'output'
+            self.production_inputs(inputs)
+            before = run(inputs, output)
+            ready = [row for row in before['entries'] if row['usable']]
+            self.assertGreaterEqual(len(ready), 3)
+            member, future, unrelated = ready[:3]
+            cohort = {'ticket':'fixture-cohort', 'count':2,
+                      'members':[{'id':member['id']}, {'id':future['id']}]}
+            inventory_hash = before['inventoryHash']
+            write(inputs/'cohorts.json', {'inventoryHash':inventory_hash, 'cohorts':[cohort]})
+            archive = next(s['archive'] for s in read(inputs/'sources.json')['sources']
+                           if s['id']=='kaikki-Spanish-local')
+            source = {'archive':archive, 'entries':{member['lemma']:[{'jsonlLine':1,
+                'lineSha256':'a'*64, 'sourceEntry':{'word':member['lemma'], 'pos':'verb',
+                'senses':[{'id':'fixture-source', 'glosses':['selected sense']}]}}]}}
+            definition = {'version':1, 'id':'scoped-hold', 'construction':'fixture',
+                'scope':{'cohortTicket':'fixture-cohort', 'inventoryHash':inventory_hash,
+                         'cohortHash':fingerprint(cohort)},
+                'correction':{'status':'pending'}, 'dependencies':{},
+                'sourceEvidence':[{'snapshot':source, 'lemma':member['lemma'], 'senseIds':['fixture-source']}],
+                'cases':{'positive':[{'entry_id':member['id']}], 'boundary':[{'entry_id':unrelated['id']}]},
+                'members':[{'entry_id':member['id'], 'inputHash':member['inputs']['lexical:'+member['id']],
+                            'originalDisputes':[], 'membership':{'kind':'unknown'}, 'evidence':['source:0']}]}
+            with patch.object(paid, '_pinned_dictionary', return_value=source):
+                save_resolution(inputs, definition)
+            after = run(inputs, output)
+            rows = {row['id']:row for row in after['entries']}
+            self.assertFalse(rows[member['id']]['usable'])
+            self.assertFalse(rows[future['id']]['usable'])
+            self.assertTrue(rows[future['id']]['review']['resolutionHolds'])
+            self.assertTrue(rows[unrelated['id']]['usable'])
+            cohort['members'].pop()
+            cohort['count'] = 1
+            write(inputs/'cohorts.json', {'inventoryHash':inventory_hash, 'cohorts':[cohort]})
+            with self.assertRaisesRegex(ValueError, 'Changed resolution cohort binding'):
+                run(inputs, output)
+
     def test_shared_correction_holds_ambiguous_members_without_changing_unrelated_readiness(self):
         from tooling.production.resolutions import save_resolution, decision_hash
         with tempfile.TemporaryDirectory() as directory:

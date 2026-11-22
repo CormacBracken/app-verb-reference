@@ -13,6 +13,13 @@ def decision_hash(decision):
 def validate(resolution):
     require(resolution['version'] == 1 and re.fullmatch(r'[a-z0-9-]+',resolution['id']), 'Invalid resolution contract')
     strings([resolution['construction']])
+    scope = resolution.get('scope')
+    if scope is not None:
+        require(isinstance(scope,dict) and set(scope) == {'cohortTicket','inventoryHash','cohortHash'},
+                'Invalid resolution cohort scope')
+        strings([scope['cohortTicket']])
+        require(all(isinstance(scope[k],str) and re.fullmatch(r'[0-9a-f]{64}',scope[k])
+                    for k in ('inventoryHash','cohortHash')), 'Invalid resolution cohort binding')
     require(resolution['correction'] and resolution['sourceEvidence'], 'Missing correction or evidence')
     for evidence in resolution['sourceEvidence']:
         require(all(k in evidence for k in ('sourceRef','sourceHash','archiveHash','lemma','senseIds')), 'Unbound shared source evidence')
@@ -49,6 +56,7 @@ def save_resolution(inputs, resolution, replace=False):
             evidence.update(sourceRef=store.put(snapshot),sourceHash=fingerprint(snapshot),
                             archiveHash=snapshot['archive']['sha256'])
     validate(resolution)
+    scoped_cohort(inputs,resolution)
     for evidence in resolution['sourceEvidence']:
         paid.verify_dictionary_evidence(store.get(evidence['sourceRef']))
     source_snapshots(inputs,resolution)
@@ -87,6 +95,23 @@ def source_snapshots(inputs, resolution):
     return snapshots
 
 
+def scoped_cohort(inputs, resolution):
+    """Bind an optional hold scope to the saved, immutable cohort membership."""
+    scope = resolution.get('scope')
+    if scope is None:
+        return None
+    manifest = read(inputs/'cohorts.json')
+    require(manifest['inventoryHash'] == scope['inventoryHash'], 'Changed resolution inventory binding')
+    cohorts = [c for c in manifest['cohorts'] if c['ticket'] == scope['cohortTicket']]
+    require(len(cohorts) == 1 and fingerprint(cohorts[0]) == scope['cohortHash'],
+            'Changed resolution cohort binding')
+    cohort = cohorts[0]
+    identities = [entry['id'] for entry in cohort['members']]
+    require(len(identities) == cohort['count'] and len(set(identities)) == len(identities),
+            'Invalid resolution cohort identities')
+    return set(identities)
+
+
 def definitions(inputs):
     store = EvidenceStore(inputs/'evidence-store')
     paths = {p.stem:p for p in (inputs/'resolutions').glob('*.json') if p.stem != 'index'}
@@ -98,6 +123,7 @@ def definitions(inputs):
         require(read(paths[identity]) == saved, 'Changed resolution registry binding')
         resolution = store.get(saved['definitionRef'])
         validate(resolution)
+        scoped_cohort(inputs,resolution)
         source_snapshots(inputs,resolution)
         require(saved['resolutionHash'] == fingerprint(resolution) and identity == resolution['id'], 'Changed resolution binding')
         for previous in saved['history']:
@@ -124,6 +150,14 @@ def apply(inputs, units, decisions):
             if current is None or not any('lexical:'+m['entry_id'] == decision['unit'] for m in current[0]['members']):
                 holds.append({'unit':decision['unit'],'resolution':identity,'reason':'Missing retained resolution membership'})
     for resolution, digest in current_definitions.values():
+        scope = scoped_cohort(inputs,resolution)
+        if scope is not None:
+            represented = {m['entry_id'] for m in resolution['members']}
+            unrepresented = scope - represented
+            for unit in units:
+                if unit.startswith('lexical:') and unit.removeprefix('lexical:') in unrepresented:
+                    holds.append({'unit':unit,'resolution':resolution['id'],
+                                  'reason':'Scoped entry requires explicit reviewed membership or boundary'})
         relevant = [m for m in resolution['members'] if 'lexical:'+m['entry_id'] in units]
         if not relevant: continue
         rule_ok = active_pass(decisions,'resolution:'+resolution['id'],digest)
