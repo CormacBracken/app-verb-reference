@@ -129,7 +129,7 @@ def prepare(lemmas, name):
         raise ValueError('Cannot replace a dispatched batch')
     ticket, start, stop = cohort()
     entries = [e for e in read(ROOT/'corpus/inventory.json')['entries'][start:stop] if e['lemma'] in lemmas]
-    if not 0 < len(entries) <= 3: raise ValueError('Generation output budget allows one to three records')
+    if not 0 < len(entries) <= 4: raise ValueError('Generation output budget allows one to four records')
     if len(entries) != len(set(lemmas)):
         raise ValueError('Unknown, duplicate, or out-of-cohort lemma')
     evidence = dictionary_evidence(lemmas)
