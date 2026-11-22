@@ -67,6 +67,8 @@ def save_resolution(inputs, resolution, replace=False):
     if path.exists():
         previous = store.get(read(path)['definitionRef'])
         require({m['entry_id'] for m in previous['members']} <= {m['entry_id'] for m in resolution['members']}, 'Retain former members as explicit reviewed boundaries')
+        require(previous.get('scope') is None or previous['scope'] == resolution.get('scope'),
+                'Cannot remove or change an existing cohort scope')
         history.append(read(path)['definitionRef'])
     ref = store.put(resolution)
     saved = {'version':1,'resolutionHash':fingerprint(resolution),'definitionRef':ref,'history':history}
@@ -95,11 +97,15 @@ def source_snapshots(inputs, resolution):
     return snapshots
 
 
-def scoped_cohort(inputs, resolution):
+def scoped_cohort(inputs, resolution, inventory=None):
     """Bind an optional hold scope to the saved, immutable cohort membership."""
     scope = resolution.get('scope')
     if scope is None:
         return None
+    if inventory is None:
+        from tooling.production.runner import ROOT
+        inventory = read(ROOT/'corpus/inventory.json')
+    require(fingerprint(inventory) == scope['inventoryHash'], 'Changed resolution inventory binding')
     manifest = read(inputs/'cohorts.json')
     require(manifest['inventoryHash'] == scope['inventoryHash'], 'Changed resolution inventory binding')
     cohorts = [c for c in manifest['cohorts'] if c['ticket'] == scope['cohortTicket']]
@@ -109,10 +115,16 @@ def scoped_cohort(inputs, resolution):
     identities = [entry['id'] for entry in cohort['members']]
     require(len(identities) == cohort['count'] and len(set(identities)) == len(identities),
             'Invalid resolution cohort identities')
+    first, last = cohort['firstPosition'], cohort['lastPosition']
+    require(isinstance(first,int) and not isinstance(first,bool) and isinstance(last,int) and not isinstance(last,bool)
+            and 1 <= first <= last <= len(inventory['entries']), 'Invalid resolution cohort positions')
+    expected = [{'position':position, 'id':entry['id'], 'lemma':entry['lemma']}
+                for position,entry in enumerate(inventory['entries'][first-1:last],first)]
+    require(cohort['members'] == expected, 'Resolution cohort does not match inventory order')
     return set(identities)
 
 
-def definitions(inputs):
+def definitions(inputs, inventory=None):
     store = EvidenceStore(inputs/'evidence-store')
     paths = {p.stem:p for p in (inputs/'resolutions').glob('*.json') if p.stem != 'index'}
     index_path = inputs/'resolutions/index.json'
@@ -123,12 +135,14 @@ def definitions(inputs):
         require(read(paths[identity]) == saved, 'Changed resolution registry binding')
         resolution = store.get(saved['definitionRef'])
         validate(resolution)
-        scoped_cohort(inputs,resolution)
+        scoped_cohort(inputs,resolution,inventory)
         source_snapshots(inputs,resolution)
         require(saved['resolutionHash'] == fingerprint(resolution) and identity == resolution['id'], 'Changed resolution binding')
         for previous in saved['history']:
             historical = store.get(previous)
             require({m['entry_id'] for m in historical['members']} <= {m['entry_id'] for m in resolution['members']}, 'Lost historical membership')
+            require(historical.get('scope') is None or historical['scope'] == resolution.get('scope'),
+                    'Cannot remove or change an existing cohort scope')
             source_snapshots(inputs,historical)
         yield resolution, saved['resolutionHash']
 
@@ -138,19 +152,25 @@ def active_pass(decisions, unit, digest):
     return bool(current) and all(d['verdict'] == 'pass' for d in current)
 
 
-def apply(inputs, units, decisions):
+def resolution_snapshot(inputs, inventory=None):
+    """Load and validate immutable resolution material once for a batch."""
+    return [(resolution,digest,scoped_cohort(inputs,resolution,inventory))
+            for resolution,digest in definitions(inputs,inventory)]
+
+
+def apply(inputs, units, decisions, inventory=None, snapshot=None):
     """Return holds and explicit resolutions; never manufacture a lexical pass."""
     holds, resolved, bindings = [], set(), {}
     records = None
-    current_definitions = {r['id']:(r,h) for r,h in definitions(inputs)}
+    snapshot = resolution_snapshot(inputs,inventory) if snapshot is None else snapshot
+    current_definitions = {r['id']:(r,h) for r,h,_ in snapshot}
     for decision in decisions:
         if decision['unit'] not in units: continue
         for identity, digest in decision.get('sharedResolutions',{}).items():
             current = current_definitions.get(identity)
             if current is None or not any('lexical:'+m['entry_id'] == decision['unit'] for m in current[0]['members']):
                 holds.append({'unit':decision['unit'],'resolution':identity,'reason':'Missing retained resolution membership'})
-    for resolution, digest in current_definitions.values():
-        scope = scoped_cohort(inputs,resolution)
+    for resolution, digest, scope in snapshot:
         if scope is not None:
             represented = {m['entry_id'] for m in resolution['members']}
             unrepresented = scope - represented
@@ -166,10 +186,10 @@ def apply(inputs, units, decisions):
             unit = 'lexical:'+member['entry_id']
             current = units[unit]
             membership = member['membership']
-            if records is None:
-                records = {r['entry_id']:r for r in read(inputs/'lexicon.json')['records']} if (inputs/'lexicon.json').exists() else {}
             member_ok = False
             if membership['kind'] == 'property':
+                if records is None:
+                    records = {r['entry_id']:r for r in read(inputs/'lexicon.json')['records']} if (inputs/'lexicon.json').exists() else {}
                 value = records.get(member['entry_id'])
                 for key in membership['path']:
                     value = value.get(key) if isinstance(value,dict) else None

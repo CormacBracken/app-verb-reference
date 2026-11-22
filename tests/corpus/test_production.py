@@ -1,5 +1,6 @@
 """Production runner seam: saved inputs become complete or visibly unresolved entries."""
 from pathlib import Path
+import copy
 import shutil
 import tempfile
 import unittest
@@ -61,8 +62,11 @@ class ProductionTests(unittest.TestCase):
             ready = [row for row in before['entries'] if row['usable']]
             self.assertGreaterEqual(len(ready), 3)
             member, future, unrelated = ready[:3]
-            cohort = {'ticket':'fixture-cohort', 'count':2,
-                      'members':[{'id':member['id']}, {'id':future['id']}]}
+            inventory = read(ROOT/'corpus/inventory.json')
+            cohort = {'ticket':'fixture-cohort', 'firstPosition':2, 'lastPosition':5, 'count':4,
+                      'members':[{'position':i+1, 'id':entry['id'], 'lemma':entry['lemma']}
+                                 for i,entry in enumerate(inventory['entries'][1:5],1)]}
+            self.assertEqual({'tener','hacer'}, {member['lemma'],future['lemma']})
             inventory_hash = before['inventoryHash']
             write(inputs/'cohorts.json', {'inventoryHash':inventory_hash, 'cohorts':[cohort]})
             archive = next(s['archive'] for s in read(inputs/'sources.json')['sources']
@@ -79,13 +83,30 @@ class ProductionTests(unittest.TestCase):
                 'members':[{'entry_id':member['id'], 'inputHash':member['inputs']['lexical:'+member['id']],
                             'originalDisputes':[], 'membership':{'kind':'unknown'}, 'evidence':['source:0']}]}
             with patch.object(paid, '_pinned_dictionary', return_value=source):
+                forged = copy.deepcopy(cohort)
+                forged['members'][0]['id'] = unrelated['id']
+                write(inputs/'cohorts.json', {'inventoryHash':inventory_hash, 'cohorts':[forged]})
+                forged_definition = copy.deepcopy(definition)
+                forged_definition['scope']['cohortHash'] = fingerprint(forged)
+                with self.assertRaisesRegex(ValueError, 'cohort.*inventory'):
+                    save_resolution(inputs, forged_definition)
+                write(inputs/'cohorts.json', {'inventoryHash':inventory_hash, 'cohorts':[cohort]})
                 save_resolution(inputs, definition)
+                unscoped = copy.deepcopy(definition)
+                del unscoped['scope']
+                with self.assertRaisesRegex(ValueError, 'scope'):
+                    save_resolution(inputs, unscoped, replace=True)
             after = run(inputs, output)
             rows = {row['id']:row for row in after['entries']}
             self.assertFalse(rows[member['id']]['usable'])
             self.assertFalse(rows[future['id']]['usable'])
             self.assertTrue(rows[future['id']]['review']['resolutionHolds'])
             self.assertTrue(rows[unrelated['id']]['usable'])
+            changed_inventory = copy.deepcopy(inventory)
+            changed_inventory['entries'][0]['id'] = 'es:entry-changed'
+            write(base/'changed-inventory.json', changed_inventory)
+            with self.assertRaisesRegex(ValueError, 'inventory binding'):
+                run(inputs, output, inventory_path=base/'changed-inventory.json')
             cohort['members'].pop()
             cohort['count'] = 1
             write(inputs/'cohorts.json', {'inventoryHash':inventory_hash, 'cohorts':[cohort]})

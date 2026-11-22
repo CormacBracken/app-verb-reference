@@ -159,13 +159,13 @@ def review_records(inputs):
     return decisions, invalid
 
 
-def reviews_for(inputs, units, snapshot=None):
+def reviews_for(inputs, units, snapshot=None, inventory=None, resolutions=None):
     """Keep original judgments; changed dependencies require fresh review."""
     decisions, invalid = snapshot if snapshot is not None else review_records(inputs)
     invalid = [item for item in invalid if item['unit'] is None or item['unit'] in units]
     from tooling.production.resolutions import apply, decision_hash
     try:
-        holds, resolved, resolution_bindings = apply(inputs,units,decisions)
+        holds, resolved, resolution_bindings = apply(inputs,units,decisions,inventory,resolutions)
     except (ValueError, KeyError, TypeError, OSError, AttributeError) as error:
         holds, resolved, resolution_bindings = [{'reason':str(error)}], set(), {}
     missing, stale, disputes, resolved_disputes = [], [], [], []
@@ -205,19 +205,22 @@ def lexical_inputs(records, registry):
     return lexicon, exceptions, duplicates
 
 
-def source_inputs_hash(inputs):
+def source_inputs_hash(inputs, inventory=None, resolutions=None):
     paths = [inputs / (name + '.json') for name in ('lexicon', 'rules', 'templates')]
     matches = inputs / 'matches.json'
     paths.append(matches if matches.exists() else ROOT / 'corpus/production/matches.json')
     from tooling.production.resolutions import definitions
-    return fingerprint([*[read(path) for path in paths],list(definitions(inputs))])
+    material = list(definitions(inputs,inventory)) if resolutions is None else [(r,h) for r,h,_ in resolutions]
+    return fingerprint([*[read(path) for path in paths],material])
 
 
 def run(inputs, output, inventory_path=None, requirements_path=None, *, review_snapshot=None):
     """Persist each entry before moving on, with all intended identities in the report."""
     inputs, output = Path(inputs), Path(output)
-    source_stamp = source_inputs_hash(inputs)
     inventory = read(inventory_path or ROOT / 'corpus/inventory.json')
+    from tooling.production.resolutions import resolution_snapshot
+    resolutions = resolution_snapshot(inputs,inventory)
+    source_stamp = source_inputs_hash(inputs,inventory,resolutions)
     requirements = read(requirements_path or ROOT / 'corpus/requirements.json')
     entries, uses = inventory['entries'], requirements['build']['requiredUses']
     require(len(entries) == 10291 and len({e['id'] for e in entries}) == 10291, 'Expected complete pinned inventory')
@@ -276,7 +279,7 @@ def run(inputs, output, inventory_path=None, requirements_path=None, *, review_s
                 result = expand_production_entry(record, requirements, rules, templates)
             candidate = result['candidate']
             errors = mechanical(entry, candidate, uses)
-            review = reviews_for(inputs, units, review_snapshot)
+            review = reviews_for(inputs, units, review_snapshot, inventory, resolutions)
             lexical_unresolved = list(record.get('unresolved', []))
             realized_uses = {cell['useId']:cell['realization']['kind'] for cell in candidate['detail']['cells']}
             for scope in templates.get('required_lexical_gloss_overrides', []):
@@ -320,7 +323,8 @@ def run(inputs, output, inventory_path=None, requirements_path=None, *, review_s
               'sourceAssignedEntries': sum(r.get('sourceAssignmentComplete', False) for r in rows),
               'unresolvedSourceAssignments': sum(r.get('sourceAssignment') == 'unresolved' for r in rows),
               'inputExceptions': exceptions, 'entries': rows}
-    require(source_inputs_hash(inputs) == source_stamp, 'Compact inputs changed during generation; rebuild required')
+    require(source_inputs_hash(inputs,read(inventory_path or ROOT / 'corpus/inventory.json')) == source_stamp,
+            'Compact inputs changed during generation; rebuild required')
     atomic_write(output / 'report.json', report)
     return report
 
@@ -355,7 +359,9 @@ def bundle(output, destination, requirements_path=None, inputs=None, *, review_s
             'Invalid pinned Spanish build metadata')
     inventory = read(ROOT / 'corpus/inventory.json')
     require(report['inventoryHash'] == fingerprint(inventory), 'Rebuild required: inventory changed')
-    require(report.get('sourceInputsHash') == source_inputs_hash(inputs),
+    from tooling.production.resolutions import resolution_snapshot
+    resolutions = resolution_snapshot(inputs,inventory)
+    require(report.get('sourceInputsHash') == source_inputs_hash(inputs,inventory,resolutions),
             'Rebuild required: compact inputs changed')
     records, _, duplicates = lexical_inputs(read(inputs / 'lexicon.json')['records'],
                                    {e['id']: e for e in inventory['entries']})
@@ -378,7 +384,7 @@ def bundle(output, destination, requirements_path=None, inputs=None, *, review_s
         require(row['id'] in records, 'Rebuild required: lexical input removed')
         units = input_units(records[row['id']], rules, templates, requirements)
         require(units == row['inputs'], 'Rebuild required: compact inputs changed')
-        require(reviews_for(inputs, units, review_snapshot)['passed'], 'Rebuild required: independent review changed')
+        require(reviews_for(inputs, units, review_snapshot, inventory, resolutions)['passed'], 'Rebuild required: independent review changed')
         candidate = read(output / 'entries' / (row['id'].replace(':', '-') + '.json'))
         require(fingerprint(candidate) == row['candidateHash'], 'Changed candidate; rebuild required')
         require(not mechanical(row, candidate, build['requiredUses']) and
@@ -394,6 +400,8 @@ def bundle(output, destination, requirements_path=None, inputs=None, *, review_s
             'entryInputsHash': fingerprint([row['inputs'] for row, _ in validated]),
             'reviewSnapshotHash': fingerprint(review_snapshot),
         })
+        require(report.get('sourceInputsHash') == source_inputs_hash(inputs,read(ROOT / 'corpus/inventory.json')),
+                'Rebuild required: compact inputs changed during packaging')
         os.replace(staging, destination)
     finally:
         if staging.exists():
