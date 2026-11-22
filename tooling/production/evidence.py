@@ -1,11 +1,10 @@
 """Append-only content-addressed evidence; manifests publish after durable objects."""
 import hashlib
-import json
 import os
 from pathlib import Path
 import tempfile
 
-from tooling.corpus.common import canonical, read, require
+from tooling.corpus.common import canonical, decode, read, require
 
 
 class EvidenceStore:
@@ -48,8 +47,7 @@ class EvidenceStore:
 
     def get(self, reference):
         # Use the normal strict JSON reader, after verifying the bytes.
-        self.bytes(reference)
-        return read(self.path(reference))
+        return decode(self.bytes(reference))
 
 
 def save_job(directory, name, job, evidence):
@@ -68,7 +66,8 @@ def save_job(directory, name, job, evidence):
             'records':[store.put(record) for record in bindings['records']],
             'units':store.put(bindings['units']),
             'context':{k:store.put(v) for k,v in bindings['context'].items()},
-            'resolutions':[store.put(r) for r in bindings.get('resolutions',[])]})
+            'resolutions':[store.put(r) for r in bindings.get('resolutions',[])],
+            'resolutionSources':{k:store.put(v) for k,v in bindings.get('resolutionSources',{}).items()}})
     atomic_write(directory/(name+'-job.json'),saved)
     return saved
 
@@ -85,13 +84,14 @@ def load_job(directory, name):
     if 'storageVersion' not in job:
         return job
     store = EvidenceStore(directory.parent/'evidence-store')
-    job['body'] = json.loads(request_bytes(directory,job))
+    job['body'] = decode(request_bytes(directory,job))
     if 'bindingsRef' in job:
         binding = store.get(job['bindingsRef'])
         job['reviewBindings'] = {'records':[store.get(r) for r in binding['records']],
             'units':store.get(binding['units']),
             'context':{k:store.get(v) for k,v in binding['context'].items()},
-            'resolutions':[store.get(r) for r in binding.get('resolutions',[])]}
+            'resolutions':[store.get(r) for r in binding.get('resolutions',[])],
+            'resolutionSources':{k:store.get(v) for k,v in binding.get('resolutionSources',{}).items()}}
     return job
 
 

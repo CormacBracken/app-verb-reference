@@ -12,7 +12,7 @@ def fingerprint(value):
     return hashlib.sha256(canonical(value)).hexdigest()
 
 
-def read(path):
+def decode(data):
     def unique(pairs):
         result = {}
         for key, value in pairs:
@@ -20,8 +20,12 @@ def read(path):
                 raise ValueError(f'Duplicate JSON key: {key}')
             result[key] = value
         return result
-    return json.loads(Path(path).read_text(), object_pairs_hook=unique,
+    return json.loads(data, object_pairs_hook=unique,
                       parse_constant=lambda s: (_ for _ in ()).throw(ValueError(s)))
+
+
+def read(path):
+    return decode(Path(path).read_text())
 
 
 def write(path, value):

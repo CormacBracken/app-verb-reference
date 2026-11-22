@@ -14,6 +14,9 @@ def validate(resolution):
     require(resolution['version'] == 1 and re.fullmatch(r'[a-z0-9-]+',resolution['id']), 'Invalid resolution contract')
     strings([resolution['construction']])
     require(resolution['correction'] and resolution['sourceEvidence'], 'Missing correction or evidence')
+    for evidence in resolution['sourceEvidence']:
+        require(all(k in evidence for k in ('sourceRef','sourceHash','archiveHash','lemma','senseIds')), 'Unbound shared source evidence')
+        strings(evidence['senseIds'],empty=True)
     require(resolution['cases']['positive'] and resolution['cases']['boundary'], 'Missing representative cases')
     require(isinstance(resolution['dependencies'],dict), 'Missing construction dependencies')
     members = resolution['members']
@@ -36,27 +39,71 @@ def validate(resolution):
 
 def save_resolution(inputs, resolution, replace=False):
     from tooling.production.runner import atomic_write
+    from tooling.production import enrichment as paid
+    resolution = {**resolution,'sourceEvidence':[dict(e) for e in resolution['sourceEvidence']]}
+    store = EvidenceStore(inputs/'evidence-store')
+    for evidence in resolution['sourceEvidence']:
+        if 'snapshot' in evidence:
+            snapshot = evidence.pop('snapshot')
+            paid.verify_dictionary_evidence(snapshot)
+            evidence.update(sourceRef=store.put(snapshot),sourceHash=fingerprint(snapshot),
+                            archiveHash=snapshot['archive']['sha256'])
     validate(resolution)
+    for evidence in resolution['sourceEvidence']:
+        paid.verify_dictionary_evidence(store.get(evidence['sourceRef']))
+    source_snapshots(inputs,resolution)
     path = inputs/'resolutions'/(resolution['id']+'.json')
     require(replace or not path.exists(), 'Resolution already exists')
-    store = EvidenceStore(inputs/'evidence-store')
     # Previous versions remain reachable in the immutable history manifest.
     history = read(path).get('history',[]) if path.exists() else []
-    if path.exists(): history.append(read(path)['definitionRef'])
+    if path.exists():
+        previous = store.get(read(path)['definitionRef'])
+        require({m['entry_id'] for m in previous['members']} <= {m['entry_id'] for m in resolution['members']}, 'Retain former members as explicit reviewed boundaries')
+        history.append(read(path)['definitionRef'])
     ref = store.put(resolution)
     saved = {'version':1,'resolutionHash':fingerprint(resolution),'definitionRef':ref,'history':history}
     atomic_write(path,saved)
+    index_path = inputs/'resolutions/index.json'
+    index = read(index_path) if index_path.exists() else {}
+    index[resolution['id']] = saved
+    atomic_write(index_path,index)
     return saved
+
+
+def source_snapshots(inputs, resolution):
+    store = EvidenceStore(inputs/'evidence-store')
+    archive = next(s['archive'] for s in read(inputs/'sources.json')['sources'] if s['id']=='kaikki-Spanish-local')
+    snapshots = {}
+    for evidence in resolution['sourceEvidence']:
+        snapshot = store.get(evidence['sourceRef'])
+        require(fingerprint(snapshot) == evidence['sourceHash'] and snapshot['archive'] == archive
+                and evidence['archiveHash'] == archive['sha256'], 'Changed resolution source binding')
+        entries = snapshot['entries'].get(evidence['lemma'],[])
+        require(entries and all(e['sourceEntry'].get('word') == evidence['lemma'] and
+                               e['sourceEntry'].get('pos') == 'verb' for e in entries), 'Missing resolution source facts')
+        available = {s.get('id') for e in entries for s in e['sourceEntry'].get('senses',[])}
+        require(set(evidence['senseIds']) <= available, 'Missing selected resolution sense')
+        snapshots[evidence['sourceHash']] = snapshot
+    return snapshots
 
 
 def definitions(inputs):
     store = EvidenceStore(inputs/'evidence-store')
-    for path in sorted((inputs/'resolutions').glob('*.json')):
-        saved = read(path)
+    paths = {p.stem:p for p in (inputs/'resolutions').glob('*.json') if p.stem != 'index'}
+    index_path = inputs/'resolutions/index.json'
+    if not paths and not index_path.exists(): return
+    index = read(index_path)
+    require(set(paths) == set(index), 'Missing resolution manifest')
+    for identity, saved in sorted(index.items()):
+        require(read(paths[identity]) == saved, 'Changed resolution registry binding')
         resolution = store.get(saved['definitionRef'])
         validate(resolution)
-        require(saved['resolutionHash'] == fingerprint(resolution) and path.stem == resolution['id'], 'Changed resolution binding')
-        for previous in saved['history']: store.get(previous)
+        source_snapshots(inputs,resolution)
+        require(saved['resolutionHash'] == fingerprint(resolution) and identity == resolution['id'], 'Changed resolution binding')
+        for previous in saved['history']:
+            historical = store.get(previous)
+            require({m['entry_id'] for m in historical['members']} <= {m['entry_id'] for m in resolution['members']}, 'Lost historical membership')
+            source_snapshots(inputs,historical)
         yield resolution, saved['resolutionHash']
 
 
@@ -69,7 +116,14 @@ def apply(inputs, units, decisions):
     """Return holds and explicit resolutions; never manufacture a lexical pass."""
     holds, resolved, bindings = [], set(), {}
     records = None
-    for resolution, digest in definitions(inputs):
+    current_definitions = {r['id']:(r,h) for r,h in definitions(inputs)}
+    for decision in decisions:
+        if decision['unit'] not in units: continue
+        for identity, digest in decision.get('sharedResolutions',{}).items():
+            current = current_definitions.get(identity)
+            if current is None or not any('lexical:'+m['entry_id'] == decision['unit'] for m in current[0]['members']):
+                holds.append({'unit':decision['unit'],'resolution':identity,'reason':'Missing retained resolution membership'})
+    for resolution, digest in current_definitions.values():
         relevant = [m for m in resolution['members'] if 'lexical:'+m['entry_id'] in units]
         if not relevant: continue
         rule_ok = active_pass(decisions,'resolution:'+resolution['id'],digest)

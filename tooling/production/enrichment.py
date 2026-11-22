@@ -16,7 +16,7 @@ import re
 from pathlib import Path
 from urllib.request import Request, HTTPRedirectHandler, build_opener
 
-from tooling.corpus.common import fingerprint, read, write, canonical
+from tooling.corpus.common import fingerprint, read, write, canonical, decode
 from tooling.corpus.credentials import umans_key
 from tooling.production.budget import remaining
 from tooling.production.evidence import load_job, load_evidence, request_bytes, load_response, save_job, save_prepared
@@ -211,7 +211,7 @@ def dispatch_locked(name):
     write(DEST/(name+'-response.json'), {'storageVersion':1,'responseRef':response_ref})
     call.update(responseRef=response_ref,status='raw response saved; parsing pending')
     atomic_write(ledger_path,ledger)
-    response = json.loads(raw_response)
+    response = decode(raw_response)
     usage = response['usage']
     cached = usage.get('prompt_tokens_details', {}).get('cached_tokens', 0)
     call.update(usage=usage, returnedModel=response.get('model'), responseHash=fingerprint(response),
@@ -236,7 +236,7 @@ def saved_batch(name):
     if call is None: raise ValueError('Unbound generation request')
     response=load_response(DEST,name,call)
     if call.get('responseHash') is not None and call['responseHash'] != fingerprint(response):
-        raise ValueError('Changed generation response')
+        raise ValueError('Changed generation response: missing exact response-saved receipt binding')
     if fingerprint(evidence)!=job['evidenceHash']:
         raise ValueError('Changed generation evidence')
     verify_dictionary_evidence(evidence)

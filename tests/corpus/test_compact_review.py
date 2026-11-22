@@ -294,9 +294,9 @@ class CompactReviewTests(unittest.TestCase):
         self.assertEqual(loaded['body'],json.loads(review.paid.request_bytes(self.dest,job)))
         self.assertEqual(self.evidence,review.paid.load_evidence(self.dest,job,'projected'))
 
-    def settle_prepared(self, verdict='pass'):
-        job = read(self.dest/'projected-job.json')
-        loaded = review.paid.load_job(self.dest,'projected')
+    def settle_prepared(self, verdict='pass', name='projected'):
+        job = read(self.dest/(name+'-job.json'))
+        loaded = review.paid.load_job(self.dest,name)
         payload = json.loads(loaded['body']['messages'][1]['content'])['records']
         answer = {'records':[{'entry_id':p['entry_id'],'inputHash':p['inputHash'],
                     'verdict':verdict,'reason':'Selected source sense supports the English arguments.',
@@ -304,9 +304,9 @@ class CompactReviewTests(unittest.TestCase):
         response = {'model':review.paid.MODEL,'choices':[{'finish_reason':'stop','message':{'content':json.dumps(answer)}}]}
         from tooling.production.evidence import EvidenceStore
         ref = EvidenceStore(self.dest.parent/'evidence-store').put_bytes(json.dumps(response,indent=2).encode())
-        write(self.dest/'projected-decisions.json',answer)
-        write(self.dest/'projected-response.json',response)
-        write(self.dest/'paid-usage.json',{'calls':[{'name':'projected','requestHash':fingerprint(job),
+        write(self.dest/(name+'-decisions.json'),answer)
+        write(self.dest/(name+'-response.json'),response)
+        write(self.dest/'paid-usage.json',{'calls':[{'name':name,'requestHash':fingerprint(job),
             'responseHash':fingerprint(response),'responseRef':ref,'verifiedSourceHash':fingerprint(self.evidence),
             'sourceArchiveHash':self.evidence['archive']['sha256']}]})
         return answer
@@ -338,7 +338,7 @@ class CompactReviewTests(unittest.TestCase):
         self.assertFalse(reviews_for(folder.parent,{self.unit:self.digest})['passed'])
         resolution = {'version':1,'id':'required-object','construction':'required-object-complement',
             'correction':{'english':'The selected transitive sense needs an open object.'},
-            'dependencies':{},'sourceEvidence':[{'sense':'transitive','example':'speak words'}],
+            'dependencies':{},'sourceEvidence':[{'snapshot':self.evidence,'lemma':'hablar','senseIds':[]}],
             'cases':{'positive':[{'entry_id':self.record['entry_id'],'reason':'selected transitive sense'}],
                      'boundary':[{'lemma':'sleep','reason':'intransitive sense'}]},
             'members':[{'entry_id':self.record['entry_id'],'inputHash':self.digest,
@@ -365,6 +365,20 @@ class CompactReviewTests(unittest.TestCase):
         self.assertTrue(gate['passed'],gate)
         self.assertEqual(1,len(gate['resolvedDisputes']))
         self.assertEqual(original['reason'],read(folder/'original.json')['decisions'][0]['reason'])
+        from tooling.production.evidence import EvidenceStore
+        store = EvidenceStore(folder.parent/'evidence-store')
+        definition = store.get(saved['definitionRef'])
+        source_path = store.path(definition['sourceEvidence'][0]['sourceRef'])
+        source_bytes = source_path.read_bytes(); source_path.unlink()
+        self.assertFalse(reviews_for(folder.parent,{self.unit:self.digest})['passed'])
+        source_path.write_bytes(source_bytes)
+        manifest = folder.parent/'resolutions/required-object.json'
+        contents = manifest.read_bytes(); manifest.unlink()
+        self.assertFalse(reviews_for(folder.parent,{self.unit:self.digest})['passed'])
+        manifest.write_bytes(contents)
+        import copy
+        omitted = copy.deepcopy(resolution); omitted['members'][0]['entry_id'] = 'es:entry-99999'
+        with self.assertRaises(ValueError): save_resolution(folder.parent,omitted,replace=True)
         resolution['correction']['english'] = 'Changed correction requires fresh approval.'
         save_resolution(folder.parent,resolution,replace=True)
         self.assertFalse(reviews_for(folder.parent,{self.unit:self.digest})['passed'])
@@ -512,6 +526,45 @@ class CompactReviewTests(unittest.TestCase):
         self.assertEqual(['selected','competing'],[s['id'] for s in senses])
         self.assertNotIn('SECRET',content)
         self.assertNotIn('targetedReviewRequired',content)
+
+    def test_dangling_resolution_cannot_approve_a_corrected_entry_with_a_stale_dispute(self):
+        folder = self.dest.parent/'review-evidence'
+        folder.mkdir()
+        decision = {'unit':self.unit,'inputHash':self.digest,'verdict':'pass',
+                    'reason':'Correction reviewed.','evidence':['source:0'],'sharedResolutions':{'missing':'a'*64}}
+        original = {**decision,'inputHash':'b'*64,'verdict':'dispute','reason':'Original defect.'}
+        original.pop('sharedResolutions')
+        write(folder/'fixture.json',{'reviewer':{'kind':'account-subagent','model':'independent-fixture','effort':'low'},
+                                    'decisions':[original,decision]})
+        self.assertFalse(reviews_for(folder.parent,{self.unit:self.digest})['passed'])
+
+    def test_shared_source_snapshots_are_visible_once_without_prior_verdicts(self):
+        from tooling.production.resolutions import save_resolution
+        self.prepare_current()
+        root = self.base/'repo'
+        resolution = {'version':1,'id':'shared-scope','construction':'required-object-complement',
+            'correction':{'scope':'Retain required arguments.'},'dependencies':{},
+            'sourceEvidence':[{'snapshot':self.evidence,'lemma':'hablar','senseIds':[]}],
+            'cases':{'positive':[{'entry_id':self.record['entry_id']}],'boundary':[{'lemma':'sleep'}]},
+            'members':[{'entry_id':self.record['entry_id'],'inputHash':self.digest,
+                        'originalDisputes':['b'*64],'membership':{'kind':'reviewed'},'evidence':['source:0']}]}
+        with patch.object(review.paid,'ROOT',root), patch.object(review.paid,'_pinned_dictionary',return_value=self.evidence):
+            save_resolution(root/'corpus/production',resolution)
+            # Production jobs and resolutions share one evidence store; the fixture's
+            # destination is copied to the repository's canonical production root.
+            import shutil
+            shutil.copytree(root/'corpus/production/evidence-store',self.dest.parent/'evidence-store',dirs_exist_ok=True)
+            review.prepare('generation','shared-projected',[self.record['entry_id']])
+        loaded = review.paid.load_job(self.dest,'shared-projected')
+        payload = json.loads(loaded['body']['messages'][1]['content'])
+        self.assertEqual(1,len(payload['shared']['sourceSnapshots']))
+        self.assertEqual(self.evidence,next(iter(payload['shared']['sourceSnapshots'].values())))
+        self.assertIn('shared-scope',payload['records'][0]['constructionReferences'])
+        self.assertNotIn('originalDisputes',loaded['body']['messages'][1]['content'])
+        self.settle_prepared(name='shared-projected')
+        artifact = review.review_artifact('shared-projected')
+        self.assertEqual([],artifact['decisions'])
+        self.assertTrue(artifact['pending'][0]['targetedReviewRequired'])
 
     def test_sampling_uses_stable_identity(self):
         self.assertEqual(1,sum(review.sampled('es:entry-'+str(i).zfill(5)) for i in range(1,21)))

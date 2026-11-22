@@ -67,15 +67,20 @@ class ProductionTests(unittest.TestCase):
                         'reason':'Selected sense requires an explicit complement.',
                         'evidence':['saved selected source sense'],'construction':'required-object-complement'}
             write(inputs/'review-evidence/original-dispute.json',{'reviewer':reviewer,'decisions':[original]})
+            archive = next(s['archive'] for s in read(inputs/'sources.json')['sources'] if s['id']=='kaikki-Spanish-local')
+            source = {'archive':archive,'entries':{affected['lemma']:[{'jsonlLine':1,'lineSha256':'a'*64,
+                'sourceEntry':{'word':affected['lemma'],'pos':'verb','senses':[{'id':'fixture-source','glosses':['selected sense with a required complement']}]}}]}}
             definition = {'version':1,'id':'complement','construction':'required-object-complement',
                 'correction':{'scope':'Retain required arguments in all five English forms.'},
-                'dependencies':{},'sourceEvidence':[{'sense':'transitive learner sense','qualifier':'requires complement'}],
+                'dependencies':{},'sourceEvidence':[{'snapshot':source,'lemma':affected['lemma'],'senseIds':['fixture-source']}],
                 'cases':{'positive':[{'entry_id':affected['id']}],'boundary':[{'entry_id':boundary['id']}]},
                 'members':[{'entry_id':affected['id'],'inputHash':digest,'originalDisputes':[decision_hash(original)],
                             'membership':{'kind':'unknown'},'evidence':['source:0']},
                            {'entry_id':boundary['id'],'inputHash':boundary['inputs']['lexical:'+boundary['id']],
                             'originalDisputes':[],'membership':{'kind':'boundary'},'evidence':['source:0']}]}
-            saved = save_resolution(inputs,definition)
+            from tooling.production import enrichment as paid
+            with patch.object(paid,'_pinned_dictionary',return_value=source):
+                saved = save_resolution(inputs,definition)
             rule = {'unit':'resolution:complement','inputHash':saved['resolutionHash'],'verdict':'pass',
                     'reason':'Positive and boundary evidence establish the shared argument rule.','evidence':['source:0']}
             write(inputs/'review-evidence/rule.json',{'reviewer':reviewer,'decisions':[rule]})

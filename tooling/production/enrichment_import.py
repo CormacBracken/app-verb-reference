@@ -123,7 +123,7 @@ def integrate(name, allow_missing=False):
               definitions_sha256=definitions_hash,evidence='corpus/production/'+DEST.name+'/'+name+'-source-tables.json#'+lemma,
               lexical_evidence=('corpus/production/'+DEST.name+'/'+name+'-job.json#evidenceRef' if expected.get('storageVersion') else 'corpus/production/'+DEST.name+'/'+name+'-evidence.json#entries/'+lemma),
               lexical_decisions='Umans DeepSeek v4.1 Flash 1017 low effort, saved compact enrichment; generation is not approval.',
-              generation_request_hash=fingerprint(expected))
+              generation_request_hash=fingerprint(read(DEST/(name+'-job.json'))))
         for use in requirements['build']['requiredUses']:
             if use.get('subjectId')=='es:nosotros' and use['categoryId'] in ('es:affirmative-command','es:negative-command'):
                 record['gloss_overrides'][use['useId']]=['let us '+('not ' if use['categoryId']=='es:negative-command' else '')+record['english']['base']+'!']

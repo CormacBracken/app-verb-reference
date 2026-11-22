@@ -64,11 +64,15 @@ def broad_diagnostics(record, rules=None):
                 or record.get('provenance',{}).get('kind') == 'inferred')
 
 
+def output_allowance(record, rules=None):
+    return 4000 if broad_diagnostics(record,rules) else 2400
+
+
 def review_groups(records, evidence=None):
     """Reserve output space for reasoning and verdicts, below the 8192 cap."""
     group, expected, input_size = [], 0, 0
     for record in records:
-        allowance = 4000 if broad_diagnostics(record) else 2400
+        allowance = output_allowance(record)
         size = len(canonical(record))
         if evidence is not None:
             size += len(canonical(dictionary_projection(record,evidence)))
@@ -163,11 +167,18 @@ def construction_material(material, resolutions):
     return material
 
 
-def grouped_material(payload, context, resolutions):
+def grouped_material(payload, context, resolutions, sources=None):
     shared = {'mechanicalRequiredUses':279,'contextHashes':{k:fingerprint(v) for k,v in context.items()}}
     # Prior verdicts and persuasive explanations stay local. Reviewers see the
     # correction, its evidence and scope, never the history that triggered it.
     if resolutions:
+        require(sources is not None, 'Missing shared source snapshots')
+        for resolution in resolutions:
+            for evidence in resolution['sourceEvidence']:
+                snapshot = sources[evidence['sourceHash']]
+                require(fingerprint(snapshot) == evidence['sourceHash'] == evidence['sourceRef']['sha256']
+                        and snapshot['archive']['sha256'] == evidence['archiveHash'], 'Changed shared source snapshot')
+        shared['sourceSnapshots'] = sources
         shared['constructions'] = {r['id']:{'hash':fingerprint(r),'construction':r['construction'],
             'correction':r['correction'],'sourceEvidence':r['sourceEvidence'],'cases':r['cases']}
             for r in resolutions}
@@ -197,10 +208,11 @@ def prepare(batch, name, identities=None):
         require(not mechanical(inventory[identity], result['candidate'], requirements['build']['requiredUses']), 'Mechanical failure')
         units = input_units(record, rules, templates, requirements)
         payload.append(review_material(record,evidence,result,units,requirements,version=4,rules=rules))
-    from tooling.production.resolutions import definitions
+    from tooling.production.resolutions import definitions, source_snapshots
     resolutions = [r for r,_ in definitions(inputs) if any(m['entry_id'] in {x['entry_id'] for x in records} for m in r['members'])]
-    request = grouped_material(payload,{'rules':rules,'templates':templates,'requirements':requirements},resolutions)
-    require(sum(4000 if broad_diagnostics(r,rules) else 2400 for r in records) <= 6000, 'Review output budget exceeded; split batch')
+    resolution_sources = {k:v for r in resolutions for k,v in source_snapshots(inputs,r).items()}
+    request = grouped_material(payload,{'rules':rules,'templates':templates,'requirements':requirements},resolutions,resolution_sources)
+    require(sum(output_allowance(r,rules) for r in records) <= 6000, 'Review output budget exceeded; split batch')
     require(len(canonical(request)) <= 48000, 'Review input budget exceeded; split or escalate')
     body = {'model':paid.MODEL,'reasoning_effort':'low','max_completion_tokens':8192,'stream':False,
             'messages':[{'role':'system','content':PROMPT_V4},{'role':'user','content':canonical(request).decode()}]}
@@ -211,7 +223,7 @@ def prepare(batch, name, identities=None):
            'evidenceHash':fingerprint(evidence),'generationBatch':batch,
            'reviewBindings':{'records':records,
                'units':{r['entry_id']:input_units(r,rules,templates,requirements) for r in records},
-               'context':{'rules':rules,'templates':templates,'requirements':requirements},'resolutions':resolutions}}
+               'context':{'rules':rules,'templates':templates,'requirements':requirements},'resolutions':resolutions,'resolutionSources':resolution_sources}}
     return save_job(paid.DEST,name,job,evidence)
 
 
@@ -221,8 +233,8 @@ def validate_material(job, evidence, bindings):
     records = {r['entry_id']:r for r in bindings['records']}
     payload = json.loads(job['body']['messages'][1]['content'])
     if job.get('reviewVersion',1) >= 4:
-        require(payload == grouped_material(payload['records'],context,bindings.get('resolutions',[])), 'Changed shared request context')
-    for item in payload['records'] if job.get('reviewVersion',1) >= 4 else payload:
+        require(payload == grouped_material(payload['records'],context,bindings.get('resolutions',[]),bindings.get('resolutionSources',{})), 'Changed shared request context')
+    for item in paid.request_records(job):
         record = records[item['entry_id']]
         units = bindings['units'][record['entry_id']]
         shared = {k:v for k,v in units.items() if k.startswith('shared:')}
@@ -291,9 +303,7 @@ def review_artifact(name, directory=None):
             'Unexpected or incomplete review response')
     answer = json.loads(response['choices'][0]['message']['content'])
     require(answer == read(directory/(name+'-decisions.json')), 'Changed saved verdicts')
-    payload = json.loads(job['body']['messages'][1]['content'])
-    if job.get('reviewVersion',1) >= 4:
-        payload = payload['records']
+    payload = paid.request_records(job)
     requested = {p['entry_id']:p for p in payload}
     require(len(requested) == len(payload) == len(bindings['records']), 'Duplicate request identity')
     records = answer['records']

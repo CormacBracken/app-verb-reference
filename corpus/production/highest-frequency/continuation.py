@@ -32,8 +32,7 @@ def seen():
   for d in j.get('decisions',[]):judged.setdefault(d.get('unit'),set()).add(d.get('inputHash'))
   if j.get('paidReview') and j.get('pending'):
    request=paid.load_job(p,j['paidReview'])
-   payload=json.loads(request['body']['messages'][1]['content'])
-   hashes={x['entry_id']:x['inputHash'] for x in (payload['records'] if request.get('reviewVersion',1)>=4 else payload)}
+   hashes={x['entry_id']:x['inputHash'] for x in paid.request_records(request)}
    for d in j.get('pending',[]):judged.setdefault('lexical:'+d['entry_id'],set()).add(hashes[d['entry_id']])
  return judged
 
