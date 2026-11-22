@@ -21,9 +21,9 @@ class ProductionBudgetTests(unittest.TestCase):
                 self.assertEqual(code,checkpoint['exitCode'])
             self.assertEqual(2,(Path(folder)/'job.log').read_text().count('saved output'))
 
-    def test_three_separate_six_dollar_caps_preserve_reserved_exposure(self):
-        for suffix in ('5','6','7'):
-            self.assertEqual(6,ticket_cap('app-5u1.2.2.'+suffix))
+    def test_separate_ticket_caps_preserve_reserved_exposure(self):
+        for suffix, cap in (('5', 8), ('6', 6), ('7', 6)):
+            self.assertEqual(cap,ticket_cap('app-5u1.2.2.'+suffix))
         with tempfile.TemporaryDirectory() as folder:
             directory = Path(folder)
             write(directory/'paid-usage.json',{'priorTicketSpendUSD':1,'calls':[
@@ -31,5 +31,5 @@ class ProductionBudgetTests(unittest.TestCase):
                 {'name':'uncertain','reservedMaxCostUSD':.25}]})
             (directory/'uncertain.reserved').write_text('.25')
             (directory/'orphan.reserved').write_text('.125')
-            self.assertEqual(3.125,remaining(directory,'app-5u1.2.2.5'))
+            self.assertEqual(5.125,remaining(directory,'app-5u1.2.2.5'))
         with self.assertRaises(KeyError): ticket_cap('unapproved-ticket')
