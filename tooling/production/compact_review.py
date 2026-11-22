@@ -25,9 +25,6 @@ Use supplied examples and topic labels as source evidence, preserving label conj
 PROMPT_V4 = PROMPT_V3 + """
 The request has shared context once and a records array. Review each record using its projected dictionary evidence, lexical facts and diagnostic references. Projection metadata binds the full saved source; judge only the evidence visible here. Retain linked and competing senses and material qualifiers. For evidence, return exact IDs from that record's evidenceReferences. Each reason must name a concrete check, defect or uncertainty. A shared construction approval does not approve an entry; judge its actual sense and arguments independently."""
 
-PROMPT_V5 = PROMPT_V4 + """
-Shared voseo source snapshots are projected to cited headwords and second-person singular subjunctive and imperative forms. The source hash binds each full saved snapshot; omitted forms and headwords are not evidence of absence."""
-
 
 @lru_cache(maxsize=1)
 def diagnostic_rules():
@@ -170,7 +167,7 @@ def construction_material(material, resolutions):
     return material
 
 
-def grouped_material(payload, context, resolutions, sources=None, version=4):
+def grouped_material(payload, context, resolutions, sources=None):
     shared = {'mechanicalRequiredUses':279,'contextHashes':{k:fingerprint(v) for k,v in context.items()}}
     # Prior verdicts and persuasive explanations stay local. Reviewers see the
     # correction, its evidence and scope, never the history that triggered it.
@@ -181,28 +178,7 @@ def grouped_material(payload, context, resolutions, sources=None, version=4):
                 snapshot = sources[evidence['sourceHash']]
                 require(fingerprint(snapshot) == evidence['sourceHash'] == evidence['sourceRef']['sha256']
                         and snapshot['archive']['sha256'] == evidence['archiveHash'], 'Changed shared source snapshot')
-        if version >= 5:
-            require(all(r['construction'] == 'rioplatense-voseo-alternatives' for r in resolutions),
-                    'Unsupported shared source projection')
-            cited = {}
-            for resolution in resolutions:
-                for evidence in resolution['sourceEvidence']:
-                    cited.setdefault(evidence['sourceHash'],set()).add(evidence['lemma'])
-            projected = {}
-            for source_hash, snapshot in sources.items():
-                entries = {}
-                for lemma in sorted(cited[source_hash]):
-                    entries[lemma] = []
-                    for entry in snapshot['entries'][lemma]:
-                        source = entry['sourceEntry']
-                        forms = [form for form in source.get('forms',[]) if not form.get('tags') or
-                                 ({'second-person','singular'} <= set(form['tags']) and
-                                  bool({'subjunctive','imperative'} & set(form['tags'])))]
-                        entries[lemma].append({**entry,'sourceEntry':{**source,'forms':forms}})
-                projected[source_hash] = {'sourceHash':source_hash,'entries':entries}
-            shared['sourceSnapshots'] = projected
-        else:
-            shared['sourceSnapshots'] = sources
+        shared['sourceSnapshots'] = sources
         shared['constructions'] = {r['id']:{'hash':fingerprint(r),'construction':r['construction'],
             'correction':r['correction'],'sourceEvidence':r['sourceEvidence'],'cases':r['cases']}
             for r in resolutions}
@@ -235,19 +211,13 @@ def prepare(batch, name, identities=None):
     from tooling.production.resolutions import definitions, source_snapshots
     resolutions = [r for r,_ in definitions(inputs) if any(m['entry_id'] in {x['entry_id'] for x in records} for m in r['members'])]
     resolution_sources = {k:v for r in resolutions for k,v in source_snapshots(inputs,r).items()}
-    context = {'rules':rules,'templates':templates,'requirements':requirements}
-    version = 4
-    request = grouped_material(payload,context,resolutions,resolution_sources)
-    if len(canonical(request)) > 48000 and resolutions and all(
-            r['construction'] == 'rioplatense-voseo-alternatives' for r in resolutions):
-        version = 5
-        request = grouped_material(payload,context,resolutions,resolution_sources,version=version)
+    request = grouped_material(payload,{'rules':rules,'templates':templates,'requirements':requirements},resolutions,resolution_sources)
     require(sum(output_allowance(r,rules) for r in records) <= 6000, 'Review output budget exceeded; split batch')
     require(len(canonical(request)) <= 48000, 'Review input budget exceeded; split or escalate')
     body = {'model':paid.MODEL,'reasoning_effort':'low','max_completion_tokens':8192,'stream':False,
-            'messages':[{'role':'system','content':PROMPT_V5 if version == 5 else PROMPT_V4},{'role':'user','content':canonical(request).decode()}]}
+            'messages':[{'role':'system','content':PROMPT_V4},{'role':'user','content':canonical(request).decode()}]}
     bound = len(canonical(body))+4096
-    job = {'reviewVersion':version,'ticket':paid.cohort()[0],'purpose':'independent-compact-review','body':body,
+    job = {'reviewVersion':4,'ticket':paid.cohort()[0],'purpose':'independent-compact-review','body':body,
            'endpoint':paid.ENDPOINT,'inputTokenBound':bound,
            'maxCostUSD':(bound*.15+8192*.60)/1e6,'ratesUSDPerMillion':paid.RATES,
            'evidenceHash':fingerprint(evidence),'generationBatch':batch,
@@ -263,7 +233,7 @@ def validate_material(job, evidence, bindings):
     records = {r['entry_id']:r for r in bindings['records']}
     payload = json.loads(job['body']['messages'][1]['content'])
     if job.get('reviewVersion',1) >= 4:
-        require(payload == grouped_material(payload['records'],context,bindings.get('resolutions',[]),bindings.get('resolutionSources',{}),version=job.get('reviewVersion',1)), 'Changed shared request context')
+        require(payload == grouped_material(payload['records'],context,bindings.get('resolutions',[]),bindings.get('resolutionSources',{})), 'Changed shared request context')
     for item in paid.request_records(job):
         record = records[item['entry_id']]
         units = bindings['units'][record['entry_id']]
@@ -307,7 +277,7 @@ def review_artifact(name, directory=None):
     require(job.get('purpose') == 'independent-compact-review', 'Generation is not review')
     require(job['ticket'] == paid.cohort(directory)[0] and job['endpoint'] == paid.ENDPOINT,
             'Wrong review ticket or endpoint')
-    prompts = {1:PROMPT,2:PROMPT_V2,3:PROMPT_V3,4:PROMPT_V4,5:PROMPT_V5}
+    prompts = {1:PROMPT,2:PROMPT_V2,3:PROMPT_V3,4:PROMPT_V4}
     require(job.get('reviewVersion',1) in prompts, 'Unknown review version')
     prompt = prompts[job.get('reviewVersion',1)]
     require(job['body']['messages'][0] == {'role':'system','content':prompt}, 'Changed review contract')

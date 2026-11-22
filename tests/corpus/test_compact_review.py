@@ -569,40 +569,6 @@ class CompactReviewTests(unittest.TestCase):
     def test_sampling_uses_stable_identity(self):
         self.assertEqual(1,sum(review.sampled('es:entry-'+str(i).zfill(5)) for i in range(1,21)))
 
-    def test_large_shared_voseo_evidence_can_be_reviewed_with_bound_relevant_forms(self):
-        from tooling.production.resolutions import save_resolution
-        import copy
-        import shutil
-        self.prepare_current()
-        root = self.base/'repo'
-        snapshot = copy.deepcopy(self.evidence)
-        source = snapshot['entries']['hablar'][0]['sourceEntry']
-        source['forms'] = ([{'form':'irrelevant-'+str(i),'tags':['first-person','present']} for i in range(3000)]
-                           + [{'form':'hablés','tags':['second-person','singular','voseo','present','subjunctive']}])
-        snapshot['entries']['hablar'][0]['lineSha256'] = fingerprint(source)
-        resolution = {'version':1,'id':'shared-voseo','construction':'rioplatense-voseo-alternatives',
-            'correction':{'scope':'Review vos present subjunctive and negative commands.'},'dependencies':{},
-            'sourceEvidence':[{'snapshot':snapshot,'lemma':'hablar','senseIds':[]}],
-            'cases':{'positive':[{'entry_id':self.record['entry_id']}],'boundary':[{'lemma':'sleep'}]},
-            'members':[{'entry_id':self.record['entry_id'],'inputHash':self.digest,
-                        'originalDisputes':['b'*64],'membership':{'kind':'reviewed'},'evidence':['source:0']}]}
-        with patch.object(review.paid,'ROOT',root):
-            with patch.object(review.paid,'_pinned_dictionary',return_value=snapshot):
-                save_resolution(root/'corpus/production',resolution)
-            shutil.copytree(root/'corpus/production/evidence-store',self.dest.parent/'evidence-store',dirs_exist_ok=True)
-            with patch.object(review.paid,'_pinned_dictionary',return_value=self.evidence):
-                review.prepare('generation','large-shared',[self.record['entry_id']])
-        job = review.paid.load_job(self.dest,'large-shared')
-        self.assertEqual(5,job['reviewVersion'])
-        content = job['body']['messages'][1]['content']
-        self.assertLessEqual(len(content.encode()),48000)
-        self.assertIn('hablés',content)
-        self.assertNotIn('irrelevant-2999',content)
-        self.settle_prepared(name='large-shared')
-        artifact = review.review_artifact('large-shared')
-        self.assertEqual([],artifact['decisions'])
-        self.assertTrue(artifact['pending'][0]['targetedReviewRequired'])
-
 
 if __name__ == '__main__':
     unittest.main()
