@@ -1,0 +1,30 @@
+{
+  "reviewer": {
+    "kind": "account-subagent",
+    "model": "gpt-6.1-terra",
+    "effort": "low"
+  },
+  "decisions": [
+    {
+      "unit": "lexical:es:entry-08604",
+      "inputHash": "9a646e724923b51765506b31d63386b4bb4866962320bc49bf1a5e18e64018cd",
+      "verdict": "pass",
+      "reason": "The saved source example uses reorientar with a direct object, supporting the selected transitive redirect sense and its English object; this does not assert that every usage requires an explicit object.",
+      "evidence": [
+        "batch-191-evidence.json: reorientar sense en-reorientar-es-verb-4qSI6gBX, gloss to reorientate, redirect",
+        "Pinned source example: reorientar el comerio hacia un modelo (source spelling retained); Kaikki line 359508 sha256 790e75ab9fee929c6a97bcf49e75bb62b19581ba81cfa38f247601e8406c91c5",
+        "Candidate English: redirect something; supplied diagnostics show matching forms and aspect"
+      ]
+    }
+  ],
+  "pending": [
+    {
+      "entry_id": "es:entry-05166",
+      "reason": "The source gloss to stipulate does not establish the record’s explicit-object restriction or its condition/requirement example; generated diagnostics cannot independently establish the frame."
+    },
+    {
+      "entry_id": "es:entry-02168",
+      "reason": "The source gloss to cofinance does not establish the record’s claim that an explicit object is required; generated diagnostics repeat the assumption."
+    }
+  ]
+}
