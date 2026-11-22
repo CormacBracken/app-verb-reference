@@ -134,10 +134,12 @@ def prepare(name: str) -> Path:
     destination = paid.DEST / (name + '-unmatched-assignments.json')
     require(not destination.is_symlink(), 'Assignment destination must not be a symlink')
     generated, evidence, job = paid.saved_batch(name)
-    response = read(paid.DEST / (name + '-response.json'))
     receipts = [call for call in read(paid.DEST / 'paid-usage.json')['calls'] if call.get('name') == name]
+    require(len(receipts) == 1, 'Expected single saved receipt')
+    response = paid.load_response(paid.DEST,name,receipts[0])
+    manifest = read(paid.DEST/(name+'-job.json'))
     require(len(receipts) == 1 and all(receipts[0].get(key) == expected for key, expected in {
-        'status': 'response saved', 'requestHash': fingerprint(job), 'responseHash': fingerprint(response),
+        'status': 'response saved', 'requestHash': fingerprint(manifest), 'responseHash': fingerprint(response),
         'verifiedSourceHash': fingerprint(evidence), 'sourceArchiveHash': evidence['archive']['sha256']
     }.items()) and json.loads(response['choices'][0]['message']['content']) == generated,
             'Missing exact response-saved receipt binding')

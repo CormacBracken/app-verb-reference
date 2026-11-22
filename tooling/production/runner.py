@@ -121,7 +121,10 @@ def validate_review_header(review, inputs):
     reviewer = review['reviewer']
     if reviewer['kind'] == 'external-api':
         from tooling.production.compact_review import review_artifact
-        require(review == review_artifact(review['paidReview'], inputs/'highest-frequency'), 'Unbound paid review')
+        from tooling.production.enrichment import COHORTS
+        cohort = review.get('cohort','highest-frequency')
+        require(cohort in COHORTS, 'Unknown paid review cohort')
+        require(review == review_artifact(review['paidReview'], inputs/cohort), 'Unbound paid review')
     require(reviewer['kind'] in ('account-subagent', 'external-api') and
             all(isinstance(reviewer[field], str) and reviewer[field].strip()
                 for field in ('model', 'effort')), 'Unidentified reviewer')
@@ -160,16 +163,26 @@ def reviews_for(inputs, units, snapshot=None):
     """Keep original judgments; changed dependencies require fresh review."""
     decisions, invalid = snapshot if snapshot is not None else review_records(inputs)
     invalid = [item for item in invalid if item['unit'] is None or item['unit'] in units]
-    missing, stale, disputes = [], [], []
+    from tooling.production.resolutions import apply, decision_hash
+    try:
+        holds, resolved, resolution_bindings = apply(inputs,units,decisions)
+    except (ValueError, KeyError, TypeError, OSError, AttributeError) as error:
+        holds, resolved, resolution_bindings = [{'reason':str(error)}], set(), {}
+    missing, stale, disputes, resolved_disputes = [], [], [], []
     for unit, digest in units.items():
         related = [d for d in decisions if d['unit'] == unit]
         current = [d for d in related if d['inputHash'] == digest]
         stale.extend(d for d in related if d['inputHash'] != digest)
         if not current:
             missing.append(unit)
-        disputes.extend(d for d in current if d['verdict'] != 'pass')
-    return {'passed': not (missing or disputes or invalid), 'missing': missing,
-            'stale': stale, 'disputes': disputes, 'invalid': invalid}
+        for decision in related:
+            if decision['verdict'] != 'pass' and decision_hash(decision) in resolved:
+                resolved_disputes.append(decision)
+            elif decision['verdict'] != 'pass' and (decision in current or unit in resolution_bindings):
+                disputes.append(decision)
+    return {'passed': not (missing or disputes or invalid or holds), 'missing': missing,
+            'stale': stale, 'disputes': disputes, 'invalid': invalid,
+            'resolutionHolds':holds,'resolvedDisputes':resolved_disputes}
 
 
 def lexical_inputs(records, registry):
@@ -196,7 +209,8 @@ def source_inputs_hash(inputs):
     paths = [inputs / (name + '.json') for name in ('lexicon', 'rules', 'templates')]
     matches = inputs / 'matches.json'
     paths.append(matches if matches.exists() else ROOT / 'corpus/production/matches.json')
-    return fingerprint([read(path) for path in paths])
+    from tooling.production.resolutions import definitions
+    return fingerprint([*[read(path) for path in paths],list(definitions(inputs))])
 
 
 def run(inputs, output, inventory_path=None, requirements_path=None, *, review_snapshot=None):

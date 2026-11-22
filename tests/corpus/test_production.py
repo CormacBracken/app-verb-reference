@@ -50,6 +50,46 @@ class ProductionTests(unittest.TestCase):
         write(path / 'lexicon.json', {'records': [record]})
         return record
 
+    def test_shared_correction_holds_ambiguous_members_without_changing_unrelated_readiness(self):
+        from tooling.production.resolutions import save_resolution, decision_hash
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            inputs, output = base/'inputs', base/'output'
+            self.production_inputs(inputs)
+            before = run(inputs,output)
+            ready = [r for r in before['entries'] if r['usable']]
+            self.assertGreaterEqual(len(ready),3)
+            affected, boundary, unrelated = ready[:3]
+            unit = 'lexical:'+affected['id']
+            digest = affected['inputs'][unit]
+            reviewer = {'kind':'account-subagent','model':'fixture-independent','effort':'low'}
+            original = {'unit':unit,'inputHash':digest,'verdict':'dispute',
+                        'reason':'Selected sense requires an explicit complement.',
+                        'evidence':['saved selected source sense'],'construction':'required-object-complement'}
+            write(inputs/'review-evidence/original-dispute.json',{'reviewer':reviewer,'decisions':[original]})
+            definition = {'version':1,'id':'complement','construction':'required-object-complement',
+                'correction':{'scope':'Retain required arguments in all five English forms.'},
+                'dependencies':{},'sourceEvidence':[{'sense':'transitive learner sense','qualifier':'requires complement'}],
+                'cases':{'positive':[{'entry_id':affected['id']}],'boundary':[{'entry_id':boundary['id']}]},
+                'members':[{'entry_id':affected['id'],'inputHash':digest,'originalDisputes':[decision_hash(original)],
+                            'membership':{'kind':'unknown'},'evidence':['source:0']},
+                           {'entry_id':boundary['id'],'inputHash':boundary['inputs']['lexical:'+boundary['id']],
+                            'originalDisputes':[],'membership':{'kind':'boundary'},'evidence':['source:0']}]}
+            saved = save_resolution(inputs,definition)
+            rule = {'unit':'resolution:complement','inputHash':saved['resolutionHash'],'verdict':'pass',
+                    'reason':'Positive and boundary evidence establish the shared argument rule.','evidence':['source:0']}
+            write(inputs/'review-evidence/rule.json',{'reviewer':reviewer,'decisions':[rule]})
+            boundary_review = {**rule,'unit':'membership:complement:'+boundary['id'],
+                'inputHash':fingerprint({'resolutionHash':saved['resolutionHash'],'member':definition['members'][1]})}
+            write(inputs/'review-evidence/boundary.json',{'reviewer':reviewer,'decisions':[boundary_review]})
+            after = run(inputs,output)
+            rows = {r['id']:r for r in after['entries']}
+            self.assertFalse(rows[affected['id']]['usable'])
+            self.assertTrue(rows[affected['id']]['review']['resolutionHolds'])
+            self.assertTrue(rows[boundary['id']]['usable'])
+            self.assertTrue(rows[unrelated['id']]['usable'])
+            self.assertEqual(279,rows[affected['id']]['renderedCells'])
+
     def test_packaging_rejects_malformed_payload_even_when_checkpoint_hash_matches(self):
         with tempfile.TemporaryDirectory() as directory:
             base = Path(directory)

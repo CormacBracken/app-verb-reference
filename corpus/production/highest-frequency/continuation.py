@@ -14,7 +14,7 @@ def event(kind,**data):
  print(json.dumps(row,ensure_ascii=False),flush=True)
 
 def remaining():
- return budget_remaining(p, 'app-5u1.2.2.5')
+ return budget_remaining(p, paid.cohort()[0])
 
 def command(name):
  try:paid.dispatch(name)
@@ -31,8 +31,9 @@ def seen():
   j=json.loads(f.read_text())
   for d in j.get('decisions',[]):judged.setdefault(d.get('unit'),set()).add(d.get('inputHash'))
   if j.get('paidReview') and j.get('pending'):
-   request=json.loads((p/(j['paidReview']+'-job.json')).read_text())
-   hashes={x['entry_id']:x['inputHash'] for x in json.loads(request['body']['messages'][1]['content'])}
+   request=paid.load_job(p,j['paidReview'])
+   payload=json.loads(request['body']['messages'][1]['content'])
+   hashes={x['entry_id']:x['inputHash'] for x in (payload['records'] if request.get('reviewVersion',1)>=4 else payload)}
    for d in j.get('pending',[]):judged.setdefault('lexical:'+d['entry_id'],set()).add(hashes[d['entry_id']])
  return judged
 
@@ -44,7 +45,8 @@ def review_batch(batch,judged=None):
   for d in artifact['decisions']:judged.setdefault(d['unit'],set()).add(d['inputHash'])
   for d in artifact.get('pending',[]):judged.setdefault('lexical:'+d['entry_id'],set()).add(hashes[d['entry_id']])
  pending=[r for r in snapshot['records'] if snapshot['inputUnits'][r['lemma']]['lexical:'+r['entry_id']] not in judged.get('lexical:'+r['entry_id'],set())]
- for group in review.review_groups(pending):
+ evidence=paid.load_evidence(p,paid.load_job(p,batch),batch) if (p/(batch+'-job.json')).exists() else None
+ for group in review.review_groups(pending,evidence):
   ids=[r['entry_id'] for r in group]
   name='review-run-'+batch.removeprefix('batch-')+'-'+paid.fingerprint(ids)[:10]
   if (p/(name+'.reserved')).exists():
@@ -85,10 +87,10 @@ def main():
    if (p/(name+'.reserved')).exists():continue
    attempted=set()
    for reservation in p.glob('*.reserved'):
-    job=json.loads((p/(reservation.stem+'-job.json')).read_text())
+    job=paid.load_job(p,reservation.stem)
     if job.get('purpose')=='independent-compact-review':continue
     attempted.update(r['entry_id'] for r in json.loads(job['body']['messages'][1]['content']))
-   batch=[r for r in queue if r['id'] not in attempted][:10]
+   batch=[r for r in queue if r['id'] not in attempted][:3]
    if not batch:event('routine-eligible-scope-exhausted');break
    if not (p/(name+'-job.json')).exists():paid.prepare([r['lemma'] for r in batch],name)
    if not command(name):continue
@@ -102,4 +104,11 @@ def main():
   event('execution-error',error=str(e));traceback.print_exc();raise
 
 if __name__ == '__main__':
+ import argparse
+ parser=argparse.ArgumentParser(description=__doc__)
+ parser.add_argument('--cohort',choices=paid.COHORTS,default='highest-frequency')
+ args=parser.parse_args()
+ paid.configure_cohort(args.cohort)
+ p=paid.DEST; inputs=p.parent; events=p/'continuation-events.jsonl'
+ importer.DEST=p
  main()

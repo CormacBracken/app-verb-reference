@@ -14,7 +14,7 @@ def input_stamp():
     paths += sorted((ROOT / 'tooling').rglob('*.py'))
     digest = hashlib.sha256()
     for path in paths:
-        if not path.is_file() or 'output' in path.parts or path.suffix not in ('.json', '.py'):
+        if not path.is_file() or 'output' in path.parts or (path.suffix not in ('.json', '.py') and 'evidence-store' not in path.parts):
             continue
         digest.update(str(path.relative_to(ROOT)).encode())
         with path.open('rb') as stream:

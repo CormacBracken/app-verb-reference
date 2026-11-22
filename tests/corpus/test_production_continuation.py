@@ -30,7 +30,7 @@ class ContinuationTests(unittest.TestCase):
                 stack.enter_context(patch.object(routine,'p',dest));stack.enter_context(patch.object(routine,'inputs',inputs));stack.enter_context(patch.object(routine,'events',dest/'events.jsonl'))
                 stack.enter_context(patch.object(routine,'remaining',return_value=6))
                 stack.enter_context(patch.object(routine.review,'prepare',side_effect=prepare))
-                stack.enter_context(patch.object(routine.review,'review_groups',side_effect=lambda records:[records] if records else []))
+                stack.enter_context(patch.object(routine.review,'review_groups',side_effect=lambda records, evidence=None:[records] if records else []))
                 stack.enter_context(patch.object(routine.review,'review_artifact',return_value=artifact))
                 dispatch=stack.enter_context(patch.object(routine,'command',return_value=True))
                 judged={}

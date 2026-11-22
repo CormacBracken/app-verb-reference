@@ -37,7 +37,7 @@ def integrate(name, allow_missing=False):
     lexicon = read(ROOT/'corpus/production/lexicon.json')
     existing = {x['entry_id']: x for x in lexicon['records']}
     template = next(x for x in lexicon['records'] if x['lemma']=='hablar')
-    inventory = {x['id']:x for x in read(ROOT/'corpus/inventory.json')['entries'][:3431]}
+    inventory = {x['id']:x for x in read(ROOT/'corpus/inventory.json')['entries']}
     matches = {x['id']:x for x in read(ROOT/'corpus/production/matches.json')['entries']}
     new = [x for x in decisions if x['entry_id'] not in existing]
     saved_records = DEST/(name+'-records.json')
@@ -120,8 +120,8 @@ def integrate(name, allow_missing=False):
         record['principal_parts']={'gerund':forms['gerund'][0],'participle':forms['participle'][0],
                                    'future_stem':table['Indicativo']['FuturoImperfecto'][0][:-1]}
         record['provenance'].update(assignment=assignments[lemma],assignment_key=lemma,
-              definitions_sha256=definitions_hash,evidence='corpus/production/highest-frequency/'+name+'-source-tables.json#'+lemma,
-              lexical_evidence='corpus/production/highest-frequency/'+name+'-evidence.json#entries/'+lemma,
+              definitions_sha256=definitions_hash,evidence='corpus/production/'+DEST.name+'/'+name+'-source-tables.json#'+lemma,
+              lexical_evidence=('corpus/production/'+DEST.name+'/'+name+'-job.json#evidenceRef' if expected.get('storageVersion') else 'corpus/production/'+DEST.name+'/'+name+'-evidence.json#entries/'+lemma),
               lexical_decisions='Umans DeepSeek v4.1 Flash 1017 low effort, saved compact enrichment; generation is not approval.',
               generation_request_hash=fingerprint(expected))
         for use in requirements['build']['requiredUses']:
@@ -146,5 +146,9 @@ def integrate(name, allow_missing=False):
 
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('name');args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('name')
+    from tooling.production import enrichment as paid
+    parser.add_argument('--cohort',choices=paid.COHORTS,default='highest-frequency')
+    args=parser.parse_args()
+    paid.configure_cohort(args.cohort); DEST=paid.DEST
     integrate(args.name)

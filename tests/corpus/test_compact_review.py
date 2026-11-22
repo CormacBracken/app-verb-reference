@@ -247,6 +247,272 @@ class CompactReviewTests(unittest.TestCase):
         del artifact['reviewer']['effort']
         with self.assertRaises(KeyError): preflight_review(artifact,self.dest.parent)
 
+    def prepare_current(self, records=None):
+        records = records or [self.record]
+        root = self.base/'repo'
+        (root/'corpus/production').mkdir(parents=True, exist_ok=True)
+        for name, value in self.context.items():
+            write(root/('corpus/requirements.json' if name == 'requirements' else 'corpus/production/'+name+'.json'),value)
+        write(root/'corpus/production/lexicon.json',{'records':records})
+        write(root/'corpus/inventory.json',{'entries':[{'id':r['entry_id'],'lemma':r['lemma']} for r in records]})
+        write(root/'corpus/production/sources.json',read(self.dest.parent/'sources.json'))
+        write(self.dest/'generation-records.json',{'records':records})
+        payload = [{'entry_id':r['entry_id'],'lemma':r['lemma'],'dictionary':[
+            {'senses':x['sourceEntry'].get('senses',[]),'head_templates':x['sourceEntry'].get('head_templates',[])}
+            for x in self.evidence['entries'][r['lemma']]]} for r in records]
+        job = {'ticket':'app-5u1.2.2.5','body':{'messages':[{'role':'system','content':review.paid.PROMPT},
+                {'role':'user','content':json.dumps(payload)}]},'evidenceHash':fingerprint(self.evidence)}
+        response = {'model':review.paid.MODEL,'choices':[{'finish_reason':'stop','message':{'content':'{"records":[]}'}}]}
+        write(self.dest/'generation-job.json',job)
+        write(self.dest/'generation-evidence.json',self.evidence)
+        write(self.dest/'generation-response.json',response)
+        write(self.dest/'generation-decisions.json',{'records':[]})
+        write(self.dest/'paid-usage.json',{'calls':[{'name':'generation','requestHash':fingerprint(job),'responseHash':fingerprint(response)}]})
+        with patch.object(review.paid,'ROOT',root), patch.object(review.paid,'_pinned_dictionary',return_value=self.evidence):
+            return review.prepare('generation','projected',[r['entry_id'] for r in records])
+
+    def test_prepared_review_projects_selected_sense_and_reconstructs_exact_request(self):
+        self.record['senses'] = [{'id':'selected','meaning':'to speak'}]
+        source = self.evidence['entries']['hablar'][0]['sourceEntry']
+        source['senses'] = [
+            {'id':'selected','glosses':['to speak'],'raw_tags':['formal and regional'],
+             'examples':[{'text':'hablar claro'}],'sense_link':'related'},
+            {'id':'irrelevant','glosses':['obsolete unrelated meaning']},
+            {'id':'related','glosses':['linked meaning'],'tags':['transitive']}]
+        self.source_hash = fingerprint(self.evidence)
+        job = self.prepare_current()
+        loaded = review.paid.load_job(self.dest,'projected')
+        payload = json.loads(loaded['body']['messages'][1]['content'])
+        self.assertEqual(4,loaded['reviewVersion'])
+        senses = payload['records'][0]['dictionary'][0]['senses']
+        self.assertEqual(['selected','related'],[s['id'] for s in senses])
+        self.assertEqual(['formal and regional'],senses[0]['raw_tags'])
+        self.assertEqual([{'text':'hablar claro'}],senses[0]['examples'])
+        self.assertEqual('related',senses[0]['sense_link'])
+        self.assertNotIn('body',job)
+        self.assertNotIn('reviewBindings',job)
+        self.assertEqual(loaded['body'],json.loads(review.paid.request_bytes(self.dest,job)))
+        self.assertEqual(self.evidence,review.paid.load_evidence(self.dest,job,'projected'))
+
+    def settle_prepared(self, verdict='pass'):
+        job = read(self.dest/'projected-job.json')
+        loaded = review.paid.load_job(self.dest,'projected')
+        payload = json.loads(loaded['body']['messages'][1]['content'])['records']
+        answer = {'records':[{'entry_id':p['entry_id'],'inputHash':p['inputHash'],
+                    'verdict':verdict,'reason':'Selected source sense supports the English arguments.',
+                    'evidence':[p['evidenceReferences'][0]]} for p in payload]}
+        response = {'model':review.paid.MODEL,'choices':[{'finish_reason':'stop','message':{'content':json.dumps(answer)}}]}
+        from tooling.production.evidence import EvidenceStore
+        ref = EvidenceStore(self.dest.parent/'evidence-store').put_bytes(json.dumps(response,indent=2).encode())
+        write(self.dest/'projected-decisions.json',answer)
+        write(self.dest/'projected-response.json',response)
+        write(self.dest/'paid-usage.json',{'calls':[{'name':'projected','requestHash':fingerprint(job),
+            'responseHash':fingerprint(response),'responseRef':ref,'verifiedSourceHash':fingerprint(self.evidence),
+            'sourceArchiveHash':self.evidence['archive']['sha256']}]})
+        return answer
+
+    def test_referenced_review_passes_and_rejects_unresolvable_evidence(self):
+        self.prepare_current()
+        self.settle_prepared()
+        self.assertTrue(self.gate(review.review_artifact('projected'))['passed'])
+        answer = read(self.dest/'projected-decisions.json')
+        answer['records'][0]['evidence'] = ['imaginary:sense']
+        response = read(self.dest/'projected-response.json')
+        response['choices'][0]['message']['content'] = json.dumps(answer)
+        from tooling.production.evidence import EvidenceStore
+        call = read(self.dest/'paid-usage.json')['calls'][0]
+        call.update(responseHash=fingerprint(response),responseRef=EvidenceStore(self.dest.parent/'evidence-store').put(response))
+        write(self.dest/'projected-decisions.json',answer)
+        write(self.dest/'projected-response.json',response)
+        write(self.dest/'paid-usage.json',{'calls':[call]})
+        with self.assertRaises(ValueError): review.review_artifact('projected')
+
+    def test_shared_resolution_requires_current_rule_and_entry_judgments(self):
+        from tooling.production.resolutions import save_resolution, decision_hash
+        original = {'unit':self.unit,'inputHash':self.digest,'verdict':'dispute',
+                    'reason':'Required object absent.','evidence':['dictionary:0:sense:0']}
+        folder = self.dest.parent/'review-evidence'
+        folder.mkdir()
+        reviewer = {'kind':'account-subagent','model':'synthetic-independent','effort':'low'}
+        write(folder/'original.json',{'reviewer':reviewer,'decisions':[original]})
+        self.assertFalse(reviews_for(folder.parent,{self.unit:self.digest})['passed'])
+        resolution = {'version':1,'id':'required-object','construction':'required-object-complement',
+            'correction':{'english':'The selected transitive sense needs an open object.'},
+            'dependencies':{},'sourceEvidence':[{'sense':'transitive','example':'speak words'}],
+            'cases':{'positive':[{'entry_id':self.record['entry_id'],'reason':'selected transitive sense'}],
+                     'boundary':[{'lemma':'sleep','reason':'intransitive sense'}]},
+            'members':[{'entry_id':self.record['entry_id'],'inputHash':self.digest,
+                        'originalDisputes':[decision_hash(original)],
+                        'membership':{'kind':'reviewed'},
+                        'evidence':['source:0']}]}
+        saved = save_resolution(folder.parent,resolution)
+        rule_hash = saved['resolutionHash']
+        approval = {'unit':self.unit,'inputHash':self.digest,'verdict':'pass',
+                    'reason':'Reviewed selected sense and arguments against the shared correction.',
+                    'evidence':['source:0'],'sharedResolutions':{'required-object':rule_hash}}
+        write(folder/'entry.json',{'reviewer':reviewer,'decisions':[approval]})
+        self.assertFalse(reviews_for(folder.parent,{self.unit:self.digest})['passed'])
+        rule = {'unit':'resolution:required-object','inputHash':rule_hash,'verdict':'pass',
+                'reason':'Correction and positive/boundary scope agree with the cited evidence.',
+                'evidence':['source:0']}
+        write(folder/'rule.json',{'reviewer':reviewer,'decisions':[rule]})
+        membership = {**rule,'unit':'membership:required-object:'+self.record['entry_id'],
+                      'inputHash':fingerprint({'resolutionHash':rule_hash,'member':resolution['members'][0]}),
+                      'reason':'The selected transitive sense belongs to the required-object correction.'}
+        write(folder/'membership.json',{'reviewer':reviewer,'decisions':[membership]})
+        write(folder.parent/'lexicon.json',{'records':[self.record]})
+        gate = reviews_for(folder.parent,{self.unit:self.digest})
+        self.assertTrue(gate['passed'],gate)
+        self.assertEqual(1,len(gate['resolvedDisputes']))
+        self.assertEqual(original['reason'],read(folder/'original.json')['decisions'][0]['reason'])
+        resolution['correction']['english'] = 'Changed correction requires fresh approval.'
+        save_resolution(folder.parent,resolution,replace=True)
+        self.assertFalse(reviews_for(folder.parent,{self.unit:self.digest})['passed'])
+        # An unrelated unchanged lexical approval stays valid.
+        other = {**approval,'unit':'lexical:es:entry-00002'}
+        other.pop('sharedResolutions')
+        write(folder/'unrelated.json',{'reviewer':reviewer,'decisions':[other]})
+        self.assertTrue(reviews_for(folder.parent,{other['unit']:self.digest})['passed'])
+
+    def replace_prepared_answer(self, answer, finish='stop'):
+        from tooling.production.evidence import EvidenceStore
+        response = {'model':review.paid.MODEL,'choices':[{'finish_reason':finish,'message':{'content':json.dumps(answer)}}]}
+        call = read(self.dest/'paid-usage.json')['calls'][0]
+        call.update(responseHash=fingerprint(response),responseRef=EvidenceStore(self.dest.parent/'evidence-store').put(response))
+        write(self.dest/'projected-decisions.json',answer)
+        write(self.dest/'projected-response.json',response)
+        write(self.dest/'paid-usage.json',{'calls':[call]})
+
+    def test_batched_outcomes_remain_individual_and_incomplete_groups_never_promote(self):
+        import copy
+        self.record['gloss_overrides'] = {}
+        other = copy.deepcopy(self.record)
+        other['entry_id'] = 'es:entry-00002'
+        self.prepare_current([self.record,other])
+        answer = self.settle_prepared()
+        answer['records'][1].update(verdict='pending',reason='The selected sense needs a complement not established by this source.')
+        self.replace_prepared_answer(answer)
+        artifact = review.review_artifact('projected')
+        self.assertEqual([self.record['entry_id']],[d['unit'].removeprefix('lexical:') for d in artifact['decisions']])
+        self.assertEqual(['es:entry-00002'],[p['entry_id'] for p in artifact['pending']])
+        for defect in ('missing','extra','duplicate','stale','malformed','truncated'):
+            with self.subTest(defect=defect):
+                broken = copy.deepcopy(answer)
+                if defect == 'missing': broken['records'].pop()
+                elif defect == 'extra': broken['records'].append({**broken['records'][0],'entry_id':'es:entry-99999'})
+                elif defect == 'duplicate': broken['records'][1] = broken['records'][0]
+                elif defect == 'stale': broken['records'][0]['inputHash'] = 'b'*64
+                elif defect == 'malformed': broken['records'][0]['reason'] = ''
+                self.replace_prepared_answer(broken,'length' if defect == 'truncated' else 'stop')
+                with self.assertRaises((ValueError,KeyError)): review.review_artifact('projected')
+
+    def test_missing_or_mutated_objects_prevent_review_acceptance(self):
+        from tooling.production.evidence import EvidenceStore
+        self.prepare_current()
+        self.settle_prepared()
+        store = EvidenceStore(self.dest.parent/'evidence-store')
+        manifest = read(self.dest/'projected-job.json')
+        evidence = store.get(manifest['evidenceRef'])
+        bindings = store.get(manifest['bindingsRef'])
+        call = read(self.dest/'paid-usage.json')['calls'][0]
+        refs = [manifest['bodyRef'],evidence['entries']['hablar'][0],
+                bindings['context']['rules'],call['responseRef']]
+        for ref in refs:
+            for defect in ('missing','changed'):
+                with self.subTest(ref=ref,defect=defect):
+                    path = store.path(ref)
+                    original = path.read_bytes()
+                    if defect == 'missing': path.unlink()
+                    else: path.write_bytes(b'{}')
+                    with self.assertRaises((ValueError,OSError)): review.review_artifact('projected')
+                    path.write_bytes(original)
+        self.assertTrue(self.gate(review.review_artifact('projected'))['passed'])
+
+    def test_repeated_context_is_stored_once_and_failed_publication_leaves_no_job(self):
+        self.prepare_current()
+        from tooling.production.evidence import save_job
+        job = review.paid.load_job(self.dest,'projected')
+        save_job(self.dest,'second',job,self.evidence)
+        first = read(self.dest/'projected-job.json')
+        second = read(self.dest/'second-job.json')
+        self.assertEqual(first['bodyRef'],second['bodyRef'])
+        self.assertEqual(first['evidenceRef'],second['evidenceRef'])
+        self.assertEqual(first['bindingsRef'],second['bindingsRef'])
+        from tooling.corpus.common import canonical
+        context_bytes = canonical(self.context['rules'])
+        self.assertEqual(1,sum(p.read_bytes() == context_bytes for p in
+            (self.dest.parent/'evidence-store').rglob('*') if p.is_file()))
+        job['body']['messages'][0]['content'] += ' A distinct request.'
+        with patch('os.link',side_effect=OSError('fixture disk full')):
+            with self.assertRaises(OSError): save_job(self.dest,'interrupted',job,self.evidence)
+        self.assertFalse((self.dest/'interrupted-job.json').exists())
+        self.assertEqual(review.paid.request_bytes(self.dest,first),review.paid.request_bytes(self.dest,second))
+
+    def test_dispatch_materializes_exact_bytes_and_preserves_cost_and_no_retry(self):
+        import io
+        from types import SimpleNamespace
+        self.prepare_current()
+        self.settle_prepared()
+        answer = read(self.dest/'projected-decisions.json')
+        response = {'model':review.paid.MODEL,'choices':[{'finish_reason':'stop','message':{'content':json.dumps(answer)}}],
+                    'usage':{'prompt_tokens':100,'completion_tokens':30,'prompt_tokens_details':{'cached_tokens':40}}}
+        raw = json.dumps(response,indent=3).encode()
+        write(self.dest/'paid-usage.json',{'priorTicketSpendUSD':0,'calls':[]})
+        requests = []
+        def send(request, timeout):
+            requests.append(request.data)
+            return io.BytesIO(raw)
+        with patch.object(review.paid,'build_opener',return_value=SimpleNamespace(open=send)), patch.object(review.paid,'umans_key',return_value='fixture'):
+            review.paid.dispatch('projected')
+            with self.assertRaises(FileExistsError): review.paid.dispatch('projected')
+        self.assertEqual([review.paid.request_bytes(self.dest,read(self.dest/'projected-job.json'))],requests)
+        call = read(self.dest/'paid-usage.json')['calls'][0]
+        self.assertAlmostEqual(0.00002812,call['actualCostUSD'])
+        from tooling.production.evidence import EvidenceStore
+        self.assertEqual(raw,EvidenceStore(self.dest.parent/'evidence-store').bytes(call['responseRef']))
+        self.assertTrue(review.review_artifact('projected')['decisions'])
+
+    def test_new_generation_contract_uses_separate_cohort_receipts_and_retains_full_source(self):
+        import copy
+        self.prepare_current()
+        root = self.base/'repo'
+        for name,(ticket,start,stop) in review.paid.COHORTS.items():
+            with self.subTest(cohort=name):
+                dest = self.dest.parent/name
+                dest.mkdir(exist_ok=True)
+                write(root/'corpus/inventory.json',{'entries':[
+                    *[{'id':'unused','lemma':'unused'} for _ in range(start)],
+                    {'id':self.record['entry_id'],'lemma':'hablar'}]})
+                source = copy.deepcopy(self.evidence)
+                source['entries']['hablar'][0]['sourceEntry']['forms'] = [{'form':'hablo'}]
+                source['entries']['hablar'][0]['sourceEntry']['senses'][0]['raw_tags'] = ['formal and regional']
+                with patch.object(review.paid,'ROOT',root), patch.object(review.paid,'DEST',dest), patch.object(review.paid,'_pinned_dictionary',return_value=source):
+                    manifest = review.paid.prepare(['hablar'],'new-generation')
+                    job = review.paid.load_job(dest,'new-generation')
+                    self.assertEqual(ticket,job['ticket'])
+                    self.assertEqual(2,job['generationVersion'])
+                    item = review.paid.request_records(job)[0]
+                    self.assertNotIn('forms',item['dictionary'][0])
+                    self.assertEqual(['formal and regional'],item['dictionary'][0]['senses'][0]['raw_tags'])
+                    self.assertEqual(source,review.paid.load_evidence(dest,manifest,'new-generation'))
+                    with self.assertRaises(ValueError): review.paid.prepare(['hablar'],'new-generation')
+
+    def test_ambiguous_projection_retains_competing_evidence_and_review_excludes_reasoning(self):
+        self.record['senses'] = [{'id':'selected','meaning':'to speak'}]
+        self.record['sense_ambiguity'] = True
+        self.record['generator_reasoning'] = 'SECRET GENERATOR ARGUMENT'
+        self.record['prior_verdicts'] = 'SECRET PRIOR APPROVAL'
+        source = self.evidence['entries']['hablar'][0]['sourceEntry']
+        source['senses'] = [{'id':'selected','glosses':['to speak']},
+                            {'id':'competing','glosses':['conflicting interpretation'],'raw_tags':['rare and transitive']}]
+        self.prepare_current()
+        job = review.paid.load_job(self.dest,'projected')
+        content = job['body']['messages'][1]['content']
+        senses = json.loads(content)['records'][0]['dictionary'][0]['senses']
+        self.assertEqual(['selected','competing'],[s['id'] for s in senses])
+        self.assertNotIn('SECRET',content)
+        self.assertNotIn('targetedReviewRequired',content)
+
     def test_sampling_uses_stable_identity(self):
         self.assertEqual(1,sum(review.sampled('es:entry-'+str(i).zfill(5)) for i in range(1,21)))
 

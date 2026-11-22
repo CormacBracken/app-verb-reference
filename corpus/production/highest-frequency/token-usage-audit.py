@@ -1,3 +1,4 @@
+from tooling.production import enrichment as paid
 import json,sqlite3,collections,datetime
 from pathlib import Path
 rootid='01a1f94f-ff9b-7f12-ac5b-d9e22f9cafce'
@@ -20,7 +21,7 @@ for r in rows:
 p=Path('corpus/production/highest-frequency');ledger=json.loads((p/'paid-usage.json').read_text());api=collections.Counter();attempted=set();successful=set();failures=[];api_by_purpose=collections.defaultdict(collections.Counter)
 for call in ledger['calls']:
  u=call.get('usage',{});api.update({k:u.get(k,0) for k in ['prompt_tokens','completion_tokens','total_tokens']});api['cached_input_tokens']+=u.get('prompt_tokens_details',{}).get('cached_tokens',0);api['reasoning_tokens']+=u.get('completion_tokens_details',{}).get('reasoning_tokens',0);api['costUSD']+=call.get('actualCostUSD',0)
- job=json.loads((p/(call['name']+'-job.json')).read_text());kind='independent-review' if job.get('purpose')=='independent-compact-review' else 'generation';a=api_by_purpose[kind];a['calls']+=1;a['knownActualCostUSD']+=call.get('actualCostUSD',0);a['totalTokens']+=u.get('total_tokens',0);a['inputTokens']+=u.get('prompt_tokens',0);a['outputTokens']+=u.get('completion_tokens',0);a['reasoningTokens']+=u.get('completion_tokens_details',{}).get('reasoning_tokens',0);ids={v['entry_id'] for v in json.loads(job['body']['messages'][1]['content'])};attempted.update(ids)
+ job=paid.load_job(p,call['name']);kind='independent-review' if job.get('purpose')=='independent-compact-review' else 'generation';a=api_by_purpose[kind];a['calls']+=1;a['knownActualCostUSD']+=call.get('actualCostUSD',0);a['totalTokens']+=u.get('total_tokens',0);a['inputTokens']+=u.get('prompt_tokens',0);a['outputTokens']+=u.get('completion_tokens',0);a['reasoningTokens']+=u.get('completion_tokens_details',{}).get('reasoning_tokens',0);ids={v['entry_id'] for v in paid.request_records(job)};attempted.update(ids)
  if (p/(call['name']+'-decisions.json')).exists():successful.update(ids)
  else:failures.append({'name':call['name'],'usage':u,'status':call['status']})
 lex=json.loads((p.parent/'lexicon.json').read_text())

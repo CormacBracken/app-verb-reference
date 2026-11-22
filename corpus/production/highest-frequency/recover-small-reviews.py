@@ -10,7 +10,7 @@ seen=set()
 for f in (inputs/'review-evidence').glob('*.json'):
  j=json.loads(f.read_text());seen.update((d['unit'],d['inputHash']) for d in j.get('decisions',[]))
  if j.get('paidReview'):
-  job=json.loads((p/(j['paidReview']+'-job.json')).read_text()); hashes={x['entry_id']:x['inputHash'] for x in json.loads(job['body']['messages'][1]['content'])}
+  job=paid.load_job(p,j['paidReview']); hashes={x['entry_id']:x['inputHash'] for x in paid.request_records(job)}
   seen.update(('lexical:'+d['entry_id'],hashes[d['entry_id']]) for d in j.get('pending',[]))
 attempts=0
 for f in sorted(p.glob('batch-*-records.json'),reverse=True):

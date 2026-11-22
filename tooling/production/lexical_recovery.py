@@ -80,7 +80,7 @@ def plan():
         if entry['id'] not in held:
             continue
         row=held[entry['id']]
-        evidence=read(paid.DEST/(row['originalBatch']+'-evidence.json'))['entries'].get(entry['lemma'],[])
+        evidence=paid.load_evidence(paid.DEST,paid.load_job(paid.DEST,row['originalBatch']),row['originalBatch'])['entries'].get(entry['lemma'],[])
         reason=routine_route(row,matches[entry['id']],evidence)
         rows.append({**row,'route':'hold' if reason else 'fresh-routine',
                      'routeReason':reason or 'Fresh source-only learner-sense and argument-frame decision; independent review required'})
@@ -99,13 +99,14 @@ def prepare(batch):
     current={r['entry_id'] for r in read(paid.DEST.parent/'lexicon.json')['records']}
     selected=[r for r in batch['entries'] if r['entry_id'] not in current and r['route']=='fresh-routine']
     require(selected,'No unimported recovery entries')
-    job=paid.prepare([r['lemma'] for r in selected],name)
+    paid.prepare([r['lemma'] for r in selected],name)
+    job=paid.load_job(paid.DEST,name)
     job['body']['messages'][0]['content'] += POLICY
     bound=len(canonical(job['body']))+4096
     job.update(inputTokenBound=bound,maxCostUSD=(bound*.15+8192*.60)/1e6,
                recoveryOrigin={r['entry_id']:{'batch':r['originalBatch'],
                    'escalationHash':r['originalEscalationHash']} for r in selected})
-    atomic_write(paid.DEST/(name+'-job.json'),job)
+    paid.save_prepared(paid.DEST,name,job)
 
 
 def run(max_batches):

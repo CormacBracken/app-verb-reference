@@ -61,15 +61,15 @@ def main():
             continue
         attempted = set()
         for call in read(DEST/'paid-usage.json')['calls']:
-            job = read(DEST/(call['name']+'-job.json'))
+            job = paid.load_job(DEST,call['name'])
             if job.get('purpose') != 'independent-compact-review':
                 attempted.update(x['entry_id'] for x in json.loads(job['body']['messages'][1]['content']))
         current = {x['entry_id'] for x in read(inputs/'lexicon.json')['records']}
-        selected = [x for x in queue if x['id'] not in attempted|current][:10]
+        selected = [x for x in queue if x['id'] not in attempted|current][:3]
         if not selected:
             event('pending-routine-scope-exhausted'); return
-        job = (read(DEST/(name+'-job.json')) if (DEST/(name+'-job.json')).exists()
-               else paid.prepare([x['lemma'] for x in selected], name))
+        if not (DEST/(name+'-job.json')).exists(): paid.prepare([x['lemma'] for x in selected], name)
+        job = paid.load_job(DEST,name)
         payload = json.loads(job['body']['messages'][1]['content'])
         if [(x['entry_id'],x['lemma']) for x in payload] != [(x['id'],x['lemma']) for x in selected]:
             event('stale-prepared-job-held',name=name); return
@@ -79,7 +79,7 @@ def main():
         job['body']['messages'][0]['content'] = prompt
         bound = len(canonical(job['body']))+4096
         job.update(inputTokenBound=bound,maxCostUSD=(bound*.15+8192*.60)/1e6)
-        atomic_write(DEST/(name+'-job.json'),job)
+        paid.save_prepared(DEST,name,job)
         try:
             paid.dispatch(name)
         except ValueError as error:
