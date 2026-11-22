@@ -72,8 +72,11 @@ failure stops the command and invalidates the old asset directory. Packaging
 replaces the whole directory, removing obsolete entries. Current review gates decide inclusion;
 a partial development corpus remains partial and is not release authorization.
 
-Generated JavaScript bundler adapters statically reference JSON for offline
-packaging and dynamically import individual verb modules. Paired declarations
+Generated JavaScript bundler adapters embed validated serialized JSON for offline
+packaging and dynamically import individual verb modules. Loading decodes one
+precomputed record with `JSON.parse`; linguistic expansion stays at build time.
+Opaque payload strings also keep the native bytecode compiler from treating every
+cell as object-construction code. Paired declarations
 expose only `LoadedVerbRecord`, `BuildDefinition` and `CatalogueEntry` to TypeScript.
 The build validates payloads before this trusted boundary; runtime adds no schema
 validator, filesystem reads or linguistic expansion. Avoid importing generated

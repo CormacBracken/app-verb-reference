@@ -388,12 +388,16 @@ def bundle(output, destination, requirements_path=None, inputs=None, *, review_s
 
 
 def _write_bundle(destination, build, validated, report):
+    import json
     write(destination / 'build.json', build)
     catalogue, loaders = [], []
     for row, candidate in validated:
         name = row['id'].replace(':', '-')
-        write(destination / (name + '.json'), {'detail': candidate['detail'], 'content': candidate['contents'][0]})
-        (destination / (name + '.js')).write_text("import entry from './" + name + ".json' with { type: 'json' };\nexport default entry;\n")
+        payload = {'detail': candidate['detail'], 'content': candidate['contents'][0]}
+        write(destination / (name + '.json'), payload)
+        # Keep complete precomputed data opaque to the native bytecode compiler too.
+        serialized = json.dumps(payload, ensure_ascii=True, sort_keys=True, separators=(',', ':'))
+        (destination / (name + '.js')).write_text('export default JSON.parse(' + json.dumps(serialized) + ');\n')
         loaders.append("  '" + row['id'] + "': () => import('./" + name + ".js'),")
         catalogue.append({'id': row['id'], 'infinitive': row['lemma'], 'source': {'snapshot': report['inventoryHash'], 'lemma': row['lemma']}})
     write(destination / 'catalogue.json', catalogue)

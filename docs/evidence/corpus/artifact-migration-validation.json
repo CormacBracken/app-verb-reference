@@ -1,0 +1,73 @@
+{
+  "issue": "app-52h",
+  "date": "2026-11-22",
+  "baselineCommit": "67e31cd9aae01bbc8a9719a0f9f1f5ce57c841ab",
+  "implementationMilestone": "52f18da",
+  "packaging": "Complete precomputed records embedded as opaque JSON strings in generated asynchronous modules; JSON.parse decodes one requested record.",
+  "canonicalInputsAndReviewEvidenceUnchanged": true,
+  "production": {
+    "usableEntries": 2857,
+    "expectedEntries": 10291,
+    "unresolvedEntries": 7434,
+    "partialDevelopmentData": true,
+    "releaseAuthorized": false,
+    "requiredUses": 279,
+    "profiles": [
+      "es:european",
+      "es:latin-american"
+    ]
+  },
+  "bindings": {
+    "entryInputsHash": "f99a58bb4b8490fd5e55c773a5a1264befbd57d7bc661468c2463bffaa92c221",
+    "inventoryHash": "886d82839c360d5cd3d73bb2b0d928a5709c0205aa80346eb3217371b13ab8b5",
+    "requirementsHash": "ee0969e8fbd343cb547b01078c8b4b2b7896756e5a563ad61cbe6ca5bceecc32",
+    "reviewSnapshotHash": "c957a07db0e1b86602f507b361503d92a7f9b8029a138db2b8aa2afa810e6724"
+  },
+  "checks": {
+    "cleanPreparation": {
+      "passed": true,
+      "entries": 2857,
+      "paidRequests": 0
+    },
+    "publicRecordEquivalence": {
+      "passed": true,
+      "records": 2857,
+      "evidence": "artifact-migration-equivalence.json"
+    },
+    "fullCheck": {
+      "passed": true,
+      "command": "npm run check",
+      "node": "22.23.2",
+      "nodeOptionsUnset": true,
+      "strictTypecheck": true,
+      "architecturalImportCheck": true,
+      "nodeTestFiles": 2,
+      "pythonTests": 108,
+      "evidence": "artifact-migration-check.log"
+    },
+    "syntheticScale": {
+      "passed": true,
+      "entries": 10291,
+      "isolated": true,
+      "productionApproval": false,
+      "nodeOptionsUnset": true,
+      "command": "python -m tooling.production.check_scale --sample-directory /tmp/app-52h-checkpoint/production",
+      "evidence": "artifact-migration-scale.log"
+    },
+    "androidBundler": {
+      "passed": true,
+      "command": "npm run bundle:android",
+      "offline": true,
+      "nodeOptionsUnset": true,
+      "modules": 3463,
+      "output": "dist/_expo/static/js/android/index-4d3c5af3075cd4d1447191e68e997c49.hbc",
+      "reportedSize": "243 MB",
+      "evidence": "artifact-migration-android-bundle.log"
+    },
+    "codeReview": {
+      "standardsFindingsRemaining": 0,
+      "specFindingsRemaining": 0
+    }
+  },
+  "encodingDecision": "A first export with expanded JavaScript object literals was stopped after Hermes spent over 20 minutes compiling. A throwaway isolated probe confirmed that opaque serialized records avoid that compilation cost. The final Android export succeeded; record equivalence stayed exact."
+}
