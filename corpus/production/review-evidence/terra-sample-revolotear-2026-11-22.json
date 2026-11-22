@@ -1,0 +1,23 @@
+{
+  "reviewer": {
+    "kind": "account-subagent",
+    "model": "gpt-6.1-terra",
+    "effort": "low"
+  },
+  "decisions": [
+    {
+      "unit": "lexical:es:entry-08920",
+      "inputHash": "3a07420bd831b18585f74011259c74587767b6bc0c3f745911c54f3df2b3ebfa",
+      "verdict": "pass",
+      "reason": "The selected intransitive flight sense and English inflections match the dictionary; the principal parts, regional commands and sampled tense forms are consistent with the source and regular conjugation.",
+      "evidence": [
+        "dictionary:0:sense:en-revolotear-es-verb-GP4EJ4XP: to fly around, with birds as an example",
+        "dictionary:0:headword: revoloteo, revoloteé, revoloteado",
+        "lexical: fly, flew, flown, flying, flies",
+        "diagnostic:0–7: regular forms, English meanings and tú/vos commands",
+        "mechanical: 279 required uses, zero errors"
+      ]
+    }
+  ],
+  "pending": []
+}
