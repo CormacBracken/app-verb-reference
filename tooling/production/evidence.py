@@ -4,7 +4,7 @@ import os
 from pathlib import Path
 import tempfile
 
-from tooling.corpus.common import canonical, decode, read, require
+from tooling.corpus.common import canonical, decode, fingerprint, read, require
 
 
 class EvidenceStore:
@@ -70,6 +70,11 @@ def save_job(directory, name, job, evidence):
             'resolutionSources':{k:store.put(v) for k,v in bindings.get('resolutionSources',{}).items()}})
     atomic_write(directory/(name+'-job.json'),saved)
     return saved
+
+
+def request_hash(job):
+    """Hash the saved manifest, excluding materialized fields added by load_job."""
+    return fingerprint({k:v for k,v in job.items() if k not in ('body','reviewBindings')}) if 'storageVersion' in job else fingerprint(job)
 
 
 def request_bytes(directory, job):

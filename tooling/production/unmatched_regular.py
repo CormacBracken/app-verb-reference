@@ -109,7 +109,7 @@ def _record(proposal, entry, evidence, job, name, rules, templates, requirements
               'status': 'ready_for_independent_review',
               'provenance': {'kind': 'inferred', 'assignment': 'regular-ar',
                   'evidence': prefix + '-evidence.json#entries/' + lemma,
-                  'generation_request_hash': fingerprint(read(paid.DEST/(name+'-job.json'))), 'dictionary_evidence_hash': fingerprint(evidence),
+                  'generation_request_hash': paid.request_hash(job), 'dictionary_evidence_hash': fingerprint(evidence),
                   'proposal_hash': fingerprint(proposal), 'regular_model_hash': fingerprint(model),
                   'lexical_decisions': 'Saved paid generation proposal; generation is not approval.',
                   'inference': 'Ordinary regular -ar inferred from matching dictionary present yo, preterite yo and participle; independent review required.'}}
@@ -182,7 +182,7 @@ def prepare(name: str) -> Path:
                             'assignmentStatus': 'inferred', 'diagnostics': diagnostics,
                             'originalProposal': copy.deepcopy(proposal), 'lexicalRecord': record})
     artifact = {'schemaVersion': 1, 'status': 'pending_independent_review',
-                'generationRequestHash': fingerprint(read(paid.DEST/(name+'-job.json'))), 'dictionaryEvidenceHash': fingerprint(evidence),
+                'generationRequestHash': paid.request_hash(job), 'dictionaryEvidenceHash': fingerprint(evidence),
                 'originalDecisions': generated, 'assignments': assignments, 'rejected': rejected}
     temporary = None
     try:

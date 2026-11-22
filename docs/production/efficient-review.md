@@ -1,6 +1,6 @@
 # Inventory-third production
 
-Applies to app-5u1.2.2.5, .6 and .7. Continue each cohort from its saved checkpoint with DeepSeek low for generation and independent fresh-context review. Terra low handles the stable-ID 5% sample, disputes and inferred or difficult cases. Sol handles only maintainer-assigned work. Each entry still needs all 279 mechanical checks and current independent approval.
+Applies to app-5u1.2.2.5, .6 and .7. The shared-resolution, source-projection and referenced-evidence workflow implements app-5u1.2.2.9. Continue each cohort from its saved checkpoint with DeepSeek low for generation and independent fresh-context review. Terra low handles the stable-ID 5% sample, disputes and inferred or difficult cases. Sol handles only maintainer-assigned work. Each entry still needs all 279 mechanical checks and current independent approval.
 
 ## Execute
 

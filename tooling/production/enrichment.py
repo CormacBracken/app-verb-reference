@@ -19,7 +19,7 @@ from urllib.request import Request, HTTPRedirectHandler, build_opener
 from tooling.corpus.common import fingerprint, read, write, canonical, decode
 from tooling.corpus.credentials import umans_key
 from tooling.production.budget import remaining
-from tooling.production.evidence import load_job, load_evidence, request_bytes, load_response, save_job, save_prepared
+from tooling.production.evidence import load_job, load_evidence, request_bytes, load_response, save_job, save_prepared, request_hash
 from tooling.production.projection import dictionary_projection
 
 ROOT = Path(__file__).resolve().parents[2]
