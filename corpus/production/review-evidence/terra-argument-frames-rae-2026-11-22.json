@@ -1,0 +1,18 @@
+{
+  "reviewer": {
+    "kind": "account-subagent",
+    "model": "gpt-6.1-terra",
+    "effort": "low"
+  },
+  "decisions": [],
+  "pending": [
+    {
+      "entry_id": "es:entry-05166",
+      "reason": "RAE DLE https://dle.rae.es/estipular marks the ordinary sense transitive and gives an object-related passive participle example. Together with the pinned gloss, this supports the selected object-bearing construction, but does not establish that the object must always be explicit. Scope the restriction to the displayed construction and independently review its new hash."
+    },
+    {
+      "entry_id": "es:entry-02168",
+      "reason": "RAE DLE https://dle.rae.es/cofinanciar marks the sense transitive and describes joint financing of an activity by multiple people or entities; English cofinance preserves the joint meaning. This supports the selected object-bearing construction but not a universal requirement for an explicit object. Scope the restriction to the displayed construction and independently review its new hash."
+    }
+  ]
+}
