@@ -7,7 +7,7 @@ async function walk(directory) {
   for (const entry of await readdir(directory, { withFileTypes: true })) {
     const file = resolve(directory, entry.name);
     if (entry.isDirectory()) { await walk(file); continue; }
-    if (!/\.tsx?$/.test(file)) continue;
+    if (!/\.[jt]sx?$/.test(file)) continue;
     const owner = relative(root, file).split('/')[0];
     const source = await readFile(file, 'utf8');
     for (const match of source.matchAll(/(?:from\s*|import\s*\()\s*['"]([^'"]+)['"]/g)) {

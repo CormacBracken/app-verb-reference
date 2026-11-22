@@ -35,9 +35,11 @@ export interface ContentPack {
   userLanguage: string;
   cells: Readonly<Record<Id, { glosses: readonly string[]; absenceExplanation?: string }>>;
 }
+/** Build-validated offline record shared by every loader. */
+export interface LoadedVerbRecord { detail: VerbDetail; content: ContentPack }
 export interface LinguisticData {
   readonly build: BuildDefinition;
   readonly catalogue: readonly CatalogueEntry[];
   /** Offline async lookup. Missing IDs/loading failures reject, never mean absence. */
-  loadEntry(entryId: Id, userLanguage: string): Promise<{ detail: VerbDetail; content: ContentPack }>;
+  loadEntry(entryId: Id, userLanguage: string): Promise<LoadedVerbRecord>;
 }

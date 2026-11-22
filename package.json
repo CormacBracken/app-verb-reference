@@ -20,8 +20,15 @@
     "typecheck": "tsc --noEmit",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "lint": "node tooling/check-imports.mjs",
-    "check": "npm run typecheck && npm run lint && npm test && npm run test:corpus",
-    "test:corpus": "python -m unittest discover -s tests/corpus -v"
+    "check": "npm run prepare:corpus && tsc --noEmit && npm run lint && node --experimental-strip-types --test tests/*.test.ts && npm run test:corpus",
+    "test:corpus": "python -m unittest discover -s tests/corpus -v",
+    "prepare:corpus": "python -m tooling.production.prepare",
+    "prestart": "npm run prepare:corpus",
+    "preandroid": "npm run prepare:corpus",
+    "pretypecheck": "npm run prepare:corpus",
+    "pretest": "npm run prepare:corpus",
+    "bundle:android": "expo export --platform android --max-workers 2 --output-dir dist",
+    "prebundle:android": "npm run prepare:corpus"
   },
   "private": true,
   "type": "module",

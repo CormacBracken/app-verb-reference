@@ -25,3 +25,9 @@ __pycache__/
 # Local provider credentials
 .env
 .env.*
+
+# Disposable offline corpus artifacts (canonical inputs and review evidence stay tracked)
+/src/linguistic/production/
+/corpus/production/output/entries/
+/corpus/production/output/states/
+/corpus/production/output/report.json

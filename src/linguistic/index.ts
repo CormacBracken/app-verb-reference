@@ -1,16 +1,15 @@
-import type { BuildDefinition, CatalogueEntry, ContentPack, LinguisticData, VerbDetail } from './contracts.ts';
-import productionBuild from './production/build.json' with { type: 'json' };
-import productionCatalogue from './production/catalogue.json' with { type: 'json' };
-import { loaders as productionLoaders } from './production/loaders.ts';
+import type { LinguisticData } from './contracts.ts';
+import { build, catalogue } from './production/metadata.js';
+import { loaders as productionLoaders } from './production/loaders.js';
 
 /** Partial development corpus, bundled offline from reviewed production inputs. */
 export const bundledData: LinguisticData = {
-  build: productionBuild as BuildDefinition,
-  catalogue: productionCatalogue as CatalogueEntry[],
+  build,
+  catalogue,
   async loadEntry(entryId, userLanguage) {
-    const load = productionLoaders[entryId as keyof typeof productionLoaders];
+    const load = productionLoaders[entryId];
     if (!load || userLanguage !== 'en') throw new Error('Bundled entry or language unavailable');
     const { default: entry } = await load();
-    return { detail: entry.detail as VerbDetail, content: entry.content as ContentPack };
+    return entry;
   },
 };

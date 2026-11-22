@@ -3,10 +3,12 @@ from pathlib import Path
 import inspect
 import os
 import tempfile
+import shutil
 
 from tooling.benchmark.expand import expand_entry
 from tooling.benchmark.runner import input_units as benchmark_input_units, mechanical
 from tooling.corpus.common import canonical, fingerprint, read, require, write
+from tooling.corpus.inventory import build_definition
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -190,9 +192,17 @@ def lexical_inputs(records, registry):
     return lexicon, exceptions, duplicates
 
 
-def run(inputs, output, inventory_path=None, requirements_path=None):
+def source_inputs_hash(inputs):
+    paths = [inputs / (name + '.json') for name in ('lexicon', 'rules', 'templates')]
+    matches = inputs / 'matches.json'
+    paths.append(matches if matches.exists() else ROOT / 'corpus/production/matches.json')
+    return fingerprint([read(path) for path in paths])
+
+
+def run(inputs, output, inventory_path=None, requirements_path=None, *, review_snapshot=None):
     """Persist each entry before moving on, with all intended identities in the report."""
     inputs, output = Path(inputs), Path(output)
+    source_stamp = source_inputs_hash(inputs)
     inventory = read(inventory_path or ROOT / 'corpus/inventory.json')
     requirements = read(requirements_path or ROOT / 'corpus/requirements.json')
     entries, uses = inventory['entries'], requirements['build']['requiredUses']
@@ -209,7 +219,7 @@ def run(inputs, output, inventory_path=None, requirements_path=None):
     matches = {entry['id']: entry for entry in read(matches_path)['entries']}
     output.mkdir(parents=True, exist_ok=True)
     rows = []
-    review_snapshot = review_records(inputs)
+    review_snapshot = review_records(inputs) if review_snapshot is None else review_snapshot
     for entry in entries:
         identity = entry['id']
         row = {**entry, 'requiredCells': len(uses), 'renderedCells': 0,
@@ -284,6 +294,8 @@ def run(inputs, output, inventory_path=None, requirements_path=None):
         rows.append(row)
     report = {'schemaVersion': 1, 'partialDevelopmentData': True, 'releaseAuthorized': False,
               'inventoryHash': fingerprint(inventory), 'requirementsHash': fingerprint(requirements),
+              'sourceInputsHash': source_stamp,
+              'reviewSnapshotHash': fingerprint(review_snapshot),
               'expectedEntries': len(entries), 'expectedCells': len(entries) * len(uses),
               'morphologyCompleteEntries': sum(r['morphologyComplete'] for r in rows),
               'englishCompleteEntries': sum(r['englishComplete'] for r in rows),
@@ -294,44 +306,100 @@ def run(inputs, output, inventory_path=None, requirements_path=None):
               'sourceAssignedEntries': sum(r.get('sourceAssignmentComplete', False) for r in rows),
               'unresolvedSourceAssignments': sum(r.get('sourceAssignment') == 'unresolved' for r in rows),
               'inputExceptions': exceptions, 'entries': rows}
+    require(source_inputs_hash(inputs) == source_stamp, 'Compact inputs changed during generation; rebuild required')
     atomic_write(output / 'report.json', report)
     return report
 
 
-def bundle(output, destination, requirements_path=None, inputs=None):
+def invalidate_bundle(output, destination, requirements_path=None, inputs=None):
+    """Guard canonical sources, then make an older artifact set unavailable."""
+    output, destination = Path(output), Path(destination)
+    inputs = Path(inputs or ROOT / 'corpus/production')
+    target = destination.resolve()
+    protected_directories = (inputs.resolve(), output.resolve())
+    protected_files = (ROOT / 'corpus/inventory.json',
+                       Path(requirements_path or ROOT / 'corpus/requirements.json'),
+                       ROOT / 'src/linguistic/contracts.ts')
+    require(not any(target == path or target in path.parents or path in target.parents
+                    for path in protected_directories) and
+            not any(target == path.resolve() or target in path.resolve().parents
+                    for path in protected_files),
+            'Bundle destination overlaps canonical inputs or runner output')
+    if destination.exists():
+        shutil.rmtree(destination)
+
+
+def bundle(output, destination, requirements_path=None, inputs=None, *, review_snapshot=None):
     """Package only complete reviewed entries. Runtime imports no validation/tooling."""
     output, destination = Path(output), Path(destination)
+    inputs = Path(inputs or ROOT / 'corpus/production')
+    invalidate_bundle(output, destination, requirements_path, inputs)
     report = read(output / 'report.json')
     requirements = read(requirements_path or ROOT / 'corpus/requirements.json')
     require(report['requirementsHash'] == fingerprint(requirements), 'Rebuild required: requirements changed')
-    inputs = Path(inputs or ROOT / 'corpus/production')
+    require(fingerprint(requirements['build']) == fingerprint(build_definition()),
+            'Invalid pinned Spanish build metadata')
     inventory = read(ROOT / 'corpus/inventory.json')
-    records, _, _ = lexical_inputs(read(inputs / 'lexicon.json')['records'],
+    require(report['inventoryHash'] == fingerprint(inventory), 'Rebuild required: inventory changed')
+    require(report.get('sourceInputsHash') == source_inputs_hash(inputs),
+            'Rebuild required: compact inputs changed')
+    records, _, duplicates = lexical_inputs(read(inputs / 'lexicon.json')['records'],
                                    {e['id']: e for e in inventory['entries']})
     rules, templates = read(inputs / 'rules.json'), read(inputs / 'templates.json')
+    require(not duplicates, 'Duplicate lexical identities')
     rows = [r for r in report['entries'] if r['usable']]
+    registry = {e['id']: e for e in inventory['entries']}
+    included_ids = {row['id'] for row in rows}
+    require([r['id'] for r in rows] == [e['id'] for e in inventory['entries'] if e['id'] in included_ids],
+            'Inventory order changed')
     require(bool(rows), 'No complete reviewed entries to bundle')
     build = {**requirements['build'], 'contentVersion': 'production-partial-' + fingerprint([r['candidateHash'] for r in rows])[:12]}
+    from tooling.corpus.validation import validate_candidate
     validated = []
-    review_snapshot = review_records(inputs)
+    review_snapshot = review_records(inputs) if review_snapshot is None else review_snapshot
+    require(report.get('reviewSnapshotHash') == fingerprint(review_snapshot),
+            'Rebuild required: independent review changed')
     for row in rows:
+        require(row['lemma'] == registry[row['id']]['lemma'], 'Inventory identity changed')
         require(row['id'] in records, 'Rebuild required: lexical input removed')
         units = input_units(records[row['id']], rules, templates, requirements)
         require(units == row['inputs'], 'Rebuild required: compact inputs changed')
         require(reviews_for(inputs, units, review_snapshot)['passed'], 'Rebuild required: independent review changed')
         candidate = read(output / 'entries' / (row['id'].replace(':', '-') + '.json'))
         require(fingerprint(candidate) == row['candidateHash'], 'Changed candidate; rebuild required')
-        require(not mechanical(row, candidate, build['requiredUses']), 'Invalid candidate')
+        require(not mechanical(row, candidate, build['requiredUses']) and
+                not validate_candidate(row, candidate, build['requiredUses']), 'Invalid candidate')
         validated.append((row, candidate))
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    staging = Path(tempfile.mkdtemp(prefix='.corpus-', dir=destination.parent))
+    try:
+        catalogue = _write_bundle(staging, build, validated, report)
+        write(staging / 'manifest.json', {
+            'inventoryHash': report['inventoryHash'],
+            'requirementsHash': report['requirementsHash'],
+            'entryInputsHash': fingerprint([row['inputs'] for row, _ in validated]),
+            'reviewSnapshotHash': fingerprint(review_snapshot),
+        })
+        os.replace(staging, destination)
+    finally:
+        if staging.exists():
+            shutil.rmtree(staging)
+    return catalogue
+
+
+def _write_bundle(destination, build, validated, report):
     write(destination / 'build.json', build)
     catalogue, loaders = [], []
     for row, candidate in validated:
         name = row['id'].replace(':', '-')
         write(destination / (name + '.json'), {'detail': candidate['detail'], 'content': candidate['contents'][0]})
-        (destination / (name + '.ts')).write_text("import entry from './" + name + ".json' with { type: 'json' };\nexport default entry;\n")
-        loaders.append("  '" + row['id'] + "': () => import('./" + name + ".ts'),")
+        (destination / (name + '.js')).write_text("import entry from './" + name + ".json' with { type: 'json' };\nexport default entry;\n")
+        loaders.append("  '" + row['id'] + "': () => import('./" + name + ".js'),")
         catalogue.append({'id': row['id'], 'infinitive': row['lemma'], 'source': {'snapshot': report['inventoryHash'], 'lemma': row['lemma']}})
     write(destination / 'catalogue.json', catalogue)
-    (destination / 'loaders.ts').write_text('export const loaders = {\n' + '\n'.join(loaders) + '\n};\n')
+    (destination / 'loaders.js').write_text('export const loaders = {\n' + '\n'.join(loaders) + '\n};\n')
     write(destination / 'checkpoint.json', {k: report[k] for k in ('partialDevelopmentData', 'releaseAuthorized', 'expectedEntries', 'usableEntries', 'unresolvedEntries')})
+    (destination / 'loaders.d.ts').write_text("import type { LoadedVerbRecord } from '../contracts.ts';\nexport const loaders: Readonly<Record<string, (() => Promise<{default: LoadedVerbRecord}>) | undefined>>;\n")
+    (destination / 'metadata.js').write_text("import build from './build.json' with { type: 'json' };\nimport catalogue from './catalogue.json' with { type: 'json' };\nexport { build, catalogue };\n")
+    (destination / 'metadata.d.ts').write_text("import type { BuildDefinition, CatalogueEntry } from '../contracts.ts';\nexport const build: BuildDefinition;\nexport const catalogue: readonly CatalogueEntry[];\n")
     return catalogue

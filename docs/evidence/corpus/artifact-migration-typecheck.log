@@ -1,0 +1,12 @@
+
+> verb-reference@0.1.0 pretypecheck
+> npm run prepare:corpus
+
+
+> verb-reference@0.1.0 prepare:corpus
+> python -m tooling.production.prepare
+
+Offline assets are current (inputs, reviews and every artifact verified).
+
+> verb-reference@0.1.0 typecheck
+> tsc --noEmit

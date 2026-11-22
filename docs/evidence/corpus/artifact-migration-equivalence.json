@@ -1,0 +1,21 @@
+{
+  "baselineCommit": "67e31cd9aae01bbc8a9719a0f9f1f5ce57c841ab",
+  "date": "2026-11-22",
+  "seam": "LinguisticData.loadEntry",
+  "recordsCompared": 2857,
+  "allPublicRecordsIdentical": true,
+  "buildAndCatalogueIdentical": true,
+  "requiredUses": 279,
+  "profiles": [
+    "es:european",
+    "es:latin-american"
+  ],
+  "orderedRecordDigest": "ad744e2071273dcd4d9513358af476f9ad0973b083c43e713d8e928c3faea4fe",
+  "checkpoint": {
+    "expectedEntries": 10291,
+    "partialDevelopmentData": true,
+    "releaseAuthorized": false,
+    "unresolvedEntries": 7434,
+    "usableEntries": 2857
+  }
+}

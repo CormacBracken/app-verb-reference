@@ -1,6 +1,6 @@
 # App foundation
 
-The Expo entry point composes four logical runtime modules. This milestone ships an explicitly unverified, two-entry development fixture. It establishes contracts and native integration, not corpus acceptance or the final learner interface.
+The Expo entry point composes four logical runtime modules. The app now uses a reviewed partial production corpus. The original unverified two-entry fixture remains a test input; neither the foundation nor the partial corpus establishes release acceptance.
 
 | Module | Public interface | Dependencies and ownership |
 | --- | --- | --- |
@@ -11,7 +11,7 @@ The Expo entry point composes four logical runtime modules. This milestone ships
 
 `App.tsx` is the composition point. `src/device/session.ts` supplies the initial device adapter. Its locale discovery uses `Intl`; its preference reader returns first-install state, and writes reject with an explicit session-only notice. The later native interface/settings milestone replaces it with persistent platform storage. Controlled test adapters already exercise persistence/relaunch and failures through the same interface.
 
-Developer tools remain in `tooling/`, outside runtime imports. `npm run lint` checks module dependency directions, including static and dynamic imports, and rejects platform dependencies in pure modules. It is an architectural lint, not a general style linter. TypeScript enforces strict contracts. There is no production generation or validation pipeline in this milestone.
+Developer tools remain in `tooling/`, outside runtime imports. `npm run lint` checks module dependency directions, including static and dynamic imports, and rejects platform dependencies in pure modules. It is an architectural lint, not a general style linter. TypeScript enforces strict contracts. Production generation and validation run before packaging; see the offline asset workflow below.
 
 ## Contract invariants
 
@@ -47,3 +47,38 @@ npm start -- --offline
 Generated native projects, dependencies, Metro state and build outputs are ignored. For an ARM64 device, choose `arm64-v8a` instead of the emulator's `x86_64`. The project package is `com.verbref.spanish`, separate from the disposable smoke harness. Native generation retains the verified template's SDK defaults; the acceptance floor is Android 11/API 30. Use an API 30 AVD, install `android/app/build/outputs/apk/debug/app-debug.apk`, reverse port 8081 and open the development-client URL. The retained foundation smoke flow and evidence report give exact commands and assertions.
 
 `npm test` executes the TypeScript test file directly with Node's native strip-types support and `node:test`; assertion failures produce a nonzero exit code. This avoids child-process test isolation, which can hide individual test output in restricted shells. It does not require React Native or Metro.
+
+## Offline production assets
+
+Canonical production content lives in `corpus/production/lexicon.json`,
+`rules.json`, `templates.json`, the pinned `corpus/inventory.json` and
+`corpus/requirements.json`. Source assignments, source evidence, paid receipts,
+independent review evidence and unresolved decisions remain authoritative audit
+records. Historical batch candidates are retained as evidence, not packaging inputs.
+
+`npm run prepare:corpus` rebuilds from those saved inputs with no provider calls,
+source archives or historical temporary files. It writes resumable disposable
+work to `corpus/work/offline-build` and validated app assets to
+`src/linguistic/production`. Neither expanded directory is canonical or committed.
+The older `corpus/production/output` expansion is also disposable; its historical
+report and states are retained in Git history. Do not edit generated assets.
+
+`npm start`, `npm run android`, `npm test`, `npm run typecheck` and
+`npm run bundle:android` prepare their assets automatically. Metro configuration
+also prepares them for direct Expo/native release invocation. Preparation checks
+canonical inputs, original evidence and all artifact hashes before reusing current
+assets. Changed or damaged assets regenerate. Preparation
+failure stops the command and invalidates the old asset directory. Packaging
+replaces the whole directory, removing obsolete entries. Current review gates decide inclusion;
+a partial development corpus remains partial and is not release authorization.
+
+Generated JavaScript bundler adapters statically reference JSON for offline
+packaging and dynamically import individual verb modules. Paired declarations
+expose only `LoadedVerbRecord`, `BuildDefinition` and `CatalogueEntry` to TypeScript.
+The build validates payloads before this trusted boundary; runtime adds no schema
+validator, filesystem reads or linguistic expansion. Avoid importing generated
+JSON or JavaScript payload modules directly from TypeScript.
+
+After preparation, `python -m tooling.production.check_scale` checks strict
+TypeScript compilation at 10,291 synthetic entries in a disposable isolated project
+with the default Node heap. These fixtures carry no production approval.

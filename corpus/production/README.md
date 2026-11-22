@@ -109,10 +109,10 @@ entry. Linguistic disputes receive no agreement-seeking retry. This saved-input
 path has no remote response transport or paid provider calls. A failure to write
 the final report remains a run failure; already committed entry states survive.
 
-To refresh the checked-in app data after an approved linguistic correction:
+To regenerate ignored app artifacts after an approved linguistic correction:
 
 ```sh
-python -m tooling.production corpus/production corpus/production/output --bundle src/linguistic/production
+npm run prepare:corpus
 ```
 
 The app imports this generated bundle through its existing async linguistic-data
@@ -228,3 +228,10 @@ record mechanical coverage and deterministic rebuild/packaging separately from
 linguistic approval. `unmatched-code-review.md` records the two-axis code review.
 No new external API spending is required; account worker token/cost measurements
 are unavailable, rather than reported as zero.
+
+Compact lexical records, rules, templates, inventory, source assignments and review
+evidence are canonical. Expanded app JSON, JavaScript bundler adapters, declarations,
+metadata and resumable runner output are disposable. Development, tests and Metro
+prepare these offline; see [the artifact workflow](../../docs/foundation.md#offline-production-assets).
+Historical batch candidates, original responses and review bindings remain audit
+evidence and must not be deleted as generated build output.

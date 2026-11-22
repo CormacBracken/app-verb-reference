@@ -6,8 +6,10 @@ import unittest
 from unittest.mock import patch
 import os
 import stat
+import subprocess
+import sys
 
-from tooling.corpus.common import read, write
+from tooling.corpus.common import read, write, fingerprint
 from tooling.production.runner import bundle, run
 from tooling.benchmark.runner import input_units
 
@@ -47,6 +49,115 @@ class ProductionTests(unittest.TestCase):
         record['impersonal'] = {'kind': 'absence', 'explanation': 'Synthetic personal-use decision.'}
         write(path / 'lexicon.json', {'records': [record]})
         return record
+
+    def test_packaging_rejects_malformed_payload_even_when_checkpoint_hash_matches(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            self.production_inputs(base / 'inputs')
+            report = run(base / 'inputs', base / 'output')
+            row = next(r for r in report['entries'] if r['usable'])
+            candidate_path = base / 'output/entries' / (row['id'].replace(':', '-') + '.json')
+            candidate = read(candidate_path)
+            candidate['detail']['schemaVersion'] = True
+            write(candidate_path, candidate)
+            row['candidateHash'] = fingerprint(candidate)
+            write(base / 'output/report.json', report)
+            with self.assertRaisesRegex(ValueError, 'Invalid candidate'):
+                bundle(base / 'output', base / 'bundle', inputs=base / 'inputs')
+
+    def test_cli_generation_failure_invalidates_previous_bundle(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            (base / 'inputs').mkdir()
+            (base / 'inputs/lexicon.json').write_text('malformed')
+            (base / 'bundle').mkdir()
+            (base / 'bundle/previous.json').write_text('{}')
+            result = subprocess.run([sys.executable, '-m', 'tooling.production',
+                                     str(base / 'inputs'), str(base / 'output'),
+                                     '--bundle', str(base / 'bundle')],
+                                    cwd=ROOT, capture_output=True, text=True)
+            self.assertNotEqual(0, result.returncode)
+            self.assertFalse((base / 'bundle').exists())
+
+    def test_packaging_cannot_replace_canonical_inputs_or_runner_output(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            self.production_inputs(base / 'inputs')
+            (base / 'output/entries').mkdir(parents=True)
+            marker = base / 'output/entries/retained.json'
+            marker.write_text('{}')
+            saved = (base / 'inputs/lexicon.json').read_bytes()
+            for destination in (base / 'inputs', base / 'inputs/review-evidence',
+                                base / 'output', base / 'output/entries'):
+                with self.assertRaisesRegex(ValueError, 'overlaps canonical inputs'):
+                    bundle(base / 'output', destination, inputs=base / 'inputs')
+                self.assertEqual(saved, (base / 'inputs/lexicon.json').read_bytes())
+                self.assertTrue(marker.exists())
+
+    def test_bundle_replaces_obsolete_assets_and_rejects_stale_inventory(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            self.production_inputs(base / 'inputs')
+            run(base / 'inputs', base / 'output')
+            bundle(base / 'output', base / 'bundle', inputs=base / 'inputs')
+            before = {p.name: p.read_bytes() for p in (base / 'bundle').iterdir()}
+            (base / 'bundle/obsolete.json').write_text('{}')
+            bundle(base / 'output', base / 'bundle', inputs=base / 'inputs')
+            self.assertEqual(before, {p.name: p.read_bytes() for p in (base / 'bundle').iterdir()})
+            report = read(base / 'output/report.json')
+            report['inventoryHash'] = 'stale'
+            write(base / 'output/report.json', report)
+            with self.assertRaisesRegex(ValueError, 'inventory changed'):
+                bundle(base / 'output', base / 'bundle', inputs=base / 'inputs')
+            self.assertFalse((base / 'bundle').exists())
+
+    def test_bundle_rejects_changed_payload_inputs_and_reviews(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            self.production_inputs(base / 'inputs')
+            report = run(base / 'inputs', base / 'output')
+            row = next(r for r in report['entries'] if r['usable'])
+            candidate_path = base / 'output/entries' / (row['id'].replace(':', '-') + '.json')
+            saved = candidate_path.read_bytes()
+            candidate_path.write_text('{}')
+            with self.assertRaisesRegex(ValueError, 'Changed candidate'):
+                bundle(base / 'output', base / 'bundle', inputs=base / 'inputs')
+            candidate_path.write_bytes(saved)
+            rules_path = base / 'inputs/rules.json'
+            rules = read(rules_path)
+            rules['changed'] = True
+            write(rules_path, rules)
+            with self.assertRaisesRegex(ValueError, 'compact inputs changed'):
+                bundle(base / 'output', base / 'bundle', inputs=base / 'inputs')
+            del rules['changed']
+            write(rules_path, rules)
+            for path in (base / 'inputs/review-evidence').glob('*.json'):
+                path.unlink()
+            with self.assertRaisesRegex(ValueError, 'independent review changed'):
+                bundle(base / 'output', base / 'bundle', inputs=base / 'inputs')
+
+    def test_preparation_from_clean_inputs_repairs_assets_and_invalidates_removed_reviews(self):
+        from tooling.production.prepare import prepare
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            (base / 'corpus').mkdir()
+            self.production_inputs(base / 'corpus/production')
+            for name in ('inventory.json', 'requirements.json'):
+                shutil.copyfile(ROOT / 'corpus' / name, base / 'corpus' / name)
+            destination = base / 'src/linguistic/production'
+            with patch('tooling.production.prepare.ROOT', base):
+                prepare()
+                saved = {p.name: p.read_bytes() for p in destination.iterdir()}
+                prepare()
+                self.assertEqual(saved, {p.name: p.read_bytes() for p in destination.iterdir()})
+                (destination / 'catalogue.json').write_text('broken')
+                prepare()
+                self.assertEqual(saved, {p.name: p.read_bytes() for p in destination.iterdir()})
+                for path in (base / 'corpus/production/review-evidence').glob('*.json'):
+                    path.unlink()
+                with self.assertRaisesRegex(ValueError, 'No complete reviewed entries'):
+                    prepare()
+                self.assertFalse(destination.exists())
 
     def test_unassigned_source_gap_does_not_silently_receive_regular_forms(self):
         for supplied_map in (True, False):
