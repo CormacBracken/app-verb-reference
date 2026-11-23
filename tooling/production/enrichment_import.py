@@ -53,6 +53,13 @@ def integrate(name, allow_missing=False):
             escalations.append({'entry_id':identity,'lemma':lemma,
                 'reason':'Generation omitted requested identity; original response preserved, no automatic retry'})
     for item in list(new):
+        link_holds = [link for link in evidence.get('links',{}).get(item['lemma'],[]) if link['status'] != 'verified']
+        if link_holds:
+            escalations.append({'entry_id':item['entry_id'],'lemma':item['lemma'],
+                 'reason':'Linked dictionary evidence is missing or ambiguous', 'linkedEvidence':link_holds,
+                 'unresolved':item['unresolved']})
+            new.remove(item)
+            continue
         if item['unresolved'] or item['lemma'].endswith('se') or matches[item['entry_id']]['status']!='exact-match':
             escalations.append({'entry_id':item['entry_id'],'lemma':item['lemma'],
                  'reason':'Unresolved, pronominal or source-gap case requires escalation','unresolved':item['unresolved']})

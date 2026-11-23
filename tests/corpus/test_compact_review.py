@@ -294,6 +294,40 @@ class CompactReviewTests(unittest.TestCase):
         self.assertEqual(loaded['body'],json.loads(review.paid.request_bytes(self.dest,job)))
         self.assertEqual(self.evidence,review.paid.load_evidence(self.dest,job,'projected'))
 
+    def test_linked_source_review_pass_waits_for_targeted_review(self):
+        source = self.evidence['entries']['hablar'][0]['sourceEntry']
+        source['senses'] = [{'id':'s1','glosses':['to speak'], 'form_of':[{'word':'decir'}]}]
+        linked = {'word':'decir','pos':'verb','senses':[{'id':'d1','glosses':['say']}]}
+        extra = {'archive':self.evidence['archive'],'entries':{'decir':[{'jsonlLine':2,
+                 'lineSha256':fingerprint(linked),'sourceEntry':linked}]}}
+        with patch.object(review.paid,'_linked_dictionary',return_value=extra):
+            self.prepare_current()
+        job = review.paid.load_job(self.dest,'projected')
+        self.assertEqual(5,job['reviewVersion'])
+        material = json.loads(job['body']['messages'][1]['content'])['records'][0]
+        self.assertEqual('decir',material['linkedDictionary'][0]['word'])
+        self.assertEqual('verified',material['linkedEvidence'][0]['status'])
+        self.evidence = review.paid.load_evidence(self.dest,job,'projected')
+        self.settle_prepared()
+        artifact = review.review_artifact('projected')
+        self.assertEqual([],artifact['decisions'])
+        self.assertTrue(artifact['pending'][0]['targetedReviewRequired'])
+        self.assertFalse(self.gate(artifact)['passed'])
+
+    def test_recorded_inference_requires_targeted_review_even_with_attested_assignment(self):
+        self.record['provenance']['kind'] = 'source_attested'
+        self.record['provenance']['inferences'] = [{'scope':'one form', 'method':'inferred', 'review_required':True}]
+        self.prepare_current()
+        job = review.paid.load_job(self.dest,'projected')
+        self.assertEqual(5,job['reviewVersion'])
+        material = json.loads(job['body']['messages'][1]['content'])['records'][0]
+        self.assertEqual('inferred',material['assignmentProvenance']['inferences'][0]['method'])
+        self.evidence = review.paid.load_evidence(self.dest,job,'projected')
+        self.settle_prepared()
+        artifact = review.review_artifact('projected')
+        self.assertEqual([],artifact['decisions'])
+        self.assertTrue(artifact['pending'][0]['targetedReviewRequired'])
+
     def settle_prepared(self, verdict='pass', name='projected'):
         job = read(self.dest/(name+'-job.json'))
         loaded = review.paid.load_job(self.dest,name)

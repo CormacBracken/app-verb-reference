@@ -24,6 +24,7 @@ Use supplied examples and topic labels as source evidence, preserving label conj
 
 PROMPT_V4 = PROMPT_V3 + """
 The request has shared context once and a records array. Review each record using its projected dictionary evidence, lexical facts and diagnostic references. Projection metadata binds the full saved source; judge only the evidence visible here. Retain linked and competing senses and material qualifiers. For evidence, return exact IDs from that record's evidenceReferences. Each reason must name a concrete check, defect or uncertainty. A shared construction approval does not approve an entry; judge its actual sense and arguments independently."""
+PROMPT_V5 = PROMPT_V4 + "\nLinked entries attest their own facts only. Missing, non-unique or ambiguous links do not establish a pronominal sense or grammatical absence. Inferred assignments require targeted independent review."
 
 
 @lru_cache(maxsize=1)
@@ -149,6 +150,11 @@ def review_material(record, evidence, result, units, requirements, version=1, ru
         material['record'] = {k:v for k,v in material['record'].items() if k not in ('unresolved','generator_reasoning','review','verdict','reasoning','prior_verdicts')}
         material['projection'] = projection
         material['evidenceReferences'] = references(material)
+        if version >= 5:
+            material.update(paid.linked_material(record['lemma'], evidence))
+            provenance = record.get('provenance', {})
+            material['assignmentProvenance'] = {k:provenance[k] for k in ('kind','assignment','evidence','inferences') if k in provenance}
+            material['evidenceReferences'] += [f'linked:{i}' for i in range(len(material['linkedDictionary']))]
     return material
 
 
@@ -194,6 +200,12 @@ def prepare(batch, name, identities=None):
         records = [r for r in records if r['entry_id'] in identities]
         require({r['entry_id'] for r in records} == set(identities), 'Unknown review identity')
     require(0 < len(records) <= 10, 'Review one bounded batch of at most ten records')
+    direct_lemmas = list(evidence.get('links', evidence['entries']))
+    evidence = paid.linked_evidence(evidence, direct_lemmas)
+    has_links = any(evidence['links'].values()) or any(record.get('provenance',{}).get('inferences') for record in records)
+    if not has_links:
+        del evidence['links']
+    version = 5 if has_links else 4
     inputs = paid.ROOT/'corpus/production'
     rules, templates = [read(inputs/(s+'.json')) for s in ('rules','templates')]
     requirements = read(paid.ROOT/'corpus/requirements.json')
@@ -207,7 +219,7 @@ def prepare(batch, name, identities=None):
         result = expand_production_entry(record, requirements, rules, templates)
         require(not mechanical(inventory[identity], result['candidate'], requirements['build']['requiredUses']), 'Mechanical failure')
         units = input_units(record, rules, templates, requirements)
-        payload.append(review_material(record,evidence,result,units,requirements,version=4,rules=rules))
+        payload.append(review_material(record,evidence,result,units,requirements,version=version,rules=rules))
     from tooling.production.resolutions import definitions, source_snapshots
     resolutions = [r for r,_ in definitions(inputs) if any(m['entry_id'] in {x['entry_id'] for x in records} for m in r['members'])]
     resolution_sources = {k:v for r in resolutions for k,v in source_snapshots(inputs,r).items()}
@@ -215,9 +227,9 @@ def prepare(batch, name, identities=None):
     require(sum(output_allowance(r,rules) for r in records) <= 6000, 'Review output budget exceeded; split batch')
     require(len(canonical(request)) <= 48000, 'Review input budget exceeded; split or escalate')
     body = {'model':paid.MODEL,'reasoning_effort':'low','max_completion_tokens':8192,'stream':False,
-            'messages':[{'role':'system','content':PROMPT_V4},{'role':'user','content':canonical(request).decode()}]}
+            'messages':[{'role':'system','content':PROMPT_V5 if has_links else PROMPT_V4},{'role':'user','content':canonical(request).decode()}]}
     bound = len(canonical(body))+4096
-    job = {'reviewVersion':4,'ticket':paid.cohort()[0],'purpose':'independent-compact-review','body':body,
+    job = {'reviewVersion':version,'ticket':paid.cohort()[0],'purpose':'independent-compact-review','body':body,
            'endpoint':paid.ENDPOINT,'inputTokenBound':bound,
            'maxCostUSD':(bound*.15+8192*.60)/1e6,'ratesUSDPerMillion':paid.RATES,
            'evidenceHash':fingerprint(evidence),'generationBatch':batch,
@@ -232,6 +244,8 @@ def validate_material(job, evidence, bindings):
     context = bindings['context']
     records = {r['entry_id']:r for r in bindings['records']}
     payload = json.loads(job['body']['messages'][1]['content'])
+    if job.get('reviewVersion',1) >= 5:
+        require(all(r['lemma'] in evidence.get('links', {}) for r in records.values()), 'Unbound linked review evidence')
     if job.get('reviewVersion',1) >= 4:
         require(payload == grouped_material(payload['records'],context,bindings.get('resolutions',[]),bindings.get('resolutionSources',{})), 'Changed shared request context')
     for item in paid.request_records(job):
@@ -277,7 +291,7 @@ def review_artifact(name, directory=None):
     require(job.get('purpose') == 'independent-compact-review', 'Generation is not review')
     require(job['ticket'] == paid.cohort(directory)[0] and job['endpoint'] == paid.ENDPOINT,
             'Wrong review ticket or endpoint')
-    prompts = {1:PROMPT,2:PROMPT_V2,3:PROMPT_V3,4:PROMPT_V4}
+    prompts = {1:PROMPT,2:PROMPT_V2,3:PROMPT_V3,4:PROMPT_V4,5:PROMPT_V5}
     require(job.get('reviewVersion',1) in prompts, 'Unknown review version')
     prompt = prompts[job.get('reviewVersion',1)]
     require(job['body']['messages'][0] == {'role':'system','content':prompt}, 'Changed review contract')
@@ -323,6 +337,8 @@ def review_artifact(name, directory=None):
         if job.get('reviewVersion',1) >= 4:
             record = next(x for x in bindings['records'] if x['entry_id'] == r['entry_id'])
             targeted = sampled(r['entry_id']) or record.get('pronominal',False) or record.get('provenance',{}).get('kind') == 'inferred'
+            if job.get('reviewVersion',1) >= 5:
+                targeted = targeted or bool(evidence.get('links',{}).get(record['lemma'])) or bool(record.get('provenance',{}).get('inferences'))
             for resolution in bindings.get('resolutions',[]):
                 for member in resolution['members']:
                     if member['entry_id'] == r['entry_id']:

@@ -118,6 +118,31 @@ class LexicalRecoveryTests(unittest.TestCase):
             self.assertEqual(['es:entry-09018'],[r['entry_id'] for r in held])
             self.assertIn('omitted',held[0]['reason'])
 
+    def test_unresolved_link_is_escalated_even_when_generation_claims_no_uncertainty(self):
+        original_root = recovery.paid.ROOT
+        generated = next(r for r in read(recovery.paid.DEST/'representative-decisions.json')['records'] if r['lemma']=='trabajar')
+        generated['unresolved'] = []
+        evidence = read(recovery.paid.DEST/'representative-evidence.json')
+        evidence['links'] = {'trabajar':[{'headword':'missing','senseId':'s1','status':'missing'}]}
+        job = {'body':{'messages':[{}, {'content':json.dumps([{'entry_id':generated['entry_id'],'lemma':'trabajar'}])}]}}
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory); dest=root/'corpus/production/highest-frequency'
+            dest.mkdir(parents=True)
+            definitions=root/'corpus/sources/conjugate-esp/upstream/src/data/definitions.json'
+            definitions.parent.mkdir(parents=True)
+            definitions.write_bytes((original_root/definitions.relative_to(root)).read_bytes())
+            def fixture_read(path):
+                path=Path(path)
+                value=read(path if path.exists() else original_root/path.relative_to(root))
+                if path.name=='lexicon.json':
+                    value['records']=[r for r in value['records'] if r['entry_id']!=generated['entry_id']]
+                return value
+            with patch.object(enrichment_import,'ROOT',root),patch.object(enrichment_import,'DEST',dest),patch.object(enrichment_import,'read',side_effect=fixture_read),patch.object(enrichment_import,'saved_batch',return_value=({'records':[generated]},evidence,job)):
+                enrichment_import.integrate('linked')
+            held = read(dest/'linked-escalations.json')['entries']
+            self.assertEqual('missing',held[0]['linkedEvidence'][0]['status'])
+            self.assertEqual([],read(dest/'linked-records.json')['records'])
+
 
 if __name__=='__main__':
     unittest.main()
