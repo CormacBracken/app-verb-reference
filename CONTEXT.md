@@ -47,6 +47,9 @@ The accepted realizations of a grammatical cell, presented together rather than 
 **Grammatical absence**:
 A grammatical cell for which no form is genuinely used, with an explanation. Missing content is not grammatical absence.
 
+**Unavailable cell**:
+A grammatical cell for which the reference has no form or established grammatical absence. Its missing content does not imply that the form is unused.
+
 **Display group**:
 Grammatical cells within one category and applicable regional profile that share the same complete list of displayed form alternatives. Their subject identities and distinct grammatical meanings remain associated with the shared forms.
 
