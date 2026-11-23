@@ -1,6 +1,8 @@
 """Saved compact decisions to offline app data; no provider calls or benchmark gates."""
 from pathlib import Path
 import inspect
+import hashlib
+from dataclasses import dataclass
 import os
 import tempfile
 import shutil
@@ -159,6 +161,58 @@ def review_records(inputs):
     return decisions, invalid
 
 
+@dataclass(frozen=True)
+class ReviewSnapshot:
+    inputs: Path
+    inventory_path: Path
+    requirements_path: Path
+    dependency_hash: str
+    records_hash: str
+    records: tuple
+
+
+def review_dependencies(inputs, inventory_path, requirements_path):
+    """Bind the snapshot to saved receipts and all material they can reference."""
+    inputs = Path(inputs).resolve()
+    paths = [Path(inventory_path).resolve(), Path(requirements_path).resolve()]
+    paths += sorted(path for path in inputs.rglob('*') if path.is_file()
+                    and 'output' not in path.relative_to(inputs).parts
+                    and (path.suffix == '.json' or 'evidence-store' in path.relative_to(inputs).parts))
+    paths += sorted((ROOT / 'tooling').rglob('*.py'))
+    if not (inputs / 'matches.json').exists():
+        paths.append(ROOT / 'corpus/production/matches.json')
+    digest = hashlib.sha256()
+    for path in paths:
+        name = str(path.resolve()).encode()
+        digest.update(len(name).to_bytes(8, 'big'))
+        digest.update(name)
+        with path.open('rb') as stream:
+            while chunk := stream.read(1024 * 1024):
+                digest.update(chunk)
+    return digest.hexdigest()
+
+
+def validated_review_snapshot(inputs, inventory_path=None, requirements_path=None):
+    inputs = Path(inputs).resolve()
+    inventory_path = Path(inventory_path or ROOT / 'corpus/inventory.json').resolve()
+    requirements_path = Path(requirements_path or ROOT / 'corpus/requirements.json').resolve()
+    before = review_dependencies(inputs, inventory_path, requirements_path)
+    records = review_records(inputs)
+    require(review_dependencies(inputs, inventory_path, requirements_path) == before,
+            'Review dependencies changed during validation; retry')
+    return ReviewSnapshot(inputs, inventory_path, requirements_path, before, fingerprint(records), records)
+
+
+def check_review_snapshot(snapshot, inputs, inventory_path, requirements_path):
+    require(isinstance(snapshot, ReviewSnapshot) and snapshot.inputs == Path(inputs).resolve()
+            and snapshot.inventory_path == Path(inventory_path).resolve()
+            and snapshot.requirements_path == Path(requirements_path).resolve()
+            and snapshot.records_hash == fingerprint(snapshot.records), 'Invalid review snapshot')
+    require(snapshot.dependency_hash == review_dependencies(inputs, inventory_path, requirements_path),
+            'Review dependencies changed; retry with a fresh snapshot')
+    return snapshot.records
+
+
 def reviews_for(inputs, units, snapshot=None, inventory=None, resolutions=None):
     """Keep original judgments; changed dependencies require fresh review."""
     decisions, invalid = snapshot if snapshot is not None else review_records(inputs)
@@ -217,7 +271,11 @@ def source_inputs_hash(inputs, inventory=None, resolutions=None):
 def run(inputs, output, inventory_path=None, requirements_path=None, *, review_snapshot=None):
     """Persist each entry before moving on, with all intended identities in the report."""
     inputs, output = Path(inputs), Path(output)
-    inventory = read(inventory_path or ROOT / 'corpus/inventory.json')
+    inventory_path = Path(inventory_path or ROOT / 'corpus/inventory.json')
+    requirements_path = Path(requirements_path or ROOT / 'corpus/requirements.json')
+    snapshot = review_snapshot or validated_review_snapshot(inputs, inventory_path, requirements_path)
+    review_snapshot = check_review_snapshot(snapshot, inputs, inventory_path, requirements_path)
+    inventory = read(inventory_path)
     from tooling.production.resolutions import resolution_snapshot
     resolutions = resolution_snapshot(inputs,inventory)
     source_stamp = source_inputs_hash(inputs,inventory,resolutions)
@@ -236,7 +294,6 @@ def run(inputs, output, inventory_path=None, requirements_path=None, *, review_s
     matches = {entry['id']: entry for entry in read(matches_path)['entries']}
     output.mkdir(parents=True, exist_ok=True)
     rows = []
-    review_snapshot = review_records(inputs) if review_snapshot is None else review_snapshot
     for entry in entries:
         identity = entry['id']
         row = {**entry, 'requiredCells': len(uses), 'renderedCells': 0,
@@ -325,17 +382,19 @@ def run(inputs, output, inventory_path=None, requirements_path=None, *, review_s
               'inputExceptions': exceptions, 'entries': rows}
     require(source_inputs_hash(inputs,read(inventory_path or ROOT / 'corpus/inventory.json')) == source_stamp,
             'Compact inputs changed during generation; rebuild required')
+    check_review_snapshot(snapshot, inputs, inventory_path, requirements_path)
     atomic_write(output / 'report.json', report)
     return report
 
 
-def invalidate_bundle(output, destination, requirements_path=None, inputs=None):
+def invalidate_bundle(output, destination, requirements_path=None, inputs=None, inventory_path=None):
     """Guard canonical sources, then make an older artifact set unavailable."""
     output, destination = Path(output), Path(destination)
     inputs = Path(inputs or ROOT / 'corpus/production')
     target = destination.resolve()
     protected_directories = (inputs.resolve(), output.resolve())
     protected_files = (ROOT / 'corpus/inventory.json',
+                       Path(inventory_path or ROOT / 'corpus/inventory.json'),
                        Path(requirements_path or ROOT / 'corpus/requirements.json'),
                        ROOT / 'src/linguistic/contracts.ts')
     require(not any(target == path or target in path.parents or path in target.parents
@@ -347,17 +406,21 @@ def invalidate_bundle(output, destination, requirements_path=None, inputs=None):
         shutil.rmtree(destination)
 
 
-def bundle(output, destination, requirements_path=None, inputs=None, *, review_snapshot=None):
+def bundle(output, destination, requirements_path=None, inputs=None, *, review_snapshot=None, inventory_path=None):
     """Package only complete reviewed entries. Runtime imports no validation/tooling."""
     output, destination = Path(output), Path(destination)
     inputs = Path(inputs or ROOT / 'corpus/production')
-    invalidate_bundle(output, destination, requirements_path, inputs)
+    invalidate_bundle(output, destination, requirements_path, inputs, inventory_path)
+    inventory_path = Path(inventory_path or ROOT / 'corpus/inventory.json')
+    requirements_path = Path(requirements_path or ROOT / 'corpus/requirements.json')
+    snapshot = review_snapshot or validated_review_snapshot(inputs, inventory_path, requirements_path)
+    review_snapshot = check_review_snapshot(snapshot, inputs, inventory_path, requirements_path)
     report = read(output / 'report.json')
     requirements = read(requirements_path or ROOT / 'corpus/requirements.json')
     require(report['requirementsHash'] == fingerprint(requirements), 'Rebuild required: requirements changed')
     require(fingerprint(requirements['build']) == fingerprint(build_definition()),
             'Invalid pinned Spanish build metadata')
-    inventory = read(ROOT / 'corpus/inventory.json')
+    inventory = read(inventory_path)
     require(report['inventoryHash'] == fingerprint(inventory), 'Rebuild required: inventory changed')
     from tooling.production.resolutions import resolution_snapshot
     resolutions = resolution_snapshot(inputs,inventory)
@@ -376,7 +439,6 @@ def bundle(output, destination, requirements_path=None, inputs=None, *, review_s
     build = {**requirements['build'], 'contentVersion': 'production-partial-' + fingerprint([r['candidateHash'] for r in rows])[:12]}
     from tooling.corpus.validation import validate_candidate
     validated = []
-    review_snapshot = review_records(inputs) if review_snapshot is None else review_snapshot
     require(report.get('reviewSnapshotHash') == fingerprint(review_snapshot),
             'Rebuild required: independent review changed')
     for row in rows:
@@ -400,8 +462,9 @@ def bundle(output, destination, requirements_path=None, inputs=None, *, review_s
             'entryInputsHash': fingerprint([row['inputs'] for row, _ in validated]),
             'reviewSnapshotHash': fingerprint(review_snapshot),
         })
-        require(report.get('sourceInputsHash') == source_inputs_hash(inputs,read(ROOT / 'corpus/inventory.json')),
+        require(report.get('sourceInputsHash') == source_inputs_hash(inputs,read(inventory_path)),
                 'Rebuild required: compact inputs changed during packaging')
+        check_review_snapshot(snapshot, inputs, inventory_path, requirements_path)
         os.replace(staging, destination)
     finally:
         if staging.exists():

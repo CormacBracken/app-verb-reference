@@ -51,6 +51,83 @@ class ProductionTests(unittest.TestCase):
         write(path / 'lexicon.json', {'records': [record]})
         return record
 
+    def test_batch_snapshot_matches_fresh_and_rejects_changed_receipts(self):
+        from tooling.production.runner import validated_review_snapshot
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            inputs = base / 'inputs'
+            self.production_inputs(inputs)
+            snapshot = validated_review_snapshot(inputs)
+            batched = run(inputs, base / 'batched', review_snapshot=snapshot)
+            fresh = run(inputs, base / 'fresh')
+            self.assertEqual(batched['entries'], fresh['entries'])
+            self.assertGreaterEqual(sum('review' in row for row in batched['entries']), 3)
+            write(inputs / 'review-evidence' / 'invalid.json', {'reviewer': {}})
+            with self.assertRaisesRegex(ValueError, 'changed'):
+                run(inputs, base / 'batched', review_snapshot=snapshot)
+            resumed = run(inputs, base / 'batched')
+            fresh = run(inputs, base / 'fresh')
+            self.assertEqual(resumed['entries'], fresh['entries'])
+            self.assertTrue(any(row.get('review', {}).get('invalid') for row in resumed['entries']))
+
+    def test_snapshot_rejects_dependency_changes_and_interrupted_run_resumes(self):
+        from tooling.production import runner
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            inputs, output = base / 'inputs', base / 'output'
+            self.production_inputs(inputs)
+            inventory = base / 'inventory.json'
+            requirements = base / 'requirements.json'
+            shutil.copyfile(ROOT / 'corpus/inventory.json', inventory)
+            shutil.copyfile(ROOT / 'corpus/requirements.json', requirements)
+            with patch.object(runner, 'review_records', wraps=runner.review_records) as load:
+                snapshot = runner.validated_review_snapshot(inputs, inventory, requirements)
+                report = run(inputs, output, inventory, requirements, review_snapshot=snapshot)
+                self.assertEqual(load.call_count, 1)
+            saved = output / 'unrelated.json'
+            write(saved, {'keep': 'existing work'})
+            for path in (inputs / 'sources.json', inputs / 'lexicon.json',
+                         inputs / 'resolutions' / 'definition.json',
+                         inputs / 'evidence-store' / 'objects' / 'object', inventory, requirements):
+                original = path.read_bytes() if path.exists() else None
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes((original or b'') + b' ')
+                with self.assertRaisesRegex(ValueError, 'changed'):
+                    run(inputs, output, inventory, requirements, review_snapshot=snapshot)
+                if original is None:
+                    path.unlink()
+                else:
+                    path.write_bytes(original)
+            with patch.object(runner, 'save_state', side_effect=RuntimeError('interrupted')):
+                with self.assertRaisesRegex(RuntimeError, 'interrupted'):
+                    run(inputs, output, inventory, requirements, review_snapshot=snapshot)
+            resumed = run(inputs, output, inventory, requirements)
+            self.assertEqual(report['entries'], resumed['entries'])
+            self.assertEqual(read(saved), {'keep': 'existing work'})
+
+    def test_receipt_change_during_run_rejects_report_and_resume_uses_fresh_review(self):
+        from tooling.production import runner
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            inputs, output = base / 'inputs', base / 'output'
+            self.production_inputs(inputs)
+            original_save = runner.save_state
+            changed = False
+            def change_receipt(path, row):
+                nonlocal changed
+                original_save(path, row)
+                if not changed:
+                    changed = True
+                    write(inputs / 'review-evidence' / 'invalid.json', {'reviewer': {}})
+            with patch.object(runner, 'save_state', side_effect=change_receipt):
+                with self.assertRaisesRegex(ValueError, 'changed'):
+                    run(inputs, output)
+            self.assertFalse((output / 'report.json').exists())
+            resumed = run(inputs, output)
+            fresh = run(inputs, base / 'fresh')
+            self.assertEqual(resumed['entries'], fresh['entries'])
+            self.assertTrue(any(row.get('review', {}).get('invalid') for row in resumed['entries']))
+
     def test_scoped_resolution_holds_new_cohort_entries_until_membership_is_reviewed(self):
         from tooling.production.resolutions import save_resolution
         from tooling.production import enrichment as paid
@@ -207,6 +284,9 @@ class ProductionTests(unittest.TestCase):
             marker = base / 'output/entries/retained.json'
             marker.write_text('{}')
             saved = (base / 'inputs/lexicon.json').read_bytes()
+            with self.assertRaisesRegex(ValueError, 'overlaps canonical inputs'):
+                bundle(base / 'output', ROOT / 'corpus', inputs=base / 'inputs',
+                       inventory_path=base / 'inventory.json')
             for destination in (base / 'inputs', base / 'inputs/review-evidence',
                                 base / 'output', base / 'output/entries'):
                 with self.assertRaisesRegex(ValueError, 'overlaps canonical inputs'):

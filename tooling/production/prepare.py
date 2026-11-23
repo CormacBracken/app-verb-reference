@@ -4,7 +4,7 @@ import hashlib
 
 from tooling.corpus.common import read, write
 
-from tooling.production.runner import ROOT, run, bundle, review_records
+from tooling.production.runner import ROOT, run, bundle, validated_review_snapshot
 
 
 def input_stamp():
@@ -43,7 +43,8 @@ def prepare():
         shutil.rmtree(destination)
     output = ROOT / 'corpus/work/offline-build'
     stamp = input_stamp()
-    reviews = review_records(ROOT / 'corpus/production')
+    reviews = validated_review_snapshot(ROOT / 'corpus/production', ROOT / 'corpus/inventory.json',
+                                        ROOT / 'corpus/requirements.json')
     report = run(ROOT / 'corpus/production', output,
                  inventory_path=ROOT / 'corpus/inventory.json',
                  requirements_path=ROOT / 'corpus/requirements.json', review_snapshot=reviews)
@@ -51,6 +52,7 @@ def prepare():
         raise RuntimeError('Offline generation failed; refusing to package partial technical output')
     try:
         bundle(output, destination, inputs=ROOT / 'corpus/production',
+               inventory_path=ROOT / 'corpus/inventory.json',
                requirements_path=ROOT / 'corpus/requirements.json', review_snapshot=reviews)
         if input_stamp() != stamp:
             raise RuntimeError('Canonical inputs or review evidence changed during preparation; retry')
