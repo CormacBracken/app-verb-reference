@@ -1,6 +1,6 @@
 # App foundation
 
-The Expo entry point composes four logical runtime modules. The app now uses a reviewed partial production corpus. The original unverified two-entry fixture remains a test input; neither the foundation nor the partial corpus establishes release acceptance.
+The Expo entry point composes four logical runtime modules. The app now uses a partial production corpus with preserved and representative generated entries. The original unverified two-entry fixture remains a test input; neither the foundation nor the partial corpus establishes a full linguistic review or release acceptance.
 
 | Module | Public interface | Dependencies and ownership |
 | --- | --- | --- |

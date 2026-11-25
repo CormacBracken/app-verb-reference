@@ -38,6 +38,76 @@ test('application search and selection expose preserved entries with internal pr
   assert.ok(!('provenance' in state));
 });
 
+test('application lookup exposes generated regular and irregular representatives without provenance labels', async () => {
+  const app = await createApplication(bundledData, memoryDevice(), localizedText);
+  app.setQuery('HABL');
+  assert.deepEqual(app.snapshot().entries.map(entry => entry.id), ['es:entry-05698']);
+  await app.toggleEntry('es:entry-05698');
+  const state = app.snapshot();
+  assert.equal(state.status, 'ready');
+  const first = state.groups.find(group => group.alternatives.includes('hablo'));
+  assert.ok(first);
+  assert.ok(first.glossesByCell[first.cells[0]!.id]?.includes('I speak'));
+  assert.ok(!('provenance' in state));
+  assert.ok(!/generated|draft/i.test(JSON.stringify(state)));
+
+  const ir = await bundledData.loadEntry('es:entry-06269', 'en');
+  assert.equal(ir.provenance?.origin, 'source');
+  assert.equal(ir.provenance?.preserved, false);
+  assert.equal(ir.provenance?.sourceId, 'conjugate-esp');
+  const preterite = ir.detail.cells.find(cell =>
+    cell.categoryId === 'es:preterite' && cell.subjectId === 'es:yo' && cell.profileId === 'es:european');
+  assert.ok(preterite);
+  assert.deepEqual(preterite.realization, { kind: 'forms', alternatives: ['fui'] });
+  assert.deepEqual(ir.content.cells[preterite.id]?.glosses, ['I went somewhere']);
+});
+
+test('application lookup exposes generated pronominal forms and absence without provenance labels', async () => {
+  const app = await createApplication(bundledData, memoryDevice(), localizedText);
+  app.setQuery('DEBATIRSE');
+  assert.deepEqual(app.snapshot().entries.map(entry => entry.id), ['es:entry-02745']);
+  await app.toggleEntry('es:entry-02745');
+  const state = app.snapshot();
+  assert.equal(state.status, 'ready');
+  const present = state.groups.find(group => group.alternatives.includes('me debato'));
+  assert.ok(present);
+  assert.deepEqual(present.glossesByCell[present.cells[0]!.id],
+    ['I struggle in making a decision']);
+  assert.ok(state.groups.some(group => group.alternatives.includes('debatiéndose')));
+  assert.ok(state.groups.some(group => group.absenceExplanation));
+  assert.ok(!('provenance' in state));
+  assert.ok(!/generated|draft/i.test(JSON.stringify(state)));
+
+  const generated = await bundledData.loadEntry('es:entry-02745', 'en');
+  assert.equal(generated.provenance?.origin, 'source');
+  assert.equal(generated.provenance?.preserved, false);
+  assert.equal(generated.provenance?.sourceId, 'conjugate-esp');
+});
+
+test('application lookup keeps a generated form visible when its gloss is unavailable', async () => {
+  const generated = await bundledData.loadEntry('es:entry-02745', 'en');
+  const present = generated.detail.cells.find(cell =>
+    cell.categoryId === 'es:present' && cell.subjectId === 'es:yo' &&
+    cell.profileId === 'es:european');
+  assert.ok(present);
+  assert.deepEqual(present.realization, { kind: 'forms', alternatives: ['me debato'] });
+  const withoutGloss: LinguisticData = { ...bundledData,
+    async loadEntry(id, language) {
+      const entry = await bundledData.loadEntry(id, language);
+      if (id !== 'es:entry-02745') return entry;
+      return { ...entry, content: { ...entry.content,
+        cells: { ...entry.content.cells, [present.id]: { glosses: [] } } } };
+    } };
+  const app = await createApplication(withoutGloss, memoryDevice(), localizedText);
+  app.setQuery('DEBATIRSE');
+  await app.toggleEntry('es:entry-02745');
+  const state = app.snapshot();
+  assert.equal(state.status, 'ready');
+  const group = state.groups.find(item => item.alternatives.includes('me debato'));
+  assert.ok(group);
+  assert.deepEqual(group.glossesByCell[present.id], []);
+});
+
 test('bundled partial records keep forms and explanations while empty selections stay explicit', async () => {
   const tener = await bundledData.loadEntry('es:entry-09734', 'en');
   const present = tener.detail.cells.find(cell => cell.categoryId === 'es:present' && cell.subjectId === 'es:yo');

@@ -12,4 +12,4 @@ The [three-entry generation pilot](generation-pilot/) retains complete candidate
 
 [Accepted pilot snapshots](accepted-pilot/index.json) preserve ser and corrected arrepentirse, 558 cells with both-model approval and scoped historical provenance. They are not a production release. [The next-cohort proposal](cohort-1/plan.json) remains unapproved.
 
-The current imported-data checkpoint is documented in [production/README.md](production/README.md). It bundles five complete reviewed entries and explicitly retains the full 10,291-entry target.
+The current imported-data checkpoint is documented in [production/README.md](production/README.md). The lean app bundle is partial development data: 18 preserved entries plus five representative generated entries (ir, hablar, vivir, comer and debatirse), covering regular, irregular, pronominal, regional and absence cases in full inventory frequency order. It retains the 10,291-entry target and is neither a full linguistic review nor a release.

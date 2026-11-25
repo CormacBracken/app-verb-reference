@@ -1,6 +1,6 @@
 # app-verb-reference
 
-An offline Spanish verb reference for Android. The app bundles a reviewed partial development corpus; inventory completion and release acceptance remain pending.
+An offline Spanish verb reference for Android. The app bundles a partial development corpus combining preserved entries with representative generated entries; inventory completion, bounded linguistic release checks and release acceptance remain pending.
 
 Run `npm ci` and `npm run check` (saved compact corpus inputs are expanded automatically, offline) for strict typechecking, module import checks and interface tests. See [app foundation and build instructions](docs/foundation.md) for module ownership, contracts, native setup and fixture limits, and [foundation evidence](docs/evidence/foundation/README.md) for verification results.
 

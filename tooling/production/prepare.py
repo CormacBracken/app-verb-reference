@@ -15,6 +15,7 @@ DATA_INPUTS = (
     'corpus/inventory.json',
     'corpus/requirements.json',
     'corpus/lean/preserved.json',
+    'corpus/lean/representative.json',
     'corpus/production/lexicon.json',
     'corpus/production/rules.json',
     'corpus/production/templates.json',
@@ -23,6 +24,7 @@ DATA_INPUTS = (
 CODE_INPUTS = (
     'tooling/production/prepare.py',
     'tooling/production/lean.py',
+    'tooling/production/partial.py',
     'tooling/production/runner.py',
     'tooling/benchmark/expand.py',
     'tooling/benchmark/runner.py',
@@ -57,9 +59,9 @@ def prepare():
     try:
         stamp = input_stamp()
         receipt = read(destination / 'preparation.json')
-        if (receipt.get('mode') == 'lean-preserved' and receipt['inputHash'] == stamp and
+        if (receipt.get('mode') == 'lean-representative' and receipt['inputHash'] == stamp and
                 receipt['artifacts'] == artifact_hashes(destination) and input_stamp() == stamp):
-            print('Offline assets are current (preserved manifest and every artifact verified).')
+            print('Offline assets are current (lean manifests and every artifact verified).')
             return
     except (OSError, ValueError, KeyError, TypeError):
         pass
@@ -68,21 +70,22 @@ def prepare():
         shutil.rmtree(destination)
     stamp = input_stamp()
     try:
-        catalogue = lean.bundle_preserved(
+        catalogue = lean.bundle_lean(
             ROOT / 'corpus/production', destination,
             manifest_path=ROOT / 'corpus/lean/preserved.json',
+            representative_path=ROOT / 'corpus/lean/representative.json',
             inventory_path=ROOT / 'corpus/inventory.json',
             requirements_path=ROOT / 'corpus/requirements.json')
         if input_stamp() != stamp:
-            raise RuntimeError('Canonical inputs or preserved manifest changed during preparation; retry')
+            raise RuntimeError('Canonical inputs or lean manifests changed during preparation; retry')
         write(destination / 'preparation.json', {'inputHash': stamp,
                                                 'artifacts': artifact_hashes(destination),
-                                                'mode': 'lean-preserved'})
+                                                'mode': 'lean-representative'})
     except BaseException:
         if destination.exists():
             shutil.rmtree(destination)
         raise
-    print(f"Prepared {len(catalogue)} preserved entries (partial development corpus).")
+    print(f"Prepared {len(catalogue)} lean entries (partial development corpus).")
 
 
 if __name__ == '__main__':

@@ -10,7 +10,7 @@ CHECKERS = {
 }
 
 
-def mechanical(entry, candidate, uses):
+def mechanical(entry, candidate, uses, *, complete=True, require_gloss=True):
     """Check the saved offline contract against the independent required inventory."""
     errors = []
     if not isinstance(candidate, dict):
@@ -22,16 +22,19 @@ def mechanical(entry, candidate, uses):
         require(detail['schemaVersion'] == 1 and detail['entryId'] == entry['id'], 'Detail identity')
         cells = detail['cells']
         by_use = {cell['useId']: cell for cell in cells}
-        require(len(by_use) == len(cells) == len(uses), 'Missing or duplicate required cells')
-        require(set(by_use) == {use['useId'] for use in uses}, 'Unexpected/missing uses')
+        expected_uses = {use['useId']: use for use in uses}
+        require(len(by_use) == len(cells), 'Duplicate required cells')
+        require(set(by_use) <= set(expected_uses), 'Unexpected uses')
+        if complete:
+            require(len(by_use) == len(uses), 'Missing required cells')
         packs = candidate['contents']
         require(len(packs) == 1 and packs[0]['userLanguage'] == 'en', 'English language pack')
         pack = packs[0]
         require(set(pack) == {'schemaVersion', 'entryId', 'userLanguage', 'cells'}, 'Pack fields')
         require(pack['schemaVersion'] == 1 and pack['entryId'] == entry['id'], 'Pack identity')
         require(set(pack['cells']) == {cell['id'] for cell in cells}, 'Gloss coverage')
-        for use in uses:
-            cell = by_use[use['useId']]
+        for cell in cells:
+            use = expected_uses[cell['useId']]
             expected_id = entry['id'] + '-cell-' + use['useId'].split('-')[-1]
             require(cell['id'] == expected_id, 'Cell identity')
             require({k: v for k, v in cell.items() if k not in ('id', 'realization')} == use,
@@ -45,8 +48,10 @@ def mechanical(entry, candidate, uses):
                 require(isinstance(alternatives, list) and alternatives and
                         all(isinstance(x, str) and x.strip() for x in alternatives) and
                         len(set(alternatives)) == len(alternatives), 'Invalid alternatives')
-                require(set(meaning) == {'glosses'} and meaning['glosses'] and
-                        all(isinstance(x, str) and x.strip() for x in meaning['glosses']), 'Missing gloss')
+                require(set(meaning) == {'glosses'} and isinstance(meaning['glosses'], list) and
+                        all(isinstance(x, str) and x.strip() for x in meaning['glosses']), 'Invalid gloss')
+                if require_gloss:
+                    require(bool(meaning['glosses']), 'Missing gloss')
             else:
                 require(realization == {'kind': 'absence'}, 'Unknown realization')
                 require(set(meaning) == {'glosses', 'absenceExplanation'} and

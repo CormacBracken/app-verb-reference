@@ -90,6 +90,17 @@ class PipelineTests(unittest.TestCase):
         self.assertGreaterEqual(len(failures), 3)
         self.assertFalse(acceptance(ENTRY, self.candidate, self.ledger)['accepted'])
 
+    def test_partial_validation_reports_unexpected_cell_ids_without_key_error(self):
+        extra = copy.deepcopy(self.candidate['detail']['cells'][0])
+        extra['useId'] = 'es:use-999'
+        extra['id'] = cell_id(ENTRY['id'], extra['useId'])
+        self.candidate['detail']['cells'].append(extra)
+        self.candidate['contents'][0]['cells'][extra['id']] = {'glosses': ['synthetic meaning']}
+        failures = validate_candidate(ENTRY, self.candidate, complete=False, require_gloss=False)
+        self.assertTrue(failures)
+        self.assertTrue(any('Extra required cells' in failure['reason'] for failure in failures))
+        self.assertFalse(any('KeyError' in failure['reason'] for failure in failures))
+
     def test_absence_requires_explanation(self):
         cell = self.candidate['detail']['cells'][0]
         cell['realization'] = {'kind': 'absence'}

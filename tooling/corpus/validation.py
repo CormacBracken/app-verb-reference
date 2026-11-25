@@ -18,9 +18,10 @@ def bindings(entry, candidate):
     return result
 
 
-def validate_candidate(entry, candidate, required_uses=None):
+def validate_candidate(entry, candidate, required_uses=None, *, complete=True, require_gloss=True):
     """Return named failures rather than concealing them under an exception."""
     uses = build_definition()['requiredUses'] if required_uses is None else required_uses
+    expected = [cell_id(entry['id'], use['useId']) for use in uses]
     issues = []
     def check(target, name, operation):
         try:
@@ -37,21 +38,26 @@ def validate_candidate(entry, candidate, required_uses=None):
         require(isinstance(candidate['contents'], list), 'Expected content packs')
         languages = [p['userLanguage'] for p in candidate['contents']]
         require(languages == build_definition()['availableUserLanguages'], 'Incomplete/duplicate/unexpected languages')
-        expected_ids = {cell_id(entry['id'], use['useId']) for use in uses}
-        require({c['id'] for c in detail['cells']} == expected_ids, 'Missing/extra required cells')
+        expected_ids = set(expected)
+        actual_ids = {c['id'] for c in detail['cells']}
+        require(actual_ids <= expected_ids, 'Extra required cells')
+        if complete:
+            require(actual_ids == expected_ids, 'Missing required cells')
         for pack in candidate['contents']:
             keys(pack, ['schemaVersion', 'entryId', 'userLanguage', 'cells'])
             require(type(pack['schemaVersion']) is int and pack['schemaVersion'] == 1, 'Content schema version')
             require(pack['entryId'] == entry['id'], 'Content identity')
-            require(set(pack['cells']) == expected_ids, 'Missing/extra gloss cells')
+            require(set(pack['cells']) == actual_ids, 'Missing/extra gloss cells')
     check(entry['id'], 'structure', envelope)
     try:
         cells = {c['id']: c for c in candidate['detail']['cells']}
         packs = candidate['contents']
     except (KeyError, TypeError):
         return issues
-    for use in uses:
-        target = cell_id(entry['id'], use['useId'])
+    uses_by_id = {cell_id(entry['id'], use['useId']): use for use in uses}
+    targets = expected if complete else [target for target in cells if target in uses_by_id]
+    for target in sorted(targets):
+        use = uses_by_id[target]
         def cell_check():
             cell = cells[target]
             keys(cell, ['id', 'useId', 'categoryId', 'realization'], ['profileId', 'subjectId'])
@@ -64,7 +70,7 @@ def validate_candidate(entry, candidate, required_uses=None):
             for pack in packs:
                 meaning = pack['cells'][target]
                 keys(meaning, ['glosses'], ['absenceExplanation'])
-                strings(meaning['glosses'], empty=realization['kind'] == 'absence')
+                strings(meaning['glosses'], empty=realization['kind'] == 'absence' or not require_gloss)
                 if realization['kind'] == 'absence':
                     require(isinstance(meaning.get('absenceExplanation'), str) and meaning['absenceExplanation'].strip(), 'Absence requires explanation')
                 else:
