@@ -1,6 +1,6 @@
 # Offline Spanish verb-reference specification
 
-Status: confirmed 18 November 2026. The planning map is complete. The app foundation is implemented; corpus tooling is implemented and the three-entry pilot has two accepted entries. Llover remains blocked by checking disagreements. Full-corpus and product acceptance remain pending.
+Status: updated 25 November 2026 for the lean release plan. The app foundation and earlier corpus tooling exist; the lean transition, full-inventory processing and release acceptance remain future work.
 
 This index is the implementation entry point. Beads resolution comments hold the canonical decisions; this document points to them rather than copying the specification into another source of truth. Use `bd --sandbox comments <id>` to read a linked decision's consolidated resolution. [The passive issue export](../.beads/issues.jsonl) preserves a reviewable snapshot; use the live tracker for claims and dependencies.
 
@@ -9,11 +9,11 @@ This index is the implementation entry point. Beads resolution comments hold the
 | Area | Canonical decision |
 | --- | --- |
 | Source, eligibility, frequency, regional patterns and category/preset inventory | [Define Spanish verb coverage, frequency ordering, regional profiles, and learner presets](beads:app-vs7.3) |
-| Generator/checker independence, pinned models, approvals, corrections and maintainer exceptions | [Define independent two-model verification and disagreement handling](beads:app-vs7.4) |
+| Lean sources, partial content, bounded checks, transition and first-release scope | [A lean route to a releasable Spanish verb reference](beads:app-zbo) |
 | Search, single inline expansion, grouped tinted forms, glosses, settings and defaults | [Explore verb selection, readable tables, and tense filtering](beads:app-vs7.5) |
 | Complete user-language availability, device matching, remembered overrides and future separate builds | [Define shared user-language fallbacks and target-language build boundaries](beads:app-vs7.6) |
 | Four runtime modules, tooling, stable cells, asynchronous bundled lookup, build-time validation and preferences | [Choose clear module contracts and linguistic-data boundaries](beads:app-vs7.7) |
-| Implementation/release acceptance, test scope, performance goals and future store preparation | [Set specification acceptance, testing, and store-readiness boundaries](beads:app-vs7.9) |
+| Earlier acceptance and performance decisions, where not superseded by the lean plan | [Set specification acceptance, testing, and store-readiness boundaries](beads:app-vs7.9) |
 
 The [domain glossary](../CONTEXT.md) defines the shared vocabulary. The [interaction prototype](../prototypes/verb-reference.html), presentation D, illustrates the reviewed interaction; its fixtures are unverified and its browser behavior does not establish native acceptance.
 
@@ -26,19 +26,18 @@ The [domain glossary](../CONTEXT.md) defines the shared vocabulary. The [interac
 
 ## Implementation handoff
 
-The separate epic [Implement and verify the offline Spanish verb-reference Android app](beads:app-5u1) contains these milestones. Dependencies live in Beads. Foundation and fixture work precedes corpus/tooling and native UI work; real lookup follows accepted corpus artifacts; integrated acceptance joins lookup and UI; physical-device and release preparation follow integration. Split milestones when actual work exposes a need, preserving independently testable outcomes.
+The [lean planning map](beads:app-zbo) supersedes the earlier per-entry approval and complete-cell coverage requirements. Its resolution comments are canonical. The existing [implementation epic](beads:app-5u1) and its milestones are historical work references; they have not automatically been revised or superseded. Reconcile their instructions with this plan when execution begins.
 
-1. [Establish the app foundation, module contracts, and representative fixture](beads:app-5u1.1)
-2. [Build corpus import, generation, independent checking, and the accepted Spanish corpus](beads:app-5u1.2)
-3. [Implement bundled linguistic lookup and application behavior](beads:app-5u1.3)
-4. [Build the native learner interface and persistent settings](beads:app-5u1.4)
-5. [Verify integrated Maestro journeys and packaged offline operation](beads:app-5u1.5)
-6. [Verify physical Pixel 2 behavior, performance, and release preparation](beads:app-5u1.6)
+1. Preserve previously approved forms and glosses, inventory identities and frequency order before retiring historical review receipts and evidence. Retain useful shared pipeline code and remove or adapt obsolete approval machinery, documentation and tests.
+2. Process the complete 10,291-entry inventory using the agreed sources and generator. Include entries with displayable forms or established absences; omit entries with neither. Preserve approved content, fill safe gaps, generate best-effort per-cell glosses from short meanings and leave unsupported forms unavailable. Retain internal source-versus-generated markers.
+3. Adapt packaging and app behavior for partial entries, established absences, both regional profiles, search, filtering, settings and offline lookup. Apply the presentation decisions in [Define incomplete entries and generated-form labels](beads:app-zbo.2).
+4. Run whole-corpus structural checks and the frozen 100-verb linguistic inspection, plus the targeted rechecks and app flows in [Set a bounded release check and stopping rule](beads:app-zbo.3). Fix serious and systemic errors before stopping.
+5. Resolve applicable source rights and provide required notices with the distribution, without an in-app credits screen. Install and exercise the offline release on a physical Pixel 2 and review performance under the [acceptance checklist](acceptance.md).
 
-Creating the handoff does not start production work or paid model calls. Read repository instructions, claim the next ready issue and consult its decision references when implementation begins. Concrete file/chunk/database packaging and storage-library selection remain implementation choices within the agreed contracts and Android 11 measurements.
+This is a plan, not authorization for production work or paid model calls. Store preparation and publication are deferred. Packaging and storage choices remain implementation decisions within the agreed contracts and device measurements.
 
 ## Specification completion
 
-The planning map closed after the final acceptance decision was confirmed and resolved, all eleven children were closed, this index/checklist and implementation dependencies were reviewed, and no in-scope question remained. Production tests are not prerequisites to finishing this plan. Toolchain feasibility has separate fixture evidence.
+The original planning map is historical. The lean map records the later decisions and their scope. Production tests are not prerequisites to finishing the plan; they are required for the release itself. Toolchain feasibility has separate fixture evidence.
 
 Actual store submission, account creation, uploads, hosted privacy-policy publication and account-dependent distribution tests remain deferred. Additional target-language implementations and the iPhone port remain outside this effort.
