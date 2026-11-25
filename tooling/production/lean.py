@@ -19,7 +19,23 @@ PRESERVED_MANIFEST = ROOT / 'corpus/lean/preserved.json'
 REPRESENTATIVE_MANIFEST = ROOT / 'corpus/lean/representative.json'
 FULL_MANIFEST = ROOT / 'corpus/lean/full.json'
 FORM_ONLY = ROOT / 'corpus/lean/form-only.json'
+GAP_FORMS = ROOT / 'corpus/lean/gap-forms.json'
 FORM_ONLY_VERSION = 'lean-source-forms-1'
+GAP_FORMS_VERSION = 'lean-gap-forms-1'
+GAP_INFERENCE_KINDS = frozenset({
+    'prefix_inference', 'irregular_family_inference', 'regular_fallback_inference',
+})
+GAP_PROVENANCE_FIELDS = {
+    'prefix_inference': ('prefix', 'base_lemma', 'base_entry_id', 'base_forms_sha256'),
+    'irregular_family_inference': (
+        'family_suffix', 'family_model', 'family_mode', 'model_entry_id',
+        'model_forms_sha256'),
+    'regular_fallback_inference': ('source_id', 'rules_version', 'rules_sha256'),
+}
+GAP_SOURCE_FIELDS = {
+    'prefix_inference': ('base_entry_id', 'base_forms_sha256', 'base'),
+    'irregular_family_inference': ('model_entry_id', 'model_forms_sha256', 'model'),
+}
 FULL_REVIEW_SCOPE = ('Full lean corpus from preserved and deterministic source forms; '
                      'not a complete linguistic review or release authorization.')
 REPRESENTATIVE_REVIEW_SCOPE = ('Representative generation and lookup only; not a full '
@@ -132,6 +148,34 @@ def form_only_manifest(path=FORM_ONLY):
     return document
 
 
+def gap_forms_manifest(path=GAP_FORMS):
+    """Validate inferred gap records without accepting them as source attestations."""
+    document = read(path)
+    require(isinstance(document, dict) and document.get('schemaVersion') == 1 and
+            document.get('version') == GAP_FORMS_VERSION,
+            'Invalid lean gap-form manifest')
+    records, identities = document.get('records'), []
+    require(isinstance(records, list), 'Lean gap-form records must be an array')
+    for record in records:
+        provenance = record.get('provenance') if isinstance(record, dict) else None
+        kind = provenance.get('kind') if isinstance(provenance, dict) else None
+        require(isinstance(record, dict) and record.get('version') == GAP_FORMS_VERSION and
+                isinstance(record.get('entry_id'), str) and
+                isinstance(record.get('lemma'), str) and
+                isinstance(record.get('forms'), dict) and
+                isinstance(provenance, dict) and
+                kind in GAP_INFERENCE_KINDS and provenance.get('inference') is True,
+                'Invalid lean gap-form record')
+        require(all(isinstance(provenance.get(field), str) and provenance[field].strip()
+                    for field in GAP_PROVENANCE_FIELDS[kind]),
+                'Lean gap-form inference provenance is incomplete')
+        identities.append(record['entry_id'])
+    require(len(identities) == len(set(identities)), 'Duplicate lean gap-form identity')
+    unavailable = document.get('unavailable', [])
+    require(isinstance(unavailable, list), 'Lean gap-form unavailable list must be an array')
+    return document
+
+
 def full_manifest(path=FULL_MANIFEST):
     """Validate the full-corpus manifest and its coverage/omission declarations."""
     document = _manifest_header(read(path), 'full')
@@ -205,7 +249,7 @@ def _form_only_candidate(record, requirements, templates=None):
 
 def _candidate(record, requirements, rules, templates, *, complete, require_gloss,
                allow_missing_gloss=False):
-    if record.get('version') == FORM_ONLY_VERSION:
+    if record.get('version') in (FORM_ONLY_VERSION, GAP_FORMS_VERSION):
         candidate = _form_only_candidate(record, requirements, templates)
     else:
         expand = expand_generated_entry if allow_missing_gloss else expand_production_entry
@@ -254,7 +298,7 @@ def _short_meaning(record):
     return cut[:boundary if boundary > 0 else SHORT_MEANING_LIMIT].rstrip(' ;,')
 
 
-def _merged_records(lexicon, form_only=None):
+def _merged_records(lexicon, form_only=None, gap_forms=None):
     records = {}
     for record in lexicon:
         identity = record.get('entry_id') if isinstance(record, dict) else None
@@ -265,7 +309,31 @@ def _merged_records(lexicon, form_only=None):
         identity = record['entry_id']
         require(identity not in records, 'Duplicate source form-only identity')
         records[identity] = record
+    for record in (gap_forms or {}).get('records', []):
+        identity = record['entry_id']
+        require(identity not in records, 'Duplicate inferred gap identity')
+        records[identity] = record
     return records
+
+
+def _validate_gap_sources(gap_forms, lexicon, form_only):
+    """Reject inferred records whose saved base/model forms no longer match sources."""
+    sources = _merged_records(lexicon, form_only)
+    for record in gap_forms['records']:
+        provenance = record['provenance']
+        binding = GAP_SOURCE_FIELDS.get(provenance['kind'])
+        if binding is None:
+            continue
+        identity_field, hash_field, label = binding
+        source_id = provenance[identity_field]
+        source = sources.get(source_id)
+        require(source is not None,
+                f'Inferred gap {label} source is missing: '
+                f'{record["entry_id"]} -> {source_id}')
+        require(isinstance(source.get('forms'), dict) and
+                fingerprint(source['forms']) == provenance[hash_field],
+                f'Inferred gap {label} forms changed: '
+                f'{record["entry_id"]} -> {source_id}')
 
 
 def _coverage(candidates, omitted):
@@ -472,6 +540,10 @@ def validate_lean_bundle(destination, inventory_path=None, requirements_path=Non
         require(isinstance(manifest.get('fullManifestHash'), str) and
                 isinstance(manifest.get('formOnlyManifestHash'), str),
                 'Full lean manifest provenance is incomplete')
+        if 'gapFormManifestHash' in manifest:
+            require(isinstance(manifest['gapFormManifestHash'], str) and
+                    manifest['gapFormManifestHash'],
+                    'Lean gap-form manifest provenance is invalid')
     else:
         require(not omitted_ids, 'Non-full lean package cannot declare omitted entries')
 
@@ -613,6 +685,7 @@ def build_full_manifest(*, inputs=ROOT / 'corpus/production',
                         inventory_path=ROOT / 'corpus/inventory.json',
                         requirements_path=ROOT / 'corpus/requirements.json',
                         preserved_path=PRESERVED_MANIFEST, form_only_path=FORM_ONLY,
+                        gap_forms_path=None,
                         path=FULL_MANIFEST):
     """Build one pinned manifest for every inventory entry with displayable content."""
     inputs = Path(inputs).resolve()
@@ -625,12 +698,25 @@ def build_full_manifest(*, inputs=ROOT / 'corpus/production',
             'Form-only manifest inventory changed')
     require(form_only.get('sourceMatchesHash') == fingerprint(matches),
             'Form-only manifest source matches changed')
-    records = _merged_records(read(inputs / 'lexicon.json')['records'], form_only)
     rules, templates = read(inputs / 'rules.json'), read(inputs / 'templates.json')
+    gap_forms = (gap_forms_manifest(gap_forms_path) if gap_forms_path is not None else None)
+    if gap_forms is not None:
+        require(gap_forms.get('inventoryHash') == fingerprint(inventory),
+                'Gap-form manifest inventory changed')
+        require(gap_forms.get('sourceMatchesHash') == fingerprint(matches),
+                'Gap-form manifest source matches changed')
+        require(gap_forms.get('rulesHash') == fingerprint(rules),
+                'Gap-form manifest rules changed')
+    lexicon = read(inputs / 'lexicon.json')['records']
+    if gap_forms is not None:
+        _validate_gap_sources(gap_forms, lexicon, form_only)
+    records = _merged_records(lexicon, form_only, gap_forms)
     pinned = {item['id']: item for item in preserved['entries']}
     registry = {entry['id']: entry for entry in inventory['entries']}
     match_registry = {entry['id']: entry for entry in matches['entries']}
     unavailable = {item['id']: item for item in form_only.get('unavailable', [])}
+    if gap_forms is not None:
+        unavailable.update({item['id']: item for item in gap_forms.get('unavailable', [])})
     entries, candidates, omitted = [], [], []
     for entry in inventory['entries']:
         identity = entry['id']
@@ -679,6 +765,8 @@ def build_full_manifest(*, inputs=ROOT / 'corpus/production',
         'generatedEntries': len(entries) - len(pinned),
         'formOnlyEntries': sum(records[item['id']].get('version') == FORM_ONLY_VERSION
                                for item in entries),
+        'gapInferenceEntries': sum(records[item['id']].get('version') == GAP_FORMS_VERSION
+                                   for item in entries),
         **_coverage(candidates, omitted),
     }
     document = {
@@ -690,6 +778,8 @@ def build_full_manifest(*, inputs=ROOT / 'corpus/production',
         'formOnlyHash': fingerprint(form_only),
         'coverage': coverage, 'entries': entries, 'omitted': omitted,
     }
+    if gap_forms is not None:
+        document['gapFormsHash'] = fingerprint(gap_forms)
     write(path, document)
     return document
 
@@ -771,7 +861,7 @@ def build_representative_manifest(identities=None, *, inputs=ROOT / 'corpus/prod
 
 def bundle_lean(inputs, destination, *, manifest_path=PRESERVED_MANIFEST,
                 representative_path=None, inventory_path=None, requirements_path=None,
-                full_path=None, form_only_path=None):
+                full_path=None, form_only_path=None, gap_forms_path=None):
     """Build a deterministic bundle, preferring pinned content over generated entries."""
     inputs, destination = Path(inputs).resolve(), Path(destination)
     inventory_path = Path(inventory_path or ROOT / 'corpus/inventory.json')
@@ -794,7 +884,7 @@ def bundle_lean(inputs, destination, *, manifest_path=PRESERVED_MANIFEST,
             key=lambda entry: (-entry['count'], entry['lemma'])),
             'Inventory frequency order changed')
     matches = read(inputs / 'matches.json')
-    form_only = None
+    form_only = gap_forms = None
     if full is not None:
         require(full.get('inventoryHash') == fingerprint(inventory),
                 'Full manifest inventory changed')
@@ -810,6 +900,17 @@ def bundle_lean(inputs, destination, *, manifest_path=PRESERVED_MANIFEST,
         require(form_only.get('inventoryHash') == fingerprint(inventory) and
                 form_only.get('sourceMatchesHash') == fingerprint(matches),
                 'Form-only manifest dependencies changed')
+        if 'gapFormsHash' in full:
+            require(gap_forms_path is not None,
+                    'Full manifest references gap forms but no gap-form path was supplied')
+            gap_forms = gap_forms_manifest(gap_forms_path)
+            require(full.get('gapFormsHash') == fingerprint(gap_forms),
+                    'Full manifest inferred gap forms changed')
+            require(gap_forms.get('inventoryHash') == fingerprint(inventory) and
+                    gap_forms.get('sourceMatchesHash') == fingerprint(matches),
+                    'Gap-form manifest dependencies changed')
+        elif gap_forms_path is not None:
+            require(False, 'Full manifest does not reference the supplied gap forms')
     elif representative is not None:
         require(representative.get('inventoryHash') == fingerprint(inventory),
                 'Representative manifest inventory changed')
@@ -826,11 +927,16 @@ def bundle_lean(inputs, destination, *, manifest_path=PRESERVED_MANIFEST,
         protected += (Path(full_path).resolve(),)
     if form_only_path:
         protected += (Path(form_only_path).resolve(),)
+    if gap_forms_path:
+        protected += (Path(gap_forms_path).resolve(),)
     require(not any(target == path.resolve() or target in path.resolve().parents or
                     path.resolve() in target.parents for path in protected),
             'Lean bundle destination overlaps canonical inputs')
 
-    lexicon = _merged_records(read(inputs / 'lexicon.json')['records'], form_only)
+    lexicon_records = read(inputs / 'lexicon.json')['records']
+    if gap_forms is not None:
+        _validate_gap_sources(gap_forms, lexicon_records, form_only)
+    lexicon = _merged_records(lexicon_records, form_only, gap_forms)
     rules, templates = read(inputs / 'rules.json'), read(inputs / 'templates.json')
     registry = {entry['id']: entry for entry in inventory['entries']}
     preserved = {item['id']: item for item in manifest['entries']}
@@ -917,6 +1023,8 @@ def bundle_lean(inputs, destination, *, manifest_path=PRESERVED_MANIFEST,
     if full is not None:
         report['fullManifestHash'] = fingerprint(full)
         report['formOnlyManifestHash'] = fingerprint(form_only)
+        if gap_forms is not None:
+            report['gapFormManifestHash'] = fingerprint(gap_forms)
     destination.parent.mkdir(parents=True, exist_ok=True)
     staging = Path(tempfile.mkdtemp(prefix='.lean-', dir=destination.parent))
     try:
@@ -941,6 +1049,8 @@ def bundle_lean(inputs, destination, *, manifest_path=PRESERVED_MANIFEST,
         if full is not None:
             package_manifest['fullManifestHash'] = report['fullManifestHash']
             package_manifest['formOnlyManifestHash'] = report['formOnlyManifestHash']
+            if gap_forms is not None:
+                package_manifest['gapFormManifestHash'] = report['gapFormManifestHash']
             package_manifest['omittedEntries'] = full['omitted']
         write(staging / 'manifest.json', package_manifest)
         write(staging / 'coverage.json', {

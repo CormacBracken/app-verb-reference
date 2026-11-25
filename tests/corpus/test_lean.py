@@ -13,6 +13,7 @@ from unittest.mock import patch
 from tooling.corpus.common import fingerprint, read, write
 from tooling.production import lean
 from tooling.production import lean_forms
+from tooling.production import lean_gaps
 import tooling.production.prepare as prepare_module
 from tooling.production.prepare import prepare
 from tooling.production.partial import MISSING_GLOSS
@@ -197,6 +198,217 @@ class LeanPackagingTests(unittest.TestCase):
                 requirements_path=base / 'corpus/requirements.json')
             self.assertEqual('lean-full', report['packaging'])
             self.assertEqual(24, report['entries'])
+
+    def gap_corpus(self, root):
+        """Add one synthetic prefix-inferred gap record to the full fixture."""
+        manifest_path, form_only_path, full_path = self.full_corpus(root)
+        inventory = read(root / 'corpus/inventory.json')
+        matches = read(root / 'corpus/production/matches.json')
+        rules = read(root / 'corpus/production/rules.json')
+        base = {
+            'entry_id': 'es:synthetic-inventar', 'lemma': 'inventar',
+            'version': 'test-source',
+            'forms': {
+                'present': {'yo': ['invento'], 'tu': ['inventas'], 'el': ['inventa'],
+                            'nosotros': ['inventamos'], 'vosotros': ['inventáis'],
+                            'ellos': ['inventan'], 'vos': ['inventás']},
+                'preterite': {'yo': ['inventé'], 'tu': ['inventaste'],
+                              'el': ['inventó'], 'nosotros': ['inventamos'],
+                              'vosotros': ['inventasteis'], 'ellos': ['inventaron'],
+                              'vos': ['inventaste']},
+                'infinitive': ['inventar'], 'gerund': ['inventando'],
+                'participle': ['inventado'],
+            },
+            'provenance': {'kind': 'source_attested', 'source_id': 'test-source'},
+        }
+        lexicon_path = root / 'corpus/production/lexicon.json'
+        lexicon = read(lexicon_path)
+        lexicon['records'].append(base)
+        write(lexicon_path, lexicon)
+        model = {
+            'entry_id': 'es:synthetic-construir', 'lemma': 'construir',
+            'version': lean.FORM_ONLY_VERSION,
+            'forms': {
+                'present': {'yo': ['construyo'], 'tu': ['construyes']},
+                'preterite': {'yo': ['construí'], 'el': ['construyó']},
+                'infinitive': ['construir'], 'gerund': ['construyendo'],
+                'participle': ['construido'],
+            },
+            'provenance': {'kind': 'source_attested', 'source_id': 'test-source'},
+        }
+        form_only = read(form_only_path)
+        form_only['records'].append(model)
+        write(form_only_path, form_only)
+        target = next(item for item in inventory['entries']
+                      if item['lemma'] == 'reinventar')
+        match = next(item for item in matches['entries'] if item['id'] == target['id'])
+        self.assertEqual('source-gap', match['status'])
+        record = lean_gaps.generate_record(
+            target, {base['entry_id']: base}, {'inventar': base}, rules)
+        model_record = lean_gaps.generate_record(
+            {'id': 'es:synthetic-sustituir', 'lemma': 'sustituir', 'count': 1, 'line': 1},
+            {model['entry_id']: model}, {'construir': model}, rules)
+        gap_forms = {
+            'schemaVersion': 1, 'version': lean.GAP_FORMS_VERSION,
+            'inventoryHash': fingerprint(inventory),
+            'sourceMatchesHash': fingerprint(matches),
+            'rulesHash': fingerprint(rules),
+            'reference': {'source_id': 'kaikki-Spanish-local',
+                          'source_version': 'test', 'entries': 1,
+                          'kinds': {'verb_head': 1},
+                          'coverage': {'supportedCellRate': 1.0}},
+            'methodCounts': {'prefix_inference': 1,
+                             'irregular_family_inference': 1},
+            'records': [record, model_record], 'unavailable': [],
+        }
+        gap_forms_path = root / 'corpus/lean/gap-forms.json'
+        write(gap_forms_path, gap_forms)
+        lean.build_full_manifest(
+            inputs=root / 'corpus/production',
+            inventory_path=root / 'corpus/inventory.json',
+            requirements_path=root / 'corpus/requirements.json',
+            preserved_path=manifest_path, form_only_path=form_only_path,
+            gap_forms_path=gap_forms_path, path=full_path)
+        return (manifest_path, form_only_path, full_path, gap_forms_path,
+                target, gap_forms)
+
+    def test_full_bundle_includes_inferred_gaps_with_truthful_provenance(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            (manifest_path, form_only_path, full_path, gap_forms_path,
+             target, gap_forms) = self.gap_corpus(base)
+            full = read(full_path)
+            inventory = read(base / 'corpus/inventory.json')
+            selected = next(item for item in full['entries']
+                            if item['id'] == target['id'])
+            self.assertEqual('generated', selected['status'])
+            self.assertEqual('prefix_inference', selected['provenance']['kind'])
+            self.assertEqual('generated', selected['provenance']['origin'])
+            self.assertIs(True, selected['provenance']['inferred'])
+            self.assertFalse(selected['provenance']['preserved'])
+            self.assertEqual(fingerprint(gap_forms), full['gapFormsHash'])
+            self.assertEqual(1, full['coverage']['gapInferenceEntries'])
+            self.assertNotIn(target['id'], {item['id'] for item in full['omitted']})
+            self.assertEqual(len(inventory['entries']) - 25, len(full['omitted']))
+
+            destination = base / 'bundle'
+            catalogue = lean.bundle_lean(
+                base / 'corpus/production', destination, manifest_path=manifest_path,
+                representative_path=base / 'corpus/lean/representative.json',
+                inventory_path=base / 'corpus/inventory.json',
+                requirements_path=base / 'corpus/requirements.json',
+                full_path=full_path, form_only_path=form_only_path,
+                gap_forms_path=gap_forms_path)
+            self.assertEqual(25, len(catalogue))
+            payload = read(destination / (target['id'].replace(':', '-') + '.json'))
+            self.assertEqual({
+                'kind': 'prefix_inference', 'origin': 'generated',
+                'inferred': True, 'preserved': False,
+            }, payload['provenance'])
+            present = next(cell for cell in payload['detail']['cells']
+                           if cell['categoryId'] == 'es:present' and
+                           cell.get('subjectId') == 'es:yo')
+            self.assertEqual(['reinvento'], present['realization']['alternatives'])
+            self.assertTrue(all(not meaning['glosses']
+                                for meaning in payload['content']['cells'].values()))
+            package_manifest = read(destination / 'manifest.json')
+            self.assertEqual(fingerprint(gap_forms),
+                             package_manifest['gapFormManifestHash'])
+            coverage = read(destination / 'coverage.json')
+            self.assertEqual(1, coverage['gapInferenceEntries'])
+            report = lean.validate_lean_bundle(
+                destination, inventory_path=base / 'corpus/inventory.json',
+                requirements_path=base / 'corpus/requirements.json')
+            self.assertEqual('lean-full', report['packaging'])
+            self.assertEqual(25, report['entries'])
+
+    def test_full_bundle_rejects_tampered_gap_forms(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            (manifest_path, form_only_path, full_path, gap_forms_path,
+             target, gap_forms) = self.gap_corpus(base)
+            forged = deepcopy(gap_forms)
+            forged['records'][0]['forms']['present']['yo'] = ['inventado']
+            write(gap_forms_path, forged)
+            destination = base / 'bundle'
+            with self.assertRaisesRegex(ValueError, 'inferred gap forms changed'):
+                lean.bundle_lean(
+                    base / 'corpus/production', destination, manifest_path=manifest_path,
+                    representative_path=base / 'corpus/lean/representative.json',
+                    inventory_path=base / 'corpus/inventory.json',
+                    requirements_path=base / 'corpus/requirements.json',
+                    full_path=full_path, form_only_path=form_only_path,
+                    gap_forms_path=gap_forms_path)
+            self.assertFalse(destination.exists())
+
+    def test_full_bundle_rejects_stale_gap_base_forms(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            (manifest_path, form_only_path, full_path, gap_forms_path,
+             _, _) = self.gap_corpus(base)
+            lexicon_path = base / 'corpus/production/lexicon.json'
+            lexicon = read(lexicon_path)
+            source = next(record for record in lexicon['records']
+                          if record['lemma'] == 'inventar')
+            source['forms']['present']['yo'] = ['inventado']
+            write(lexicon_path, lexicon)
+            with self.assertRaisesRegex(ValueError, 'Inferred gap base forms changed'):
+                lean.bundle_lean(
+                    base / 'corpus/production', base / 'bundle',
+                    manifest_path=manifest_path,
+                    representative_path=base / 'corpus/lean/representative.json',
+                    inventory_path=base / 'corpus/inventory.json',
+                    requirements_path=base / 'corpus/requirements.json',
+                    full_path=full_path, form_only_path=form_only_path,
+                    gap_forms_path=gap_forms_path)
+
+    def test_full_bundle_rejects_stale_gap_model_forms_from_form_only(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            (manifest_path, form_only_path, full_path, gap_forms_path,
+             _, _) = self.gap_corpus(base)
+            form_only = read(form_only_path)
+            model = next(record for record in form_only['records']
+                         if record['lemma'] == 'construir')
+            model['forms']['present']['yo'] = ['construyo-mal']
+            write(form_only_path, form_only)
+            full = read(full_path)
+            full['formOnlyHash'] = fingerprint(form_only)
+            write(full_path, full)
+            with self.assertRaisesRegex(ValueError, 'Inferred gap model forms changed'):
+                lean.bundle_lean(
+                    base / 'corpus/production', base / 'bundle',
+                    manifest_path=manifest_path,
+                    representative_path=base / 'corpus/lean/representative.json',
+                    inventory_path=base / 'corpus/inventory.json',
+                    requirements_path=base / 'corpus/requirements.json',
+                    full_path=full_path, form_only_path=form_only_path,
+                    gap_forms_path=gap_forms_path)
+
+    def test_full_bundle_requires_the_gap_path_referenced_by_the_manifest(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            (manifest_path, form_only_path, full_path, _,
+             _, _) = self.gap_corpus(base)
+            arguments = {
+                'manifest_path': manifest_path,
+                'representative_path': base / 'corpus/lean/representative.json',
+                'inventory_path': base / 'corpus/inventory.json',
+                'requirements_path': base / 'corpus/requirements.json',
+                'full_path': full_path,
+                'form_only_path': form_only_path,
+            }
+            with self.assertRaisesRegex(ValueError,
+                                        'references gap forms but no gap-form path'):
+                lean.bundle_lean(base / 'corpus/production', base / 'bundle', **arguments)
+            plain_full = read(full_path)
+            del plain_full['gapFormsHash']
+            write(full_path, plain_full)
+            with self.assertRaisesRegex(ValueError,
+                                        'does not reference the supplied gap forms'):
+                lean.bundle_lean(base / 'corpus/production', base / 'bundle',
+                                 gap_forms_path=base / 'corpus/lean/gap-forms.json',
+                                 **arguments)
 
     def test_form_only_uses_nested_commands_participle_compounds_and_supplied_root(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -1189,19 +1401,22 @@ class LeanPackagingTests(unittest.TestCase):
             self.assertEqual(len(PRESERVED_IDS), manifest['preservedEntries'])
             self.assertEqual(len(REPRESENTATIVE_IDS), manifest['generatedEntries'])
 
-    def test_prepare_selects_full_manifests_when_both_are_present(self):
+    def test_prepare_passes_gap_forms_when_full_manifest_references_them(self):
         with tempfile.TemporaryDirectory() as directory:
             base = Path(directory)
             self.corpus(base)
             full_path = base / 'corpus/lean/full.json'
             form_only_path = base / 'corpus/lean/form-only.json'
-            write(full_path, {'schemaVersion': 1})
+            gap_forms_path = base / 'corpus/lean/gap-forms.json'
+            write(full_path, {'schemaVersion': 1, 'gapFormsHash': 'a' * 64})
             write(form_only_path, {'schemaVersion': 1})
+            write(gap_forms_path, {'schemaVersion': 1})
             destination = base / 'src/linguistic/production'
 
             def fake_bundle(inputs, output, **kwargs):
                 self.assertEqual(full_path, kwargs['full_path'])
                 self.assertEqual(form_only_path, kwargs['form_only_path'])
+                self.assertEqual(gap_forms_path, kwargs['gap_forms_path'])
                 output.mkdir(parents=True)
                 write(output / 'catalogue.json', [])
                 return []
@@ -1211,6 +1426,91 @@ class LeanPackagingTests(unittest.TestCase):
                         side_effect=fake_bundle)):
                 prepare()
             self.assertEqual('lean-full', read(destination / 'preparation.json')['mode'])
+
+    def test_prepare_handles_legacy_full_manifest_without_gap_forms(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            manifest_path, form_only_path, full_path = self.full_corpus(base)
+            destination = base / 'src/linguistic/production'
+            self.assertNotIn('gapFormsHash', read(full_path))
+            self.assertFalse((base / 'corpus/lean/gap-forms.json').exists())
+            with (patch('tooling.production.prepare.ROOT', base),
+                  patch('tooling.production.prepare.lean.bundle_lean',
+                        wraps=lean.bundle_lean) as bundle):
+                prepare()
+            kwargs = bundle.call_args.kwargs
+            self.assertEqual(full_path, kwargs['full_path'])
+            self.assertEqual(form_only_path, kwargs['form_only_path'])
+            self.assertIsNone(kwargs['gap_forms_path'])
+            self.assertEqual('lean-full', read(destination / 'preparation.json')['mode'])
+            self.assertEqual('lean-full', read(destination / 'manifest.json')['packaging'])
+
+    def test_prepare_ignores_unreferenced_gap_forms_for_legacy_full_manifest(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            manifest_path, form_only_path, full_path = self.full_corpus(base)
+            gap_forms_path = base / 'corpus/lean/gap-forms.json'
+            write(gap_forms_path, {'schemaVersion': 1, 'version': lean.GAP_FORMS_VERSION,
+                                   'records': [], 'unavailable': []})
+            destination = base / 'src/linguistic/production'
+            self.assertNotIn('gapFormsHash', read(full_path))
+            with (patch('tooling.production.prepare.ROOT', base),
+                  patch('tooling.production.prepare.lean.bundle_lean',
+                        wraps=lean.bundle_lean) as bundle):
+                prepare()
+            kwargs = bundle.call_args.kwargs
+            self.assertEqual(full_path, kwargs['full_path'])
+            self.assertEqual(form_only_path, kwargs['form_only_path'])
+            self.assertIsNone(kwargs['gap_forms_path'])
+            manifest = read(destination / 'manifest.json')
+            self.assertEqual('lean-full', manifest['packaging'])
+            self.assertNotIn('gapFormManifestHash', manifest)
+
+    def test_prepare_rebuilds_when_gap_forms_change(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            self.corpus(base)
+            for name in ('form-only.json', 'gap-forms.json'):
+                write(base / 'corpus/lean' / name, {'schemaVersion': 1})
+            full_path = base / 'corpus/lean/full.json'
+            write(full_path, {'schemaVersion': 1, 'gapFormsHash': 'a' * 64})
+            destination = base / 'src/linguistic/production'
+
+            def fake_bundle(inputs, output, **kwargs):
+                output.mkdir(parents=True, exist_ok=True)
+                write(output / 'catalogue.json', [])
+                return []
+
+            with (patch('tooling.production.prepare.ROOT', base),
+                  patch('tooling.production.prepare.lean.bundle_lean',
+                        side_effect=fake_bundle) as bundle):
+                prepare()
+                first = read(destination / 'preparation.json')['inputHash']
+                self.assertEqual(1, bundle.call_count)
+
+                write(base / 'corpus/lean/gap-forms.json',
+                      {'schemaVersion': 1, 'records': []})
+                prepare()
+                second = read(destination / 'preparation.json')['inputHash']
+                self.assertEqual(2, bundle.call_count)
+                self.assertNotEqual(first, second)
+
+    def test_prepare_fails_closed_when_gap_backed_full_manifest_loses_gap_forms(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            self.corpus(base)
+            write(base / 'corpus/lean/full.json',
+                  {'schemaVersion': 1, 'gapFormsHash': 'a' * 64})
+            write(base / 'corpus/lean/form-only.json', {'schemaVersion': 1})
+            destination = base / 'src/linguistic/production'
+            destination.mkdir(parents=True)
+            sentinel = destination / 'catalogue.json'
+            sentinel.write_text('existing')
+            with (patch('tooling.production.prepare.ROOT', base),
+                  self.assertRaisesRegex(RuntimeError,
+                                         'references missing gap forms')):
+                prepare()
+            self.assertEqual('existing', sentinel.read_text())
 
     def test_prepare_rebuilds_when_partial_expansion_code_changes(self):
         with tempfile.TemporaryDirectory() as directory:

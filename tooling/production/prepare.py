@@ -17,6 +17,7 @@ DATA_INPUTS = (
     'corpus/lean/representative.json',
     'corpus/lean/full.json',
     'corpus/lean/form-only.json',
+    'corpus/lean/gap-forms.json',
     'corpus/production/matches.json',
     'corpus/production/lexicon.json',
     'corpus/production/rules.json',
@@ -61,7 +62,15 @@ def prepare():
     destination = ROOT / 'src/linguistic/production'
     full_path = ROOT / 'corpus/lean/full.json'
     form_only_path = ROOT / 'corpus/lean/form-only.json'
+    gap_forms_path = ROOT / 'corpus/lean/gap-forms.json'
     full = full_path.is_file() and form_only_path.is_file()
+    referenced_gap_forms_path = None
+    if full and 'gapFormsHash' in read(full_path):
+        if not gap_forms_path.is_file():
+            raise RuntimeError(
+                f'Full lean packaging references missing gap forms: {gap_forms_path}. '
+                'Restore the pinned gap-form manifest before preparing offline assets.')
+        referenced_gap_forms_path = gap_forms_path
     mode = lean.FORM_ONLY_PACKAGING if full else 'lean-representative'
     try:
         stamp = input_stamp()
@@ -80,7 +89,8 @@ def prepare():
         inventory_path=ROOT / 'corpus/inventory.json',
         requirements_path=ROOT / 'corpus/requirements.json',
         full_path=full_path if full else None,
-        form_only_path=form_only_path if full else None)
+        form_only_path=form_only_path if full else None,
+        gap_forms_path=referenced_gap_forms_path)
     if input_stamp() != stamp:
         raise RuntimeError('Canonical inputs or lean manifests changed during preparation; retry')
     write(destination / 'preparation.json', {'inputHash': stamp,
