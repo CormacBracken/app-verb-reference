@@ -12,7 +12,7 @@ The single language used for both the interface and translation glosses. The ini
 _Avoid_: UI language or translation language as independently selectable preferences
 
 **Available user language**:
-A user language with complete interface text, grammatical glosses, and explanatory text for a particular target-language build.
+A user language supported by the interface and explanatory text for a particular target-language build. Individual grammatical glosses may be unavailable.
 
 **Target-language build**:
 A separate edition of the app for one target language, with that language's verb inventory, grammatical categories, subject/address systems, regional choices, and presets.
@@ -39,7 +39,7 @@ A selectable verb whose infinitive includes `se`, such as `arrepentirse`, and wh
 A form of a selected verb associated with its grammatical properties. The exact inventory of properties and forms depends on the target language.
 
 **Grammatical cell**:
-A required grammatical use of a verb within a category and, where applicable, regional profile, associated with its subject or address, accepted form alternatives, and gloss meanings. Nonfinite cells need not have a personal subject.
+A grammatical use of a verb within a category and, where applicable, regional profile, associated with its subject or address, form alternatives, and any available gloss meanings. Nonfinite cells need not have a personal subject.
 
 **Form alternatives**:
 The accepted realizations of a grammatical cell, presented together rather than treated as separate grammatical categories.
