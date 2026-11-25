@@ -1,5 +1,4 @@
 """Prepare disposable offline assets from saved canonical inputs, without providers."""
-import shutil
 import hashlib
 from pathlib import Path
 
@@ -16,6 +15,9 @@ DATA_INPUTS = (
     'corpus/requirements.json',
     'corpus/lean/preserved.json',
     'corpus/lean/representative.json',
+    'corpus/lean/full.json',
+    'corpus/lean/form-only.json',
+    'corpus/production/matches.json',
     'corpus/production/lexicon.json',
     'corpus/production/rules.json',
     'corpus/production/templates.json',
@@ -24,6 +26,7 @@ DATA_INPUTS = (
 CODE_INPUTS = (
     'tooling/production/prepare.py',
     'tooling/production/lean.py',
+    'tooling/production/lean_forms.py',
     'tooling/production/partial.py',
     'tooling/production/runner.py',
     'tooling/benchmark/expand.py',
@@ -56,36 +59,35 @@ def artifact_hashes(destination):
 
 def prepare():
     destination = ROOT / 'src/linguistic/production'
+    full_path = ROOT / 'corpus/lean/full.json'
+    form_only_path = ROOT / 'corpus/lean/form-only.json'
+    full = full_path.is_file() and form_only_path.is_file()
+    mode = lean.FORM_ONLY_PACKAGING if full else 'lean-representative'
     try:
         stamp = input_stamp()
         receipt = read(destination / 'preparation.json')
-        if (receipt.get('mode') == 'lean-representative' and receipt['inputHash'] == stamp and
+        if (receipt.get('mode') == mode and receipt['inputHash'] == stamp and
                 receipt['artifacts'] == artifact_hashes(destination) and input_stamp() == stamp):
             print('Offline assets are current (lean manifests and every artifact verified).')
             return
     except (OSError, ValueError, KeyError, TypeError):
         pass
-    # Invalidate before regeneration: failure cannot reuse an older bundle.
-    if destination.exists():
-        shutil.rmtree(destination)
     stamp = input_stamp()
-    try:
-        catalogue = lean.bundle_lean(
-            ROOT / 'corpus/production', destination,
-            manifest_path=ROOT / 'corpus/lean/preserved.json',
-            representative_path=ROOT / 'corpus/lean/representative.json',
-            inventory_path=ROOT / 'corpus/inventory.json',
-            requirements_path=ROOT / 'corpus/requirements.json')
-        if input_stamp() != stamp:
-            raise RuntimeError('Canonical inputs or lean manifests changed during preparation; retry')
-        write(destination / 'preparation.json', {'inputHash': stamp,
-                                                'artifacts': artifact_hashes(destination),
-                                                'mode': 'lean-representative'})
-    except BaseException:
-        if destination.exists():
-            shutil.rmtree(destination)
-        raise
-    print(f"Prepared {len(catalogue)} lean entries (partial development corpus).")
+    catalogue = lean.bundle_lean(
+        ROOT / 'corpus/production', destination,
+        manifest_path=ROOT / 'corpus/lean/preserved.json',
+        representative_path=ROOT / 'corpus/lean/representative.json',
+        inventory_path=ROOT / 'corpus/inventory.json',
+        requirements_path=ROOT / 'corpus/requirements.json',
+        full_path=full_path if full else None,
+        form_only_path=form_only_path if full else None)
+    if input_stamp() != stamp:
+        raise RuntimeError('Canonical inputs or lean manifests changed during preparation; retry')
+    write(destination / 'preparation.json', {'inputHash': stamp,
+                                            'artifacts': artifact_hashes(destination),
+                                            'mode': mode})
+    label = 'full development corpus' if full else 'partial development corpus'
+    print(f'Prepared {len(catalogue)} lean entries ({label}).')
 
 
 if __name__ == '__main__':

@@ -17,6 +17,8 @@ export interface BuildDefinition {
 export interface CatalogueEntry {
   id: Id;
   infinitive: string;
+  /** Optional short learner meaning; never a verification status. */
+  shortMeaning?: string;
   /** Catalogue order is authoritative; fixture ranks are illustrative. */
   source: { snapshot: string; lemma: string };
 }

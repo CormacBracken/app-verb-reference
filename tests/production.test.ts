@@ -22,7 +22,7 @@ test('application search and selection expose preserved entries with internal pr
   const app = await createApplication(data, memoryDevice(), localizedText);
   assert.deepEqual(app.snapshot().entries.slice(0, 5).map(entry => entry.infinitive),
     ['ser', 'tener', 'estar', 'poder', 'hacer']);
-  app.setQuery('ARRE');
+  app.setQuery('ARREPENT');
   assert.deepEqual(app.snapshot().entries.map(entry => entry.id), ['es:entry-00879']);
   await app.toggleEntry('es:entry-00879');
   const state = app.snapshot();
@@ -224,25 +224,30 @@ test('bundled pronominal table retains clitics, stress and subject meanings in g
   assert.ok(shared.glossesByCell[formal.id]?.some(g => g.includes('you (formal singular)')));
 });
 
-test('production bundle loads complete imported tables in source frequency order offline', async () => {
+test('production bundle loads all included tables in source frequency order offline', async () => {
   const inventory: { entries: { id: string; lemma: string }[] } = JSON.parse(
     readFileSync(new URL('../corpus/inventory.json', import.meta.url), 'utf8'));
   const bundledIds = new Set(bundledData.catalogue.map(e => e.id));
   assert.deepEqual(bundledData.catalogue.map(e => [e.id, e.infinitive]),
     inventory.entries.filter(e => bundledIds.has(e.id as Id)).map(e => [e.id, e.lemma]));
   assert.equal(bundledData.build.requiredUses.length, 279);
+  const requiredUses = new Map(bundledData.build.requiredUses.map(use => [use.useId, use]));
   for (const item of bundledData.catalogue) {
     const { detail, content } = await bundledData.loadEntry(item.id, 'en');
     assert.equal(detail.entryId, item.id);
     assert.equal(content.entryId, item.id);
-    assert.equal(detail.cells.length, 279);
-    for (const use of bundledData.build.requiredUses) {
-      const cell = detail.cells.find(c => c.useId === use.useId);
-      assert.ok(cell);
+    assert.ok(detail.cells.length > 0);
+    assert.ok(detail.cells.length <= bundledData.build.requiredUses.length);
+    assert.equal(new Set(detail.cells.map(cell => cell.id)).size, detail.cells.length);
+    for (const cell of detail.cells) {
+      assert.ok(requiredUses.has(cell.useId));
       const meaning = content.cells[cell.id];
       assert.ok(meaning);
-      if (cell.realization.kind === 'forms') assert.ok(meaning.glosses.length);
-      else assert.ok(meaning.absenceExplanation);
+      if (cell.realization.kind === 'forms') {
+        assert.ok(cell.realization.alternatives.length > 0);
+      } else {
+        assert.ok(meaning.absenceExplanation);
+      }
     }
   }
   await assert.rejects(bundledData.loadEntry('es:missing', 'en'));
@@ -322,7 +327,8 @@ test('bundled glosses retain hortatives, stative possession and genuine imperson
       if (cell.realization.kind === 'absence') {
         assert.ok(content.cells[cell.id]?.absenceExplanation);
       } else {
-        assert.ok(content.cells[cell.id]?.glosses[0]?.startsWith('let us not '));
+        const glosses = content.cells[cell.id]?.glosses ?? [];
+        if (glosses.length) assert.ok(glosses[0]?.startsWith('let us not '));
       }
     }
   }

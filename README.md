@@ -1,6 +1,6 @@
 # app-verb-reference
 
-An offline Spanish verb reference for Android. The app bundles a partial development corpus combining preserved entries with representative generated entries; inventory completion, bounded linguistic release checks and release acceptance remain pending.
+An offline Spanish verb reference for Android. The app bundles a full-inventory lean development corpus: 7,103 of 10,291 candidates and 1,912,889 cells, including 18 preserved entries. Gloss coverage reaches 2,982 entries, while 4,125 records are source-form-only; those records use exact pinned source forms and carry source-derived short meanings where available instead of full gloss sets. The other 3,188 candidates are explicit source gaps. Bounded linguistic release checks and release acceptance remain pending. This is broad inventory coverage, not exhaustive linguistic completeness.
 
 Run `npm ci` and `npm run check` (saved compact corpus inputs are expanded automatically, offline) for strict typechecking, module import checks and interface tests. See [app foundation and build instructions](docs/foundation.md) for module ownership, contracts, native setup and fixture limits, and [foundation evidence](docs/evidence/foundation/README.md) for verification results.
 

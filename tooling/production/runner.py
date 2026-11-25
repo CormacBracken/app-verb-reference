@@ -472,7 +472,7 @@ def bundle(output, destination, requirements_path=None, inputs=None, *, review_s
     return catalogue
 
 
-def _write_bundle(destination, build, validated, report, provenance=None):
+def _write_bundle(destination, build, validated, report, provenance=None, meanings=None):
     import json
     write(destination / 'build.json', build)
     catalogue, loaders = [], []
@@ -486,7 +486,11 @@ def _write_bundle(destination, build, validated, report, provenance=None):
         serialized = json.dumps(payload, ensure_ascii=True, sort_keys=True, separators=(',', ':'))
         (destination / (name + '.js')).write_text('export default JSON.parse(' + json.dumps(serialized) + ');\n')
         loaders.append("  '" + row['id'] + "': () => import('./" + name + ".js'),")
-        catalogue.append({'id': row['id'], 'infinitive': row['lemma'], 'source': {'snapshot': report['inventoryHash'], 'lemma': row['lemma']}})
+        item = {'id': row['id'], 'infinitive': row['lemma'],
+                'source': {'snapshot': report['inventoryHash'], 'lemma': row['lemma']}}
+        if meanings and meanings.get(row['id']):
+            item['shortMeaning'] = meanings[row['id']]
+        catalogue.append(item)
     write(destination / 'catalogue.json', catalogue)
     (destination / 'loaders.js').write_text('export const loaders = {\n' + '\n'.join(loaders) + '\n};\n')
     write(destination / 'checkpoint.json', {k: report[k] for k in ('partialDevelopmentData', 'releaseAuthorized', 'expectedEntries', 'usableEntries', 'unresolvedEntries')})

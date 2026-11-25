@@ -1,8 +1,8 @@
 # Corpus pipeline
 
-The developer pipeline imports the pinned CORPES snapshot, declares coverage independently of model output, prepares candidate generation and blind review requests, validates saved approvals/exceptions, and packages accepted saved content deterministically. It uses the Python standard library and stays outside runtime imports. The app continues to use its unverified foundation fixture until an accepted production release exists.
+The developer pipeline imports the pinned CORPES snapshot, declares coverage independently of model output, prepares candidate generation and blind review requests, validates saved approvals/exceptions, and packages accepted saved content deterministically. It uses the Python standard library and stays outside runtime imports. The app now uses a full-inventory lean development bundle; the unverified foundation fixture remains a test input.
 
-The source inventory contains **10,291 candidates**, not accepted entries, and 108 quarantined source labels. Required coverage is **279 uses per entry / 2,871,189 cells** across 23 categories. All modern selects 20 categories; Common learner selects eight. Source eligibility, forms, meanings, alternatives and genuine absence still need the two pinned linguistic reviews or applicable explicit maintainer exceptions.
+The source inventory contains **10,291 candidates**, not accepted entries, and 108 quarantined source labels. Required coverage is **279 uses per entry / 2,871,189 cells** across 23 categories. All modern selects 20 categories; Common learner selects eight. The historical reviewed release path still requires independent linguistic approval. The current lean development path instead preserves 18 approved entries, packages 2,982 entries with English glosses, and derives 4,125 source-form-only records from exact pinned source matches. Of those source-form-only records, 2,990 carry source-derived short meanings where available; the path never invents meanings or absences. It includes **7,103 entries / 1,912,889 cells** and omits **3,188 source gaps** with neither displayable content. This is not exhaustive linguistic completeness or release acceptance.
 
 ## Saved artifacts
 
@@ -79,7 +79,30 @@ python -m tooling.corpus verify corpus/inventory.json /path/to/original.tsv corp
 
 Packaging reimports the pinned original, validates identity/ranking and independent coverage, binds included cells to receipts/exceptions, checks English pack/heading availability, and writes deterministic UTF-8 canonical JSON. Output contains only build/catalogue, entry data, English text and lean release identity/file hashes. The separate audit binds omissions, provenance, per-cell fingerprints, actual failures and review/exception references. Assembled verification compares the complete file set and exact content against the validated inputs. Output must be a new directory. No runtime validator or model request is involved.
 
-This is a developer artifact format. On-device chunk/database selection and full-corpus Android 11 loading/size measurements remain in **Implement bundled linguistic lookup and application behavior**. No full-corpus generation, review, packaging or native measurement has happened. The retained three-entry generation pilot is a developer artifact, not an accepted production release. Full-scale memory/storage behavior of the combined-ledger packaging implementation still needs measurement with actual saved artifacts; pilot evidence must precede scaling.
+This is a developer artifact format for the historical reviewed release path. The lean path is separate:
+
+```bash
+python -m tooling.production.lean_forms
+python -c "from tooling.production.lean import build_full_manifest; build_full_manifest()"
+python -m tooling.production.prepare
+```
+
+Lean regeneration needs the exact local Kaikki archive at
+`corpus/lexicon/sources/kaikki-Spanish.jsonl.gz`; that archive is intentionally
+not committed. `corpus/production/sources.json` pins its SHA-256, and records that
+the original retrieval date, dump revision and extractor revision were not
+retained. The current snapshot at https://kaikki.org/dictionary/Spanish/ therefore
+cannot be assumed to reproduce these bytes. To rebuild on another machine, obtain
+bytes matching the pinned hash from the maintainer or an existing checkout, place
+them at that untracked path, and verify the hash before running the commands. A
+clean checkout without the archive stops before overwriting
+`corpus/lean/form-only.json`, so keep the committed lean JSON instead of
+regenerating from an empty meaning set. A different archive fails with
+`Wiktionary meanings archive changed`.
+
+`corpus/lean/form-only.json` pins exact source forms for matched inventory entries without lexicon records and carries source-derived short meanings where available. `corpus/lean/full.json` records included identities, explicit omissions and measured coverage. Packaging verifies manifest/loader agreement, stable identity and frequency order, required-use references, cell ID derivation, candidate hashes, absence/form contradictions and recomputed coverage in a staged directory before publishing `src/linguistic/production`. Publication moves the existing bundle aside, renames the staged bundle into place, and restores the old bundle if that second rename fails. The two renames are not an atomic switch, and an interruption between them is not automatically recovered. The current result contains 7,103 entries and 1,912,889 cells: 18 preserved, 2,982 with English glosses, and 4,125 source-form-only, of which 2,990 carry short meanings; 3,188 source gaps are explicit omissions. No per-entry review gate applies to this lean development package.
+
+On-device chunk/database selection and full-corpus Android 11 loading/size measurements remain pending. The lean package has full-inventory scale but no full linguistic review or native measurement. The retained three-entry generation pilot is a developer artifact, not an accepted production release. Full-scale memory/storage behavior still needs measurement with the packaged result; pilot or structural evidence must not be presented as exhaustive linguistic approval.
 
 ## Verified account routing
 
@@ -93,4 +116,4 @@ For correction generation, combine `--provider openai`, `--candidates <directory
 
 Review prompts explicitly constrain eligibility verdicts as well as cell dimensions. Historical prompt hashes remain valid; malformed `eligible` verdicts are rejected rather than normalized. The completed larger-limit replacement batch is recorded in [the checking evidence](evidence/corpus/umans-review-results.md).
 
-Two accepted pilot snapshots (ser and corrected arrepentirse) now cover 558 cells. Validate them with `python -m tooling.corpus validate corpus/inventory.json corpus/accepted-pilot/candidates corpus/accepted-pilot/ledger.json /tmp/accepted-pilot-validation.json`. This confirms supplied entries only; full-inventory packaging remains blocked. Llover disagreements and malformed replies remain retained.
+Two accepted pilot snapshots (ser and corrected arrepentirse) cover 558 cells. Validate them with `python -m tooling.corpus validate corpus/inventory.json corpus/accepted-pilot/candidates corpus/accepted-pilot/ledger.json /tmp/accepted-pilot-validation.json`. This confirms supplied entries only; full-inventory reviewed-release packaging remains blocked. Llover disagreements and malformed replies remain retained. The separate lean development package described above does not clear that release gate.

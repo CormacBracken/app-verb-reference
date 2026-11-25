@@ -1,6 +1,6 @@
 # App foundation
 
-The Expo entry point composes four logical runtime modules. The app now uses a partial production corpus with preserved and representative generated entries. The original unverified two-entry fixture remains a test input; neither the foundation nor the partial corpus establishes a full linguistic review or release acceptance.
+The Expo entry point composes four logical runtime modules. The app now uses a full-inventory lean development corpus with preserved, glossed and source-form-only entries. The original unverified two-entry fixture remains a test input; neither the foundation nor the lean corpus establishes a full linguistic review, exhaustive linguistic completeness or release acceptance.
 
 | Module | Public interface | Dependencies and ownership |
 | --- | --- | --- |
@@ -51,10 +51,22 @@ Generated native projects, dependencies, Metro state and build outputs are ignor
 ## Offline production assets
 
 Canonical production content lives in `corpus/production/lexicon.json`,
-`rules.json`, `templates.json`, the pinned `corpus/inventory.json` and
-`corpus/requirements.json`. Source assignments, source evidence, paid receipts,
-independent review evidence and unresolved decisions remain authoritative audit
-records. Historical batch candidates are retained as evidence, not packaging inputs.
+`rules.json`, `templates.json`, the pinned `corpus/inventory.json`,
+`corpus/requirements.json`, `corpus/lean/full.json` and
+`corpus/lean/form-only.json`. Source assignments, source evidence, paid receipts,
+historical review evidence and unresolved decisions remain audit records; they are
+not per-entry packaging gates for the lean corpus.
+
+The current lean manifest includes 7,103 of 10,291 inventory candidates, covering
+1,912,889 cells: 18 preserved entries, 2,982 entries with English glosses (including
+five representative generated entries) and 4,125 exact source-form-only entries.
+Source-form-only entries are not uniformly empty-gloss: 2,990 carry source-derived
+short meanings where available, and four have English form glosses. The remaining
+3,188 source gaps are listed explicitly in `coverage.json` and the package manifest.
+Partial entries are valid, with 47,586 established absences packaged. The
+source-form-only path never invents an absence or meaning. This is broad
+source-supported coverage, not exhaustive linguistic completeness or release
+authorization.
 
 `npm run prepare:corpus` rebuilds from those saved inputs with no provider calls,
 source archives or historical temporary files. It writes resumable disposable
@@ -67,10 +79,32 @@ report and states are retained in Git history. Do not edit generated assets.
 `npm run bundle:android` prepare their assets automatically. Metro configuration
 also prepares them for direct Expo/native release invocation. Preparation checks
 canonical inputs, original evidence and all artifact hashes before reusing current
-assets. Changed or damaged assets regenerate. Preparation
-failure stops the command and invalidates the old asset directory. Packaging
-replaces the whole directory, removing obsolete entries. Current review gates decide inclusion;
-a partial development corpus remains partial and is not release authorization.
+assets. Changed or damaged assets regenerate. Preparation writes and validates the
+complete bundle in a staging directory before publishing it. On a handled validation
+or publication failure, the existing asset directory is preserved; if it was already
+moved aside for the swap, it is restored. This is not crash recovery: an interrupted
+process can leave staging or backup directories that require manual reconciliation.
+Packaging replaces the whole directory, removing obsolete entries. Preserved content remains
+strictly pinned; other included lean entries are generated from the saved lexicon or
+deterministic source forms. Full inventory coverage does not turn this development
+corpus into a release.
+
+To regenerate the lean inputs before preparation:
+
+```bash
+python -m tooling.production.lean_forms
+python -c "from tooling.production.lean import build_full_manifest; build_full_manifest()"
+python -m tooling.production.prepare
+```
+
+The first command requires the exact local Kaikki archive at
+`corpus/lexicon/sources/kaikki-Spanish.jsonl.gz`. It is not committed;
+`corpus/production/sources.json` pins its SHA-256, but the original retrieval
+date, dump revision and extractor revision were not retained, so the current
+kaikki.org extract is not a verified substitute. On a clean checkout without the
+exact archive, regeneration stops before rewriting `corpus/lean/form-only.json`.
+Keep the committed lean outputs and see the
+[acquisition and verification steps](corpus-pipeline.md#packaging).
 
 Generated JavaScript bundler adapters embed validated serialized JSON for offline
 packaging and dynamically import individual verb modules. Loading decodes one

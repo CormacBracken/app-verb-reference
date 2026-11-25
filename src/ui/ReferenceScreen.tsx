@@ -24,6 +24,7 @@ export function ReferenceScreen({ application, build, text }: { application?: Ap
         <Pressable testID={`entry-${entry.id}`} accessibilityRole="button" accessibilityState={{ expanded: state.expandedId === entry.id }}
           onPress={() => { void application?.toggleEntry(entry.id); }} style={styles.button}>
           <Text style={styles.verb}>{entry.infinitive}</Text>
+          {entry.shortMeaning && <Text style={styles.meaning}>{entry.shortMeaning}</Text>}
         </Pressable>
         {state.expandedId === entry.id && <View style={styles.detail}>
           {state.status === 'loading' && <Text>{t('loading')}</Text>}
@@ -52,6 +53,7 @@ const styles = StyleSheet.create({
   search: { padding: 14, borderWidth: 1, borderColor: '#617976', borderRadius: 8, marginBottom: 16 },
   entry: { borderBottomWidth: 1, borderColor: '#d0d9d5' }, button: { paddingVertical: 18 },
   verb: { fontSize: 21, color: '#173a38' }, detail: { paddingBottom: 20 },
+  meaning: { fontSize: 14, color: '#4f615e', marginTop: 4 },
   heading: { fontSize: 16, fontWeight: '700', marginVertical: 12 },
   group: { backgroundColor: '#e9efec', padding: 12, marginBottom: 8, borderRadius: 6 },
   form: { fontSize: 19, fontWeight: '600', marginVertical: 4 },

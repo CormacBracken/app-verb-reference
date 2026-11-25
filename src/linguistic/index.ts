@@ -2,7 +2,7 @@ import type { LinguisticData } from './contracts.ts';
 import { build, catalogue } from './production/metadata.js';
 import { loaders as productionLoaders } from './production/loaders.js';
 
-/** Partial development corpus, bundled offline from preserved reviewed production content. */
+/** Lean development corpus bundled offline; not exhaustive linguistic review or release authorization. */
 export const bundledData: LinguisticData = {
   build,
   catalogue,
