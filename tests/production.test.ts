@@ -30,12 +30,53 @@ test('application search and selection expose preserved entries with internal pr
   assert.equal(state.expandedId, 'es:entry-00879');
   const present = state.groups.find(group => group.alternatives.includes('me arrepiento'));
   assert.ok(present);
-  assert.deepEqual(present.glosses, ['I repent']);
+  assert.deepEqual(present.glossesByCell[present.cells[0]!.id], ['I repent']);
   assert.equal(loaded.length, 1);
   assert.equal(loaded[0]?.provenance?.origin, 'source');
   assert.equal(loaded[0]?.provenance?.preserved, true);
   assert.equal(loaded[0]?.provenance?.sourceId, 'conjugate-esp');
   assert.ok(!('provenance' in state));
+});
+
+test('bundled partial records keep forms and explanations while empty selections stay explicit', async () => {
+  const tener = await bundledData.loadEntry('es:entry-09734', 'en');
+  const present = tener.detail.cells.find(cell => cell.categoryId === 'es:present' && cell.subjectId === 'es:yo');
+  assert.ok(present);
+  const groups = groupCells([present], { ...tener.content, cells: { [present.id]: { glosses: [] } } },
+    { ...defaults(bundledData.build), categoryIds: ['es:present'] });
+  assert.equal(groups.length, 1);
+  assert.deepEqual(groups[0]?.alternatives, ['tengo']);
+  assert.deepEqual(groups[0]?.glossesByCell[present.id], []);
+  assert.deepEqual(groupCells([present], tener.content,
+    { ...defaults(bundledData.build), categoryIds: ['es:preterite'] }), []);
+
+  const app = await createApplication(bundledData, memoryDevice(), localizedText);
+  app.setQuery('PODER');
+  await app.toggleEntry('es:entry-07412');
+  const state = app.snapshot();
+  assert.ok(state.groups.some(group => group.alternatives.includes('puedo')));
+  assert.ok(state.groups.some(group => group.absenceExplanation));
+  assert.ok(state.groups.every(group => group.alternatives.length > 0 || group.absenceExplanation));
+  await app.savePreferences({ ...state.preferences, categoryIds: [] });
+  assert.equal(app.snapshot().status, 'ready');
+  assert.deepEqual(app.snapshot().groups, []);
+  assert.equal(localizedText.get('noForms', app.snapshot().userLanguage), 'No forms available for this selection');
+});
+
+test('bundled display data keeps absences explained and all available forms displayable', async () => {
+  const categories = bundledData.build.categories.map(category => category.id);
+  for (const item of bundledData.catalogue) {
+    const { detail, content } = await bundledData.loadEntry(item.id, 'en');
+    for (const cell of detail.cells) {
+      const meaning = content.cells[cell.id];
+      assert.ok(meaning);
+      if (cell.realization.kind === 'absence') assert.ok(meaning.absenceExplanation?.trim());
+      else assert.ok(cell.realization.alternatives.some(alternative => alternative.trim().length > 0));
+    }
+    const groups = groupCells(detail.cells, content,
+      { ...defaults(bundledData.build), categoryIds: categories });
+    assert.ok(groups.every(group => group.alternatives.length > 0 || group.absenceExplanation));
+  }
 });
 
 test('highest-frequency production adds routine and irregular tables with regional forms offline', async () => {
@@ -107,8 +148,10 @@ test('bundled pronominal table retains clitics, stress and subject meanings in g
   assert.ok(shared);
   assert.deepEqual(shared.alternatives, ['se arrepintiera', 'se arrepintiese']);
   assert.deepEqual(new Set(shared.cells.map(c => c.subjectId)), new Set(['es:el', 'es:usted']));
-  assert.ok(shared.glosses.some(g => g.includes('he/she')));
-  assert.ok(shared.glosses.some(g => g.includes('you (formal singular)')));
+  const thirdPerson = shared.cells.find(cell => cell.subjectId === 'es:el')!;
+  const formal = shared.cells.find(cell => cell.subjectId === 'es:usted')!;
+  assert.ok(shared.glossesByCell[thirdPerson.id]?.some(g => g.includes('he/she')));
+  assert.ok(shared.glossesByCell[formal.id]?.some(g => g.includes('you (formal singular)')));
 });
 
 test('production bundle loads complete imported tables in source frequency order offline', async () => {
@@ -161,11 +204,14 @@ test('bundled restricted uses retain weather meanings and explanations on their 
   const shared = groups.find(g => g.alternatives.includes('llueve'));
   assert.ok(shared);
   assert.deepEqual(new Set(shared.cells.map(c => c.subjectId)), new Set(['es:el', 'es:usted', undefined]));
-  assert.ok(shared.glosses.includes('it rains'));
-  assert.ok(shared.glosses.some(g => g.startsWith('he/she showers … down') && g.includes('Figurative or literary')));
-  assert.ok(shared.glosses.some(g => g.startsWith('you (formal singular) shower … down') && g.includes('Figurative or literary')));
+  for (const cell of shared.cells) {
+    const cellGlosses: readonly string[] = shared.glossesByCell[cell.id] ?? [];
+    if (cell.subjectId === undefined) assert.deepEqual(cellGlosses, ['it rains']);
+    if (cell.subjectId === 'es:el') assert.ok(cellGlosses.some(g => g.startsWith('he/she showers … down') && g.includes('Figurative or literary')));
+    if (cell.subjectId === 'es:usted') assert.ok(cellGlosses.some(g => g.startsWith('you (formal singular) shower … down') && g.includes('Figurative or literary')));
+  }
   const personal = groups.find(g => g.alternatives.includes('lluevo'));
-  assert.ok(personal?.glosses.every(g => g.includes('first and second persons imply personification or literary transitive use')));
+  assert.ok(personal && personal.cells.every(cell => personal.glossesByCell[cell.id]?.every(g => g.includes('first and second persons imply personification or literary transitive use'))));
 
   const pronominal = await bundledData.loadEntry('es:entry-00879', 'en');
   const pronominalGroups = groupCells(pronominal.detail.cells, pronominal.content, { ...defaults(bundledData.build), categoryIds: ['es:present', 'es:imperfect'] });

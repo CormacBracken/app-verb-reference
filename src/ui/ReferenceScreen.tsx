@@ -4,6 +4,7 @@ import { StatusBar } from 'expo-status-bar';
 import type { Application } from '../application/index.ts';
 import type { BuildDefinition } from '../linguistic/contracts.ts';
 import type { LocalizedText, TextKey } from '../text/index.ts';
+import { groupDetailLines } from './presentation.ts';
 export function ReferenceScreen({ application, build, text }: { application?: Application; build: BuildDefinition; text: LocalizedText }) {
   const [, render] = useReducer(n => n + 1, 0);
   useEffect(() => application?.subscribe(render), [application]);
@@ -27,15 +28,15 @@ export function ReferenceScreen({ application, build, text }: { application?: Ap
         {state.expandedId === entry.id && <View style={styles.detail}>
           {state.status === 'loading' && <Text>{t('loading')}</Text>}
           {state.status === 'error' && <Text accessibilityRole="alert">{t('loadError')}</Text>}
-          {state.status === 'ready' && state.groups.length === 0 && <Text>{t('noCategories')}</Text>}
+          {state.status === 'ready' && state.groups.length === 0 && <Text>{t('noForms')}</Text>}
           {build.categories.map(category => {
             const groups = state.groups.filter(group => group.categoryId === category.id);
             return groups.length > 0 && <View key={category.id}>
               <Text accessibilityRole="header" style={styles.heading}>{t(category.headingKey as TextKey)}</Text>
               {groups.map(group => <View key={group.cells[0]?.id} style={styles.group}>
-                <Text>{group.cells.map(cell => build.subjects.find(subject => subject.id === cell.subjectId)?.label).filter(Boolean).join(' / ')}</Text>
-                <Text style={styles.form}>{group.alternatives.join(' · ') || '—'}</Text>
-                {group.absenceExplanation ? <Text>{group.absenceExplanation}</Text> : state.preferences.showGlosses && <Text>{group.glosses.join(' · ')}</Text>}
+                {group.alternatives.length > 0 && <Text style={styles.form}>{group.alternatives.join(' · ')}</Text>}
+                {groupDetailLines(group, build.subjects, state.preferences.showGlosses)
+                  .map(line => <Text key={line.key}>{line.text}</Text>)}
               </View>)}
             </View>;
           })}

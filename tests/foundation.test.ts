@@ -24,7 +24,8 @@ test('composition filters in catalogue order and derives groups preserving subje
   await app.toggleEntry('es:hablar');
   const shared = app.snapshot().groups.find(g => g.alternatives[0] === 'habla');
   assert.deepEqual(shared?.cells.map(c => c.subjectId), ['es:el', 'es:usted']);
-  assert.deepEqual(shared?.glosses, ['he speaks', 'she speaks', 'you speak']);
+  assert.deepEqual(shared?.glossesByCell['es:hablar-3'], ['he speaks', 'she speaks']);
+  assert.deepEqual(shared?.glossesByCell['es:hablar-4'], ['you speak']);
   assert.ok(app.snapshot().groups.some(g => g.cells[0]?.subjectId === undefined));
   app.setQuery('habl');
   assert.equal(app.snapshot().expandedId, 'es:hablar');
@@ -40,6 +41,82 @@ test('grouping retains complete alternatives and never merges partial overlaps o
   assert.equal(groups.length, 3);
   assert.deepEqual(groups[0]?.alternatives, ['hablara', 'hablase']);
 });
+test('partial forms stay visible without glosses while unavailable cells and empty categories are omitted', async () => {
+  const { detail, content } = await fixtureData.loadEntry('es:hablar', 'en');
+  const base = detail.cells[0]!;
+  const cells = [
+    { ...base, id: 'es:partial-visible', realization: { kind: 'forms', alternatives: ['hablo', ' '] } },
+    { ...base, id: 'es:partial-unavailable', realization: { kind: 'forms', alternatives: ['', '   '] } },
+    { ...base, id: 'es:partial-unselected', categoryId: 'es:imperfect-subjunctive', realization: { kind: 'forms', alternatives: ['hablara'] } },
+  ] as const;
+  const groups = groupCells(cells, { ...content, cells: {
+    'es:partial-visible': { glosses: [] },
+    'es:partial-unavailable': { glosses: ['not displayable'] },
+    'es:partial-unselected': { glosses: ['not selected'] },
+  } }, { ...defaults(fixtureData.build), categoryIds: ['es:present'] });
+  assert.equal(groups.length, 1);
+  assert.deepEqual(groups[0]?.alternatives, ['hablo']);
+  assert.deepEqual(groups[0]?.glossesByCell['es:partial-visible'], []);
+  assert.deepEqual(groups[0]?.cells.map(cell => cell.id), ['es:partial-visible']);
+});
+test('grouped alternatives keep each subject’s own glosses, including missing glosses', async () => {
+  const { detail, content } = await fixtureData.loadEntry('es:hablar', 'en');
+  const base = detail.cells.find(cell => cell.categoryId === 'es:present' && cell.subjectId === 'es:el')!;
+  const cells = [
+    { ...base, id: 'es:group-el', useId: 'es:group-use-el' },
+    { ...base, id: 'es:group-usted', useId: 'es:group-use-usted', subjectId: 'es:usted' },
+    { ...base, id: 'es:group-missing', useId: 'es:group-use-missing', subjectId: 'es:tu' },
+  ] as const;
+  const groups = groupCells(cells, { ...content, cells: {
+    'es:group-el': { glosses: ['he speaks'] },
+    'es:group-usted': { glosses: ['you speak (formal)'] },
+    'es:group-missing': { glosses: [] },
+  } }, defaults(fixtureData.build));
+  assert.equal(groups.length, 1);
+  assert.deepEqual(groups[0]?.cells.map(cell => cell.subjectId), ['es:el', 'es:usted', 'es:tu']);
+  assert.deepEqual(groups[0]?.glossesByCell, {
+    'es:group-el': ['he speaks'],
+    'es:group-usted': ['you speak (formal)'],
+    'es:group-missing': [],
+  });
+});
+test('established absence suppresses only forms for the same use identity', async () => {
+  const { detail, content } = await fixtureData.loadEntry('es:llover', 'en');
+  const absence = detail.cells.find(cell => cell.realization.kind === 'absence' && cell.subjectId === 'es:yo')!;
+  const conflictByUse = { ...absence, id: 'es:conflict-use', realization: { kind: 'forms', alternatives: ['lluevo'] } } as const;
+  const sameSlotDifferentUse = { ...absence, id: 'es:same-slot-different-use', useId: 'es:generated-yo', realization: { kind: 'forms', alternatives: ['lluevo'] } } as const;
+  const distinctSense = { ...absence, id: 'es:distinct-sense', useId: 'es:distinct-sense-use', subjectId: 'es:tu', realization: { kind: 'forms', alternatives: ['llueves'] } } as const;
+  const groups = groupCells([absence, conflictByUse, sameSlotDifferentUse, distinctSense], { ...content, cells: {
+    ...content.cells,
+    'es:conflict-use': { glosses: ['I rain (generated)'] },
+    'es:same-slot-different-use': { glosses: ['I rain (generated)'] },
+    'es:distinct-sense': { glosses: ['you rain (generated)'] },
+  } }, defaults(fixtureData.build));
+  assert.equal(groups.filter(group => group.absenceExplanation).length, 1);
+  assert.ok(!groups.some(group => group.cells.some(cell => cell.id === conflictByUse.id)));
+  assert.deepEqual(groups.find(group => group.cells.some(cell => cell.id === sameSlotDifferentUse.id))?.alternatives, ['lluevo']);
+  assert.deepEqual(groups.find(group => group.alternatives.includes('llueves'))?.cells.map(cell => cell.subjectId), ['es:tu']);
+});
+test('regional profile filtering applies to both forms and established absences', async () => {
+  const { detail, content } = await fixtureData.loadEntry('es:llover', 'en');
+  const absence = detail.cells.find(cell => cell.realization.kind === 'absence' && cell.subjectId === 'es:yo')!;
+  const europeanAbsence = { ...absence, profileId: 'es:european' } as const;
+  const europeanConflict = { ...absence, id: 'es:european-conflict', profileId: 'es:european', realization: { kind: 'forms', alternatives: ['lluevo'] } } as const;
+  const latinForm = { ...absence, id: 'es:latin-form', profileId: 'es:latin-american', realization: { kind: 'forms', alternatives: ['lluevo'] } } as const;
+  const regionalContent = { ...content, cells: {
+    ...content.cells,
+    'es:european-conflict': { glosses: ['I rain (generated)'] },
+    'es:latin-form': { glosses: ['I rain'] },
+  } };
+  const european = groupCells([europeanAbsence, europeanConflict, latinForm], regionalContent,
+    { ...defaults(fixtureData.build), profileId: 'es:european' });
+  assert.ok(european.some(group => group.absenceExplanation));
+  assert.ok(!european.some(group => group.alternatives.includes('lluevo')));
+  const latinAmerican = groupCells([europeanAbsence, europeanConflict, latinForm], regionalContent,
+    { ...defaults(fixtureData.build), profileId: 'es:latin-american' });
+  assert.ok(latinAmerican.some(group => group.alternatives.includes('lluevo')));
+  assert.ok(!latinAmerican.some(group => group.absenceExplanation));
+});
 test('explicit absence stays distinct from missing content and async failure', async () => {
   const app = await createApplication(fixtureData, memoryDevice(), localizedText);
   await app.toggleEntry('es:llover');
@@ -47,7 +124,14 @@ test('explicit absence stays distinct from missing content and async failure', a
   await app.toggleEntry('es:missing');
   assert.equal(app.snapshot().status, 'error');
   const { detail, content } = await fixtureData.loadEntry('es:llover', 'en');
-  assert.throws(() => groupCells(detail.cells, { ...content, cells: {} }, defaults(fixtureData.build)), /Missing cell content/);
+  const groups = groupCells(detail.cells, { ...content, cells: {} }, defaults(fixtureData.build));
+  assert.ok(groups.some(group => group.alternatives.includes('llueve')));
+  assert.ok(groups.some(group => group.alternatives.includes('llover')));
+  assert.ok(!groups.some(group => group.absenceExplanation));
+  assert.ok(groups.every(group => Object.values(group.glossesByCell).every(glosses => glosses.length === 0)));
+});
+test('empty selections expose the agreed no-forms message', () => {
+  assert.equal(localizedText.get('noForms', 'en'), 'No forms available for this selection');
 });
 test('saved empty selections survive relaunch; query and expansion reset', async () => {
   const device = memoryDevice();

@@ -5,6 +5,7 @@ const english = {
   present: 'Present indicative', imperfectSubjunctive: 'Imperfect subjunctive',
   infinitive: 'Infinitive', european: 'European Spanish', latinAmerican: 'Latin American Spanish',
   noCategories: 'No categories selected',
+  noForms: 'No forms available for this selection',
   preferencesReset: 'Settings could not be read and were reset.',
   languageReset: 'Your saved language is unavailable. English is now selected.',
   saveFailed: 'Settings apply for this session but may not survive relaunch.',

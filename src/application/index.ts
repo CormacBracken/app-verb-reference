@@ -7,22 +7,34 @@ export interface DisplayGroup {
   categoryId: Id;
   cells: readonly Cell[];
   alternatives: readonly string[];
-  glosses: readonly string[];
+  glossesByCell: Readonly<Record<Id, readonly string[]>>;
   absenceExplanation?: string;
 }
+const sameAlternatives = (left: readonly string[], right: readonly string[]) =>
+  left.length === right.length && left.every((alternative, index) => alternative === right[index]);
+const sameUse = (left: Cell, right: Cell) => left.useId === right.useId;
 export function groupCells(cells: readonly Cell[], content: ContentPack, preferences: Preferences): DisplayGroup[] {
+  const selected = cells.filter(cell =>
+    preferences.categoryIds.includes(cell.categoryId) && (!cell.profileId || cell.profileId === preferences.profileId));
+  const absences = selected.filter(cell => cell.realization.kind === 'absence' &&
+    Boolean(content.cells[cell.id]?.absenceExplanation?.trim()));
   const groups: DisplayGroup[] = [];
-  for (const cell of cells) {
-    if (!preferences.categoryIds.includes(cell.categoryId) || (cell.profileId && cell.profileId !== preferences.profileId)) continue;
+  for (const cell of selected) {
     const meanings = content.cells[cell.id];
-    if (!meanings) throw new Error('Missing cell content');
-    const alternatives = cell.realization.kind === 'forms' ? cell.realization.alternatives : [];
-    const group = cell.realization.kind === 'forms' && groups.find(g => !g.absenceExplanation && g.categoryId === cell.categoryId && JSON.stringify(g.alternatives) === JSON.stringify(alternatives));
+    if (cell.realization.kind === 'absence') {
+      const absenceExplanation = meanings?.absenceExplanation?.trim();
+      if (absenceExplanation) groups.push({ categoryId: cell.categoryId, cells: [cell], alternatives: [], glossesByCell: {}, absenceExplanation });
+      continue;
+    }
+    if (absences.some(absence => sameUse(cell, absence))) continue;
+    const alternatives = cell.realization.alternatives.filter(alternative => alternative.trim().length > 0);
+    if (alternatives.length === 0) continue;
+    const glosses = meanings?.glosses.filter(gloss => gloss.trim().length > 0) ?? [];
+    const group = groups.find(g => !g.absenceExplanation && g.categoryId === cell.categoryId && sameAlternatives(g.alternatives, alternatives));
     if (group) {
       group.cells = [...group.cells, cell];
-      group.glosses = [...new Set([...group.glosses, ...meanings.glosses])];
-    } else groups.push({ categoryId: cell.categoryId, cells: [cell], alternatives, glosses: meanings.glosses,
-      absenceExplanation: cell.realization.kind === 'absence' ? meanings.absenceExplanation : undefined });
+      group.glossesByCell = { ...group.glossesByCell, [cell.id]: glosses };
+    } else groups.push({ categoryId: cell.categoryId, cells: [cell], alternatives, glossesByCell: { [cell.id]: glosses } });
   }
   return groups;
 }
