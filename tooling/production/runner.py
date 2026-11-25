@@ -472,13 +472,15 @@ def bundle(output, destination, requirements_path=None, inputs=None, *, review_s
     return catalogue
 
 
-def _write_bundle(destination, build, validated, report):
+def _write_bundle(destination, build, validated, report, provenance=None):
     import json
     write(destination / 'build.json', build)
     catalogue, loaders = [], []
     for row, candidate in validated:
         name = row['id'].replace(':', '-')
         payload = {'detail': candidate['detail'], 'content': candidate['contents'][0]}
+        if provenance and row['id'] in provenance:
+            payload['provenance'] = provenance[row['id']]
         write(destination / (name + '.json'), payload)
         # Keep complete precomputed data opaque to the native bytecode compiler too.
         serialized = json.dumps(payload, ensure_ascii=True, sort_keys=True, separators=(',', ':'))

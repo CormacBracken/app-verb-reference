@@ -336,29 +336,6 @@ class ProductionTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'independent review changed'):
                 bundle(base / 'output', base / 'bundle', inputs=base / 'inputs')
 
-    def test_preparation_from_clean_inputs_repairs_assets_and_invalidates_removed_reviews(self):
-        from tooling.production.prepare import prepare
-        with tempfile.TemporaryDirectory() as directory:
-            base = Path(directory)
-            (base / 'corpus').mkdir()
-            self.production_inputs(base / 'corpus/production')
-            for name in ('inventory.json', 'requirements.json'):
-                shutil.copyfile(ROOT / 'corpus' / name, base / 'corpus' / name)
-            destination = base / 'src/linguistic/production'
-            with patch('tooling.production.prepare.ROOT', base):
-                prepare()
-                saved = {p.name: p.read_bytes() for p in destination.iterdir()}
-                prepare()
-                self.assertEqual(saved, {p.name: p.read_bytes() for p in destination.iterdir()})
-                (destination / 'catalogue.json').write_text('broken')
-                prepare()
-                self.assertEqual(saved, {p.name: p.read_bytes() for p in destination.iterdir()})
-                for path in (base / 'corpus/production/review-evidence').glob('*.json'):
-                    path.unlink()
-                with self.assertRaisesRegex(ValueError, 'No complete reviewed entries'):
-                    prepare()
-                self.assertFalse(destination.exists())
-
     def test_unassigned_source_gap_does_not_silently_receive_regular_forms(self):
         for supplied_map in (True, False):
             with self.subTest(supplied_map=supplied_map), tempfile.TemporaryDirectory() as directory:

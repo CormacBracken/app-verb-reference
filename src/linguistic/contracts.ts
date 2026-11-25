@@ -35,8 +35,17 @@ export interface ContentPack {
   userLanguage: string;
   cells: Readonly<Record<Id, { glosses: readonly string[]; absenceExplanation?: string }>>;
 }
+/** Internal marker only; never a learner-facing verification label. */
+export interface EntryProvenance {
+  kind: string;
+  origin: 'source' | 'generated';
+  inferred: boolean;
+  preserved: boolean;
+  sourceId?: string;
+  sourceVersion?: string;
+}
 /** Build-validated offline record shared by every loader. */
-export interface LoadedVerbRecord { detail: VerbDetail; content: ContentPack }
+export interface LoadedVerbRecord { detail: VerbDetail; content: ContentPack; provenance?: EntryProvenance }
 export interface LinguisticData {
   readonly build: BuildDefinition;
   readonly catalogue: readonly CatalogueEntry[];

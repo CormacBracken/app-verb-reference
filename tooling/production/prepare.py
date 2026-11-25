@@ -1,22 +1,46 @@
 """Prepare disposable offline assets from saved canonical inputs, without providers."""
 import shutil
 import hashlib
+from pathlib import Path
 
 from tooling.corpus.common import read, write
 
-from tooling.production.runner import ROOT, run, bundle, validated_review_snapshot
+from tooling.production import lean
+from tooling.production.runner import ROOT
+
+
+CODE_ROOT = Path(__file__).resolve().parents[2]
+
+DATA_INPUTS = (
+    'corpus/inventory.json',
+    'corpus/requirements.json',
+    'corpus/lean/preserved.json',
+    'corpus/production/lexicon.json',
+    'corpus/production/rules.json',
+    'corpus/production/templates.json',
+)
+
+CODE_INPUTS = (
+    'tooling/production/prepare.py',
+    'tooling/production/lean.py',
+    'tooling/production/runner.py',
+    'tooling/benchmark/expand.py',
+    'tooling/benchmark/runner.py',
+    'tooling/corpus/common.py',
+    'tooling/corpus/inventory.py',
+    'tooling/corpus/validation.py',
+)
 
 
 def input_stamp():
-    """Detect concurrent changes, including original paid-review receipt dependencies."""
-    paths = [ROOT / 'corpus/inventory.json', ROOT / 'corpus/requirements.json']
-    paths += sorted((ROOT / 'corpus/production').rglob('*'))
-    paths += sorted((ROOT / 'tooling').rglob('*.py'))
+    """Detect changes to the lean packager's exact data inputs and code."""
+    paths = [(name, ROOT / name) for name in DATA_INPUTS]
+    paths += [(name, CODE_ROOT / name) for name in CODE_INPUTS]
     digest = hashlib.sha256()
-    for path in paths:
-        if not path.is_file() or 'output' in path.parts or (path.suffix not in ('.json', '.py') and 'evidence-store' not in path.parts):
+    for name, path in paths:
+        if not path.is_file():
             continue
-        digest.update(str(path.relative_to(ROOT)).encode())
+        digest.update(name.encode())
         with path.open('rb') as stream:
             while chunk := stream.read(1024 * 1024):
                 digest.update(chunk)
@@ -33,36 +57,32 @@ def prepare():
     try:
         stamp = input_stamp()
         receipt = read(destination / 'preparation.json')
-        if receipt['inputHash'] == stamp and receipt['artifacts'] == artifact_hashes(destination) and input_stamp() == stamp:
-            print('Offline assets are current (inputs, reviews and every artifact verified).')
+        if (receipt.get('mode') == 'lean-preserved' and receipt['inputHash'] == stamp and
+                receipt['artifacts'] == artifact_hashes(destination) and input_stamp() == stamp):
+            print('Offline assets are current (preserved manifest and every artifact verified).')
             return
     except (OSError, ValueError, KeyError, TypeError):
         pass
     # Invalidate before regeneration: failure cannot reuse an older bundle.
     if destination.exists():
         shutil.rmtree(destination)
-    output = ROOT / 'corpus/work/offline-build'
     stamp = input_stamp()
-    reviews = validated_review_snapshot(ROOT / 'corpus/production', ROOT / 'corpus/inventory.json',
-                                        ROOT / 'corpus/requirements.json')
-    report = run(ROOT / 'corpus/production', output,
-                 inventory_path=ROOT / 'corpus/inventory.json',
-                 requirements_path=ROOT / 'corpus/requirements.json', review_snapshot=reviews)
-    if any(row['status'] == 'technical-error' for row in report['entries']):
-        raise RuntimeError('Offline generation failed; refusing to package partial technical output')
     try:
-        bundle(output, destination, inputs=ROOT / 'corpus/production',
-               inventory_path=ROOT / 'corpus/inventory.json',
-               requirements_path=ROOT / 'corpus/requirements.json', review_snapshot=reviews)
+        catalogue = lean.bundle_preserved(
+            ROOT / 'corpus/production', destination,
+            manifest_path=ROOT / 'corpus/lean/preserved.json',
+            inventory_path=ROOT / 'corpus/inventory.json',
+            requirements_path=ROOT / 'corpus/requirements.json')
         if input_stamp() != stamp:
-            raise RuntimeError('Canonical inputs or review evidence changed during preparation; retry')
+            raise RuntimeError('Canonical inputs or preserved manifest changed during preparation; retry')
         write(destination / 'preparation.json', {'inputHash': stamp,
-                                                'artifacts': artifact_hashes(destination)})
+                                                'artifacts': artifact_hashes(destination),
+                                                'mode': 'lean-preserved'})
     except BaseException:
         if destination.exists():
             shutil.rmtree(destination)
         raise
-    print(f"Prepared {report['usableEntries']} reviewed entries (partial development corpus).")
+    print(f"Prepared {len(catalogue)} preserved entries (partial development corpus).")
 
 
 if __name__ == '__main__':

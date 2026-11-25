@@ -2,9 +2,41 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { bundledData } from '../src/linguistic/index.ts';
-import { groupCells } from '../src/application/index.ts';
-import { defaults } from '../src/application/preferences.ts';
-import type { Id } from '../src/linguistic/contracts.ts';
+import { createApplication, groupCells } from '../src/application/index.ts';
+import { defaults, type DeviceAdapter } from '../src/application/preferences.ts';
+import { localizedText } from '../src/text/index.ts';
+import type { Id, LinguisticData, LoadedVerbRecord } from '../src/linguistic/contracts.ts';
+
+function memoryDevice(): DeviceAdapter {
+  return { async readPreferences() { return null; }, async writePreferences() {}, locales: () => ['en-GB'] };
+}
+
+test('application search and selection expose preserved entries with internal provenance', async () => {
+  const loaded: LoadedVerbRecord[] = [];
+  const data: LinguisticData = { ...bundledData,
+    async loadEntry(id, language) {
+      const entry = await bundledData.loadEntry(id, language);
+      loaded.push(entry);
+      return entry;
+    } };
+  const app = await createApplication(data, memoryDevice(), localizedText);
+  assert.deepEqual(app.snapshot().entries.slice(0, 5).map(entry => entry.infinitive),
+    ['ser', 'tener', 'estar', 'poder', 'hacer']);
+  app.setQuery('ARRE');
+  assert.deepEqual(app.snapshot().entries.map(entry => entry.id), ['es:entry-00879']);
+  await app.toggleEntry('es:entry-00879');
+  const state = app.snapshot();
+  assert.equal(state.status, 'ready');
+  assert.equal(state.expandedId, 'es:entry-00879');
+  const present = state.groups.find(group => group.alternatives.includes('me arrepiento'));
+  assert.ok(present);
+  assert.deepEqual(present.glosses, ['I repent']);
+  assert.equal(loaded.length, 1);
+  assert.equal(loaded[0]?.provenance?.origin, 'source');
+  assert.equal(loaded[0]?.provenance?.preserved, true);
+  assert.equal(loaded[0]?.provenance?.sourceId, 'conjugate-esp');
+  assert.ok(!('provenance' in state));
+});
 
 test('highest-frequency production adds routine and irregular tables with regional forms offline', async () => {
   const examples: [Id, string, string, string, string][] = [
