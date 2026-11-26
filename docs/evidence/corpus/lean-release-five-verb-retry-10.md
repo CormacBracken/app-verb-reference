@@ -1,0 +1,22 @@
+# Lean release five-verb retry 10: desagraviar, curilear, reabsorber, romanar, autoatentar
+
+- Date: 2026-11-26
+- Ticket: `app-ss7.10`
+- Scope: frozen sample positions 41–45 (sampled/middle stratum)
+- Result: **all five reviewed; four short meanings and cell-gloss mappings were supplied**
+
+Checked the actual canonical lean records, not the stale packaged output. For each entry I sampled every displayed finite category, the infinitive, gerund and participle, command rows, and the `vos` rows where present. There are no explicit absence cells in this batch; blank coverage is not an absence claim.
+
+| Verb | Result |
+| --- | --- |
+| **desagraviar** (`es:entry-02989`) | Kept “to make amends” and added English inflections (`make amends`, `makes amends`, `made amends`, `making amends`). Sampled `desagravio`, `desagravié`, `desagraviaba`, `desagraviaré`, `desagravie`, commands `desagravia` / `desagraviá`, and nonfinites `desagraviar / desagraviando / desagraviado`; the source uses the regular anunciar/cambiar pattern. [RAE Student Dictionary](https://temporalweb.asale.org/diccionario-estudiante/desagraviar) and [Wiktionary](https://es.wiktionary.org/wiki/desagraviar) support the meaning and pattern. |
+| **curilear** (`es:entry-02721`) | Added the regional meaning “to harvest curiles (Central American mangrove bivalves)” and regular English cell inflections (`harvest curiles`, `harvests curiles`, `harvested curiles`, `harvesting curiles`). Sampled `curileo`, `curileé`, `curileaba`, `curilearé`, `curilee`, commands `curilea` / `curileá`, and `curilear / curileando / curileado`. The paradigm is marked as inferred; the lexical use is explicitly documented in Central American fisheries material. [International Labour Organization report](https://webapps.ilo.org/ipecinfo/product/download.do;jsessionid=Qtk1rx-EPF-KQpfpvQ6xp2cno-uz6Ii3l0jTfahRzaFa08lQgQl0%21-452052019?id=5016&type=document) describes extracting curiles from mangroves; a [Zamorano study](https://bdigital.zamorano.edu/server/api/core/bitstreams/60abab21-89e0-496b-bb22-2028ff52ce7f/content) defines *curilear* as extracting them. |
+| **reabsorber** (`es:entry-07927`) | Kept “to reabsorb” and added direct English cell inflections. Sampled `reabsorbo`, `reabsorbí`, `reabsorbía`, `reabsorberé`, `reabsorba`, commands `reabsorbe` / `reabsorbé`, and `reabsorber / reabsorbiendo / reabsorbido`; it follows the regular comer paradigm. [Diccionario del Español de México](https://dem.colmex.mx/ver/reabsorber) gives the meaning and conjugation family; [Collins](https://www.collinsdictionary.com/es/conjugacion/espanol/reabsorber) lists the forms. |
+| **romanar** (`es:entry-08959`) | Added “to weigh with a steelyard” and corresponding regular English inflections. Sampled `romano`, `romané`, `romanaba`, `romanaré`, `romane`, commands `romana` / `romaná`, and `romanar / romanando / romanado`; the source-backed record follows regular `-ar` inflection. [Nómbrame](https://www.nombra.me/significado-acentuacion-rimas/romanar.html) records the weighing sense; [Larousse conjugation](https://www.larousse.com/es/conjugacion/espanol/romanar/2012662) lists the paradigm. |
+| **autoatentar** (`es:entry-01089`) | Added the qualified meaning “to harm oneself; to act against one’s own physical integrity” and English `self-harm` inflections. Sampled both present variants `autoatiento / autoatento`, `autoatenté`, `autoatentaba`, `autoatentaré`, both subjunctive variants, commands `autoatienta / autoatenta`, and `autoatentar / autoatentando / autoatentado`. The displayed forms are prefix-inferred from *atentar*; [Larousse](https://www.larousse.com/es/conjugacion/espanol/atentar/2144821) and [Wiktionary](https://es.wiktionary.org/wiki/atentar) support the `e→ie` and unshifted variants. A [Chilean Air Force regulation](https://fach.mil.cl/gob_transp/marco_normativo/fach/reglamentos/c55b.pdf) uses *autoatentar contra la integridad física personal*, which supports the qualified self-harm paraphrase. |
+
+The batch adds English cell gloss mappings only where a direct English verbal phrase is usable. *Curilear* and *autoatentar* remain marked as inferred paradigms, and the unrepresented categories in sparse inferred records are not treated as absent.
+
+## Limits
+
+This is a bounded check of five frozen entries, not a corpus-wide accuracy claim. It does not establish accuracy for unsampled verbs or forms beyond the inspected categories.
