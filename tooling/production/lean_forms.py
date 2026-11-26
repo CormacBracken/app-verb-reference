@@ -333,9 +333,6 @@ def saved_decision_sources(*, root=ROOT):
     that has been deleted from disk is an error, not an absent input.
     """
     root = Path(root).resolve()
-    directory = root / DECISIONS_DIR
-    if not directory.is_dir():
-        return []
     pattern = (DECISIONS_DIR / '*-decisions.json').as_posix()
     paths = _git_tracked_paths(root, pattern)
     missing = sorted(path for path in paths if not path.is_file())
