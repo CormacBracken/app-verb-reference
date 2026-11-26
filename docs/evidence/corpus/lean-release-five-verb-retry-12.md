@@ -1,0 +1,16 @@
+# Lean release five-verb retry 12: interpenetrar, espiritar, rutilar, anser, contraevidenciar
+
+- Date: 2026-11-26
+- Ticket: `app-ss7.10`
+- Scope: frozen sample positions 51–55 (bottom stratum)
+- Result: **five reviewed; four received bounded meanings and generated cell glosses; unsupported `anser` forms were suppressed while its inventory identity remains in the full manifest**
+
+| Position | Verb | Result |
+| --- | --- | --- |
+| 51 | **interpenetrar** (`es:entry-06205`) | Added “to interpenetrate; pass or diffuse into one another” and `interpenetrate` inflections. The prefix-inferred record has 109 cells; sampled present, preterite, commands, and nonfinite forms (including `interpenetro`, `interpenetré`, and `interpenetrar`). [Iedra's DLE-backed entry for interpenetrarse](https://iedra.es/palabras/interpenetrarse) describes mutual penetration. |
+| 52 | **espiritar** (`es:entry-05092`) | Selected the Bolivian transitive sense “to conjure spirits” and added matching `conjure spirits` inflections. Sampled the source-attested present, preterite, subjunctive, commands, and nonfinites. [ASALE's Dictionary of Americanisms](https://www.asale.org/damer/espiritar) records this sense; it also lists a separate Guatemalan pronominal sense, which is outside the selected short meaning. |
+| 53 | **rutilar** (`es:entry-08997`) | Refined the meaning to “to shine brightly” and added `shine brightly` inflections. Sampled the source-attested present, preterite, subjunctive, commands, and nonfinites. [RAE Student Dictionary](https://temporalweb.asale.org/diccionario-estudiante/rutilar) defines the verb as shining strongly. |
+| 54 | **anser** (`es:entry-00638`) | Removed the regular-fallback paradigm rather than present forms generated from a noun/cross-reference as a Spanish verb. The [ASALE historical entry for `anser`](https://temporalweb.asale.org/tdhle/anser) cross-references `enser`; its [historical `ánser` entry](https://temporalweb.asale.org/tdhle/%C3%A1nser) treats the accented form as a noun, and [Wiktionary](https://es.wiktionary.org/wiki/anser) labels unaccented `anser` as a Latin noun. The gap record now explicitly records the suppression reason and references. No forms or glosses are asserted. The identity remains in the complete inventory/full manifest with an empty candidate. |
+| 55 | **contraevidenciar** (`es:entry-02485`) | Added “to rebut; challenge with counterevidence” and `rebut` inflections. This compositional sense is supported by legal usage of *contraevidenciar un veredicto*; the prefix-inferred record has 109 cells. Sampled present, preterite, commands, and nonfinites (including `contraevidencio`, `contraevidencié`, `contraevidenciar`). [Colombian Supreme Court Gazette](https://sidn.ramajudicial.gov.co/SIDN/PUBLICACIONES%20PERIODICAS/TEXTO%20COMPLETO%20Y%20TABLAS%20DE%20CONTENIDO%20PP/GACETA%20JUDICIAL/GJ%20CXLVIII%20Parte%202%20n.%C2%BA%202378-2389%20%281974%29.pdf) and [Nuevo Foro Penal](https://cedpal.uni-goettingen.de/data/documentacion/nuevo_foro_penal/NFP24.pdf) show this legal use. |
+
+The two prefix-inferred paradigms remain marked as inferred; their uncovered cells do not assert absence. The full manifest contains 10,291 inventory identities, including the suppressed `anser` identity.

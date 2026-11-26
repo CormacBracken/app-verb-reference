@@ -16,6 +16,8 @@ from tooling.production import lean, lean_gaps
 
 ROOT = Path(__file__).resolve().parents[2]
 RULES = read(ROOT / 'corpus/production/rules.json')
+REQUIREMENTS = read(ROOT / 'corpus/requirements.json')
+TEMPLATES = read(ROOT / 'corpus/production/templates.json')
 
 
 def entry(identity, lemma):
@@ -51,6 +53,24 @@ def write_archive(root, entries):
 
 
 class LeanGapGenerationTests(unittest.TestCase):
+    def test_explicitly_suppressed_lemma_keeps_identity_without_generated_forms(self):
+        record = {
+            'entry_id': 'es:entry-00638', 'lemma': 'anser',
+            'forms': {},
+            'forms_suppressed': {'reason': 'Not supported as a Spanish verb.',
+                                 'sources': ['https://example.test/source']},
+            'version': lean.GAP_FORMS_VERSION,
+            'provenance': {'kind': 'regular_fallback_inference', 'inference': True},
+        }
+
+        candidate = lean._candidate(
+            record, REQUIREMENTS, RULES, TEMPLATES, complete=False,
+            require_gloss=False, allow_missing_gloss=True)
+
+        self.assertEqual('es:entry-00638', candidate['detail']['entryId'])
+        self.assertEqual([], candidate['detail']['cells'])
+        self.assertEqual({}, candidate['contents'][0]['cells'])
+
     def test_prefix_inference_composes_a_known_base_without_claiming_source(self):
         base = source_record('es:synthetic-inventar', 'inventar', {
             'present': {'yo': ['invento'], 'tu': ['inventas'], 'el': ['inventa']},

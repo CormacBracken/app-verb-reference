@@ -249,7 +249,19 @@ def _form_only_candidate(record, requirements, templates=None):
 
 def _candidate(record, requirements, rules, templates, *, complete, require_gloss,
                allow_missing_gloss=False):
-    if record.get('version') in (FORM_ONLY_VERSION, GAP_FORMS_VERSION):
+    suppression = record.get('forms_suppressed')
+    if suppression:
+        require(isinstance(suppression, dict) and
+                isinstance(suppression.get('reason'), str) and suppression['reason'].strip() and
+                isinstance(suppression.get('sources'), list) and suppression['sources'] and
+                not record.get('forms'),
+                f'Invalid form suppression metadata: {record["entry_id"]}')
+        candidate = {
+            'detail': {'schemaVersion': 1, 'entryId': record['entry_id'], 'cells': []},
+            'contents': [{'schemaVersion': 1, 'entryId': record['entry_id'],
+                          'userLanguage': 'en', 'cells': {}}],
+        }
+    elif record.get('version') in (FORM_ONLY_VERSION, GAP_FORMS_VERSION):
         candidate = _form_only_candidate(record, requirements, templates)
     else:
         expand = expand_generated_entry if allow_missing_gloss else expand_production_entry
@@ -740,7 +752,7 @@ def build_full_manifest(*, inputs=ROOT / 'corpus/production',
             omitted.append({'id': identity, 'lemma': entry['lemma'],
                             'reason': 'expansion unavailable: ' + str(error)})
             continue
-        if not candidate['detail']['cells']:
+        if not candidate['detail']['cells'] and not record.get('forms_suppressed'):
             omitted.append({'id': identity, 'lemma': entry['lemma'],
                             'reason': 'no displayable forms or established absences'})
             continue
@@ -991,7 +1003,8 @@ def bundle_lean(inputs, destination, *, manifest_path=PRESERVED_MANIFEST,
             marker = provenance_marker(record, preserved=complete)
             require(marker == item['provenance'] if 'provenance' in item else
                     marker == provenance.get(identity, marker), f'Lean provenance changed: {identity}')
-            require(candidate['detail']['cells'], f'Lean entry has no usable content: {identity}')
+            require(candidate['detail']['cells'] or record.get('forms_suppressed'),
+                    f'Lean entry has no usable content: {identity}')
             provenance[identity] = marker
             yield ({'id': identity, 'lemma': entry['lemma'], 'candidateHash': digest,
                     'inputs': {}, 'usable': True, 'status': role}, candidate)
