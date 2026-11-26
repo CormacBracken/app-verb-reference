@@ -1,10 +1,9 @@
 """Lean-only expansion that keeps forms when an English rendering is unavailable.
 
-The review-bound benchmark expander and production wrapper remain unchanged; this
-module recovers only unresolved uses that become expandable when a temporary
-sentinel gloss is supplied. Generated representative entries are not linguistic
-review candidates, so a missing gloss stays visibly empty instead of discarding
-the already resolved form.
+The shared benchmark expander and production wrapper remain unchanged; this module
+recovers only unresolved uses that become expandable when a temporary sentinel
+gloss is supplied. Generated entries carry no per-entry review gate, so a missing
+gloss stays visibly empty instead of discarding the already resolved form.
 """
 from copy import deepcopy
 

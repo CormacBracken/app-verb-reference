@@ -1,6 +1,7 @@
 # Restricted production generation
 
 The bounded assignment used GPT-6.1 Sol at medium effort for lexical generation.
+This note is historical; the per-entry review workflow is retired.
 Inputs are the exact inventory identities, 279 required uses, saved pinned
 conjugate-esp 2.4.0 tables, and the source evidence in
 `restricted-source-evidence.json`. Generation is distinct from independent review:
@@ -11,7 +12,7 @@ Reproduce the two records offline from `app/`:
 
 ```sh
 python -m tooling.production.restricted
-python -m tooling.production corpus/production /tmp/restricted-generation-run
+python -m tooling.production.prepare
 ```
 
 `restricted.py` replaces only the identities for `arrepentirse` and `llover`,
@@ -69,9 +70,9 @@ independent review verdict or a maintainer exception.
 
 ## Verification at generation handoff
 
-The production runner rendered all 279 uses for each new record with complete
-English content, no mechanical errors and no unresolved lexical uses. Both new
-entries were `review-required`, while the earlier five remained usable. The
-runner still accounts for all 10,291 identities; seven generated entries do not
-constitute full-corpus completion. Independent mechanical comparison and
-linguistic review are separate work products.
+At historical generation handoff the runner rendered all 279 uses for each new
+record with complete English content, no mechanical errors and no unresolved
+lexical uses. The runner still accounts for all 10,291 identities; seven
+generated entries do not constitute full-corpus completion. The lean package
+now treats source evidence and generated provenance as data, without a
+per-entry review gate.

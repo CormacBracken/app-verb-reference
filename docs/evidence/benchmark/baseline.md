@@ -2,7 +2,7 @@
 
 The retained three-verb pilot consumed **1,507,479 input plus output tokens** across **79 provider attempts with recorded usage**. Two of three entries were accepted: `ser` and `arrepentirse`; `llover` remained unresolved. This gives **753,739.5 recorded tokens per accepted entry**, with all three attempted verbs and failed/retried requests included. The exact retained total agrees with the issue's approximate “1.5 million” figure: it is 7,479 tokens higher than the rounded value.
 
-`corpus/benchmark/baseline.json` contains every counted attempt's path, raw-file SHA-256, provider/attempt identity, raw usage and normalized totals. It records the historical baseline only. No historical ledger, response, candidate, acceptance artifact or measurement was modified. The [accepted pilot index](../../../corpus/accepted-pilot/index.json) is the authority for the two saved accepted entries; it explicitly disclaims a production release.
+`corpus/benchmark/baseline.json` contains every counted attempt's path, raw-file SHA-256, provider/attempt identity, raw usage and normalized totals. It records the historical baseline only. The accepted pilot index and its approval receipts were retired with the obsolete review workflow; this baseline remains a historical measurement, not a production release.
 
 | Provider | Attempts | Input | Output | Combined |
 | --- | ---: | ---: | ---: | ---: |
@@ -20,7 +20,7 @@ Initial generation/checking accounts for 1,165,634 tokens and correction generat
 
 ## Counting and deduplication
 
-Read JSON files only from these retained raw-response directories:
+The historical baseline counted JSON files from these raw-response directories, now retired with the review records:
 
 - `corpus/generation-pilot/responses/` (15)
 - `corpus/generation-pilot/review-responses/` (43)

@@ -1,6 +1,6 @@
 # Initial five-entry compact import
 
-This is generation evidence, not an approval. Independent reviewers should inspect the saved compact decisions, source tables and lexical evidence without this note.
+This is historical generation evidence; the per-entry review workflow is retired. The saved compact decisions, source tables and lexical evidence remain as source and provenance records.
 
 The importer selects the exact measured inventory identities tener (es:entry-09734), hacer (es:entry-05700), hablar (es:entry-05698), vivir (es:entry-10225), comer (es:entry-02253), retaining source frequency order and nonpronominal identity. Native counts remain in inventory. No pronominal entries or counts are synthesized.
 

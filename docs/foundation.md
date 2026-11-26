@@ -53,18 +53,18 @@ Generated native projects, dependencies, Metro state and build outputs are ignor
 Canonical production content lives in `corpus/production/lexicon.json`,
 `rules.json`, `templates.json`, the pinned `corpus/inventory.json`,
 `corpus/requirements.json`, `corpus/lean/full.json` and
-`corpus/lean/form-only.json`. Source assignments, source evidence, paid receipts,
-historical review evidence and unresolved decisions remain audit records; they are
-not per-entry packaging gates for the lean corpus.
+`corpus/lean/form-only.json`. Source assignments, source evidence and retained
+historical artifacts are not per-entry packaging gates for the lean corpus. The
+tracked per-entry review receipts and approval resolutions have been retired.
 
-The current lean manifest includes 7,103 of 10,291 inventory candidates, covering
-1,912,889 cells: 18 preserved entries, 2,982 entries with English glosses (including
-five representative generated entries) and 4,125 exact source-form-only entries.
-Source-form-only entries are not uniformly empty-gloss: 2,990 carry source-derived
-short meanings where available, and four have English form glosses. The remaining
-3,188 source gaps are listed explicitly in `coverage.json` and the package manifest.
-Partial entries are valid, with 47,586 established absences packaged. The
-source-form-only path never invents an absence or meaning. This is broad
+The current lean manifest includes all 10,291 inventory candidates, covering
+2,442,530 included cells: 18 preserved entries, 2,982 entries with English
+glosses (including five representative generated entries), 4,125 exact
+source-form-only entries and 3,188 inferred-gap entries. Source-form-only entries
+are not uniformly empty-gloss: 2,990 carry source-derived short meanings where
+available, and four have English form glosses. Partial entries are valid, with
+47,586 established absences packaged. The source-form-only and inferred-gap
+paths never invent an absence or unsupported meaning. This is broad
 source-supported coverage, not exhaustive linguistic completeness or release
 authorization.
 

@@ -1,3 +1,0 @@
-0.015663299999999998
-{"name": "review-deepseek-010-split-a", "usage": {"prompt_tokens": 18980, "completion_tokens": 5350, "total_tokens": 24330, "prompt_tokens_details": {"cached_tokens": 0}, "completion_tokens_details": {"reasoning_tokens": 4202}}, "costUSD": 0.006057}
-{'decisions': 3, 'pending': 1}

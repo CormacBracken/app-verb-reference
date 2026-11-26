@@ -1,6 +1,7 @@
 # Bounded recovery batch generation
 
-This is generation evidence, not independent approval. GPT-6.1 Sol, low effort,
+This is historical generation evidence; the per-entry review workflow is retired.
+GPT-6.1 Sol, low effort,
 produced three compact lexical records for `app-5u1.2.2.3`: cantar
 (`es:entry-01828`), bailar (`es:entry-01525`) and beber (`es:entry-01588`). The
 records are appended in pinned frequency order, after the unchanged earlier seven.
@@ -10,7 +11,7 @@ From `app/`, reproduce offline with:
 
 ```sh
 python corpus/production/recovery-generation.py
-python -m tooling.production corpus/production /tmp/recovery-generation-run
+python -m tooling.production.prepare
 ```
 
 The generator reads the exact inventory matches and pinned conjugate-esp 2.4.0
@@ -39,7 +40,7 @@ It reads the pinned dictionary archive without modifying corpus/lexicon/.
 `recovery-generation-records.json` duplicates the exact three generated records
 for bounded inspection. Existing reviews and checked-in outputs are untouched.
 
-The generation runner check in `/tmp/recovery-generation-run` rendered all 279
+The historical runner check rendered all 279
 uses for each new entry: morphology and English content complete, no mechanical
 errors, no unresolved or lexical-unresolved uses. Each remains review-required,
 with its lexical unit missing independent approval. Generation completeness is

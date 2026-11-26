@@ -1,1 +1,0 @@
-{"errorType":"ValueError","jobHash":"a33a9bae72914ebf9b6e22b149a733be9bec4b98faa67d0a1a790b23e0d12298","lemma":"arrepentirse","provider":"umans","reason":"Invalid verdict","usage":{"completion_tokens":12560,"completion_tokens_details":{"reasoning_tokens":10233},"prompt_tokens":10190,"prompt_tokens_details":{"cached_tokens":10112},"total_tokens":22750}}

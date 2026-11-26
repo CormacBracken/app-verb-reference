@@ -1,10 +1,10 @@
 # app-verb-reference
 
-An offline Spanish verb reference for Android. The app bundles a full-inventory lean development corpus: generated candidates fill all 3,188 previous gaps, bringing inventory to 10,291. Gloss coverage reaches 2,982 entries; 4,125 records retain forms from a pinned source, while the 3,188 generated additions are inferred forms and are distinguished from those source forms. Bounded linguistic release checks and release acceptance remain pending. This is broad inventory coverage, not exhaustive linguistic completeness.
+An offline Spanish verb reference for Android. The app bundles a full-inventory lean development corpus: generated candidates fill all 3,188 previous gaps, bringing inventory to 10,291. Gloss coverage reaches 2,982 entries; 4,125 records retain forms from a pinned source, while the 3,188 generated additions are inferred forms and are distinguished from those source forms. Bounded release checks and release acceptance remain pending. This is broad inventory coverage, not exhaustive linguistic completeness.
 
 Run `npm ci` and `npm run check` (saved compact corpus inputs are expanded automatically, offline) for strict typechecking, module import checks and interface tests. See [app foundation and build instructions](docs/foundation.md) for module ownership, contracts, native setup and fixture limits, and [foundation evidence](docs/evidence/foundation/README.md) for verification results.
 
-Corpus developer tooling now reproduces the pinned source inventory and prepares independent model reviews. See the [pipeline instructions](docs/corpus-pipeline.md), [corpus artifacts](corpus/README.md) and [tooling evidence](docs/evidence/corpus/README.md). A three-entry generation pilot and first-checker results are [retained here](docs/evidence/corpus/pilot-results.md); remaining checks, corrections and accepted full coverage remain pending. [The latest Umans results](docs/evidence/corpus/umans-review-results.md) record twelve completed replacement checks and the first accepted pilot entry, ser.
+Corpus developer tooling reproduces the pinned source inventory and prepares the offline lean corpus from saved local inputs. See the [pipeline instructions](docs/corpus-pipeline.md), [corpus artifacts](corpus/README.md) and [historical tooling evidence](docs/evidence/corpus/README.md). The earlier per-entry review and approval workflow is retired; its remaining pilot artifacts are retained as history, not as packaging gates.
 
 Completed planning and verification artifacts:
 
@@ -28,4 +28,4 @@ Installed tools, caches, dependencies, generated native projects/builds, screens
 python research/inspect_corpes.py /path/to/diccionario_frecuencias_corpes_alfa.tsv
 ```
 
-[The completed pilot checks](docs/evidence/corpus/correction-results.md#approved-umans-checks-completed) accept ser and arrepentirse; llover remains blocked. A ten-entry expansion is prepared for cost approval.
+The lean corpus packages and loads without any historical review receipt. Source terms, required notices and the internal source-versus-generated markers remain in the corpus.

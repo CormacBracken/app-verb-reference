@@ -1,3 +1,0 @@
-0.009686099999999998
-{"name": "batch-082", "usage": {"prompt_tokens": 7312, "completion_tokens": 6640, "total_tokens": 13952, "prompt_tokens_details": {"cached_tokens": 256}, "completion_tokens_details": {"reasoning_tokens": 5270}}, "costUSD": 0.005049567999999999}
-[{'lemma': 'conmemorar', 'candidateHash': 'be0736f80c510d8fff25f19518472adc1db089e8c6aa5d17888e381c2f3b8878'}]

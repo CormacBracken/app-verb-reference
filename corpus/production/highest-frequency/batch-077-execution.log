@@ -1,3 +1,0 @@
-0.010033799999999999
-{"name": "batch-077", "usage": {"prompt_tokens": 7872, "completion_tokens": 5540, "total_tokens": 13412, "prompt_tokens_details": {"cached_tokens": 256}, "completion_tokens_details": {"reasoning_tokens": 4262}}, "costUSD": 0.004473567999999999}
-[{'lemma': 'evocar', 'candidateHash': '5e003f39ec3d9c6aa80e1f651cd94df10a5216cd98f2e7914399fc2d93846435'}, {'lemma': 'aplaudir', 'candidateHash': '85f1a133910dca707a22afcd4e4327c6e2b1f59b756cf526ae95dc0368f7dcbf'}, {'lemma': 'interactuar', 'candidateHash': '283ab6cfe615474139ae067796c9e1cd5430e1668f4ac5e4bda864efe3645ac1'}]

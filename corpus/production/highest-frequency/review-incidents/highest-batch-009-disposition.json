@@ -1,6 +1,0 @@
-{
-  "batch": "batch-009",
-  "artifact": "highest-batch-009-terra-review.json",
-  "status": "invalid_for_gating",
-  "reason": "Reviewer accessed another batch review before judgment, compromising strict blindness; retained unchanged for history and replaced by independent fresh review."
-}

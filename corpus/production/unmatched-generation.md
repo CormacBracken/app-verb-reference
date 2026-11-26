@@ -1,6 +1,6 @@
 # Small unmatched source-gap batch
 
-Generation worker: GPT-6.1 Sol, low effort, bounded to three identities. This is generation and extraction evidence, not linguistic approval. No paid API, push, or remote sync occurred. Account token/cost measurements are unavailable.
+Generation worker: GPT-6.1 Sol, low effort, bounded to three identities. This is historical generation and extraction evidence; the per-entry review workflow is retired. No paid API, push, or remote sync occurred. Account token/cost measurements are unavailable.
 
 | Identity | Lemma | CORPES count | Gap pattern |
 | --- | --- | ---: | --- |
@@ -18,4 +18,4 @@ Both profiles use the existing shared present-subjunctive convention: the Riopla
 
 The selected transitive meanings have grammatical subjects; no dedicated subjectless impersonal use is asserted. No missing source data is treated as grammatical absence, no new pronominal identity is added, and no frequency is merged. Explicit nosotros command glosses preserve hortative meaning. The adapter refuses unsupported or absent assignments and merges only the selected identities while preserving unrelated records.
 
-Reproduce the compact input merge with `python -m tooling.production.unmatched`; rebuild from the saved inputs using `python -m tooling.production corpus/production /tmp/verb-unmatched-rebuild`. The source archive is development evidence, not an offline rebuild dependency. Review and integration results belong to their separately saved artifacts; this document makes no completion or approval claim.
+Reproduce the compact input merge with `python -m tooling.production.unmatched`; rebuild the lean bundle from saved inputs with `python -m tooling.production.prepare`. The source archive is development evidence, not an offline rebuild dependency. The source evidence and inferred markers remain in the saved artifacts; this document makes no completion or approval claim.

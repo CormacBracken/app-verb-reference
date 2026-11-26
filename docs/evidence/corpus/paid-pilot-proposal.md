@@ -4,7 +4,7 @@ Prepared 18 November 2026; routing updated following the user's instruction to u
 
 ## Concrete first approval
 
-The initial authorization was recorded for **the three saved candidate-generation jobs** in [the exact plan](../../../corpus/pilot-generation/plan.json), using pinned **Umans DeepSeek V4.1 Flash 1017, high effort**, with **a $0.09 USD total maximum**. Generation supplies no approval. Targets are **ser**, **llover**, and **arrepentirse**, 279 required uses each, probing irregularity/auxiliary behavior, impersonal absence and pronominal forms.
+The initial authorization was recorded for **the three saved candidate-generation jobs** in the exact plan, using pinned **Umans DeepSeek V4.1 Flash 1017, high effort**, with **a $0.09 USD total maximum**. Generation supplies no approval. Targets are **ser**, **llover**, and **arrepentirse**, 279 required uses each, probing irregularity/auxiliary behavior, impersonal absence and pronominal forms.
 
 Each saved request is SHA-256 bound in the plan, includes all required uses and English glosses, and caps output including reasoning at 32,768 tokens. Conservative input accounting uses UTF-8 request bytes plus a 4,096-token framing reserve, without cache discounts. Total maximum estimated list-price spend is **$0.08144325** before taxes or account-level charges. The $0.09 approval authorizes a single attempt at each named request only. No corpus-wide run, retries, automatic recharge, model substitution, linguistic exceptions or reduced coverage are included.
 
@@ -14,7 +14,7 @@ The [Umans model page](https://app.umans.ai/models/umans-deepseek-v4.1-flash) pu
 
 All three whole-entry Umans responses hit their 32,768-token cap. Their reported usage corresponds to **$0.0649869** at published list rates. The final responses are retained as failures, without model reasoning. They supplied no complete candidate or approval.
 
-Under the user's explicit generation authorization, the next plan uses five GPT account requests for **ser** and ten Umans requests for **llover/arrepentirse**, each covering at most 64 uses. Its exact Umans reservation is **$0.22164330** under a conservative $0.35 batch cap; account allowances/credits apply to GPT. See [the chunked plan](../../../corpus/generation-pilot/plan.json). This changes request sizing after a transport/output-limit failure; it does not retry a failed linguistic judgment until it passes.
+Under the user's explicit generation authorization, the next plan uses five GPT account requests for **ser** and ten Umans requests for **llover/arrepentirse**, each covering at most 64 uses. Its exact Umans reservation is **$0.22164330** under a conservative $0.35 batch cap; account allowances/credits apply to GPT. The chunked plan was retired with the pilot records. This changes request sizing after a transport/output-limit failure; it does not retry a failed linguistic judgment until it passes.
 
 ## Separate checking stage
 
@@ -22,7 +22,7 @@ After retaining the three responses, inspect structural completeness and prepare
 
 GPT runs in fresh ephemeral Codex processes with repository context, user configuration and optional tools disabled. No OpenAI API key is needed or used. GPT usage consumes the existing account's allowances/credits; a zero API-dollar reservation in the job plan is not a promise of free or unlimited account usage. Codex CLI does not provide an explicit per-request output-token cap here. See [official account authentication](https://learn.chatgpt.com/docs/auth) and [Codex configuration](https://learn.chatgpt.com/docs/config-file/config-reference).
 
-The initial Umans checking plan capped output including reasoning at 8,192 tokens and reserved $0.0049152 for output plus input. Its authorized 19 November execution demonstrated that cap was too small; new reviews default to 32,768 tokens. See [the concrete retry proposal](umans-review-results.md). Exact Umans checking costs will be available once candidate content exists. Malformed, uncertain or incomplete reviews cannot pass.
+The initial Umans checking plan capped output including reasoning at 8,192 tokens and reserved $0.0049152 for output plus input. Its authorized 19 November execution demonstrated that cap was too small; new reviews default to 32,768 tokens. The concrete retry proposal was retired with the pilot review records. Exact Umans checking costs will be available once candidate content exists. Malformed, uncertain or incomplete reviews cannot pass.
 
 ## Scaling after pilot
 
