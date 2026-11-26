@@ -1,0 +1,16 @@
+# Lean release challenge retry 17: ser, arrepentirse, llover, hablar, comer
+
+- Date: 2026-11-26
+- Ticket: `app-ss7.10`
+- Scope: frozen sample positions 76–80 (challenge stratum)
+- Result: **all five reviewed; no corrections were needed**
+
+| Position | Verb | Result |
+| --- | --- | --- |
+| 76 | **ser** (`es:entry-09157`) | Checked the irregular personal paradigm across tenses, both `vos` and `vosotros` profiles, commands, and nonfinites: `soy/sos`, `fui`, `era`, subjunctive `sea`, affirmative `sé/sea`, `siendo/sido`. The extra subjectless time construction is scoped to “it is late” (`es tarde`), supported by the [RAE/ASALE NGLE 41.6p–q](https://temporalweb.asale.org/gram%C3%A1tica/sintaxis/impersonales-no-reflejas-ii-impersonales-con-los-verbos-haber-hacer-ser-estar-e-ir) and recorded primary evidence in the source record. The tense expansion of that construction is grammatical inference; it is not described as separately attested in every cell. All 279 candidate cells have glosses. |
+| 77 | **arrepentirse** (`es:entry-00879`) | Checked stem changes (`me arrepiento`, `se arrepintió`), regional forms, both command profiles, clitic placement, stress, and nonfinites (`arrepentirse`, `arrepintiéndose`, `haberse arrepentido`). The source normalization yields the correct enclitic commands `arrepiéntete`, `arrepentite`, `arrepintámonos`, and `arrepentíos`. The 16 explicit absences are scoped to the selected “repent/regret” lexical sense, which has a grammatical subject; they do not claim that general impersonal-`se` constructions are unavailable. The entry records the surface-to-bare normalization and its limitations. |
+| 78 | **llover** (`es:entry-06457`) | Checked stem-changing weather forms (`llueve`, `llovió`, `llovía`, `llueva`), voseo, nonfinites, and the 16 subjectless weather forms. The ordinary weather sense is restricted to third-person singular (`llueve`, “it rains”); person-marked forms are explicitly labeled figurative/literary personification or transitive “shower down” uses. All 279 candidate cells have glosses. |
+| 79 | **hablar** (`es:entry-05698`) | Checked regular forms, stress, regional present/commands (`hablás/hablá`, `habláis/hablad`), nonfinites, and all 16 absence cells. Those absences are limited to a dedicated subjectless lexical sense; the explanation distinguishes an omitted/generic grammatical subject and does not rule out the productive impersonal-`se` construction. All 263 form cells have glosses. |
+| 80 | **comer** (`es:entry-02253`) | Checked regular forms, regional present/commands (`comés/comé`, `coméis/comed`), nonfinites, and all 16 absence cells. As with *hablar*, the absence is limited to a dedicated subjectless lexical sense and does not rule out productive impersonal `se come`. All 263 form cells have glosses. |
+
+Personal form tables are retained from the version-pinned [conjugate-esp source](https://github.com/jirimracek/conjugate-esp) (2.4.0); the source records identify the exact table and any normalization or construction inference. All generated candidates passed the existing mechanical validation. The 16 absence cells for *arrepentirse*, *hablar*, and *comer* retain scoped explanations; *ser* and *llover* show their supported subjectless constructions rather than absence claims.
