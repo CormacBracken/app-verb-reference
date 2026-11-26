@@ -19,7 +19,7 @@ The reviewed positions and detailed evidence are recorded in these batch reports
 | 16–20 | [delimitar, tronar, acudir, instrumentalizar, precalentar](lean-release-five-verb-retry-03.md) |
 | 21–25 | [abundar, preseleccionar, cooperar, entregar, rumorear](lean-release-five-verb-retry-04.md) |
 | 26–30 | [desprecintar, timbear, asaetear, automarginar, bestializarse](lean-release-five-verb-retry-05.md) |
-| 31–35 | [endiñar, chisporrotear, eslabonar, itinerar, subrogar](lean-release-five-verb-retry-08.md) |
+| 31–35 | [endiñar, chisporrotear, eslabonar, itinerar, subrogar](lean-release-five-verb-retry-08.md), with supplemental gloss review in [the follow-up](lean-release-endinar-saber-gloss-retry.md) |
 | 36–40 | [abroquelar, editorializar, autofecundar, ennegrecer, canibalizar](lean-release-five-verb-retry-09.md) |
 | 41–45 | [desagraviar, curilear, reabsorber, romanar, autoatentar](lean-release-five-verb-retry-10.md) |
 | 46–50 | [reenganchar, autocompletar, protruir, autogobernar, señorear](lean-release-five-verb-retry-11.md) |
@@ -36,16 +36,16 @@ The reviewed positions and detailed evidence are recorded in these batch reports
 | 76–80 | [ser, arrepentirse, llover, hablar, comer](lean-release-five-verb-retry-17.md) |
 | 81–85 | [vivir, tener, estar, poder, hacer](lean-release-five-verb-retry-18.md) |
 | 86–90 | [haber, decir, dar, ir, ver](lean-release-five-verb-retry-19.md) |
-| 91–95 | [querer, seguir, saber, poner, conocer](lean-release-five-verb-retry-20.md) |
+| 91–95 | [querer, seguir, saber, poner, conocer](lean-release-five-verb-retry-20.md), with supplemental gloss review in [the follow-up](lean-release-endinar-saber-gloss-retry.md) |
 | 96–100 | [dormir, pedir, jugar, buscar, leer](lean-release-five-verb-retry-21.md) |
 
 The detailed reports cite the references used for each verb. Checks used RAE/ASALE dictionaries and grammar (including the NGLE), regional dictionaries, established conjugation references, and the pinned *conjugate-esp* 2.4.0 source tables where applicable. Examples include RAE/ASALE NGLE 41.6p–q for subjectless time/weather constructions and NGLE 42.2.2e–f plus DPD *poder* 3 for the sense-specific command discussion. A reference's silence was not treated as proof of absence. Absence cells were assessed for the selected sense and construction; subject-bearing generic subjects and productive impersonal-*se* constructions were kept distinct from dedicated subjectless lexical forms.
 
 ## Findings and disposition
 
-The review corrected the misleading *apropiar* sense/gloss and *tronar* meaning, and added bounded meanings and English cell mappings for the sampled records where a clear sense and inflection mapping were available. For *anser*, the unsupported regular-fallback paradigm was suppressed after checking historical and lexical references; its entry identity remains in the full manifest. These are entry-specific corrections, not evidence of a corpus-wide defect. No related systemic form-generation failure was found, so the ticket's repeat-five recheck rule was not triggered.
+The review corrected the misleading *apropiar* sense/gloss and *tronar* meaning, and added bounded meanings and English cell mappings for sampled records where a clear sense and inflection mapping were available. Follow-up work selected the RAE-supported colloquial “hit someone” sense for *endiñar* and supplied stative-aware *saber* glosses, with non-progressive imperfect overrides. For *anser*, the unsupported regular-fallback paradigm was suppressed after checking historical and lexical references; its entry identity remains in the full manifest. These are entry-specific corrections, not evidence of a corpus-wide defect. No related systemic form-generation failure was found, so the ticket's repeat-five recheck rule was not triggered.
 
-The current generated candidates were checked across all 100 frozen identities. Six entries retain form cells without English glosses: *endiñar* has a multi-sense short meaning without a safe single English map; *distrinar*, *paramitigar*, and *autoheredar* have inferred paradigms but no substantiated short meaning; *haber* is an auxiliary whose ordinary English templates misrepresent its auxiliary and compound uses; and *saber* is stative, with its saved record explicitly flagging progressive glosses such as “is knowing” as unnatural. These limitations are disclosed rather than filled with misleading text. The three obscure inferred records remain labeled as inferred, their unreviewed gaps do not assert absence, and *anser* has no asserted forms.
+The current generated candidates were checked across all 100 frozen identities. Four entries retain form cells without English glosses: *distrinar*, *paramitigar*, and *autoheredar* have inferred paradigms but no substantiated short meaning; *haber* is an auxiliary whose ordinary English templates misrepresent its auxiliary and compound uses. These limitations are disclosed rather than filled with misleading text. The three obscure inferred records remain labeled as inferred, their unreviewed gaps do not assert absence, and *anser* has no asserted forms. Supplemental sense-specific glossing raised the number of sampled entries without a glossed form cell from six to four: *endiñar* now uses the RAE-supported “hit someone” sense, and *saber* now has non-progressive imperfect glosses.
 
 ## Stopping rule and limits
 

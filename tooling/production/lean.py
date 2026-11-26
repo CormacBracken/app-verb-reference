@@ -227,7 +227,15 @@ def _form_only_candidate(record, requirements, templates=None):
             continue
         glosses = []
         english = record.get('english')
-        if templates is not None and isinstance(english, dict):
+        gloss_overrides = record.get('gloss_overrides', {})
+        has_gloss_override = use['useId'] in gloss_overrides
+        if has_gloss_override:
+            override = gloss_overrides[use['useId']]
+            if (not isinstance(override, list) or not override or
+                    not all(isinstance(value, str) and value.strip() for value in override)):
+                raise ValueError(f"Invalid form-only gloss override: {use['useId']}")
+            glosses = list(dict.fromkeys(override))
+        elif templates is not None and isinstance(english, dict):
             try:
                 if category == 'affirmative-command' and subject == 'nosotros':
                     glosses = ['let us ' + english['base'] + '!']

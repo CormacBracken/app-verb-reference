@@ -707,6 +707,34 @@ class LeanPackagingTests(unittest.TestCase):
             self.assertEqual(['let us reprint!'],
                              candidate['contents'][0]['cells'][hortative['id']]['glosses'])
 
+    def test_form_only_gloss_override_can_avoid_an_unnatural_progressive(self):
+        requirements = read(ROOT / 'corpus/requirements.json')
+        templates = read(ROOT / 'corpus/production/templates.json')
+        use = next(item for item in requirements['build']['requiredUses']
+                   if item['categoryId'] == 'es:imperfect' and
+                   item.get('subjectId') == 'es:yo')
+        record = {
+            'entry_id': 'es:entry-08999',
+            'forms': {'imperfect': {'yo': ['sabía']}},
+            'english': {'base': 'know that something is the case',
+                        'third': 'knows that something is the case',
+                        'past': 'knew that something was the case',
+                        'participle': 'known',
+                        'gerund': 'knowing that something is the case'},
+            'gloss_overrides': {
+                use['useId']: ['I knew that something was the case',
+                               'I used to know that something was the case'],
+            },
+        }
+        candidate = lean._form_only_candidate(record, requirements, templates)
+        cell = next(item for item in candidate['detail']['cells']
+                    if item['useId'] == use['useId'])
+        self.assertEqual(['sabía'], cell['realization']['alternatives'])
+        self.assertEqual(
+            ['I knew that something was the case',
+             'I used to know that something was the case'],
+            candidate['contents'][0]['cells'][cell['id']]['glosses'])
+
     def test_short_meaning_prefers_bounded_curated_value_over_all_senses(self):
         record = {
             'short_meaning': 'to reprint',
