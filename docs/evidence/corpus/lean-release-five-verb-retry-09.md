@@ -3,7 +3,7 @@
 - Date: 2026-11-26
 - Ticket: `app-ss7.10`
 - Scope: frozen sample positions 36–40 (sampled/middle stratum)
-- Result: **all five reviewed; added two concise meanings and generated English glosses for all five**
+- Result: **all five reviewed; added three concise meanings and generated English glosses for all five**
 
 Reviewed the frozen sample identities against the current lean records. Checked nonfinites, a representative person in each displayed tense, both Spanish profiles where they differ, spelling changes and commands, short meanings, and explicit absence cells. No explicit absence cells occur in this batch; blank coverage is not an absence claim.
 
