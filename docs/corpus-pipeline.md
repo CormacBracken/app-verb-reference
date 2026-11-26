@@ -102,6 +102,19 @@ regenerating from an empty meaning set. A different archive fails with
 
 `corpus/lean/form-only.json` pins exact source forms for matched inventory entries without lexicon records and carries source-derived short meanings where available. `corpus/lean/full.json` records included identities, explicit omissions and measured coverage. Packaging verifies manifest/loader agreement, stable identity and frequency order, required-use references, cell ID derivation, candidate hashes, absence/form contradictions and recomputed coverage in a staged directory before publishing `src/linguistic/production`. Publication moves the existing bundle aside, renames the staged bundle into place, and restores the old bundle if that second rename fails. The two renames are not an atomic switch, and an interruption between them is not automatically recovered. The current result contains 7,103 entries and 1,912,889 cells: 18 preserved, 2,982 with English glosses, and 4,125 source-form-only, of which 2,990 carry short meanings; 3,188 source gaps are explicit omissions. No per-entry review gate applies to this lean development package.
 
+### Preservation audit before retiring approvals
+
+In a workspace that retains the saved production output, run the bounded audit before replacing the lean package or retiring historical review receipts:
+
+```bash
+python -m tooling.production.preservation \
+  --expected-approved-states path/to/approved-state-ids.json
+```
+
+The expected file is a JSON string array or an object with an `ids` array. It must be non-empty, and its identities must exactly equal the identities whose saved runner states are `usable` with a passed review. Without that trusted set the audit reports completeness as unverified and exits 2; a missing expected state, a passed state outside the set, a malformed state, or an invalid expected file also fails closed. The audit compares each passed state's `candidateHash` with the corresponding `output/entries` payload and with `corpus/lean/full.json`. Every full-manifest preserved entry must appear in `corpus/lean/preserved.json`, and every pin must have a matching passed saved state and saved entry; missing saved pins or artifacts make the result incomplete and nonzero. Exit 0 means only that the supplied expected set was covered and all saved-byte checks passed. Exit 1 reports mismatches, and exit 2 reports incomplete or unrunnable checks. The audit never expands candidates, calls a model, or opens review evidence, and it is not linguistic review, a full-preservation finding, or release authorization.
+
+The historical approved expected-state set is not yet established, so the 26 November 2026 saved-output audit is incomplete rather than a clean success. It observed 947 passed states with 947 matching entry and full-manifest hashes and 218 non-passed states ignored, but only 15 of the 18 preserved entries have a matching passed state. `es:entry-05916`, `es:entry-07800` and `es:entry-09391` have no saved state or entry, so their older approval history still requires separate investigation. Do not retire review receipts on the basis of that incomplete run.
+
 On-device chunk/database selection and full-corpus Android 11 loading/size measurements remain pending. The lean package has full-inventory scale but no full linguistic review or native measurement. The retained three-entry generation pilot is a developer artifact, not an accepted production release. Full-scale memory/storage behavior still needs measurement with the packaged result; pilot or structural evidence must not be presented as exhaustive linguistic approval.
 
 ## Verified account routing

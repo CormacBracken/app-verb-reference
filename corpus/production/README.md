@@ -87,6 +87,20 @@ python -m tooling.production corpus/production /tmp/verb-rebuild --bundle /tmp/v
 npm run check
 ```
 
+Before retiring review receipts or preparing a full lean package, run
+`python -m tooling.production.preservation`. It compares every passed saved
+state and entry payload with the full lean manifest and checks every preserved
+pin against the full manifest, without re-expanding candidates or reopening
+review evidence. Exit 0 requires `--expected-approved-states` to name a trusted,
+complete expected approved-state identity set and requires every pin to have a
+matching passed saved state and saved entry. The historical approved-state set
+has not yet been established, so the default run is incomplete and exits
+nonzero. On 26 November 2026 the saved output had 947 observed passed states
+with matching entry and full-manifest hashes, but three preserved entries
+(`es:entry-05916`, `es:entry-07800`, `es:entry-09391`) lack a saved state and
+entry. The audit therefore does not establish full preservation and must not be
+treated as authorization to retire review receipts.
+
 Rebuilding requires only saved JSON and local tooling, with no model service,
 compiler, network or source archives. The runner saves each attempted entry's
 candidate and explicit state before advancing, and accounts for every remaining
