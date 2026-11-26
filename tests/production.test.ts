@@ -11,6 +11,20 @@ function memoryDevice(): DeviceAdapter {
   return { async readPreferences() { return null; }, async writePreferences() {}, locales: () => ['en-GB'] };
 }
 
+test('haber has auxiliary glosses and removed inferred entries are absent', async () => {
+  const haber = bundledData.catalogue.find(entry => entry.infinitive === 'haber');
+  assert.ok(haber);
+  assert.equal(haber.shortMeaning, 'to have (auxiliary)');
+  const { detail, content } = await bundledData.loadEntry(haber.id, 'en');
+  const present = detail.cells.find(cell => cell.categoryId === 'es:present' &&
+    cell.subjectId === 'es:yo' && cell.profileId === 'es:european');
+  assert.ok(present);
+  assert.deepEqual(content.cells[present.id]?.glosses, ['I have']);
+  for (const name of ['distrinar', 'paramitigar', 'autoheredar']) {
+    assert.ok(!bundledData.catalogue.some(entry => entry.infinitive === name));
+  }
+});
+
 test('application search and selection expose preserved entries with internal provenance', async () => {
   const loaded: LoadedVerbRecord[] = [];
   const data: LinguisticData = { ...bundledData,
