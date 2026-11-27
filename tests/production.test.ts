@@ -20,7 +20,7 @@ test('haber has auxiliary glosses and removed inferred entries are absent', asyn
     cell.subjectId === 'es:yo' && cell.profileId === 'es:european');
   assert.ok(present);
   assert.deepEqual(content.cells[present.id]?.glosses, ['I have']);
-  for (const name of ['distrinar', 'paramitigar', 'autoheredar']) {
+  for (const name of ['distrinar', 'paramitigar', 'autoheredar', 'anser']) {
     assert.ok(!bundledData.catalogue.some(entry => entry.infinitive === name));
   }
 });
@@ -250,13 +250,7 @@ test('production bundle loads all included tables in source frequency order offl
     const { detail, content } = await bundledData.loadEntry(item.id, 'en');
     assert.equal(detail.entryId, item.id);
     assert.equal(content.entryId, item.id);
-    if (detail.cells.length === 0) {
-      // Anser is intentionally retained in the inventory while its unsupported
-      // fallback paradigm is suppressed; it must not acquire invented forms.
-      assert.equal(item.id, 'es:entry-00638');
-      assert.deepEqual(content.cells, {});
-      continue;
-    }
+    assert.ok(detail.cells.length > 0);
     assert.ok(detail.cells.length <= bundledData.build.requiredUses.length);
     assert.equal(new Set(detail.cells.map(cell => cell.id)).size, detail.cells.length);
     for (const cell of detail.cells) {
