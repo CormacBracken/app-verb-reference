@@ -13,6 +13,20 @@ export interface DisplayGroup {
 const sameAlternatives = (left: readonly string[], right: readonly string[]) =>
   left.length === right.length && left.every((alternative, index) => alternative === right[index]);
 const sameUse = (left: Cell, right: Cell) => left.useId === right.useId;
+const subjectlessUses = new Set<Id>([
+  'es:use-264', 'es:use-265', 'es:use-266', 'es:use-267', 'es:use-268', 'es:use-269',
+  'es:use-270', 'es:use-271', 'es:use-272', 'es:use-273', 'es:use-274', 'es:use-275',
+  'es:use-276', 'es:use-277', 'es:use-278', 'es:use-279',
+]);
+// These explanations describe a missing dedicated construction, not a missing
+// form for a subject. Keep other subjectless grammatical absences visible.
+const subjectlessNotes = new Set([
+  'In this lexical use the verb has a grammatical subject; no dedicated subjectless impersonal form applies. An omitted or generic subject is still a subject.',
+  'In the selected ordinary personal use a grammatical subject applies; no dedicated subjectless form is assigned.',
+  'The selected personal pronominal sense has a grammatical subject and an agreeing clitic; an omitted or generic subject still counts as a subject.',
+  'No dedicated subjectless inflection is recorded for this lexical use. Ordinary finite uses can omit their subject; productive impersonal se constructions are outside this record’s scope.',
+  'Repenting has a grammatical subject, with a matching pronominal clitic; this entry has no dedicated subjectless impersonal use. An omitted or generic subject still counts as a subject.',
+]);
 export function groupCells(cells: readonly Cell[], content: ContentPack, preferences: Preferences): DisplayGroup[] {
   const selected = cells.filter(cell =>
     preferences.categoryIds.includes(cell.categoryId) && (!cell.profileId || cell.profileId === preferences.profileId));
@@ -23,6 +37,13 @@ export function groupCells(cells: readonly Cell[], content: ContentPack, prefere
     const meanings = content.cells[cell.id];
     if (cell.realization.kind === 'absence') {
       const absenceExplanation = meanings?.absenceExplanation?.trim();
+      if (!cell.subjectId && subjectlessUses.has(cell.useId) && absenceExplanation && subjectlessNotes.has(absenceExplanation)) continue;
+      if (content.entryId === 'es:entry-07412' && cell.subjectId &&
+          (cell.categoryId === 'es:affirmative-command' || cell.categoryId === 'es:negative-command') &&
+          absenceExplanation) {
+        groups.push({ categoryId: cell.categoryId, cells: [cell], alternatives: ['–'], glossesByCell: {} });
+        continue;
+      }
       if (absenceExplanation) groups.push({ categoryId: cell.categoryId, cells: [cell], alternatives: [], glossesByCell: {}, absenceExplanation });
       continue;
     }

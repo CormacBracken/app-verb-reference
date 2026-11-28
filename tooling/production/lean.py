@@ -217,6 +217,13 @@ def _form_only_candidate(record, requirements, templates=None):
         category = use['categoryId'].split(':')[-1]
         subject = use.get('subjectId', '').split(':')[-1]
         if not subject and category not in nonfinite:
+            # The source form-only paradigm omits existential haber; the
+            # separately documented construction is retained in difficult.py.
+            if record.get('lemma') == 'haber' and category == 'present':
+                identity = cell_id(record['entry_id'], use['useId'])
+                cells.append(dict(use, id=identity,
+                                  realization={'kind': 'forms', 'alternatives': ['hay']}))
+                contents[identity] = {'glosses': ['there is; there are']}
             continue
         supplied = record['forms'].get(category)
         alternatives = supplied.get(subject) if isinstance(supplied, dict) else supplied

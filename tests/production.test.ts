@@ -109,7 +109,7 @@ test('application lookup exposes generated regular and irregular representatives
   assert.deepEqual(ir.content.cells[preterite.id]?.glosses, ['I went']);
 });
 
-test('application lookup exposes generated pronominal forms and absence without provenance labels', async () => {
+test('application lookup exposes generated pronominal forms without note-only cells or provenance labels', async () => {
   const app = await createApplication(bundledData, memoryDevice(), localizedText);
   app.setQuery('DEBATIRSE');
   assert.deepEqual(app.snapshot().entries.map(entry => entry.id), ['es:entry-02745']);
@@ -121,7 +121,7 @@ test('application lookup exposes generated pronominal forms and absence without 
   assert.deepEqual(present.glossesByCell[present.cells[0]!.id],
     ['I struggle in making a decision']);
   assert.ok(state.groups.some(group => group.alternatives.includes('debatiéndose')));
-  assert.ok(state.groups.some(group => group.absenceExplanation));
+  assert.ok(state.groups.every(group => !group.absenceExplanation));
   assert.ok(!('provenance' in state));
   assert.ok(!/generated|draft/i.test(JSON.stringify(state)));
 
@@ -172,7 +172,7 @@ test('bundled partial records keep forms and explanations while empty selections
   await app.toggleEntry('es:entry-07412');
   const state = app.snapshot();
   assert.ok(state.groups.some(group => group.alternatives.includes('puedo')));
-  assert.ok(state.groups.some(group => group.absenceExplanation));
+  assert.ok(state.groups.some(group => group.alternatives.includes('–')));
   assert.ok(state.groups.every(group => group.alternatives.length > 0 || group.absenceExplanation));
   await app.savePreferences({ ...state.preferences, categoryIds: [] });
   const empty = app.snapshot();
@@ -341,13 +341,61 @@ test('bundled restricted uses retain weather meanings and explanations on their 
 
   const pronominal = await bundledData.loadEntry('es:entry-00879', 'en');
   const pronominalGroups = groupCells(pronominal.detail.cells, pronominal.content, { ...defaults(bundledData.build), categoryIds: ['es:present', 'es:imperfect'] });
-  const absences = pronominalGroups.filter(g => g.absenceExplanation);
-  assert.equal(absences.length, 2);
-  for (const group of absences) {
-    assert.equal(group.cells.length, 1);
-    assert.equal(group.cells[0]?.subjectId, undefined);
-    assert.deepEqual(group.alternatives, []);
-    assert.match(group.absenceExplanation!, /no dedicated subjectless impersonal use/);
+  assert.ok(pronominalGroups.every(group => !group.absenceExplanation));
+  const note = pronominal.detail.cells.find(cell => !cell.subjectId && cell.categoryId === 'es:present')!;
+  for (const explanation of [
+    'In this lexical use the verb has a grammatical subject; no dedicated subjectless impersonal form applies. An omitted or generic subject is still a subject.',
+    'In the selected ordinary personal use a grammatical subject applies; no dedicated subjectless form is assigned.',
+    'The selected personal pronominal sense has a grammatical subject and an agreeing clitic; an omitted or generic subject still counts as a subject.',
+    'No dedicated subjectless inflection is recorded for this lexical use. Ordinary finite uses can omit their subject; productive impersonal se constructions are outside this record’s scope.',
+  ]) {
+    const noteContent = { ...pronominal.content, cells: { [note.id]: { glosses: [], absenceExplanation: explanation } } };
+    assert.deepEqual(groupCells([note], noteContent, { ...defaults(bundledData.build), categoryIds: ['es:present'] }), []);
+  }
+  const differentUse = { ...note, useId: 'es:other-use' as Id };
+  assert.ok(groupCells([differentUse], pronominal.content, { ...defaults(bundledData.build), categoryIds: ['es:present'] })
+    .some(group => group.absenceExplanation));
+});
+
+test('poder command absences display in position as dashes for both profiles', async () => {
+  const { detail, content } = await bundledData.loadEntry('es:entry-07412', 'en');
+  for (const profileId of ['es:european', 'es:latin-american'] as const) {
+    const groups = groupCells(detail.cells, content, { ...defaults(bundledData.build), profileId,
+      categoryIds: ['es:affirmative-command', 'es:negative-command'] });
+    const expected = detail.cells.filter(cell => cell.profileId === profileId &&
+      (cell.categoryId === 'es:affirmative-command' || cell.categoryId === 'es:negative-command'));
+    assert.deepEqual(groups.map(group => group.cells[0]?.id), expected.map(cell => cell.id));
+    for (const group of groups) {
+      assert.deepEqual(group.alternatives, ['–']);
+      const subject = bundledData.build.subjects.find(item => item.id === group.cells[0]?.subjectId)!.label;
+      assert.equal(groupPresentation(group, bundledData.build.subjects).subject,
+        group.cells[0]?.subjectId === 'es:usted' ? `${subject} · formal singular` : subject);
+      assert.deepEqual(groupPresentation(group, bundledData.build.subjects).details, []);
+    }
+    const first = expected[0]!;
+    const noExplanation = { ...content, cells: { ...content.cells, [first.id]: { glosses: [] } } };
+    assert.ok(!groupCells(detail.cells, noExplanation, { ...defaults(bundledData.build), profileId,
+      categoryIds: ['es:affirmative-command', 'es:negative-command'] })
+      .some(group => group.cells.some(cell => cell.id === first.id)));
+    const validForm = { ...first, realization: { kind: 'forms' as const, alternatives: ['example'] } };
+    assert.deepEqual(groupCells([validForm], content, { ...defaults(bundledData.build), profileId,
+      categoryIds: ['es:affirmative-command', 'es:negative-command'] })[0]?.alternatives, ['example']);
+  }
+});
+
+test('display retains meaningful subjectless forms and valid haber and llover commands', async () => {
+  for (const [lemma, category, form] of [
+    ['hacer', 'es:present', 'hace'], ['llover', 'es:present', 'llueve'],
+    ['haber', 'es:present', 'hay'], ['hacer', 'es:infinitive', 'hacer'],
+    ['hacer', 'es:gerund', 'haciendo'], ['hacer', 'es:participle', 'hecho'],
+    ['hacer', 'es:compound-infinitive', 'haber hecho'], ['hacer', 'es:compound-gerund', 'habiendo hecho'],
+    ['haber', 'es:affirmative-command', 'he'], ['llover', 'es:affirmative-command', 'llueve'],
+  ]) {
+    const entry = bundledData.catalogue.find(item => item.infinitive === lemma);
+    assert.ok(entry);
+    const { detail, content } = await bundledData.loadEntry(entry.id, 'en');
+    const groups = groupCells(detail.cells, content, { ...defaults(bundledData.build), categoryIds: [category as Id] });
+    assert.ok(groups.some(group => group.alternatives.includes(form!)), `${lemma}: ${category} ${form}`);
   }
 });
 
