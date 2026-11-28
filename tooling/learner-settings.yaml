@@ -1,0 +1,301 @@
+appId: com.verbref.spanish
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "open-settings"
+    timeout: 60000
+- assertVisible:
+    id: "current-profile"
+    text: "European Spanish"
+
+# Defaults and Done dismissal.
+- tapOn:
+    id: "open-settings"
+- assertVisible:
+    id: "settings-dialog"
+- assertVisible:
+    id: "profile-es:european"
+    selected: true
+- assertVisible:
+    id: "profile-es:latin-american"
+    selected: false
+- assertVisible:
+    id: "preset-es:common"
+    selected: true
+- assertVisible:
+    id: "preset-es:all"
+    selected: false
+- assertVisible:
+    id: "preset-custom"
+    selected: false
+- assertVisible:
+    id: "toggle-glosses"
+    text: "Show English glosses"
+    checked: true
+- tapOn:
+    id: "toggle-glosses"
+- assertVisible:
+    id: "toggle-glosses"
+    text: "Show English glosses"
+    checked: false
+- tapOn:
+    id: "settings-done"
+- assertNotVisible:
+    id: "settings-dialog"
+
+# Outside dismissal keeps the immediately applied gloss change.
+- tapOn:
+    id: "open-settings"
+- assertVisible:
+    id: "toggle-glosses"
+    text: "Show English glosses"
+    checked: false
+- tapOn:
+    point: "50%,5%"
+- assertNotVisible:
+    id: "settings-dialog"
+
+# Android Back dismissal.
+- tapOn:
+    id: "open-settings"
+- assertVisible:
+    id: "settings-dialog"
+- back
+- assertNotVisible:
+    id: "settings-dialog"
+
+# Both named presets and an individual category produce observable control state.
+- tapOn:
+    id: "open-settings"
+- tapOn:
+    id: "preset-es:all"
+- assertVisible:
+    id: "preset-es:all"
+    selected: true
+- assertVisible:
+    id: "preset-es:common"
+    selected: false
+- tapOn:
+    id: "preset-es:common"
+- assertVisible:
+    id: "preset-es:common"
+    selected: true
+- scrollUntilVisible:
+    element:
+      id: "category-es:imperfect-subjunctive"
+    direction: DOWN
+- tapOn:
+    id: "category-es:imperfect-subjunctive"
+- assertVisible:
+    id: "category-es:imperfect-subjunctive"
+    checked: true
+- scrollUntilVisible:
+    element:
+      id: "preset-custom"
+    direction: UP
+- assertVisible:
+    id: "preset-custom"
+    selected: true
+- assertVisible:
+    id: "preset-es:common"
+    selected: false
+- tapOn:
+    id: "preset-custom"
+- scrollUntilVisible:
+    element:
+      id: "category-es:imperfect-subjunctive"
+    direction: DOWN
+- assertVisible:
+    id: "category-es:imperfect-subjunctive"
+    checked: true
+
+# Save nondefault settings.
+- scrollUntilVisible:
+    element:
+      id: "profile-es:latin-american"
+    direction: UP
+- tapOn:
+    id: "profile-es:latin-american"
+- assertVisible:
+    id: "profile-es:latin-american"
+    selected: true
+- assertVisible: "Latin American Spanish · Rioplatense"
+- tapOn:
+    id: "settings-done"
+- assertNotVisible:
+    id: "settings-dialog"
+- assertVisible:
+    id: "current-profile"
+    text: "Latin American Spanish · Rioplatense"
+
+# Expand a real production entry, then relaunch without clearing data.
+- tapOn:
+    id: "verb-search"
+- inputText: "hacer"
+- hideKeyboard
+- assertVisible:
+    id: "entry-es:entry-05700"
+- tapOn:
+    id: "entry-es:entry-05700"
+- extendedWaitUntil:
+    visible: "hago"
+    timeout: 60000
+
+# An individual category changes the expanded forms without Done.
+- tapOn:
+    id: "open-settings"
+- scrollUntilVisible:
+    element:
+      id: "category-es:present"
+    direction: DOWN
+- assertVisible:
+    id: "category-es:present"
+    checked: true
+- tapOn:
+    id: "category-es:present"
+- assertVisible:
+    id: "category-es:present"
+    checked: false
+- tapOn:
+    point: "50%,5%"
+- assertNotVisible:
+    id: "settings-dialog"
+- assertNotVisible: "hago"
+- scrollUntilVisible:
+    element:
+      text: "hice"
+    direction: DOWN
+- tapOn:
+    id: "open-settings"
+- scrollUntilVisible:
+    element:
+      id: "category-es:present"
+    direction: DOWN
+- tapOn:
+    id: "category-es:present"
+- assertVisible:
+    id: "category-es:present"
+    checked: true
+- tapOn:
+    point: "50%,5%"
+- scrollUntilVisible:
+    element:
+      text: "hago"
+    direction: UP
+
+# Gloss visibility changes the expanded English lines without Done.
+- tapOn:
+    id: "open-settings"
+- scrollUntilVisible:
+    element:
+      id: "toggle-glosses"
+    direction: UP
+- assertVisible:
+    id: "toggle-glosses"
+    text: "Show English glosses"
+    checked: false
+- tapOn:
+    id: "toggle-glosses"
+- assertVisible:
+    id: "toggle-glosses"
+    text: "Show English glosses"
+    checked: true
+- tapOn:
+    point: "50%,5%"
+- assertVisible: "yo: I do"
+- tapOn:
+    id: "open-settings"
+- scrollUntilVisible:
+    element:
+      id: "toggle-glosses"
+    direction: UP
+- tapOn:
+    id: "toggle-glosses"
+- assertVisible:
+    id: "toggle-glosses"
+    text: "Show English glosses"
+    checked: false
+- tapOn:
+    point: "50%,5%"
+- assertNotVisible: "yo: I do"
+
+# Regional profile changes the expanded forms without Done.
+- tapOn:
+    id: "open-settings"
+- scrollUntilVisible:
+    element:
+      id: "profile-es:european"
+    direction: UP
+- tapOn:
+    id: "profile-es:european"
+- tapOn:
+    point: "50%,5%"
+- assertVisible:
+    id: "current-profile"
+    text: "European Spanish"
+- assertVisible: "haces"
+- assertNotVisible: "hacés"
+- tapOn:
+    id: "open-settings"
+- tapOn:
+    id: "profile-es:latin-american"
+- tapOn:
+    point: "50%,5%"
+- assertVisible:
+    id: "current-profile"
+    text: "Latin American Spanish · Rioplatense"
+- assertVisible: "hacés"
+- assertNotVisible: "haces"
+
+# Relaunch persists settings but resets the search and expanded entry.
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible:
+      id: "open-settings"
+    timeout: 60000
+- assertVisible:
+    id: "current-profile"
+    text: "Latin American Spanish · Rioplatense"
+- assertVisible:
+    id: "entry-es:entry-09157"
+- assertNotVisible: "hago"
+
+# Persisted profile, Custom selection, categories and gloss state remain on the controls.
+- tapOn:
+    id: "open-settings"
+- assertVisible:
+    id: "profile-es:latin-american"
+    selected: true
+- assertVisible:
+    id: "preset-custom"
+    selected: true
+- assertVisible:
+    id: "preset-es:all"
+    selected: false
+- scrollUntilVisible:
+    element:
+      id: "toggle-glosses"
+    direction: DOWN
+- assertVisible:
+    id: "toggle-glosses"
+    text: "Show English glosses"
+    checked: false
+- scrollUntilVisible:
+    element:
+      id: "category-es:imperfect-subjunctive"
+    direction: DOWN
+- assertVisible:
+    id: "category-es:imperfect-subjunctive"
+    checked: true
+- scrollUntilVisible:
+    element:
+      id: "category-es:present"
+    direction: UP
+- assertVisible:
+    id: "category-es:present"
+    checked: true
+- tapOn:
+    id: "settings-done"

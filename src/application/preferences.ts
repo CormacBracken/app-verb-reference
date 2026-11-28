@@ -13,9 +13,18 @@ export interface DeviceAdapter {
   writePreferences(key: string, value: string): Promise<void>;
   locales(): readonly string[];
 }
+const sameIds = (left: readonly Id[], right: readonly Id[]) =>
+  left.length === right.length && left.every(id => right.includes(id));
+export function customTensePresetId(build: BuildDefinition): Id {
+  return `${build.targetLanguage}:custom` as Id;
+}
+export function deriveTensePresetId(build: BuildDefinition, categoryIds: readonly Id[]): Id {
+  return build.presets.find(preset => sameIds(preset.categoryIds, categoryIds))?.id ?? customTensePresetId(build);
+}
 export function defaults(build: BuildDefinition): Preferences {
+  const categoryIds = [...build.defaults.categoryIds];
   return { version: 1, targetLanguage: build.targetLanguage, profileId: build.defaults.profileId,
-    categoryIds: [...build.defaults.categoryIds], showGlosses: true, userLanguageMode: { kind: 'device' } };
+    categoryIds, showGlosses: true, userLanguageMode: { kind: 'device' } };
 }
 export function resolveLanguage(prefs: Preferences, build: BuildDefinition, locales: readonly string[]): string {
   if (prefs.userLanguageMode.kind === 'explicit') return prefs.userLanguageMode.locale;
@@ -37,7 +46,7 @@ export function recoverPreferences(raw: string | null, build: BuildDefinition): 
       !('categoryIds' in p) || !Array.isArray(p.categoryIds) || !p.categoryIds.every(c => typeof c === 'string') ||
       !('showGlosses' in p) || typeof p.showGlosses !== 'boolean' ||
       !('userLanguageMode' in p) || !p.userLanguageMode || typeof p.userLanguageMode !== 'object') throw new Error('Unreadable preferences');
-    const categoryIds = p.categoryIds;
+    const storedCategoryIds = p.categoryIds;
     const mode = p.userLanguageMode;
     if (!('kind' in mode) || (mode.kind !== 'device' && mode.kind !== 'explicit') ||
       (mode.kind === 'explicit' && (!('locale' in mode) || typeof mode.locale !== 'string'))) throw new Error('Unreadable language mode');
@@ -48,9 +57,10 @@ export function recoverPreferences(raw: string | null, build: BuildDefinition): 
       userLanguageMode = { kind: 'explicit', locale: unavailable ? 'en' : mode.locale };
     }
     const profile = 'profileId' in p ? p.profileId : undefined;
+    const categoryIds = build.categories.filter(category => storedCategoryIds.includes(category.id)).map(category => category.id);
     return { preferences: { ...defaults(build),
       profileId: build.profiles.find(v => v.id === profile)?.id ?? build.defaults.profileId,
-      categoryIds: build.categories.filter(c => categoryIds.includes(c.id)).map(c => c.id),
+      categoryIds,
       showGlosses: p.showGlosses,
       userLanguageMode,
     }, notice: unavailable ? 'languageReset' : undefined };

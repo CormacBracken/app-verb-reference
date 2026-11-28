@@ -2,19 +2,23 @@ import { useEffect, useReducer } from 'react';
 import { FlatList, Modal, Text, TextInput, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import type { Application } from '../application/index.ts';
+import { customTensePresetId, deriveTensePresetId } from '../application/preferences.ts';
 import type { BuildDefinition, Id } from '../linguistic/contracts.ts';
 import type { LocalizedText, TextKey } from '../text/index.ts';
 import { groupDetailLines } from './presentation.ts';
 import { settingsModalVisibility } from './settingsModal.ts';
 
-const sameIds = (left: readonly string[], right: readonly string[]) =>
-  left.length === right.length && left.every(id => right.includes(id));
 export function ReferenceScreen({ application, build, text }: { application?: Application; build: BuildDefinition; text: LocalizedText }) {
   const [, render] = useReducer(n => n + 1, 0);
   const [settingsVisible, updateSettings] = useReducer(settingsModalVisibility, false);
   useEffect(() => application?.subscribe(render), [application]);
   const state = application?.snapshot();
   const t = (key: TextKey) => text.get(key, state?.userLanguage ?? 'en');
+  const activeProfile = build.profiles.find(profile => profile.id === state?.preferences.profileId);
+  const customPresetId = customTensePresetId(build);
+  const selectedPresetId = state ?
+    deriveTensePresetId(build, state.preferences.categoryIds) : undefined;
+  const customSelected = selectedPresetId === customPresetId;
   const toggleCategory = (categoryId: Id) => {
     if (!state) return;
     const selected = new Set(state.preferences.categoryIds);
@@ -36,6 +40,9 @@ export function ReferenceScreen({ application, build, text }: { application?: Ap
     <Text style={styles.fixture}>{build.fixture ? t('fixture') : t('corpus')}</Text>
     <TextInput testID="verb-search" accessibilityLabel={t('search')} placeholder={t('search')} style={styles.search}
       value={state?.query ?? ''} onChangeText={value => application?.setQuery(value)} autoCapitalize="none" />
+    {activeProfile && <Text testID="current-profile" style={styles.currentProfile}>
+      {t(activeProfile.headingKey as TextKey)}
+    </Text>}
     {state && <Modal visible={settingsVisible} transparent animationType="fade" statusBarTranslucent
       onRequestClose={() => updateSettings('back')}>
       <View style={styles.modalRoot}>
@@ -63,11 +70,12 @@ export function ReferenceScreen({ application, build, text }: { application?: Ap
                 </Pressable>;
               })}
             </View>
+            <Text style={styles.settingNote}>{t('latinAmericanNote')}</Text>
             <Text style={styles.settingLabel}>{t('tenses')}</Text>
             <View style={styles.choices}>
               {build.presets.map(preset => {
-                const selected = sameIds(state.preferences.categoryIds, preset.categoryIds);
-                const label = preset.id === 'es:all' ? t('allTenses') : t('commonTenses');
+                const selected = selectedPresetId === preset.id;
+                const label = preset.id === `${build.targetLanguage}:all` ? t('allTenses') : t('commonTenses');
                 return <Pressable key={preset.id} testID={`preset-${preset.id}`} accessibilityRole="button"
                   accessibilityState={{ selected }} onPress={() => { void application?.savePreferences({
                     ...state.preferences, categoryIds: [...preset.categoryIds] }); }}
@@ -75,13 +83,24 @@ export function ReferenceScreen({ application, build, text }: { application?: Ap
                   <Text style={[styles.choiceText, selected && styles.choiceTextSelected]}>{label}</Text>
                 </Pressable>;
               })}
-              <Pressable testID="toggle-glosses" accessibilityRole="button"
+              <Pressable testID="preset-custom" accessibilityRole="button"
+                accessibilityState={{ selected: customSelected }}
+                onPress={() => { void application?.savePreferences({
+                  ...state.preferences }); }}
+                style={[styles.choice, customSelected && styles.choiceSelected]}>
+                <Text style={[styles.choiceText, customSelected && styles.choiceTextSelected]}>{t('customTenses')}</Text>
+              </Pressable>
+            </View>
+            <Text style={styles.settingLabel}>{t('glosses')}</Text>
+            <View style={styles.choices}>
+              <Pressable testID="toggle-glosses" accessibilityRole="switch"
+                accessibilityLabel={t('showGlosses')}
                 accessibilityState={{ checked: state.preferences.showGlosses }}
                 onPress={() => { void application?.savePreferences({
                   ...state.preferences, showGlosses: !state.preferences.showGlosses }); }}
                 style={[styles.choice, state.preferences.showGlosses && styles.choiceSelected]}>
                 <Text style={[styles.choiceText, state.preferences.showGlosses && styles.choiceTextSelected]}>
-                  {state.preferences.showGlosses ? t('hideGlosses') : t('showGlosses')}
+                  {t('showGlosses')}
                 </Text>
               </Pressable>
             </View>
@@ -89,8 +108,9 @@ export function ReferenceScreen({ application, build, text }: { application?: Ap
             <View style={styles.choices}>
               {build.categories.map(category => {
                 const selected = state.preferences.categoryIds.includes(category.id);
-                return <Pressable key={category.id} testID={`category-${category.id}`} accessibilityRole="button"
-                  accessibilityState={{ selected }} onPress={() => toggleCategory(category.id)}
+                return <Pressable key={category.id} testID={`category-${category.id}`} accessibilityRole="checkbox"
+                  accessibilityLabel={t(category.headingKey as TextKey)}
+                  accessibilityState={{ checked: selected }} onPress={() => toggleCategory(category.id)}
                   style={[styles.choice, selected && styles.choiceSelected]}>
                   <Text style={[styles.choiceText, selected && styles.choiceTextSelected]}>{t(category.headingKey as TextKey)}</Text>
                 </Pressable>;
@@ -139,7 +159,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12, borderWidth: 1, borderColor: '#8a9c98', borderRadius: 24 },
   settingsButtonText: { fontSize: 13, fontWeight: '600', color: '#173a38' },
   fixture: { fontSize: 13, color: '#635132', marginVertical: 12 },
-  search: { padding: 14, borderWidth: 1, borderColor: '#617976', borderRadius: 8, marginBottom: 12 },
+  search: { padding: 14, borderWidth: 1, borderColor: '#617976', borderRadius: 8, marginBottom: 4 },
+  currentProfile: { fontSize: 13, color: '#4f615e', marginBottom: 12 },
   list: { flex: 1 },
   modalRoot: { flex: 1, justifyContent: 'center', padding: 20, backgroundColor: '#152b1d66' },
   dialog: { width: '100%', maxWidth: 420, maxHeight: '85%', alignSelf: 'center', padding: 18,
