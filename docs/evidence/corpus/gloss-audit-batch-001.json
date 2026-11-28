@@ -1,0 +1,1640 @@
+{
+  "batch": 1,
+  "selection": "first 100 non-empty entry meaning records in corpus/lean/full.json order (CORPES frequency order)",
+  "manifest_sha256": "9a1f1c506bac9db8281ca2ed603adb4abe44b7fbe36f0b21ee474eb4ecadf855",
+  "range": {
+    "first_id": "es:entry-09157",
+    "first_lemma": "ser",
+    "last_id": "es:entry-05310",
+    "last_lemma": "expresar"
+  },
+  "workload": {
+    "manifest_entries": 10287,
+    "glossed_entry_records": 5997,
+    "distinct_gloss_texts": 5790,
+    "screened_entry_records": 100,
+    "distinct_gloss_texts_in_batch": 100,
+    "remaining_glossed_entry_records": 5897,
+    "distinct_gloss_texts_not_in_batch": 5690,
+    "missing_gloss_entries": 4290,
+    "over_50_characters_in_batch": 20
+  },
+  "records": [
+    {
+      "id": "es:entry-09157",
+      "lemma": "ser",
+      "original_meaning": "to be (identity, classification, characteristics or event time/location); also the passive auxiliary; to be late (impersonal chronological time)",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 144,
+      "audit_reason": "over 50 characters; inspect for explanation or examples",
+      "candidate_safe_rule": "Remove only exact parenthetical subject qualification if independently verified; retain lexical sense",
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-09734",
+      "lemma": "tener",
+      "original_meaning": "to have; to possess",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 19,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-05139",
+      "lemma": "estar",
+      "original_meaning": "to be (state, condition or location); some states are lasting, so this does not simply mean temporary being; to be cloudy (impersonal weather)",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 142,
+      "audit_reason": "over 50 characters; inspect for explanation or examples",
+      "candidate_safe_rule": "Remove only exact parenthetical subject qualification if independently verified; retain lexical sense",
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-07412",
+      "lemma": "poder",
+      "original_meaning": "to be able to; can (ability, permission or possibility according to context); to be possible (before a subjectless infinitive, exemplified by impersonal haber)",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 159,
+      "audit_reason": "over 50 characters; inspect for explanation or examples",
+      "candidate_safe_rule": "Remove only exact parenthetical subject qualification if independently verified; retain lexical sense",
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-05700",
+      "lemma": "hacer",
+      "original_meaning": "to do; to make",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 14,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-05694",
+      "lemma": "haber",
+      "original_meaning": "to have (auxiliary)",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 19,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": "Remove only exact parenthetical subject qualification if independently verified; retain lexical sense",
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-02771",
+      "lemma": "decir",
+      "original_meaning": "to say or tell something; to state",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 34,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-02737",
+      "lemma": "dar",
+      "original_meaning": "to give something (to someone); to give out",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 43,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": "Remove only exact parenthetical subject qualification if independently verified; retain lexical sense",
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-06269",
+      "lemma": "ir",
+      "original_meaning": "to go",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 5,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-02747",
+      "lemma": "deber",
+      "original_meaning": "must, need to, or have to do something; indicates obligation or requirement",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": {
+          "savedDecision": true,
+          "shortMeaningSource": "saved-decision",
+          "umansDraft": false,
+          "wiktionary": true
+        }
+      },
+      "character_count": 75,
+      "audit_reason": "over 50 characters; inspect for explanation or examples",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-10138",
+      "lemma": "ver",
+      "original_meaning": "to see; to spot (perceive with the eyes)",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 40,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": "Remove only exact parenthetical subject qualification if independently verified; retain lexical sense",
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-06452",
+      "lemma": "llegar",
+      "original_meaning": "to arrive (get to)",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 18,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": "Remove only exact parenthetical subject qualification if independently verified; retain lexical sense",
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-07169",
+      "lemma": "pasar",
+      "original_meaning": "to pass; to hand something to someone",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 37,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-07860",
+      "lemma": "querer",
+      "original_meaning": "to want or desire to do something",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 33,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-04510",
+      "lemma": "encontrar",
+      "original_meaning": "to find, encounter, come across",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 31,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-09070",
+      "lemma": "seguir",
+      "original_meaning": "to follow",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 9,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-06454",
+      "lemma": "llevar",
+      "original_meaning": "to take somewhere",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 17,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-07963",
+      "lemma": "realizar",
+      "original_meaning": "to carry out; perform; conduct; implement",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 41,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-08999",
+      "lemma": "saber",
+      "original_meaning": "to know or understand a fact",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": {
+          "englishSource": "short-meaning-review",
+          "savedDecision": true,
+          "shortMeaningSource": "saved-decision",
+          "umansDraft": false,
+          "wiktionary": true
+        }
+      },
+      "character_count": 28,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-02849",
+      "lemma": "dejar",
+      "original_meaning": "to leave (to place)",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 19,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": "Remove only exact parenthetical subject qualification if independently verified; retain lexical sense",
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-07663",
+      "lemma": "presentar",
+      "original_meaning": "to introduce (someone), to acquaint",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 35,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": "Remove only exact parenthetical subject qualification if independently verified; retain lexical sense",
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-02452",
+      "lemma": "contar",
+      "original_meaning": "to tell (a story); narrate",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 26,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": "Remove only exact parenthetical subject qualification if independently verified; retain lexical sense",
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-09951",
+      "lemma": "tratar",
+      "original_meaning": "to treat (handle, behave toward in a specific way)",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 50,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": "Remove only exact parenthetical subject qualification if independently verified; retain lexical sense",
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-07275",
+      "lemma": "permitir",
+      "original_meaning": "to allow or permit someone to do something",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 42,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-07441",
+      "lemma": "poner",
+      "original_meaning": "to put or place something in a position",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 39,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-02416",
+      "lemma": "conocer",
+      "original_meaning": "to know a person or place; to be familiar or acquainted with someone or something",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 81,
+      "audit_reason": "over 50 characters; inspect for explanation or examples",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-07855",
+      "lemma": "quedar",
+      "original_meaning": "to remain; to be left",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 21,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-05300",
+      "lemma": "explicar",
+      "original_meaning": "to explain something",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 20,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-09804",
+      "lemma": "tomar",
+      "original_meaning": "to take or grab something, often putting it under physical control",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 66,
+      "audit_reason": "over 50 characters; inspect for explanation or examples",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-02426",
+      "lemma": "considerar",
+      "original_meaning": "to consider, regard, view, or see something/someone",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 51,
+      "audit_reason": "over 50 characters; inspect for explanation or examples",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-09828",
+      "lemma": "trabajar",
+      "original_meaning": "to work",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 7,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-02644",
+      "lemma": "creer",
+      "original_meaning": "to believe (accept as true)",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 27,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": "Remove only exact parenthetical subject qualification if independently verified; retain lexical sense",
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-05698",
+      "lemma": "hablar",
+      "original_meaning": "to speak; to talk",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 17,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-09179",
+      "lemma": "señalar",
+      "original_meaning": "to show, indicate, or point out something",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 41,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-07152",
+      "lemma": "parecer",
+      "original_meaning": "to seem (to be something); copulative stative",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": {
+          "savedDecision": true,
+          "shortMeaningSource": "saved-decision",
+          "umansDraft": false,
+          "wiktionary": true
+        }
+      },
+      "character_count": 45,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": "Remove only exact parenthetical subject qualification if independently verified; retain lexical sense",
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-06569",
+      "lemma": "mantener",
+      "original_meaning": "to keep something in a state or condition",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 41,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-05270",
+      "lemma": "existir",
+      "original_meaning": "to exist",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 8,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-08096",
+      "lemma": "recibir",
+      "original_meaning": "to receive or get something",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 27,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-01740",
+      "lemma": "buscar",
+      "original_meaning": "to look or search for something",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 31,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-00920",
+      "lemma": "asegurar",
+      "original_meaning": "to ensure or guarantee something",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 32,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-10225",
+      "lemma": "vivir",
+      "original_meaning": "to live (be alive or reside)",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 28,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": "Remove only exact parenthetical subject qualification if independently verified; retain lexical sense",
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-06464",
+      "lemma": "lograr",
+      "original_meaning": "to achieve, manage to, or pull off doing something",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 50,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-05081",
+      "lemma": "esperar",
+      "original_meaning": "to wait, wait (for something/someone)",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 37,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": "Remove only exact parenthetical subject qualification if independently verified; retain lexical sense",
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-06447",
+      "lemma": "llamar",
+      "original_meaning": "to call someone; to summon or telephone someone",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 47,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-09018",
+      "lemma": "salir",
+      "original_meaning": "to go out, leave, depart, head out",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 34,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-10239",
+      "lemma": "volver",
+      "original_meaning": "to return or go back (to a place or state)",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 42,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": "Remove only exact parenthetical subject qualification if independently verified; retain lexical sense",
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-05567",
+      "lemma": "ganar",
+      "original_meaning": "to win (a game, contest, or prize)",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 34,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": "Remove only exact parenthetical subject qualification if independently verified; retain lexical sense",
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-07229",
+      "lemma": "pensar",
+      "original_meaning": "to think; to ponder",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 19,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-06823",
+      "lemma": "mostrar",
+      "original_meaning": "to show (cause someone to see something)",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 40,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": "Remove only exact parenthetical subject qualification if independently verified; retain lexical sense",
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-02252",
+      "lemma": "comenzar",
+      "original_meaning": "to begin; to commence",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 21,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-10131",
+      "lemma": "venir",
+      "original_meaning": "to come (move toward the speaker or a stated destination)",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 57,
+      "audit_reason": "over 50 characters; inspect for explanation or examples",
+      "candidate_safe_rule": "Remove only exact parenthetical subject qualification if independently verified; retain lexical sense",
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-07725",
+      "lemma": "producir",
+      "original_meaning": "to produce; to occur; to take place; to happen (reflexive)",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 58,
+      "audit_reason": "over 50 characters; inspect for explanation or examples",
+      "candidate_safe_rule": "Remove only exact parenthetical subject qualification if independently verified; retain lexical sense",
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-06323",
+      "lemma": "jugar",
+      "original_meaning": "to play; to risk; to take a chance; to play (an instrument)",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 59,
+      "audit_reason": "over 50 characters; inspect for explanation or examples",
+      "candidate_safe_rule": "Remove only exact parenthetical subject qualification if independently verified; retain lexical sense",
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-05948",
+      "lemma": "incluir",
+      "original_meaning": "to include; to enclose; to contain",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 34,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-10080",
+      "lemma": "utilizar",
+      "original_meaning": "to use or make use of something",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 31,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-05993",
+      "lemma": "indicar",
+      "original_meaning": "to indicate; to signal; to designate; to prescribe",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 50,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-06982",
+      "lemma": "ofrecer",
+      "original_meaning": "to offer; to offer up; to provide; to proffer",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 45,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-02540",
+      "lemma": "convertir",
+      "original_meaning": "to turn something into something; to cause something to become something (with en)",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 82,
+      "audit_reason": "over 50 characters; inspect for explanation or examples",
+      "candidate_safe_rule": "Remove only exact parenthetical subject qualification if independently verified; retain lexical sense",
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-00312",
+      "lemma": "afirmar",
+      "original_meaning": "to state or assert something",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 28,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-02642",
+      "lemma": "crear",
+      "original_meaning": "to create",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 9,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-07244",
+      "lemma": "perder",
+      "original_meaning": "to lose; to lose someone (by death); to waste; to lose; to be defeated; to be losing; to trail; to be down; to get lost; to go missing (reflexive); to miss; to miss out on (reflexive); to get lost; to go away (imperative dismissal)",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 231,
+      "audit_reason": "over 50 characters; inspect for explanation or examples",
+      "candidate_safe_rule": "Remove only exact parenthetical subject qualification if independently verified; retain lexical sense",
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-08167",
+      "lemma": "recordar",
+      "original_meaning": "to remember; to recollect; to remember (pronominal, with de); to remind",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 71,
+      "audit_reason": "over 50 characters; inspect for explanation or examples",
+      "candidate_safe_rule": "Remove only exact parenthetical subject qualification if independently verified; retain lexical sense",
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-09153",
+      "lemma": "sentir",
+      "original_meaning": "to feel; to regret; to feel or be sorry; to hear; to feel (an emotion or state; reflexive)",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 90,
+      "audit_reason": "over 50 characters; inspect for explanation or examples",
+      "candidate_safe_rule": "Remove only exact parenthetical subject qualification if independently verified; retain lexical sense",
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-04328",
+      "lemma": "empezar",
+      "original_meaning": "to start or begin (an action or event); to get started",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 54,
+      "audit_reason": "over 50 characters; inspect for explanation or examples",
+      "candidate_safe_rule": "Remove only exact parenthetical subject qualification if independently verified; retain lexical sense",
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-07205",
+      "lemma": "pedir",
+      "original_meaning": "to ask for something",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 20,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-03058",
+      "lemma": "desarrollar",
+      "original_meaning": "to develop (something)",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 22,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": "Remove only exact parenthetical subject qualification if independently verified; retain lexical sense",
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-05019",
+      "lemma": "escribir",
+      "original_meaning": "to write something",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 18,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-05598",
+      "lemma": "generar",
+      "original_meaning": "to generate, produce, or create (something); figuratively, to engender or cause",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 79,
+      "audit_reason": "over 50 characters; inspect for explanation or examples",
+      "candidate_safe_rule": "Remove only exact parenthetical subject qualification if independently verified; retain lexical sense",
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-03838",
+      "lemma": "destacar",
+      "original_meaning": "to emphasize, highlight, stress, point out, or single out",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 57,
+      "audit_reason": "over 50 characters; inspect for explanation or examples",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-02711",
+      "lemma": "cumplir",
+      "original_meaning": "to fulfil or meet a requirement, prerequisite, promise, or vow",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 62,
+      "audit_reason": "over 50 characters; inspect for explanation or examples",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-06046",
+      "lemma": "informar",
+      "original_meaning": "to inform (someone)",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 19,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": "Remove only exact parenthetical subject qualification if independently verified; retain lexical sense",
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-07164",
+      "lemma": "participar",
+      "original_meaning": "to participate, take part, or partake (in something)",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 52,
+      "audit_reason": "over 50 characters; inspect for explanation or examples",
+      "candidate_safe_rule": "Remove only exact parenthetical subject qualification if independently verified; retain lexical sense",
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-09745",
+      "lemma": "terminar",
+      "original_meaning": "to finish, end, terminate, or conclude (something or of an event)",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 65,
+      "audit_reason": "over 50 characters; inspect for explanation or examples",
+      "candidate_safe_rule": "Remove only exact parenthetical subject qualification if independently verified; retain lexical sense",
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-00060",
+      "lemma": "abrir",
+      "original_meaning": "to open or open up (something or itself)",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 40,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": "Remove only exact parenthetical subject qualification if independently verified; retain lexical sense",
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-05483",
+      "lemma": "formar",
+      "original_meaning": "to form or create (something)",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 29,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": "Remove only exact parenthetical subject qualification if independently verified; retain lexical sense",
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-05125",
+      "lemma": "establecer",
+      "original_meaning": "to establish something",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 22,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-06964",
+      "lemma": "obtener",
+      "original_meaning": "to obtain",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 9,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-10073",
+      "lemma": "usar",
+      "original_meaning": "to use",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 6,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-00358",
+      "lemma": "agregar",
+      "original_meaning": "to add",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 6,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-08148",
+      "lemma": "reconocer",
+      "original_meaning": "to recognize",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 12,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-05223",
+      "lemma": "evitar",
+      "original_meaning": "to avoid (something or doing something)",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 39,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": "Remove only exact parenthetical subject qualification if independently verified; retain lexical sense",
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-06897",
+      "lemma": "necesitar",
+      "original_meaning": "to need someone or something",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 28,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-08796",
+      "lemma": "resultar",
+      "original_meaning": "to turn out; to result; to end up",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 33,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-01802",
+      "lemma": "cambiar",
+      "original_meaning": "to change; to shift; to switch; to alter",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 40,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-06976",
+      "lemma": "ocurrir",
+      "original_meaning": "to happen, to occur",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 19,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-01500",
+      "lemma": "ayudar",
+      "original_meaning": "to help (someone) (to do something)",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 35,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": "Remove only exact parenthetical subject qualification if independently verified; retain lexical sense",
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-00435",
+      "lemma": "alcanzar",
+      "original_meaning": "to reach; to get to; to catch up with",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 37,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-02767",
+      "lemma": "decidir",
+      "original_meaning": "to decide; to make up one's mind; to choose to",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 46,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-00298",
+      "lemma": "afectar",
+      "original_meaning": "to affect; to have an effect on; to influence",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 45,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-04018",
+      "lemma": "dirigir",
+      "original_meaning": "to direct something",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 19,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-00694",
+      "lemma": "aparecer",
+      "original_meaning": "to appear, to turn up, to pop up, to come up",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 44,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-04805",
+      "lemma": "entender",
+      "original_meaning": "to understand; to fathom",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 24,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-08667",
+      "lemma": "representar",
+      "original_meaning": "to represent someone or something",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 33,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-02422",
+      "lemma": "conseguir",
+      "original_meaning": "to obtain or get something",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 26,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-04833",
+      "lemma": "entrar",
+      "original_meaning": "to enter or go in",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 17,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-06081",
+      "lemma": "iniciar",
+      "original_meaning": "to begin; to initiate (something)",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 33,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": "Remove only exact parenthetical subject qualification if independently verified; retain lexical sense",
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-02463",
+      "lemma": "continuar",
+      "original_meaning": "to continue, to carry on",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 24,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-00671",
+      "lemma": "anunciar",
+      "original_meaning": "to announce; to herald; to proclaim",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 35,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-07063",
+      "lemma": "pagar",
+      "original_meaning": "to pay (someone or something)",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 29,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": "Remove only exact parenthetical subject qualification if independently verified; retain lexical sense",
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    },
+    {
+      "id": "es:entry-05310",
+      "lemma": "expresar",
+      "original_meaning": "to express",
+      "source": {
+        "origin": "source",
+        "source_id": "conjugate-esp",
+        "source_version": "2.4.0",
+        "meaning_provenance": null
+      },
+      "character_count": 10,
+      "audit_reason": "screened; no automatic change proposed",
+      "candidate_safe_rule": null,
+      "uncertain": true,
+      "review_note": "No lexical rewrite accepted in this batch; review against cited lexical evidence before proposing a replacement."
+    }
+  ]
+}
