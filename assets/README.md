@@ -1,0 +1,1 @@
+`settings.png` is the Android Open Source Project settings icon, taken from the Android 37 SDK's `drawable-xxhdpi/ic_settings.png`. Copyright The Android Open Source Project; licensed under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).

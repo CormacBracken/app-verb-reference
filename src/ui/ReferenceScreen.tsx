@@ -1,5 +1,5 @@
 import { useEffect, useReducer } from 'react';
-import { FlatList, Modal, Text, TextInput, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { FlatList, Image, Modal, Text, TextInput, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import type { Application } from '../application/index.ts';
 import { chooseCustomTensePreset, chooseTensePreset, customTensePresetId, selectedTensePresetId,
@@ -30,7 +30,7 @@ export function ReferenceScreen({ application, build, text }: { application?: Ap
       {state && <Pressable testID="open-settings" accessibilityRole="button" accessibilityLabel={t('openSettings')}
         accessibilityState={{ expanded: settingsVisible }} onPress={() => updateSettings('open')}
         style={styles.settingsButton}>
-        <Text style={styles.settingsButtonIcon} accessible={false}>⚙</Text>
+        <Image source={require('../../assets/settings.png')} style={styles.settingsButtonIcon} accessible={false} />
       </Pressable>}
     </View>
     <TextInput testID="verb-search" accessibilityLabel={t('search')} placeholder={t('search')} style={styles.search}
@@ -149,9 +149,8 @@ const styles = StyleSheet.create({
   screen: { flex: 1, paddingHorizontal: 20, paddingTop: 48, paddingBottom: 24, backgroundColor: '#faf9f5' },
   titleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginBottom: 12 },
   title: { fontSize: 28, fontWeight: '700', color: '#173a38' },
-  settingsButton: { minWidth: 48, minHeight: 48, alignItems: 'center', justifyContent: 'center',
-    paddingHorizontal: 12, borderWidth: 1, borderColor: '#8a9c98', borderRadius: 24 },
-  settingsButtonIcon: { fontSize: 25, color: '#173a38' },
+  settingsButton: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
+  settingsButtonIcon: { width: 28, height: 28, tintColor: '#173a38' },
   search: { padding: 14, borderWidth: 1, borderColor: '#617976', borderRadius: 8, marginBottom: 4 },
   currentProfile: { fontSize: 13, color: '#4f615e', marginBottom: 12 },
   emptySelection: { padding: 14, marginBottom: 12, borderWidth: 1, borderColor: '#c7a86b',
