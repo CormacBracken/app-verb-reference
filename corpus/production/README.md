@@ -41,7 +41,10 @@ files in those areas untouched.
 `notices/freedict-COPYING.txt` and `notices/freedict-tei-header.xml` carry the
 required attribution and license terms. The CORPES inventory source, checksum
 and Creative Commons terms are recorded in [corpus/README.md](../README.md).
-Keep these notices with any distribution of the derived corpus.
+Keep these notices with any distribution of the derived corpus. The Expo config
+plugin in `plugins/withCorpusNotices.cjs` copies these tracked files into
+`android/app/src/main/assets/notices` during Android prebuild; do not maintain
+manual copies in the generated native project.
 
 ## Packaging and rebuild
 

@@ -5,6 +5,9 @@
     "version": "0.1.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
+    "plugins": [
+      "./plugins/withCorpusNotices.cjs"
+    ],
     "android": {
       "package": "com.verbref.spanish",
       "predictiveBackGestureEnabled": false

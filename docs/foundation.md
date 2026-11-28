@@ -46,6 +46,8 @@ npm start -- --offline
 
 Generated native projects, dependencies, Metro state and build outputs are ignored. For an ARM64 device, choose `arm64-v8a` instead of the emulator's `x86_64`. The project package is `com.verbref.spanish`, separate from the disposable smoke harness. Native generation retains the verified template's SDK defaults; the acceptance floor is Android 11/API 30. Use an API 30 AVD, install `android/app/build/outputs/apk/debug/app-debug.apk`, reverse port 8081 and open the development-client URL. The retained foundation smoke flow and evidence report give exact commands and assertions.
 
+Android prebuild also applies `plugins/withCorpusNotices.cjs`, which copies the four tracked corpus notices into `android/app/src/main/assets/notices` so Gradle packages them in the APK without manual asset copies.
+
 `npm test` executes the TypeScript test file directly with Node's native strip-types support and `node:test`; assertion failures produce a nonzero exit code. This avoids child-process test isolation, which can hide individual test output in restricted shells. It does not require React Native or Metro.
 
 ## Offline production assets
