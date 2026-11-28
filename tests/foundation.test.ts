@@ -32,6 +32,17 @@ test('composition filters in catalogue order and derives groups preserving subje
   await app.toggleEntry('es:hablar');
   assert.equal(app.snapshot().expandedId, undefined);
 });
+test('search ignores surrounding whitespace and keeps a matching expansion', async () => {
+  const app = await createApplication(fixtureData, memoryDevice(), localizedText);
+  app.setQuery('hablar ');
+  assert.deepEqual(app.snapshot().entries.map(e => e.id), ['es:hablar']);
+  await app.toggleEntry('es:hablar');
+  app.setQuery('  HÁBLAR  ');
+  assert.equal(app.snapshot().expandedId, 'es:hablar');
+  assert.equal(app.snapshot().query, '  HÁBLAR  ');
+  app.setQuery('   ');
+  assert.equal(app.snapshot().entries.length, fixtureData.catalogue.length);
+});
 test('grouping retains complete alternatives and never merges partial overlaps or folded forms', async () => {
   const { detail, content } = await fixtureData.loadEntry('es:hablar', 'en');
   const cell = detail.cells[4]!;

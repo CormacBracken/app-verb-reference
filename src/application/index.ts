@@ -64,12 +64,12 @@ export async function createApplication(data: LinguisticData, device: DeviceAdap
   return {
     snapshot: () => ({ preferences, query, expandedId, groups, status, userLanguage: language(),
       notice: notice ? text.get(notice, language()) : undefined,
-      entries: data.catalogue.filter(entry => fold(entry.infinitive).includes(fold(query))) }),
+      entries: data.catalogue.filter(entry => fold(entry.infinitive).includes(fold(query.trim()))) }),
     subscribe(listener: () => void) { listeners.add(listener); return () => { listeners.delete(listener); }; },
     setQuery(value: string) {
       query = value;
       const current = data.catalogue.find(entry => entry.id === expandedId);
-      if (!current || !fold(current.infinitive).includes(fold(query))) {
+      if (!current || !fold(current.infinitive).includes(fold(query.trim()))) {
         expandedId = undefined; revision++; groups = []; status = 'idle';
       }
       emit();

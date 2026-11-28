@@ -1,0 +1,114 @@
+Running on verb_reference_api30
+ > Flow learner-settings
+Launch app "com.verbref.spanish" with clear state... COMPLETED
+Assert that id: open-settings is visible... COMPLETED
+Assert that "European Spanish", id: current-profile is visible... COMPLETED
+Tap on id: open-settings... COMPLETED
+Assert that id: settings-dialog is visible... COMPLETED
+Assert that id: profile-es:european, selected is visible... COMPLETED
+Assert that id: profile-es:latin-american, not selected is visible... COMPLETED
+Assert that id: preset-es:common, selected is visible... COMPLETED
+Assert that id: preset-es:all, not selected is visible... COMPLETED
+Assert that id: preset-custom, not selected is visible... COMPLETED
+Assert that "Show English glosses", id: toggle-glosses is visible... COMPLETED
+Tap on id: toggle-glosses... COMPLETED
+Assert that "Show English glosses", id: toggle-glosses is visible... COMPLETED
+Tap on id: settings-done... COMPLETED
+Assert that id: settings-dialog is not visible... COMPLETED
+Tap on id: open-settings... COMPLETED
+Assert that "Show English glosses", id: toggle-glosses is visible... COMPLETED
+Tap on point (50%,5%)... COMPLETED
+Assert that id: settings-dialog is not visible... COMPLETED
+Tap on id: open-settings... COMPLETED
+Assert that id: settings-dialog is visible... COMPLETED
+Press back... COMPLETED
+Assert that id: settings-dialog is not visible... COMPLETED
+Tap on id: open-settings... COMPLETED
+Tap on id: preset-es:all... COMPLETED
+Assert that id: preset-es:all, selected is visible... COMPLETED
+Assert that id: preset-es:common, not selected is visible... COMPLETED
+Tap on id: preset-es:common... COMPLETED
+Assert that id: preset-es:common, selected is visible... COMPLETED
+Tap on id: preset-custom... COMPLETED
+Assert that id: preset-custom, selected is visible... COMPLETED
+Assert that id: preset-es:common, not selected is visible... COMPLETED
+Scrolling DOWN until id: category-es:imperfect-subjunctive is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Tap on id: category-es:imperfect-subjunctive... COMPLETED
+Assert that id: category-es:imperfect-subjunctive is visible... COMPLETED
+Scrolling UP until id: preset-custom is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Assert that id: preset-custom, selected is visible... COMPLETED
+Assert that id: preset-es:common, not selected is visible... COMPLETED
+Tap on id: preset-custom... COMPLETED
+Scrolling DOWN until id: category-es:imperfect-subjunctive is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Assert that id: category-es:imperfect-subjunctive is visible... COMPLETED
+Scrolling UP until id: profile-es:latin-american is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Tap on id: profile-es:latin-american... COMPLETED
+Assert that id: profile-es:latin-american, selected is visible... COMPLETED
+Assert that "Latin American Spanish · Rioplatense" is visible... COMPLETED
+Tap on id: settings-done... COMPLETED
+Assert that id: settings-dialog is not visible... COMPLETED
+Assert that "Latin American Spanish · Rioplatense", id: current-profile is visible... COMPLETED
+Tap on id: verb-search... COMPLETED
+Input text hacer... COMPLETED
+Hide Keyboard... COMPLETED
+Assert that id: entry-es:entry-05700 is visible... COMPLETED
+Tap on id: entry-es:entry-05700... COMPLETED
+Assert that "hago" is visible... COMPLETED
+Tap on id: open-settings... COMPLETED
+Scrolling DOWN until id: category-es:present is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Assert that id: category-es:present is visible... COMPLETED
+Tap on id: category-es:present... COMPLETED
+Assert that id: category-es:present is visible... COMPLETED
+Tap on point (50%,5%)... COMPLETED
+Assert that id: settings-dialog is not visible... COMPLETED
+Assert that "hago" is not visible... COMPLETED
+Scrolling DOWN until "hice" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Tap on id: open-settings... COMPLETED
+Scrolling DOWN until id: category-es:present is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Tap on id: category-es:present... COMPLETED
+Assert that id: category-es:present is visible... COMPLETED
+Tap on point (50%,5%)... COMPLETED
+Scrolling UP until "hago" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Tap on id: open-settings... COMPLETED
+Scrolling UP until id: toggle-glosses is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Assert that "Show English glosses", id: toggle-glosses is visible... COMPLETED
+Tap on id: toggle-glosses... COMPLETED
+Assert that "Show English glosses", id: toggle-glosses is visible... COMPLETED
+Tap on point (50%,5%)... COMPLETED
+Assert that "yo: I do" is visible... COMPLETED
+Tap on id: open-settings... COMPLETED
+Scrolling UP until id: toggle-glosses is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Tap on id: toggle-glosses... COMPLETED
+Assert that "Show English glosses", id: toggle-glosses is visible... COMPLETED
+Tap on point (50%,5%)... COMPLETED
+Assert that "yo: I do" is not visible... COMPLETED
+Tap on id: open-settings... COMPLETED
+Scrolling UP until id: profile-es:european is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Tap on id: profile-es:european... COMPLETED
+Tap on point (50%,5%)... COMPLETED
+Assert that "European Spanish", id: current-profile is visible... COMPLETED
+Assert that "haces" is visible... COMPLETED
+Assert that "hacés" is not visible... COMPLETED
+Tap on id: open-settings... COMPLETED
+Tap on id: profile-es:latin-american... COMPLETED
+Tap on point (50%,5%)... COMPLETED
+Assert that "Latin American Spanish · Rioplatense", id: current-profile is visible... COMPLETED
+Assert that "hacés" is visible... COMPLETED
+Assert that "haces" is not visible... COMPLETED
+Stop com.verbref.spanish... COMPLETED
+Launch app "com.verbref.spanish"... COMPLETED
+Assert that id: open-settings is visible... COMPLETED
+Assert that "Latin American Spanish · Rioplatense", id: current-profile is visible... COMPLETED
+Assert that id: entry-es:entry-09157 is visible... COMPLETED
+Assert that "hago" is not visible... COMPLETED
+Tap on id: open-settings... COMPLETED
+Assert that id: profile-es:latin-american, selected is visible... COMPLETED
+Assert that id: preset-custom, selected is visible... COMPLETED
+Assert that id: preset-es:all, not selected is visible... COMPLETED
+Scrolling DOWN until id: toggle-glosses is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Assert that "Show English glosses", id: toggle-glosses is visible... COMPLETED
+Scrolling DOWN until id: category-es:imperfect-subjunctive is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Assert that id: category-es:imperfect-subjunctive is visible... COMPLETED
+Scrolling UP until id: category-es:present is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Assert that id: category-es:present is visible... COMPLETED
+Tap on id: settings-done... COMPLETED

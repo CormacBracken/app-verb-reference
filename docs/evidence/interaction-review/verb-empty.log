@@ -1,0 +1,60 @@
+Running on verb_reference_api30
+ > Flow verb-empty
+Launch app "com.verbref.spanish" with clear state... COMPLETED
+Assert that id: open-settings is visible... COMPLETED
+Tap on id: open-settings... COMPLETED
+Tap on id: preset-es:common... COMPLETED
+Scrolling DOWN until id: category-es:imperfect-subjunctive is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Tap on id: category-es:imperfect-subjunctive... COMPLETED
+Tap on id: settings-done... COMPLETED
+Tap on id: open-settings... COMPLETED
+Scrolling UP until id: category-es:present is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Tap on id: category-es:present... COMPLETED
+Assert that id: category-es:present is visible... COMPLETED
+Scrolling DOWN until id: category-es:preterite is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Tap on id: category-es:preterite... COMPLETED
+Assert that id: category-es:preterite is visible... COMPLETED
+Scrolling DOWN until id: category-es:imperfect is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Tap on id: category-es:imperfect... COMPLETED
+Assert that id: category-es:imperfect is visible... COMPLETED
+Scrolling DOWN until id: category-es:imperfect-subjunctive is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Tap on id: category-es:imperfect-subjunctive... COMPLETED
+Assert that id: category-es:imperfect-subjunctive is visible... COMPLETED
+Scrolling DOWN until id: category-es:affirmative-command is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Tap on id: category-es:affirmative-command... COMPLETED
+Assert that id: category-es:affirmative-command is visible... COMPLETED
+Scrolling DOWN until id: category-es:negative-command is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Tap on id: category-es:negative-command... COMPLETED
+Assert that id: category-es:negative-command is visible... COMPLETED
+Scrolling DOWN until id: category-es:infinitive is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Tap on id: category-es:infinitive... COMPLETED
+Assert that id: category-es:infinitive is visible... COMPLETED
+Scrolling DOWN until id: category-es:gerund is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Tap on id: category-es:gerund... COMPLETED
+Assert that id: category-es:gerund is visible... COMPLETED
+Scrolling DOWN until id: category-es:participle is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Tap on id: category-es:participle... COMPLETED
+Assert that id: category-es:participle is visible... COMPLETED
+Tap on id: settings-done... COMPLETED
+Assert that id: settings-dialog is not visible... COMPLETED
+Assert that id: empty-selection is visible... COMPLETED
+Assert that "No verb forms selected" is visible... COMPLETED
+Assert that "Choose at least one tense in settings to see verb forms." is visible... COMPLETED
+Tap on id: verb-search... COMPLETED
+Input text hacer... COMPLETED
+Hide Keyboard... COMPLETED
+Assert that id: entry-es:entry-05700 is visible... COMPLETED
+Tap on id: entry-es:entry-05700... COMPLETED
+Assert that id: expanded-empty-selection is visible... COMPLETED
+Assert that "hago" is not visible... COMPLETED
+Assert that "No forms available for this selection" is not visible... COMPLETED
+Tap on id: empty-selection-settings... COMPLETED
+Assert that id: settings-dialog is visible... COMPLETED
+Scrolling UP until id: preset-custom is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Assert that id: preset-custom, selected is visible... COMPLETED
+Tap on id: preset-es:common... COMPLETED
+Assert that id: preset-es:common, selected is visible... COMPLETED
+Tap on id: settings-done... COMPLETED
+Assert that id: settings-dialog is not visible... COMPLETED
+Assert that id: empty-selection is not visible... COMPLETED
+Assert that "hago" is visible... COMPLETED
