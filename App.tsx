@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { createApplication, type Application } from './src/application/index.ts';
-import { bundledData } from './src/linguistic/index.ts';
+import { bundledData } from './src/device/corpus.ts';
 import { localizedText } from './src/text/index.ts';
 import { sessionDevice } from './src/device/session.ts';
 import { ReferenceScreen } from './src/ui/ReferenceScreen.tsx';

@@ -14,6 +14,7 @@ from tooling.corpus.common import fingerprint, read, write
 from tooling.production import lean
 from tooling.production import lean_forms
 from tooling.production import lean_gaps
+from tooling.production.compact import payload_from_compact
 import tooling.production.prepare as prepare_module
 from tooling.production.prepare import prepare
 from tooling.production.partial import MISSING_GLOSS
@@ -31,6 +32,27 @@ REPRESENTATIVE_IDS = (
     'es:entry-06269', 'es:entry-05698', 'es:entry-10225', 'es:entry-02253',
     'es:entry-02745',
 )
+
+
+def bundle_entry(destination, identity):
+    build = read(destination / 'build.json')
+    number = read(destination / 'chunkIndex.json')[identity]
+    entries = read(destination / 'chunks' / f'corpus-{number:03d}.vdata')['entries']
+    return payload_from_compact(identity, entries[identity], build['requiredUses'])
+
+
+def bundle_files(destination):
+    return {path.relative_to(destination).as_posix(): path.read_bytes()
+            for path in sorted(destination.rglob('*')) if path.is_file()}
+
+
+def write_compact_entry(destination, identity, compact):
+    number = read(destination / 'chunkIndex.json')[identity]
+    path = destination / 'chunks' / f'corpus-{number:03d}.vdata'
+    document = read(path)
+    document['entries'][identity] = compact
+    write(path, document)
+    return document['entries'][identity]
 
 
 class LeanPackagingTests(unittest.TestCase):
@@ -118,7 +140,7 @@ class LeanPackagingTests(unittest.TestCase):
             expected.update({entry['id']: entry for entry in representative['entries']
                              if entry['id'] not in expected})
             for item in catalogue:
-                payload = read(destination / (item['id'].replace(':', '-') + '.json'))
+                payload = bundle_entry(destination, item['id'])
                 self.assertEqual(expected[item['id']]['candidateHash'], fingerprint({
                     'detail': payload['detail'], 'contents': [payload['content']]}))
                 self.assertEqual('en', payload['content']['userLanguage'])
@@ -175,12 +197,11 @@ class LeanPackagingTests(unittest.TestCase):
             self.assertEqual([entry['id'] for entry in inventory['entries']
                               if entry['id'] in omitted_set], omitted_ids)
             first_omitted = full['omitted'][0]
-            self.assertFalse((destination /
-                              (first_omitted['id'].replace(':', '-') + '.json')).exists())
+            self.assertNotIn(first_omitted['id'], read(destination / 'chunkIndex.json'))
 
             form_only_id = next(item['id'] for item in full['entries']
                                 if item['lemma'] == 'abacorar')
-            payload = read(destination / (form_only_id.replace(':', '-') + '.json'))
+            payload = bundle_entry(destination, form_only_id)
             self.assertTrue(payload['detail']['cells'])
             self.assertTrue(all(cell['realization']['kind'] == 'forms'
                                 for cell in payload['detail']['cells']))
@@ -300,7 +321,7 @@ class LeanPackagingTests(unittest.TestCase):
                 full_path=full_path, form_only_path=form_only_path,
                 gap_forms_path=gap_forms_path)
             self.assertEqual(25, len(catalogue))
-            payload = read(destination / (target['id'].replace(':', '-') + '.json'))
+            payload = bundle_entry(destination, target['id'])
             self.assertEqual({
                 'kind': 'prefix_inference', 'origin': 'generated',
                 'inferred': True, 'preserved': False,
@@ -1062,7 +1083,7 @@ class LeanPackagingTests(unittest.TestCase):
                 full_path=full_path, form_only_path=form_only_path)
             catalogue_item = next(item for item in catalogue if item['id'] == record['entry_id'])
             self.assertEqual('to corner', catalogue_item['shortMeaning'])
-            payload = read(destination / (record['entry_id'].replace(':', '-') + '.json'))
+            payload = bundle_entry(destination, record['entry_id'])
             present = next(cell for cell in payload['detail']['cells']
                            if cell['categoryId'] == 'es:present' and
                            cell.get('subjectId') == 'es:yo')
@@ -1080,13 +1101,12 @@ class LeanPackagingTests(unittest.TestCase):
                 inventory_path=base / 'corpus/inventory.json',
                 requirements_path=base / 'corpus/requirements.json')
             lean.bundle_lean(base / 'corpus/production', destination, **arguments)
-            before = {path.name: path.read_bytes() for path in destination.iterdir()}
+            before = bundle_files(destination)
             with patch('tooling.production.lean.validate_lean_bundle',
                        side_effect=ValueError('staged validation failed')):
                 with self.assertRaisesRegex(ValueError, 'staged validation failed'):
                     lean.bundle_lean(base / 'corpus/production', destination, **arguments)
-            self.assertEqual(before, {path.name: path.read_bytes()
-                                      for path in destination.iterdir()})
+            self.assertEqual(before, bundle_files(destination))
 
     def test_prepare_failure_preserves_existing_bundle(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -1095,15 +1115,14 @@ class LeanPackagingTests(unittest.TestCase):
             destination = base / 'src/linguistic/production'
             with patch('tooling.production.prepare.ROOT', base):
                 prepare()
-                before = {path.name: path.read_bytes() for path in destination.iterdir()}
+                before = bundle_files(destination)
                 manifest_path = base / 'corpus/lean/preserved.json'
                 manifest_path.write_text(manifest_path.read_text() + '\n')
                 with patch('tooling.production.prepare.lean.bundle_lean',
                            side_effect=ValueError('staged validation failed')):
                     with self.assertRaisesRegex(ValueError, 'staged validation failed'):
                         prepare()
-            self.assertEqual(before, {path.name: path.read_bytes()
-                                      for path in destination.iterdir()})
+            self.assertEqual(before, bundle_files(destination))
 
     def test_lean_validator_rejects_duplicate_references_and_absence_contradictions(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -1117,8 +1136,7 @@ class LeanPackagingTests(unittest.TestCase):
                 requirements_path=base / 'corpus/requirements.json')
 
             def refresh(destination, identity):
-                path = destination / (identity.replace(':', '-') + '.json')
-                payload = read(path)
+                payload = bundle_entry(destination, identity)
                 manifest = read(destination / 'manifest.json')
                 item = next(item for item in manifest['entries'] if item['id'] == identity)
                 item['candidateHash'] = fingerprint({
@@ -1132,21 +1150,25 @@ class LeanPackagingTests(unittest.TestCase):
 
             def changed_reference(destination):
                 identity = 'es:entry-09157'
-                path = destination / (identity.replace(':', '-') + '.json')
-                payload = read(path)
-                payload['detail']['cells'][0]['useId'] = 'es:use-999'
-                write(path, payload)
-                refresh(destination, identity)
+                number = read(destination / 'chunkIndex.json')[identity]
+                path = destination / 'chunks' / f'corpus-{number:03d}.vdata'
+                chunk = read(path)
+                compact = deepcopy(chunk['entries'][identity])
+                key = next(iter(compact['f']))
+                compact['f']['999'] = compact['f'].pop(key)
+                chunk['entries'][identity] = compact
+                write(path, chunk)
 
             def absence_as_form(destination):
                 identity = 'es:entry-02745'
-                path = destination / (identity.replace(':', '-') + '.json')
-                payload = read(path)
-                absence = next(cell for cell in payload['detail']['cells']
-                               if cell['realization']['kind'] == 'absence')
-                absence['realization'] = {'kind': 'forms', 'alternatives': ['debate']}
-                write(path, payload)
-                refresh(destination, identity)
+                number = read(destination / 'chunkIndex.json')[identity]
+                path = destination / 'chunks' / f'corpus-{number:03d}.vdata'
+                chunk = read(path)
+                compact = deepcopy(chunk['entries'][identity])
+                position = compact['a'].pop(0)
+                compact['f'][str(position)] = ['debate']
+                chunk['entries'][identity] = compact
+                write(path, chunk)
 
             def review_evidence(destination):
                 manifest = read(destination / 'manifest.json')
@@ -1155,8 +1177,8 @@ class LeanPackagingTests(unittest.TestCase):
 
             cases = (
                 ('duplicate', duplicate, 'Duplicate lean catalogue identity'),
-                ('reference', changed_reference, 'Lean cell reference is missing'),
-                ('absence', absence_as_form, 'Lean forms cannot carry an absence explanation'),
+                ('reference', changed_reference, 'Compact form index is out of range'),
+                ('absence', absence_as_form, 'Absence explanations disagree with absences'),
                 ('review', review_evidence, 'must not reference review evidence'),
             )
             for name, mutate, message in cases:
@@ -1188,7 +1210,7 @@ class LeanPackagingTests(unittest.TestCase):
                                    'I struggle in making a decision'),
             }
             for identity, (first, voseo, command, gloss) in examples.items():
-                payload = read(destination / (identity.replace(':', '-') + '.json'))
+                payload = bundle_entry(destination, identity)
                 cells = {cell['useId']: cell for cell in payload['detail']['cells']}
                 meanings = payload['content']['cells']
 
@@ -1257,7 +1279,7 @@ class LeanPackagingTests(unittest.TestCase):
                 representative_path=representative_path,
                 inventory_path=base / 'corpus/inventory.json',
                 requirements_path=base / 'corpus/requirements.json')
-            payload = read(base / 'bundle/es-entry-02745.json')
+            payload = bundle_entry(base / 'bundle', 'es:entry-02745')
             cells = {cell['useId']: cell for cell in payload['detail']['cells']}
             meanings = payload['content']['cells']
             present = cells['es:use-001']
@@ -1307,7 +1329,7 @@ class LeanPackagingTests(unittest.TestCase):
                 inventory_path=base / 'corpus/inventory.json',
                 requirements_path=base / 'corpus/requirements.json')
 
-            payload = read(base / 'bundle/es-entry-06457.json')
+            payload = bundle_entry(base / 'bundle', 'es:entry-06457')
             meanings = payload['content']['cells']
             personal = next(cell for cell in payload['detail']['cells']
                             if cell['categoryId'] == 'es:present' and
@@ -1320,7 +1342,7 @@ class LeanPackagingTests(unittest.TestCase):
                            not cell.get('subjectId'))
             self.assertEqual(['llueve'], weather['realization']['alternatives'])
             self.assertEqual(['it rains'], meanings[weather['id']]['glosses'])
-            raw = (base / 'bundle/es-entry-06457.json').read_text()
+            raw = json.dumps(bundle_entry(base / 'bundle', 'es:entry-06457'), ensure_ascii=False)
             self.assertNotIn(MISSING_GLOSS, raw)
             self.assertNotIn('lean-missing-gloss', raw)
 
@@ -1342,7 +1364,7 @@ class LeanPackagingTests(unittest.TestCase):
                 representative_path=representative_path,
                 inventory_path=base / 'corpus/inventory.json',
                 requirements_path=base / 'corpus/requirements.json')
-            payload = read(base / 'bundle/es-entry-09157.json')
+            payload = bundle_entry(base / 'bundle', 'es:entry-09157')
             self.assertEqual(pinned['candidateHash'], fingerprint({
                 'detail': payload['detail'], 'contents': [payload['content']] }))
             self.assertTrue(payload['provenance']['preserved'])
@@ -1370,7 +1392,7 @@ class LeanPackagingTests(unittest.TestCase):
                 representative_path=representative_path,
                 inventory_path=base / 'corpus/inventory.json',
                 requirements_path=base / 'corpus/requirements.json')
-            payload = read(base / 'bundle/es-entry-05698.json')
+            payload = bundle_entry(base / 'bundle', 'es:entry-05698')
             self.assertFalse(any(cell['categoryId'] == 'es:future' and cell.get('subjectId')
                                  for cell in payload['detail']['cells']))
             self.assertTrue(any(cell['categoryId'] == 'es:present'
@@ -1415,12 +1437,12 @@ class LeanPackagingTests(unittest.TestCase):
             destination = base / 'src/linguistic/production'
             with patch('tooling.production.prepare.ROOT', base):
                 prepare()
-                first = {path.name: path.read_bytes() for path in destination.iterdir()}
+                first = bundle_files(destination)
                 prepare()
-                self.assertEqual(first, {path.name: path.read_bytes() for path in destination.iterdir()})
+                self.assertEqual(first, bundle_files(destination))
                 (destination / 'catalogue.json').write_text('broken')
                 prepare()
-                self.assertEqual(first, {path.name: path.read_bytes() for path in destination.iterdir()})
+                self.assertEqual(first, bundle_files(destination))
                 receipt = read(destination / 'preparation.json')
                 self.assertEqual('lean-representative', receipt['mode'])
                 self.assertFalse((base / 'corpus/production/review-evidence').exists())
@@ -1575,7 +1597,7 @@ class LeanPackagingTests(unittest.TestCase):
                   patch('tooling.production.prepare.lean.bundle_lean',
                         wraps=lean.bundle_lean) as bundle):
                 prepare()
-                first = {path.name: path.read_bytes() for path in destination.iterdir()}
+                first = bundle_files(destination)
                 self.assertEqual(1, bundle.call_count)
 
                 live.mkdir(parents=True)
@@ -1589,8 +1611,7 @@ class LeanPackagingTests(unittest.TestCase):
 
                 prepare()
                 self.assertEqual(1, bundle.call_count)
-                self.assertEqual(first, {path.name: path.read_bytes()
-                                         for path in destination.iterdir()})
+                self.assertEqual(first, bundle_files(destination))
 
                 manifest_path = base / 'corpus/lean/preserved.json'
                 manifest_path.write_text(manifest_path.read_text() + '\n')

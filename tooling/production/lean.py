@@ -12,6 +12,7 @@ from tooling.benchmark.expand import _glosses
 from tooling.corpus.common import fingerprint, read, require, write
 from tooling.corpus.inventory import cell_id
 from tooling.corpus.validation import validate_candidate
+from tooling.production.compact import decode_entry, payload_from_compact
 from tooling.production.partial import expand_generated_entry
 from tooling.production.runner import ROOT, _write_bundle, expand_production_entry
 
@@ -448,8 +449,10 @@ def validate_lean_bundle(destination, inventory_path=None, requirements_path=Non
     require(len(use_ids) == len(set(use_ids)), 'Duplicate required use identity')
 
     for name in ('build.json', 'catalogue.json', 'manifest.json', 'coverage.json',
-                 'checkpoint.json', 'loaders.js', 'metadata.js'):
+                 'checkpoint.json', 'metadata.js', 'chunkIndex.json',
+                 'chunkModules.js'):
         require((destination / name).is_file(), f'Lean bundle is missing {name}')
+    require((destination / 'chunks').is_dir(), 'Lean bundle is missing its entry chunks')
     build = read(destination / 'build.json')
     catalogue = read(destination / 'catalogue.json')
     manifest = read(destination / 'manifest.json')
@@ -567,24 +570,39 @@ def validate_lean_bundle(destination, inventory_path=None, requirements_path=Non
     else:
         require(not omitted_ids, 'Non-full lean package cannot declare omitted entries')
 
-    expected_names = {identity.replace(':', '-') for identity in catalogue_ids}
-    json_names = {path.stem for path in destination.glob('*.json')} - {
-        'build', 'catalogue', 'manifest', 'coverage', 'checkpoint'}
-    js_names = {path.stem for path in destination.glob('*.js')} - {'loaders', 'metadata'}
-    require(json_names == expected_names and js_names == expected_names,
-            'Lean package contains missing or unexpected entry payloads')
+    chunk_index = read(destination / 'chunkIndex.json')
+    require(isinstance(chunk_index, dict) and set(chunk_index) == set(catalogue_ids),
+            'Chunk index disagrees with catalogue')
+    chunk_names = {f'corpus-{number:03d}.vdata' for number in set(chunk_index.values())}
+    stored_chunks = {path.name for path in (destination / 'chunks').glob('*.vdata')}
+    require(stored_chunks == chunk_names,
+            'Lean package contains missing or unexpected entry chunks')
+    modules_text = (destination / 'chunkModules.js').read_text()
+    module_names = re.findall(r"require\('\./chunks/([^']+\.vdata)'\)", modules_text)
+    require(module_names == sorted(chunk_names),
+            'Chunk module registry disagrees with chunk files')
+    chunks = {}
+
+    def chunk_entries(number):
+        if number not in chunks:
+            document = read(destination / 'chunks' / f'corpus-{number:03d}.vdata')
+            require(isinstance(document, dict) and set(document) == {'entries'} and
+                    isinstance(document['entries'], dict), 'Invalid lean entry chunk')
+            chunks[number] = document['entries']
+        return chunks[number]
 
     form_cells = absence_cells = glossed_cells = 0
     entries_with_forms = entries_with_absences = entries_with_glosses = 0
     for identity in catalogue_ids:
         item = manifest_registry[identity]
-        payload = read(destination / (identity.replace(':', '-') + '.json'))
+        number = chunk_index[identity]
+        require(type(number) is int and number >= 0, f'Invalid chunk index: {identity}')
+        entries = chunk_entries(number)
+        require(identity in entries, f'Lean entry is missing from its chunk: {identity}')
+        compact = entries[identity]
+        payload = payload_from_compact(identity, compact, required_uses)
         require('reviewSnapshotHash' not in payload,
                 f'Lean entry must not reference review evidence: {identity}')
-        require(isinstance(payload, dict) and set(payload) in (
-                    {'detail', 'content', 'provenance'},
-                    {'detail', 'content'}),
-                f'Invalid lean entry payload: {identity}')
         detail, content = payload.get('detail'), payload.get('content')
         require(isinstance(detail, dict) and detail.get('schemaVersion') == 1 and
                 detail.get('entryId') == identity and isinstance(detail.get('cells'), list),
@@ -596,11 +614,11 @@ def validate_lean_bundle(destination, inventory_path=None, requirements_path=Non
                 f'Invalid lean content: {identity}')
         require(build['availableUserLanguages'] == [content['userLanguage']],
                 f'Lean content language changed: {identity}')
-        if 'provenance' in item:
-            require(payload.get('provenance') == item['provenance'],
+        candidate_payload = {'detail': detail, 'contents': [content]}
+        if 'provenance' in payload:
+            require(payload['provenance'] == item['provenance'],
                     f'Lean entry provenance changed: {identity}')
-        candidate = {'detail': detail, 'contents': [content]}
-        require(fingerprint(candidate) == item['candidateHash'],
+        require(fingerprint(candidate_payload) == item['candidateHash'],
                 f'Lean candidate hash changed: {identity}')
         cells, cell_ids = [], []
         for cell in detail['cells']:
@@ -647,7 +665,6 @@ def validate_lean_bundle(destination, inventory_path=None, requirements_path=Non
             if realization == 'forms':
                 require('absenceExplanation' not in meaning,
                         f'Lean forms cannot carry an absence explanation: {identity}/{cell["useId"]}')
-                require(isinstance(meaning['glosses'], list), 'Invalid form glosses')
                 form_cells += 1
                 entry_has_form = True
             else:
@@ -663,11 +680,11 @@ def validate_lean_bundle(destination, inventory_path=None, requirements_path=Non
         entries_with_absences += entry_has_absence
         entries_with_glosses += entry_has_gloss
 
-    loaded = dict(_loader_ids(destination / 'loaders.js', catalogue_ids))
-    require(set(loaded) == set(catalogue_ids), 'Loader identities disagree with catalogue')
-    for identity, payload in loaded.items():
-        require(payload == read(destination / (identity.replace(':', '-') + '.json')),
-                f'Loader payload disagrees with entry data: {identity}')
+    chunked_ids = [identity for entries in chunks.values() for identity in entries]
+    require(len(chunked_ids) == len(set(chunked_ids)) == len(catalogue_ids),
+            'Lean chunks contain duplicate or unexpected entries')
+    require(set(chunked_ids) == set(catalogue_ids),
+            'Lean chunks disagree with catalogue identity')
 
     omitted_reasons = dict(sorted(Counter(item['reason'] for item in omitted).items()))
     actual = {

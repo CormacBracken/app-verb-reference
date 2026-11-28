@@ -6,4 +6,6 @@ execFileSync('python', ['-m', 'tooling.production.prepare'], {
   cwd: __dirname,
   stdio: 'inherit',
 });
-module.exports = getDefaultConfig(__dirname);
+const config = getDefaultConfig(__dirname);
+config.resolver.assetExts = [...new Set([...config.resolver.assetExts, 'vdata'])];
+module.exports = config;

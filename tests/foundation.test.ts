@@ -170,6 +170,12 @@ test('storage failures retain session settings with notice', async () => {
   assert.deepEqual(app.snapshot().preferences.categoryIds, []);
   assert.match(app.snapshot().notice!, /session/);
 });
+test('preference read failures use the existing reset handling', async () => {
+  const device = memoryDevice(); device.readPreferences = async () => { throw new Error('permission denied'); };
+  const app = await createApplication(fixtureData, device, localizedText);
+  assert.deepEqual(app.snapshot().preferences, defaults(fixtureData.build));
+  assert.equal(app.snapshot().notice, localizedText.get('preferencesReset', 'en'));
+});
 test('late lookup cannot replace a newer query or selection', async () => {
   let finish!: (value: Awaited<ReturnType<LinguisticData['loadEntry']>>) => void;
   const data: LinguisticData = { ...fixtureData, loadEntry: () => new Promise(resolve => { finish = resolve; }) };

@@ -7,6 +7,7 @@ import tempfile
 from tooling.benchmark.expand import expand_entry
 from tooling.benchmark.runner import input_units as benchmark_input_units
 from tooling.corpus.common import canonical, fingerprint, write
+from tooling.production.compact import encode_entry
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -75,28 +76,55 @@ def expand_production_entry(record, requirements, rules, templates):
 
 
 def _write_bundle(destination, build, validated, report, provenance=None, meanings=None):
+    """Write a small runtime bundle plus chunked on-demand entry assets.
+
+    Metro never sees the corpus as JavaScript modules: it only registers compact
+    data assets. Each asset stays well below JavaScript's string limit and the
+    app decodes one selected entry without loading the whole corpus into memory.
+    """
     import json
+
+    chunk_limit = 2_000_000
     write(destination / 'build.json', build)
-    catalogue, loaders = [], []
+    catalogue, chunk_index = [], {}
+    chunks = []
+    current, current_bytes = {}, 0
+
+    def flush():
+        nonlocal current, current_bytes
+        if not current:
+            return
+        name = f'corpus-{len(chunks):03d}.vdata'
+        write(destination / 'chunks' / name, {'entries': current})
+        chunks.append(name)
+        current, current_bytes = {}, 0
+
     for row, candidate in validated:
-        name = row['id'].replace(':', '-')
-        payload = {'detail': candidate['detail'], 'content': candidate['contents'][0]}
-        if provenance and row['id'] in provenance:
-            payload['provenance'] = provenance[row['id']]
-        write(destination / (name + '.json'), payload)
-        # Keep complete precomputed data opaque to the native bytecode compiler too.
-        serialized = json.dumps(payload, ensure_ascii=True, sort_keys=True, separators=(',', ':'))
-        (destination / (name + '.js')).write_text('export default JSON.parse(' + json.dumps(serialized) + ');\n')
-        loaders.append("  '" + row['id'] + "': () => import('./" + name + ".js'),")
-        item = {'id': row['id'], 'infinitive': row['lemma'],
+        identity = row['id']
+        compact = encode_entry(candidate, build['requiredUses'],
+                               (provenance or {}).get(identity))
+        encoded = canonical({'entries': {identity: compact}})
+        if current and current_bytes + len(encoded) > chunk_limit:
+            flush()
+        chunk_index[identity] = len(chunks)
+        current[identity] = compact
+        current_bytes += len(encoded)
+        item = {'id': identity, 'infinitive': row['lemma'],
                 'source': {'snapshot': report['inventoryHash'], 'lemma': row['lemma']}}
-        if meanings and meanings.get(row['id']):
-            item['shortMeaning'] = meanings[row['id']]
+        if meanings and meanings.get(identity):
+            item['shortMeaning'] = meanings[identity]
         catalogue.append(item)
+    flush()
+
     write(destination / 'catalogue.json', catalogue)
-    (destination / 'loaders.js').write_text('export const loaders = {\n' + '\n'.join(loaders) + '\n};\n')
+    write(destination / 'chunkIndex.json', chunk_index)
+    (destination / 'chunkModules.js').write_text(
+        'export const chunkModules = [\n' +
+        '\n'.join("  require('./chunks/" + name + "')," for name in chunks) +
+        '\n];\n')
+    (destination / 'chunkModules.d.ts').write_text(
+        'export const chunkModules: readonly number[];\n')
     write(destination / 'checkpoint.json', {k: report[k] for k in ('partialDevelopmentData', 'releaseAuthorized', 'expectedEntries', 'usableEntries', 'unresolvedEntries')})
-    (destination / 'loaders.d.ts').write_text("import type { LoadedVerbRecord } from '../contracts.ts';\nexport const loaders: Readonly<Record<string, (() => Promise<{default: LoadedVerbRecord}>) | undefined>>;\n")
     (destination / 'metadata.js').write_text("import build from './build.json' with { type: 'json' };\nimport catalogue from './catalogue.json' with { type: 'json' };\nexport { build, catalogue };\n")
     (destination / 'metadata.d.ts').write_text("import type { BuildDefinition, CatalogueEntry } from '../contracts.ts';\nexport const build: BuildDefinition;\nexport const catalogue: readonly CatalogueEntry[];\n")
     return catalogue

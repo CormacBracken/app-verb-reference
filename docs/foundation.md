@@ -9,7 +9,7 @@ The Expo entry point composes four logical runtime modules. The app now uses a f
 | Localized text | `LocalizedText.get` in `src/text` | Owns interface text and translated headings, independent of linguistic glosses. English only. |
 | Native UI | `ReferenceScreen` in `src/ui` | Renders state and dispatches actions. Owns layout, touch controls, subject/form/gloss presentation and loading/error display. |
 
-`App.tsx` is the composition point. `src/device/session.ts` supplies the initial device adapter. Its locale discovery uses `Intl`; its preference reader returns first-install state, and writes reject with an explicit session-only notice. The later native interface/settings milestone replaces it with persistent platform storage. Controlled test adapters already exercise persistence/relaunch and failures through the same interface.
+`App.tsx` is the composition point. `src/device/session.ts` supplies the device adapter. Its locale discovery uses `Intl`; its preference reader returns first-install state only when no saved preferences file exists, while other read failures follow the normal reset notice. Writes persist the versioned record, and write failures retain session state with an explicit notice. Controlled test adapters exercise persistence/relaunch and failures through the same interface.
 
 Developer tools remain in `tooling/`, outside runtime imports. `npm run lint` checks module dependency directions, including static and dynamic imports, and rejects platform dependencies in pure modules. It is an architectural lint, not a general style linter. TypeScript enforces strict contracts. Production generation and validation run before packaging; see the offline asset workflow below.
 
@@ -21,7 +21,7 @@ Lookup is asynchronous and offline. Catalogue/build data load first; detail and 
 
 Application behavior preserves catalogue ordering during case/accent/ñ-insensitive substring search and keeps an expanded entry through query edits while it still matches. Only one entry expands; a late lookup cannot replace a newer action. Grouping uses exact complete alternative lists within category and selected profile, preserves source cells and distinct meanings, and keeps grammatical absence separate. Source cells and content remain unchanged.
 
-Preferences use one version-1 target-language-scoped record with exact category IDs, profile, gloss visibility and device/explicit language mode. Empty selections survive recovery; stale IDs are pruned, unavailable profiles default, unsupported/unreadable records reset, and unavailable explicit languages become persisted English. Version 1 is the first supported format; there are no historical migrations yet. Writes are serialized; failures retain session state with notice. Transient search/expansion are never stored. No settings editor or migration from an invented legacy format is added here.
+Preferences use one version-1 target-language-scoped record with exact category IDs, profile, gloss visibility and device/explicit language mode. Empty selections survive recovery; stale IDs are pruned, unavailable profiles default, unsupported/unreadable records reset, and unavailable explicit languages become persisted English. Version 1 is the first supported format; there are no historical migrations yet. Writes are serialized; failures retain session state with notice. Transient search/expansion are never stored. The interface exposes profile, preset, individual category and gloss controls; it adds no migration from an invented legacy format.
 
 ## Fixture limits
 

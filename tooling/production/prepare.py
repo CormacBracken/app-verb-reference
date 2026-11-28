@@ -26,6 +26,7 @@ DATA_INPUTS = (
 
 CODE_INPUTS = (
     'tooling/production/prepare.py',
+    'tooling/production/compact.py',
     'tooling/production/lean.py',
     'tooling/production/lean_forms.py',
     'tooling/production/partial.py',
@@ -54,8 +55,10 @@ def input_stamp():
 
 
 def artifact_hashes(destination):
-    return {path.name: hashlib.sha256(path.read_bytes()).hexdigest()
-            for path in sorted(destination.iterdir()) if path.name != 'preparation.json'}
+    return {path.relative_to(destination).as_posix():
+            hashlib.sha256(path.read_bytes()).hexdigest()
+            for path in sorted(destination.rglob('*'))
+            if path.is_file() and path.name != 'preparation.json'}
 
 
 def prepare():

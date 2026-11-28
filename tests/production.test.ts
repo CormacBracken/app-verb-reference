@@ -1,11 +1,27 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { bundledData } from '../src/linguistic/index.ts';
+import { createLinguisticData } from '../src/linguistic/index.ts';
+import type { CompactChunk } from '../src/linguistic/compact.ts';
+import { build, catalogue } from '../src/linguistic/production/metadata.js';
+import chunkIndex from '../src/linguistic/production/chunkIndex.json' with { type: 'json' };
 import { createApplication, groupCells } from '../src/application/index.ts';
 import { defaults, type DeviceAdapter } from '../src/application/preferences.ts';
 import { localizedText } from '../src/text/index.ts';
 import type { Id, LinguisticData, LoadedVerbRecord } from '../src/linguistic/contracts.ts';
+
+const bundledData = createLinguisticData({
+  build,
+  catalogue,
+  chunkIndex,
+  async readChunk(index) {
+    const path = new URL(
+      `../src/linguistic/production/chunks/corpus-${String(index).padStart(3, '0')}.vdata`,
+      import.meta.url,
+    );
+    return JSON.parse(readFileSync(path, 'utf8')) as CompactChunk;
+  },
+});
 
 function memoryDevice(): DeviceAdapter {
   return { async readPreferences() { return null; }, async writePreferences() {}, locales: () => ['en-GB'] };
