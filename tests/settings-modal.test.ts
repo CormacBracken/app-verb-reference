@@ -29,14 +29,13 @@ test('settings labels identify the opener, dialog action and dismissal', () => {
   assert.equal(localizedText.get('commonTenses', 'en'), 'Common learner');
   assert.equal(localizedText.get('allTenses', 'en'), 'All modern');
   assert.equal(localizedText.get('customTenses', 'en'), 'Custom');
-  assert.equal(localizedText.get('showGlosses', 'en'), 'Show English glosses');
-  assert.match(localizedText.get('latinAmerican', 'en'), /Rioplatense/);
+  assert.equal(localizedText.get('latinAmerican', 'en'), 'Latin American Spanish');
   assert.equal(localizedText.get('noFormsSelected', 'en'), 'No verb forms selected');
   assert.match(localizedText.get('noFormsSelectedHint', 'en'), /settings/);
   assert.equal(localizedText.get('chooseTenses', 'en'), 'Choose tenses');
 });
 
-test('profile, tense selection and gloss visibility persist across relaunch', async () => {
+test('profile and tense selection persist alongside legacy settings across relaunch', async () => {
   const device = memoryDevice();
   const app = await createApplication(fixtureData, device, localizedText);
   const preferred: Preferences = {
@@ -102,7 +101,7 @@ test('preset buttons keep explicit Custom selection when categories match a name
   assert.equal(selectedTensePresetId(relaunched.snapshot().preferences), customId);
 });
 
-test('expanded forms refresh immediately for gloss, profile and category changes', async () => {
+test('glosses remain visible with legacy disabled preference and forms refresh for profile and category changes', async () => {
   const presentEuropean: Cell = { id: 'es:test-present-european', useId: 'es:use-present-european',
     categoryId: 'es:present', profileId: 'es:european', subjectId: 'es:yo',
     realization: { kind: 'forms', alternatives: ['hablo'] } };
@@ -125,15 +124,15 @@ test('expanded forms refresh immediately for gloss, profile and category changes
   let state = app.snapshot();
   let present = state.groups.find(group => group.alternatives[0] === 'hablo');
   assert.ok(present);
-  assert.deepEqual(groupDetailLines(present, data.build.subjects, state.preferences.showGlosses),
+  assert.deepEqual(groupDetailLines(present, data.build.subjects),
     [{ key: presentEuropean.id, text: 'yo: I speak' }]);
 
   await app.savePreferences({ ...state.preferences, showGlosses: false });
   state = app.snapshot();
   present = state.groups.find(group => group.alternatives[0] === 'hablo');
   assert.ok(present);
-  assert.deepEqual(groupDetailLines(present, data.build.subjects, state.preferences.showGlosses),
-    [{ key: presentEuropean.id, text: 'yo' }]);
+  assert.deepEqual(groupDetailLines(present, data.build.subjects),
+    [{ key: presentEuropean.id, text: 'yo: I speak' }]);
 
   await app.savePreferences({ ...state.preferences, profileId: 'es:latin-american' });
   assert.ok(app.snapshot().groups.some(group => group.alternatives[0] === 'hablás'));

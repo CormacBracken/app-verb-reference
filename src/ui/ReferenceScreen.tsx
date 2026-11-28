@@ -30,10 +30,9 @@ export function ReferenceScreen({ application, build, text }: { application?: Ap
       {state && <Pressable testID="open-settings" accessibilityRole="button" accessibilityLabel={t('openSettings')}
         accessibilityState={{ expanded: settingsVisible }} onPress={() => updateSettings('open')}
         style={styles.settingsButton}>
-        <Text style={styles.settingsButtonText}>{t('settingsButton')}</Text>
+        <Text style={styles.settingsButtonIcon} accessible={false}>⚙</Text>
       </Pressable>}
     </View>
-    <Text style={styles.fixture}>{build.fixture ? t('fixture') : t('corpus')}</Text>
     <TextInput testID="verb-search" accessibilityLabel={t('search')} placeholder={t('search')} style={styles.search}
       value={state?.query ?? ''} onChangeText={value => application?.setQuery(value)} autoCapitalize="none" />
     {activeProfile && <Text testID="current-profile" style={styles.currentProfile}>
@@ -76,7 +75,6 @@ export function ReferenceScreen({ application, build, text }: { application?: Ap
                 </Pressable>;
               })}
             </View>
-            <Text style={styles.settingNote}>{t('latinAmericanNote')}</Text>
             <Text style={styles.settingLabel}>{t('tenses')}</Text>
             <View style={styles.choices}>
               {build.presets.map(preset => {
@@ -94,19 +92,6 @@ export function ReferenceScreen({ application, build, text }: { application?: Ap
                 onPress={() => { void application?.savePreferences(chooseCustomTensePreset(build, state.preferences)); }}
                 style={[styles.choice, customSelected && styles.choiceSelected]}>
                 <Text style={[styles.choiceText, customSelected && styles.choiceTextSelected]}>{t('customTenses')}</Text>
-              </Pressable>
-            </View>
-            <Text style={styles.settingLabel}>{t('glosses')}</Text>
-            <View style={styles.choices}>
-              <Pressable testID="toggle-glosses" accessibilityRole="switch"
-                accessibilityLabel={t('showGlosses')}
-                accessibilityState={{ checked: state.preferences.showGlosses }}
-                onPress={() => { void application?.savePreferences({
-                  ...state.preferences, showGlosses: !state.preferences.showGlosses }); }}
-                style={[styles.choice, state.preferences.showGlosses && styles.choiceSelected]}>
-                <Text style={[styles.choiceText, state.preferences.showGlosses && styles.choiceTextSelected]}>
-                  {t('showGlosses')}
-                </Text>
               </Pressable>
             </View>
             <Text style={styles.settingLabel}>{t('individualTenses')}</Text>
@@ -151,7 +136,7 @@ export function ReferenceScreen({ application, build, text }: { application?: Ap
               <Text accessibilityRole="header" style={styles.heading}>{t(category.headingKey as TextKey)}</Text>
               {groups.map(group => <View key={group.cells[0]?.id} style={styles.group}>
                 {group.alternatives.length > 0 && <Text style={styles.form}>{group.alternatives.join(' · ')}</Text>}
-                {groupDetailLines(group, build.subjects, state.preferences.showGlosses)
+                {groupDetailLines(group, build.subjects)
                   .map(line => <Text key={line.key}>{line.text}</Text>)}
               </View>)}
             </View>;
@@ -162,12 +147,11 @@ export function ReferenceScreen({ application, build, text }: { application?: Ap
 }
 const styles = StyleSheet.create({
   screen: { flex: 1, paddingHorizontal: 20, paddingTop: 48, paddingBottom: 24, backgroundColor: '#faf9f5' },
-  titleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
+  titleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginBottom: 12 },
   title: { fontSize: 28, fontWeight: '700', color: '#173a38' },
   settingsButton: { minWidth: 48, minHeight: 48, alignItems: 'center', justifyContent: 'center',
     paddingHorizontal: 12, borderWidth: 1, borderColor: '#8a9c98', borderRadius: 24 },
-  settingsButtonText: { fontSize: 13, fontWeight: '600', color: '#173a38' },
-  fixture: { fontSize: 13, color: '#635132', marginVertical: 12 },
+  settingsButtonIcon: { fontSize: 25, color: '#173a38' },
   search: { padding: 14, borderWidth: 1, borderColor: '#617976', borderRadius: 8, marginBottom: 4 },
   currentProfile: { fontSize: 13, color: '#4f615e', marginBottom: 12 },
   emptySelection: { padding: 14, marginBottom: 12, borderWidth: 1, borderColor: '#c7a86b',

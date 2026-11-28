@@ -30,28 +30,14 @@ appId: com.verbref.spanish
 - assertVisible:
     id: "preset-custom"
     selected: false
-- assertVisible:
-    id: "toggle-glosses"
-    text: "Show English glosses"
-    checked: true
-- tapOn:
-    id: "toggle-glosses"
-- assertVisible:
-    id: "toggle-glosses"
-    text: "Show English glosses"
-    checked: false
 - tapOn:
     id: "settings-done"
 - assertNotVisible:
     id: "settings-dialog"
 
-# Outside dismissal keeps the immediately applied gloss change.
+# Outside dismissal.
 - tapOn:
     id: "open-settings"
-- assertVisible:
-    id: "toggle-glosses"
-    text: "Show English glosses"
-    checked: false
 - tapOn:
     point: "50%,5%"
 - assertNotVisible:
@@ -129,14 +115,14 @@ appId: com.verbref.spanish
 - assertVisible:
     id: "profile-es:latin-american"
     selected: true
-- assertVisible: "Latin American Spanish · Rioplatense"
+- assertVisible: "Latin American Spanish"
 - tapOn:
     id: "settings-done"
 - assertNotVisible:
     id: "settings-dialog"
 - assertVisible:
     id: "current-profile"
-    text: "Latin American Spanish · Rioplatense"
+    text: "Latin American Spanish"
 
 # Expand a real production entry, then relaunch without clearing data.
 - tapOn:
@@ -150,6 +136,7 @@ appId: com.verbref.spanish
 - extendedWaitUntil:
     visible: "hago"
     timeout: 60000
+- assertVisible: "yo: I do"
 
 # An individual category changes the expanded forms without Done.
 - tapOn:
@@ -193,42 +180,6 @@ appId: com.verbref.spanish
       text: "hago"
     direction: UP
 
-# Gloss visibility changes the expanded English lines without Done.
-- tapOn:
-    id: "open-settings"
-- scrollUntilVisible:
-    element:
-      id: "toggle-glosses"
-    direction: UP
-- assertVisible:
-    id: "toggle-glosses"
-    text: "Show English glosses"
-    checked: false
-- tapOn:
-    id: "toggle-glosses"
-- assertVisible:
-    id: "toggle-glosses"
-    text: "Show English glosses"
-    checked: true
-- tapOn:
-    point: "50%,5%"
-- assertVisible: "yo: I do"
-- tapOn:
-    id: "open-settings"
-- scrollUntilVisible:
-    element:
-      id: "toggle-glosses"
-    direction: UP
-- tapOn:
-    id: "toggle-glosses"
-- assertVisible:
-    id: "toggle-glosses"
-    text: "Show English glosses"
-    checked: false
-- tapOn:
-    point: "50%,5%"
-- assertNotVisible: "yo: I do"
-
 # Regional profile changes the expanded forms without Done.
 - tapOn:
     id: "open-settings"
@@ -253,7 +204,7 @@ appId: com.verbref.spanish
     point: "50%,5%"
 - assertVisible:
     id: "current-profile"
-    text: "Latin American Spanish · Rioplatense"
+    text: "Latin American Spanish"
 - assertVisible: "hacés"
 - assertNotVisible: "haces"
 
@@ -266,12 +217,12 @@ appId: com.verbref.spanish
     timeout: 60000
 - assertVisible:
     id: "current-profile"
-    text: "Latin American Spanish · Rioplatense"
+    text: "Latin American Spanish"
 - assertVisible:
     id: "entry-es:entry-09157"
 - assertNotVisible: "hago"
 
-# Persisted profile, Custom selection, categories and gloss state remain on the controls.
+# Persisted profile, Custom selection and categories remain on the controls.
 - tapOn:
     id: "open-settings"
 - assertVisible:
@@ -283,14 +234,6 @@ appId: com.verbref.spanish
 - assertVisible:
     id: "preset-es:all"
     selected: false
-- scrollUntilVisible:
-    element:
-      id: "toggle-glosses"
-    direction: DOWN
-- assertVisible:
-    id: "toggle-glosses"
-    text: "Show English glosses"
-    checked: false
 - scrollUntilVisible:
     element:
       id: "category-es:imperfect-subjunctive"

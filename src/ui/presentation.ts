@@ -17,13 +17,13 @@ const subjectLabel = (subjects: BuildDefinition['subjects'], subjectId: Id | und
   subjects.find(subject => subject.id === subjectId)?.label;
 const withSubject = (subject: string | undefined, detail: string) =>
   [subject, detail].filter(Boolean).join(': ');
-export function groupDetailLines(group: DisplayGroup, subjects: BuildDefinition['subjects'], showGlosses: boolean): DetailLine[] {
+export function groupDetailLines(group: DisplayGroup, subjects: BuildDefinition['subjects']): DetailLine[] {
   if (group.absenceExplanation) {
     const subject = group.cells.map(cell => subjectLabel(subjects, cell.subjectId)).filter(Boolean).join(' / ');
     return [{ key: group.cells[0]?.id ?? 'absence', text: withSubject(subject, group.absenceExplanation) }];
   }
   return group.cells.flatMap(cell => {
-    const glosses = showGlosses ? group.glossesByCell[cell.id]?.join(' · ') : '';
+    const glosses = group.glossesByCell[cell.id]?.join(' · ');
     const text = withSubject(subjectLabel(subjects, cell.subjectId), glosses ?? '');
     return text ? [{ key: cell.id, text }] : [];
   });

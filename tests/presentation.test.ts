@@ -12,7 +12,7 @@ test('absence details retain their subject label and omit it when subjectless', 
   });
   const absence = groups.find(group => group.absenceExplanation && group.cells[0]?.subjectId === 'es:yo');
   assert.ok(absence);
-  assert.deepEqual(groupDetailLines(absence, fixtureData.build.subjects, false), [
+  assert.deepEqual(groupDetailLines(absence, fixtureData.build.subjects), [
     { key: 'es:llover-1', text: 'yo: Not used in this impersonal weather sense.' },
   ]);
 
@@ -20,7 +20,7 @@ test('absence details retain their subject label and omit it when subjectless', 
     ...absence,
     cells: [{ ...absence.cells[0]!, subjectId: undefined }],
   };
-  assert.deepEqual(groupDetailLines(subjectless, fixtureData.build.subjects, false), [
+  assert.deepEqual(groupDetailLines(subjectless, fixtureData.build.subjects), [
     { key: 'es:llover-1', text: 'Not used in this impersonal weather sense.' },
   ]);
 });

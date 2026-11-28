@@ -14,7 +14,6 @@ appId: com.verbref.spanish
       visible: "Close"
     commands:
       - tapOn: "Close"
-- assertVisible: "Development fixture.*"
 - tapOn:
     id: "entry-es:hablar"
 - assertVisible: "Present indicative"
