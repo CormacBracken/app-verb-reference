@@ -8,6 +8,7 @@ import chunkIndex from '../src/linguistic/production/chunkIndex.json' with { typ
 import { createApplication, groupCells } from '../src/application/index.ts';
 import { defaults, type DeviceAdapter } from '../src/application/preferences.ts';
 import { localizedText } from '../src/text/index.ts';
+import { formsEmptyState } from '../src/ui/presentation.ts';
 import type { Id, LinguisticData, LoadedVerbRecord } from '../src/linguistic/contracts.ts';
 
 const bundledData = createLinguisticData({
@@ -158,9 +159,13 @@ test('bundled partial records keep forms and explanations while empty selections
   assert.ok(state.groups.some(group => group.absenceExplanation));
   assert.ok(state.groups.every(group => group.alternatives.length > 0 || group.absenceExplanation));
   await app.savePreferences({ ...state.preferences, categoryIds: [] });
-  assert.equal(app.snapshot().status, 'ready');
-  assert.deepEqual(app.snapshot().groups, []);
-  assert.equal(localizedText.get('noForms', app.snapshot().userLanguage), 'No forms available for this selection');
+  const empty = app.snapshot();
+  assert.equal(empty.status, 'ready');
+  assert.deepEqual(empty.groups, []);
+  assert.equal(formsEmptyState(empty.status, empty.groups.length, empty.preferences.categoryIds.length),
+    'selection-empty');
+  assert.equal(localizedText.get('noFormsSelected', empty.userLanguage), 'No verb forms selected');
+  assert.equal(localizedText.get('noForms', empty.userLanguage), 'No forms available for this selection');
 });
 
 test('bundled display data keeps absences explained and all available forms displayable', async () => {

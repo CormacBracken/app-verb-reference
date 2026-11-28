@@ -130,8 +130,13 @@ test('explicit absence stays distinct from missing content and async failure', a
   assert.ok(!groups.some(group => group.absenceExplanation));
   assert.ok(groups.every(group => Object.values(group.glossesByCell).every(glosses => glosses.length === 0)));
 });
-test('empty selections expose the agreed no-forms message', () => {
+test('empty selections expose an explanatory message distinct from missing forms', () => {
+  assert.equal(localizedText.get('noFormsSelected', 'en'), 'No verb forms selected');
+  assert.equal(localizedText.get('noFormsSelectedHint', 'en'),
+    'Choose at least one tense in settings to see verb forms.');
+  assert.equal(localizedText.get('chooseTenses', 'en'), 'Choose tenses');
   assert.equal(localizedText.get('noForms', 'en'), 'No forms available for this selection');
+  assert.notEqual(localizedText.get('noFormsSelected', 'en'), localizedText.get('noForms', 'en'));
 });
 test('saved empty selections survive relaunch; query and expansion reset', async () => {
   const device = memoryDevice();

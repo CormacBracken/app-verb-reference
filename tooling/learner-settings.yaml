@@ -307,3 +307,137 @@ appId: com.verbref.spanish
     checked: true
 - tapOn:
     id: "settings-done"
+
+# Emptying every form category exposes the explanatory main-screen state.
+- tapOn:
+    id: "open-settings"
+- scrollUntilVisible:
+    element:
+      id: "category-es:present"
+    direction: UP
+- tapOn:
+    id: "category-es:present"
+- assertVisible:
+    id: "category-es:present"
+    checked: false
+- scrollUntilVisible:
+    element:
+      id: "category-es:preterite"
+    direction: DOWN
+- tapOn:
+    id: "category-es:preterite"
+- assertVisible:
+    id: "category-es:preterite"
+    checked: false
+- scrollUntilVisible:
+    element:
+      id: "category-es:imperfect"
+    direction: DOWN
+- tapOn:
+    id: "category-es:imperfect"
+- assertVisible:
+    id: "category-es:imperfect"
+    checked: false
+- scrollUntilVisible:
+    element:
+      id: "category-es:imperfect-subjunctive"
+    direction: DOWN
+- tapOn:
+    id: "category-es:imperfect-subjunctive"
+- assertVisible:
+    id: "category-es:imperfect-subjunctive"
+    checked: false
+- scrollUntilVisible:
+    element:
+      id: "category-es:affirmative-command"
+    direction: DOWN
+- tapOn:
+    id: "category-es:affirmative-command"
+- assertVisible:
+    id: "category-es:affirmative-command"
+    checked: false
+- scrollUntilVisible:
+    element:
+      id: "category-es:negative-command"
+    direction: DOWN
+- tapOn:
+    id: "category-es:negative-command"
+- assertVisible:
+    id: "category-es:negative-command"
+    checked: false
+- scrollUntilVisible:
+    element:
+      id: "category-es:infinitive"
+    direction: DOWN
+- tapOn:
+    id: "category-es:infinitive"
+- assertVisible:
+    id: "category-es:infinitive"
+    checked: false
+- scrollUntilVisible:
+    element:
+      id: "category-es:gerund"
+    direction: DOWN
+- tapOn:
+    id: "category-es:gerund"
+- assertVisible:
+    id: "category-es:gerund"
+    checked: false
+- scrollUntilVisible:
+    element:
+      id: "category-es:participle"
+    direction: DOWN
+- tapOn:
+    id: "category-es:participle"
+- assertVisible:
+    id: "category-es:participle"
+    checked: false
+- tapOn:
+    id: "settings-done"
+- assertNotVisible:
+    id: "settings-dialog"
+- assertVisible:
+    id: "empty-selection"
+- assertVisible: "No verb forms selected"
+- assertVisible: "Choose at least one tense in settings to see verb forms."
+
+# Search and expansion remain available without showing the missing-content label.
+- tapOn:
+    id: "verb-search"
+- inputText: "hacer"
+- hideKeyboard
+- assertVisible:
+    id: "entry-es:entry-05700"
+- tapOn:
+    id: "entry-es:entry-05700"
+- assertVisible:
+    id: "expanded-empty-selection"
+- assertNotVisible: "hago"
+- assertNotVisible: "No forms available for this selection"
+
+# The empty-state action returns to settings and restoring a preset restores forms.
+- tapOn:
+    id: "empty-selection-settings"
+- assertVisible:
+    id: "settings-dialog"
+- scrollUntilVisible:
+    element:
+      id: "preset-custom"
+    direction: UP
+- assertVisible:
+    id: "preset-custom"
+    selected: true
+- tapOn:
+    id: "preset-es:common"
+- assertVisible:
+    id: "preset-es:common"
+    selected: true
+- tapOn:
+    id: "settings-done"
+- assertNotVisible:
+    id: "settings-dialog"
+- assertNotVisible:
+    id: "empty-selection"
+- extendedWaitUntil:
+    visible: "hago"
+    timeout: 60000

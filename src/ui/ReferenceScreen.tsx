@@ -6,7 +6,7 @@ import { chooseCustomTensePreset, chooseTensePreset, customTensePresetId, select
   toggleTenseCategory } from '../application/preferences.ts';
 import type { BuildDefinition } from '../linguistic/contracts.ts';
 import type { LocalizedText, TextKey } from '../text/index.ts';
-import { groupDetailLines } from './presentation.ts';
+import { formsEmptyState, groupDetailLines } from './presentation.ts';
 import { settingsModalVisibility } from './settingsModal.ts';
 
 export function ReferenceScreen({ application, build, text }: { application?: Application; build: BuildDefinition; text: LocalizedText }) {
@@ -20,6 +20,9 @@ export function ReferenceScreen({ application, build, text }: { application?: Ap
   const selectedPresetId = state ?
     selectedTensePresetId(state.preferences) : undefined;
   const customSelected = selectedPresetId === customPresetId;
+  const noCategoriesSelected = state?.preferences.categoryIds.length === 0;
+  const emptyForms = state ? formsEmptyState(state.status, state.groups.length,
+    state.preferences.categoryIds.length) : 'none';
   return <View style={styles.screen}>
     <StatusBar style="dark" />
     <View style={styles.titleRow}>
@@ -36,6 +39,16 @@ export function ReferenceScreen({ application, build, text }: { application?: Ap
     {activeProfile && <Text testID="current-profile" style={styles.currentProfile}>
       {t(activeProfile.headingKey as TextKey)}
     </Text>}
+    {noCategoriesSelected && <View testID="empty-selection" accessibilityLiveRegion="polite"
+      style={styles.emptySelection}>
+      <Text accessibilityRole="header" style={styles.emptySelectionTitle}>{t('noFormsSelected')}</Text>
+      <Text style={styles.emptySelectionText}>{t('noFormsSelectedHint')}</Text>
+      <Pressable testID="empty-selection-settings" accessibilityRole="button"
+        accessibilityLabel={t('chooseTenses')} onPress={() => updateSettings('open')}
+        style={styles.emptySelectionButton}>
+        <Text style={styles.emptySelectionButtonText}>{t('chooseTenses')}</Text>
+      </Pressable>
+    </View>}
     {state && <Modal visible={settingsVisible} transparent animationType="fade" statusBarTranslucent
       onRequestClose={() => updateSettings('back')}>
       <View style={styles.modalRoot}>
@@ -128,7 +141,10 @@ export function ReferenceScreen({ application, build, text }: { application?: Ap
         {state?.expandedId === entry.id && <View style={styles.detail}>
           {state.status === 'loading' && <Text>{t('loading')}</Text>}
           {state.status === 'error' && <Text accessibilityRole="alert">{t('loadError')}</Text>}
-          {state.status === 'ready' && state.groups.length === 0 && <Text>{t('noForms')}</Text>}
+          {emptyForms === 'selection-empty' && <Text testID="expanded-empty-selection">
+            {t('noFormsSelectedHint')}
+          </Text>}
+          {emptyForms === 'no-forms' && <Text testID="no-forms">{t('noForms')}</Text>}
           {build.categories.map(category => {
             const groups = state.groups.filter(group => group.categoryId === category.id);
             return groups.length > 0 && <View key={category.id}>
@@ -154,6 +170,13 @@ const styles = StyleSheet.create({
   fixture: { fontSize: 13, color: '#635132', marginVertical: 12 },
   search: { padding: 14, borderWidth: 1, borderColor: '#617976', borderRadius: 8, marginBottom: 4 },
   currentProfile: { fontSize: 13, color: '#4f615e', marginBottom: 12 },
+  emptySelection: { padding: 14, marginBottom: 12, borderWidth: 1, borderColor: '#c7a86b',
+    borderRadius: 8, backgroundColor: '#f6edd8' },
+  emptySelectionTitle: { fontSize: 16, fontWeight: '700', color: '#5c4318', marginBottom: 4 },
+  emptySelectionText: { fontSize: 13, color: '#635132' },
+  emptySelectionButton: { alignSelf: 'flex-start', minHeight: 48, justifyContent: 'center',
+    marginTop: 8, paddingHorizontal: 14, borderRadius: 24, backgroundColor: '#173a38' },
+  emptySelectionButtonText: { fontSize: 13, fontWeight: '600', color: '#ffffff' },
   list: { flex: 1 },
   modalRoot: { flex: 1, justifyContent: 'center', padding: 20, backgroundColor: '#152b1d66' },
   dialog: { width: '100%', maxWidth: 420, maxHeight: '85%', alignSelf: 'center', padding: 18,

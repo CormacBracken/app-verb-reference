@@ -4,6 +4,15 @@ export interface DetailLine {
   key: string;
   text: string;
 }
+export type FormsEmptyState = 'none' | 'selection-empty' | 'no-forms';
+export function formsEmptyState(
+  status: 'idle' | 'loading' | 'ready' | 'error',
+  groupCount: number,
+  categoryCount: number,
+): FormsEmptyState {
+  if (status !== 'ready' || groupCount > 0) return 'none';
+  return categoryCount === 0 ? 'selection-empty' : 'no-forms';
+}
 const subjectLabel = (subjects: BuildDefinition['subjects'], subjectId: Id | undefined) =>
   subjects.find(subject => subject.id === subjectId)?.label;
 const withSubject = (subject: string | undefined, detail: string) =>

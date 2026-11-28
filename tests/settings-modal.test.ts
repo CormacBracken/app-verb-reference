@@ -31,6 +31,9 @@ test('settings labels identify the opener, dialog action and dismissal', () => {
   assert.equal(localizedText.get('customTenses', 'en'), 'Custom');
   assert.equal(localizedText.get('showGlosses', 'en'), 'Show English glosses');
   assert.match(localizedText.get('latinAmerican', 'en'), /Rioplatense/);
+  assert.equal(localizedText.get('noFormsSelected', 'en'), 'No verb forms selected');
+  assert.match(localizedText.get('noFormsSelectedHint', 'en'), /settings/);
+  assert.equal(localizedText.get('chooseTenses', 'en'), 'Choose tenses');
 });
 
 test('profile, tense selection and gloss visibility persist across relaunch', async () => {
