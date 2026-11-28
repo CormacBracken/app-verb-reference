@@ -7,7 +7,7 @@ import { chooseCustomTensePreset, chooseTensePreset, customTensePresetId, defaul
 import { fixtureData } from '../src/linguistic/fixture/index.ts';
 import type { Cell, ContentPack, LinguisticData, VerbDetail } from '../src/linguistic/contracts.ts';
 import { localizedText } from '../src/text/index.ts';
-import { groupDetailLines } from '../src/ui/presentation.ts';
+import { groupPresentation } from '../src/ui/presentation.ts';
 import { settingsModalVisibility } from '../src/ui/settingsModal.ts';
 
 function memoryDevice(raw: string | null = null): DeviceAdapter & { saved: string | null } {
@@ -124,15 +124,15 @@ test('glosses remain visible with legacy disabled preference and forms refresh f
   let state = app.snapshot();
   let present = state.groups.find(group => group.alternatives[0] === 'hablo');
   assert.ok(present);
-  assert.deepEqual(groupDetailLines(present, data.build.subjects),
-    [{ key: presentEuropean.id, text: 'yo: I speak' }]);
+  assert.deepEqual(groupPresentation(present, data.build.subjects),
+    { subject: 'yo', details: [{ key: presentEuropean.id, text: 'I speak' }] });
 
   await app.savePreferences({ ...state.preferences, showGlosses: false });
   state = app.snapshot();
   present = state.groups.find(group => group.alternatives[0] === 'hablo');
   assert.ok(present);
-  assert.deepEqual(groupDetailLines(present, data.build.subjects),
-    [{ key: presentEuropean.id, text: 'yo: I speak' }]);
+  assert.deepEqual(groupPresentation(present, data.build.subjects),
+    { subject: 'yo', details: [{ key: presentEuropean.id, text: 'I speak' }] });
 
   await app.savePreferences({ ...state.preferences, profileId: 'es:latin-american' });
   assert.ok(app.snapshot().groups.some(group => group.alternatives[0] === 'hablás'));

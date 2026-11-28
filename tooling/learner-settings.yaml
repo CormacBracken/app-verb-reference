@@ -136,7 +136,7 @@ appId: com.verbref.spanish
 - extendedWaitUntil:
     visible: "hago"
     timeout: 60000
-- assertVisible: "yo: I do"
+- assertVisible: "I do"
 
 # An individual category changes the expanded forms without Done.
 - tapOn:

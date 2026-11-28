@@ -19,7 +19,8 @@ appId: com.verbref.spanish
 - assertVisible: "Present indicative"
 - assertVisible: "hablo"
 - assertVisible: "I speak · I am speaking"
-- assertVisible: "he speaks · she speaks · you speak"
+- assertVisible: "él / ella: he speaks · she speaks"
+- assertVisible: "usted: you speak"
 - tapOn:
     id: "verb-search"
 - inputText: "llover"

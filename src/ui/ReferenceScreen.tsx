@@ -6,7 +6,7 @@ import { chooseCustomTensePreset, chooseTensePreset, customTensePresetId, select
   toggleTenseCategory } from '../application/preferences.ts';
 import type { BuildDefinition } from '../linguistic/contracts.ts';
 import type { LocalizedText, TextKey } from '../text/index.ts';
-import { formsEmptyState, groupDetailLines } from './presentation.ts';
+import { categoryTint, formsEmptyState, groupPresentation } from './presentation.ts';
 import { settingsModalVisibility } from './settingsModal.ts';
 
 export function ReferenceScreen({ application, build, text }: { application?: Application; build: BuildDefinition; text: LocalizedText }) {
@@ -117,11 +117,14 @@ export function ReferenceScreen({ application, build, text }: { application?: Ap
       extraData={state} initialNumToRender={12} maxToRenderPerBatch={12} windowSize={7}
       removeClippedSubviews
       ListEmptyComponent={!state ? <Text>{t('loading')}</Text> : <Text>{t('empty')}</Text>}
-      renderItem={({ item: entry }) => <View style={styles.entry}>
+      renderItem={({ item: entry }) => <View style={[styles.entry, state?.expandedId === entry.id && styles.entryOpen]}>
         <Pressable testID={`entry-${entry.id}`} accessibilityRole="button" accessibilityState={{ expanded: state?.expandedId === entry.id }}
           onPress={() => { void application?.toggleEntry(entry.id); }} style={styles.button}>
-          <Text style={styles.verb}>{entry.infinitive}</Text>
-          {entry.shortMeaning && <Text style={styles.meaning}>{entry.shortMeaning}</Text>}
+          <View style={styles.entryText}>
+            <Text style={styles.verb}>{entry.infinitive}</Text>
+            {entry.shortMeaning && <Text style={styles.meaning}>{entry.shortMeaning}</Text>}
+          </View>
+          <Text style={styles.expansionIcon} accessible={false}>{state?.expandedId === entry.id ? '−' : '+'}</Text>
         </Pressable>
         {state?.expandedId === entry.id && <View style={styles.detail}>
           {state.status === 'loading' && <Text>{t('loading')}</Text>}
@@ -132,13 +135,17 @@ export function ReferenceScreen({ application, build, text }: { application?: Ap
           {emptyForms === 'no-forms' && <Text testID="no-forms">{t('noForms')}</Text>}
           {build.categories.map(category => {
             const groups = state.groups.filter(group => group.categoryId === category.id);
-            return groups.length > 0 && <View key={category.id}>
+            const [backgroundColor, borderLeftColor] = categoryTint(category.headingKey);
+            return groups.length > 0 && <View key={category.id} style={styles.category}>
               <Text accessibilityRole="header" style={styles.heading}>{t(category.headingKey as TextKey)}</Text>
-              {groups.map(group => <View key={group.cells[0]?.id} style={styles.group}>
-                {group.alternatives.length > 0 && <Text style={styles.form}>{group.alternatives.join(' · ')}</Text>}
-                {groupDetailLines(group, build.subjects)
-                  .map(line => <Text key={line.key}>{line.text}</Text>)}
-              </View>)}
+              {groups.map(group => {
+                const presentation = groupPresentation(group, build.subjects);
+                return <View key={group.cells[0]?.id} style={[styles.group, { backgroundColor, borderLeftColor }]}>
+                  {presentation.subject !== '' && <Text style={styles.subject}>{presentation.subject}</Text>}
+                  {group.alternatives.length > 0 && <Text style={styles.form}>{group.alternatives.join(' · ')}</Text>}
+                  {presentation.details.map(line => <Text style={styles.gloss} key={line.key}>{line.text}</Text>)}
+                </View>;
+              })}
             </View>;
           })}
         </View>}
@@ -178,10 +185,13 @@ const styles = StyleSheet.create({
   choiceSelected: { backgroundColor: '#173a38', borderColor: '#173a38' },
   choiceText: { fontSize: 12, color: '#173a38' },
   choiceTextSelected: { color: '#ffffff' },
-  entry: { borderBottomWidth: 1, borderColor: '#d0d9d5' }, button: { paddingVertical: 18 },
-  verb: { fontSize: 21, color: '#173a38' }, detail: { paddingBottom: 20 },
-  meaning: { fontSize: 14, color: '#4f615e', marginTop: 4 },
-  heading: { fontSize: 16, fontWeight: '700', marginVertical: 12 },
-  group: { backgroundColor: '#e9efec', padding: 12, marginBottom: 8, borderRadius: 6 },
-  form: { fontSize: 19, fontWeight: '600', marginVertical: 4 },
+  entry: { borderTopWidth: 1, borderColor: '#d7dfd3' }, entryOpen: { backgroundColor: '#ffffff' },
+  button: { paddingVertical: 16, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', gap: 12 },
+  entryText: { flex: 1 }, expansionIcon: { fontSize: 24, color: '#173a38' },
+  verb: { fontSize: 21, color: '#173a38' }, detail: { paddingHorizontal: 16, paddingBottom: 20 },
+  meaning: { fontSize: 14, color: '#4f615e', marginTop: 3 },
+  category: { marginTop: 24 }, heading: { fontSize: 16, fontWeight: '700', marginBottom: 8 },
+  group: { borderLeftWidth: 3, paddingVertical: 10, paddingHorizontal: 12, marginVertical: 5 },
+  subject: { fontSize: 14, color: '#526357' },
+  form: { fontSize: 19, fontWeight: '600' }, gloss: { fontSize: 14, color: '#526357', marginTop: 3 },
 });
