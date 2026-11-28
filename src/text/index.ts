@@ -2,6 +2,7 @@ const english = {
   title: 'Verb Reference', fixture: 'Development fixture · illustrative, unverified content',
   corpus: 'Offline development corpus · broad coverage, not exhaustive linguistic review',
   settings: 'Display settings', profile: 'Spanish variety', tenses: 'Tense filter',
+  settingsButton: 'Settings', openSettings: 'Open settings', done: 'Done',
   commonTenses: 'Common tenses', allTenses: 'All tenses', individualTenses: 'Individual tenses',
   showGlosses: 'Show English glosses', hideGlosses: 'Hide English glosses',
   search: 'Search Spanish verbs', empty: 'No matching verbs', loading: 'Loading…',

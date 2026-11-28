@@ -7,7 +7,9 @@ The Expo entry point composes four logical runtime modules. The app now uses a f
 | Linguistic data | `LinguisticData`, `BuildDefinition`, catalogue and asynchronous `loadEntry` in `src/linguistic` | No platform/application/UI imports. Owns stable IDs, target-language forms and separate user-language content. |
 | Application behavior | `createApplication`, snapshots/actions/subscriptions, injected `DeviceAdapter` in `src/application` | Depends on linguistic contracts and localized text. Owns search, selection, derived groups, preferences and whole-app language choice. No React or native imports. |
 | Localized text | `LocalizedText.get` in `src/text` | Owns interface text and translated headings, independent of linguistic glosses. English only. |
-| Native UI | `ReferenceScreen` in `src/ui` | Renders state and dispatches actions. Owns layout, touch controls, subject/form/gloss presentation and loading/error display. |
+| Native UI | `ReferenceScreen` in `src/ui` | Renders state and dispatches actions. Owns layout, settings modal, touch controls, subject/form/gloss presentation and loading/error display. |
+
+Settings open from a labelled header control into an accessible modal. Done, an outside tap and Android Back dismiss it without reverting changes; each control continues to save through the application's versioned preference record.
 
 `App.tsx` is the composition point. `src/device/session.ts` supplies the device adapter. Its locale discovery uses `Intl`; its preference reader returns first-install state only when no saved preferences file exists, while other read failures follow the normal reset notice. Writes persist the versioned record, and write failures retain session state with an explicit notice. Controlled test adapters exercise persistence/relaunch and failures through the same interface.
 
