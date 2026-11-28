@@ -1,5 +1,5 @@
 const english = {
-  title: 'Verb Reference',
+  title: 'Spanish Conjugator',
   settings: 'Display settings', profile: 'Spanish variety', tenses: 'Tense filter',
   openSettings: 'Open settings', done: 'Done',
   commonTenses: 'Common learner', allTenses: 'All modern', customTenses: 'Custom',
