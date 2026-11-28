@@ -109,17 +109,35 @@ bundle aside, renames the staged bundle into place, and restores the old bundle
 if that second rename fails. The two renames are not an atomic switch, and an
 interruption between them is not automatically recovered.
 
-The app imports the generated bundle through its existing asynchronous
-linguistic-data interface. Catalogue order comes from the full inventory, not
-lexical input order. Runtime imports contain no review evidence, generator or
-source archives. No per-entry review gate applies to this lean development
-package.
+The generated bundle uses compact JSON `.vdata` chunk assets, with a JSON
+index mapping entry IDs to chunks and separate build and catalogue metadata.
+Compact records use positions in the build's required-use list for forms,
+absences, glosses and explanations. The device adapter reads and parses the
+bundled asset on demand; the asynchronous linguistic-data interface decodes
+the requested entry and caches up to four chunks. Failed reads can be retried.
+Catalogue order comes from the full inventory, not lexical input order. Runtime
+imports contain no review evidence, generator or source archives, and no
+per-entry review gate applies to lean packaging.
 
-On-device chunk/database selection and full-corpus Android 11 loading/size
-measurements remain pending. The lean package has full-inventory scale but no
-full linguistic review or native measurement. Full-scale memory/storage
-behavior still needs measurement with the packaged result; structural evidence
-must not be presented as exhaustive linguistic approval.
+### Android 11 observations
+
+The completed [offline release ticket](beads:app-ss7.8) records the device
+methods, results and limitations. Its final debug-signed, non-minified dual-ABI
+APK contains 10,287 entries, is 59,531,407 bytes, and has SHA-256
+`83e8323101cfaa7f69836911aba7917c28070dc7feeb1f707bf7e6df6f4ce99f`.
+The maintainer verified offline search and opening *hacer* on a Pixel 2 running
+Android 11 before and after reboot. On that APK, release-to-visible-forms
+measurements for *hacer*, *debatirse* and *contrahacer* ranged from 434 to
+876 ms over three observations each; first observations were not proven cold
+loads. Observed process PSS after those interactions was 160,354 KiB (about
+157 MiB). The maintainer accepted the reported performance against the goals.
+
+Earlier-build observations included approximately 0.8–1.2 seconds from a
+force-stop launch command to a populated list and 84.78 MB installed storage;
+they are not measurements of the final APK. The final-build search observation
+was a single sample with substantial frame-sampling uncertainty, not a repeated
+benchmark. The bounded linguistic inspection and structural checks do not
+establish corpus-wide linguistic accuracy.
 
 ## Source rights and notices
 
