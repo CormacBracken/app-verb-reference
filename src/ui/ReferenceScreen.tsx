@@ -2,8 +2,9 @@ import { useEffect, useReducer } from 'react';
 import { FlatList, Modal, Text, TextInput, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import type { Application } from '../application/index.ts';
-import { customTensePresetId, deriveTensePresetId } from '../application/preferences.ts';
-import type { BuildDefinition, Id } from '../linguistic/contracts.ts';
+import { chooseCustomTensePreset, chooseTensePreset, customTensePresetId, selectedTensePresetId,
+  toggleTenseCategory } from '../application/preferences.ts';
+import type { BuildDefinition } from '../linguistic/contracts.ts';
 import type { LocalizedText, TextKey } from '../text/index.ts';
 import { groupDetailLines } from './presentation.ts';
 import { settingsModalVisibility } from './settingsModal.ts';
@@ -17,16 +18,8 @@ export function ReferenceScreen({ application, build, text }: { application?: Ap
   const activeProfile = build.profiles.find(profile => profile.id === state?.preferences.profileId);
   const customPresetId = customTensePresetId(build);
   const selectedPresetId = state ?
-    deriveTensePresetId(build, state.preferences.categoryIds) : undefined;
+    selectedTensePresetId(state.preferences) : undefined;
   const customSelected = selectedPresetId === customPresetId;
-  const toggleCategory = (categoryId: Id) => {
-    if (!state) return;
-    const selected = new Set(state.preferences.categoryIds);
-    if (selected.has(categoryId)) selected.delete(categoryId);
-    else selected.add(categoryId);
-    void application?.savePreferences({ ...state.preferences,
-      categoryIds: build.categories.filter(category => selected.has(category.id)).map(category => category.id) });
-  };
   return <View style={styles.screen}>
     <StatusBar style="dark" />
     <View style={styles.titleRow}>
@@ -77,16 +70,15 @@ export function ReferenceScreen({ application, build, text }: { application?: Ap
                 const selected = selectedPresetId === preset.id;
                 const label = preset.id === `${build.targetLanguage}:all` ? t('allTenses') : t('commonTenses');
                 return <Pressable key={preset.id} testID={`preset-${preset.id}`} accessibilityRole="button"
-                  accessibilityState={{ selected }} onPress={() => { void application?.savePreferences({
-                    ...state.preferences, categoryIds: [...preset.categoryIds] }); }}
+                  accessibilityState={{ selected }} onPress={() => { void application?.savePreferences(
+                    chooseTensePreset(state.preferences, preset)); }}
                   style={[styles.choice, selected && styles.choiceSelected]}>
                   <Text style={[styles.choiceText, selected && styles.choiceTextSelected]}>{label}</Text>
                 </Pressable>;
               })}
               <Pressable testID="preset-custom" accessibilityRole="button"
                 accessibilityState={{ selected: customSelected }}
-                onPress={() => { void application?.savePreferences({
-                  ...state.preferences }); }}
+                onPress={() => { void application?.savePreferences(chooseCustomTensePreset(build, state.preferences)); }}
                 style={[styles.choice, customSelected && styles.choiceSelected]}>
                 <Text style={[styles.choiceText, customSelected && styles.choiceTextSelected]}>{t('customTenses')}</Text>
               </Pressable>
@@ -110,7 +102,8 @@ export function ReferenceScreen({ application, build, text }: { application?: Ap
                 const selected = state.preferences.categoryIds.includes(category.id);
                 return <Pressable key={category.id} testID={`category-${category.id}`} accessibilityRole="checkbox"
                   accessibilityLabel={t(category.headingKey as TextKey)}
-                  accessibilityState={{ checked: selected }} onPress={() => toggleCategory(category.id)}
+                  accessibilityState={{ checked: selected }} onPress={() => { void application?.savePreferences(
+                    toggleTenseCategory(build, state.preferences, category.id)); }}
                   style={[styles.choice, selected && styles.choiceSelected]}>
                   <Text style={[styles.choiceText, selected && styles.choiceTextSelected]}>{t(category.headingKey as TextKey)}</Text>
                 </Pressable>;

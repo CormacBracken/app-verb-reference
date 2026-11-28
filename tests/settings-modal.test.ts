@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createApplication } from '../src/application/index.ts';
-import { customTensePresetId, defaults, deriveTensePresetId, recoverPreferences,
+import { chooseCustomTensePreset, chooseTensePreset, customTensePresetId, defaults, deriveTensePresetId,
+  recoverPreferences, selectedTensePresetId, toggleTenseCategory,
   type DeviceAdapter, type Preferences } from '../src/application/preferences.ts';
 import { fixtureData } from '../src/linguistic/fixture/index.ts';
 import type { Cell, ContentPack, LinguisticData, VerbDetail } from '../src/linguistic/contracts.ts';
@@ -39,6 +40,7 @@ test('profile, tense selection and gloss visibility persist across relaunch', as
     ...defaults(fixtureData.build),
     profileId: 'es:latin-american',
     categoryIds: ['es:imperfect-subjunctive'],
+    presetId: customTensePresetId(fixtureData.build),
     showGlosses: false,
   };
 
@@ -52,24 +54,41 @@ test('profile, tense selection and gloss visibility persist across relaunch', as
   assert.equal(relaunched.snapshot().expandedId, undefined);
 });
 
-test('preset state derives from the exact category selection', async () => {
+test('preset buttons keep explicit Custom selection when categories match a named preset', async () => {
   const build = fixtureData.build;
   const customId = customTensePresetId(build);
+  const common = build.presets.find(preset => preset.id === 'es:common')!;
+  const all = build.presets.find(preset => preset.id === 'es:all')!;
   assert.equal(customId, 'es:custom');
   assert.equal(deriveTensePresetId(build, [...build.defaults.categoryIds]), 'es:common');
   assert.equal(deriveTensePresetId(build, ['es:infinitive', 'es:present']), 'es:common');
-  assert.equal(deriveTensePresetId(build, build.presets.find(preset => preset.id === 'es:all')!.categoryIds), 'es:all');
+  assert.equal(deriveTensePresetId(build, all.categoryIds), 'es:all');
   assert.equal(deriveTensePresetId(build, ['es:present']), customId);
   assert.equal(deriveTensePresetId(build, []), customId);
+  assert.equal(selectedTensePresetId(defaults(build)), 'es:common');
+
+  let selected = chooseCustomTensePreset(build, chooseTensePreset(defaults(build), common));
+  assert.equal(selectedTensePresetId(selected), customId);
+  assert.deepEqual(selected.categoryIds, common.categoryIds);
+  assert.ok(!build.presets.some(preset => preset.id === selectedTensePresetId(selected)));
+
+  selected = toggleTenseCategory(build, selected, 'es:imperfect-subjunctive');
+  selected = toggleTenseCategory(build, selected, 'es:imperfect-subjunctive');
+  assert.deepEqual(selected.categoryIds, common.categoryIds);
+  assert.equal(selectedTensePresetId(selected), customId);
+
+  const allSelected = chooseTensePreset(selected, all);
+  assert.equal(selectedTensePresetId(allSelected), 'es:all');
+  assert.deepEqual(allSelected.categoryIds, all.categoryIds);
 
   const device = memoryDevice();
   const app = await createApplication(fixtureData, device, localizedText);
-  const single: Preferences = { ...defaults(build), categoryIds: ['es:imperfect-subjunctive'], showGlosses: false };
-  await app.savePreferences(single);
-  assert.deepEqual((await createApplication(fixtureData, device, localizedText)).snapshot().preferences, single);
-
+  await app.savePreferences({ ...selected, showGlosses: false });
+  const customRelaunched = await createApplication(fixtureData, device, localizedText);
+  assert.equal(selectedTensePresetId(customRelaunched.snapshot().preferences), customId);
+  assert.deepEqual(customRelaunched.snapshot().preferences.categoryIds, common.categoryIds);
   await app.toggleEntry('es:hablar');
-  await app.savePreferences({ ...single, categoryIds: [] });
+  await app.savePreferences({ ...selected, categoryIds: [], showGlosses: false });
   assert.equal(app.snapshot().expandedId, 'es:hablar');
   assert.equal(app.snapshot().status, 'ready');
   assert.deepEqual(app.snapshot().groups, []);
@@ -77,6 +96,7 @@ test('preset state derives from the exact category selection', async () => {
   assert.equal(localizedText.get('noForms', 'en'), 'No forms available for this selection');
   const relaunched = await createApplication(fixtureData, device, localizedText);
   assert.deepEqual(relaunched.snapshot().preferences.categoryIds, []);
+  assert.equal(selectedTensePresetId(relaunched.snapshot().preferences), customId);
 });
 
 test('expanded forms refresh immediately for gloss, profile and category changes', async () => {
@@ -120,14 +140,41 @@ test('expanded forms refresh immediately for gloss, profile and category changes
   assert.deepEqual(app.snapshot().groups.map(group => group.alternatives[0]), ['hablar']);
 });
 
-test('stored preset fields are ignored and categories remain authoritative', () => {
+test('legacy stored settings infer the preset; invalid explicit presets fall back to categories', () => {
   const build = fixtureData.build;
-  const legacy = { ...defaults(build), categoryIds: [...build.defaults.categoryIds], presetId: 'es:all' };
-  assert.equal(deriveTensePresetId(build, recoverPreferences(JSON.stringify(legacy), build).preferences.categoryIds), 'es:common');
+  const legacy: Record<string, unknown> = { ...defaults(build) };
+  delete legacy.presetId;
+  const defaultRecovered = recoverPreferences(JSON.stringify(legacy), build).preferences;
+  assert.equal(selectedTensePresetId(defaultRecovered), 'es:common');
 
-  legacy.categoryIds = ['es:imperfect-subjunctive'];
-  const recovered = recoverPreferences(JSON.stringify(legacy), build).preferences;
-  assert.equal(deriveTensePresetId(build, recovered.categoryIds), customTensePresetId(build));
+  const recovered = recoverPreferences(JSON.stringify({ ...legacy, categoryIds: ['es:imperfect-subjunctive'] }), build).preferences;
+  assert.equal(selectedTensePresetId(recovered), customTensePresetId(build));
   assert.deepEqual(recovered.categoryIds, ['es:imperfect-subjunctive']);
-  assert.ok(!('presetId' in recovered));
+
+  const invalid = recoverPreferences(JSON.stringify({ ...legacy, presetId: 'es:retired' }), build).preferences;
+  assert.equal(selectedTensePresetId(invalid), 'es:common');
+});
+
+test('recovery validates stored named presets against recovered categories', () => {
+  const build = fixtureData.build;
+  const customId = customTensePresetId(build);
+  const common = build.presets.find(preset => preset.id === 'es:common')!;
+
+  const retiredCategory = recoverPreferences(JSON.stringify({
+    ...defaults(build), presetId: common.id, categoryIds: ['es:present', 'es:retired'],
+  }), build).preferences;
+  assert.equal(selectedTensePresetId(retiredCategory), customId);
+  assert.deepEqual(retiredCategory.categoryIds, ['es:present']);
+
+  const changedPreset = recoverPreferences(JSON.stringify({
+    ...defaults(build), presetId: 'es:all', categoryIds: common.categoryIds,
+  }), build).preferences;
+  assert.equal(selectedTensePresetId(changedPreset), customId);
+  assert.deepEqual(changedPreset.categoryIds, common.categoryIds);
+
+  const explicitCustom = recoverPreferences(JSON.stringify({
+    ...defaults(build), presetId: customId, categoryIds: common.categoryIds,
+  }), build).preferences;
+  assert.equal(selectedTensePresetId(explicitCustom), customId);
+  assert.deepEqual(explicitCustom.categoryIds, common.categoryIds);
 });

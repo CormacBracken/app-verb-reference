@@ -66,7 +66,7 @@ appId: com.verbref.spanish
 - assertNotVisible:
     id: "settings-dialog"
 
-# Both named presets and an individual category produce observable control state.
+# Named presets, Custom and an individual category produce observable control state.
 - tapOn:
     id: "open-settings"
 - tapOn:
@@ -82,6 +82,14 @@ appId: com.verbref.spanish
 - assertVisible:
     id: "preset-es:common"
     selected: true
+- tapOn:
+    id: "preset-custom"
+- assertVisible:
+    id: "preset-custom"
+    selected: true
+- assertVisible:
+    id: "preset-es:common"
+    selected: false
 - scrollUntilVisible:
     element:
       id: "category-es:imperfect-subjunctive"
