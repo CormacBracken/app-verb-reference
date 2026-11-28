@@ -1202,7 +1202,7 @@ class LeanPackagingTests(unittest.TestCase):
                 inventory_path=base / 'corpus/inventory.json',
                 requirements_path=base / 'corpus/requirements.json')
             examples = {
-                'es:entry-06269': ('voy', 'vas', 'andá', 'I go somewhere'),
+                'es:entry-06269': ('voy', 'vas', 'andá', 'I go'),
                 'es:entry-05698': ('hablo', 'hablás', 'hablá', 'I speak'),
                 'es:entry-10225': ('vivo', 'vivís', 'viví', 'I live'),
                 'es:entry-02253': ('como', 'comés', 'comé', 'I eat'),
@@ -1225,7 +1225,10 @@ class LeanPackagingTests(unittest.TestCase):
                 self.assertEqual([gloss], meanings[present['id']]['glosses'])
                 regional = find('present', 'vos', 'latin-american')
                 self.assertEqual([voseo], regional['realization']['alternatives'])
-                self.assertIn('Rioplatense voseo', meanings[regional['id']]['glosses'][0])
+                if identity == 'es:entry-06269':
+                    self.assertEqual(['you go'], meanings[regional['id']]['glosses'])
+                else:
+                    self.assertIn('Rioplatense voseo', meanings[regional['id']]['glosses'][0])
                 imperative = find('affirmative-command', 'vos', 'latin-american')
                 self.assertEqual([command], imperative['realization']['alternatives'])
                 future = find('future', 'yo', 'european')

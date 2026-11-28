@@ -30,11 +30,14 @@ test('shared forms keep subject-specific glosses and use the tense palette', asy
   const shared = groups.find(group => group.alternatives[0] === 'habla');
   assert.ok(shared);
   assert.deepEqual(groupPresentation(shared, fixtureData.build.subjects), {
-    subject: 'él / ella · usted', details: [
-      { key: 'es:hablar-3', text: 'él / ella: he speaks · she speaks' },
-      { key: 'es:hablar-4', text: 'usted: you speak' },
+    subject: 'él / ella · usted · formal singular', details: [
+      { key: 'es:hablar-3', text: 'he speaks · she speaks' },
+      { key: 'es:hablar-4', text: 'you speak' },
     ],
   });
+  const partial = { ...shared, glossesByCell: { [shared.cells[0]!.id]: ['he speaks'] } };
+  assert.deepEqual(groupPresentation(partial, fixtureData.build.subjects).details,
+    [{ key: shared.cells[0]!.id, text: 'él / ella: he speaks' }]);
   assert.deepEqual(categoryTint('present'), ['#eef5e8', '#52793b']);
   assert.deepEqual(categoryTint('preterite'), ['#fbe9e6', '#ac4843']);
 });

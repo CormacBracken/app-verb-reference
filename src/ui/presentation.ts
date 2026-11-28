@@ -1,5 +1,6 @@
 import type { DisplayGroup } from '../application/index.ts';
 import type { BuildDefinition, Id } from '../linguistic/contracts.ts';
+import { localizedText } from '../text/index.ts';
 export interface DetailLine {
   key: string;
   text: string;
@@ -15,17 +16,19 @@ export function formsEmptyState(
 }
 const subjectLabel = (subjects: BuildDefinition['subjects'], subjectId: Id | undefined) =>
   subjects.find(subject => subject.id === subjectId)?.label;
-const withSubject = (subject: string | undefined, detail: string) =>
-  [subject, detail].filter(Boolean).join(': ');
-export function groupPresentation(group: DisplayGroup, subjects: BuildDefinition['subjects']): { subject: string; details: DetailLine[] } {
-  const labels = group.cells.map(cell => subjectLabel(subjects, cell.subjectId));
+const displaySubject = (label: string | undefined, subjectId: Id | undefined, formalSingular: string) =>
+  label && subjectId === 'es:usted' ? `${label} · ${formalSingular}` : label;
+export function groupPresentation(group: DisplayGroup, subjects: BuildDefinition['subjects'],
+  formalSingular = localizedText.get('formalSingular', 'en')): { subject: string; details: DetailLine[] } {
+  const labels = group.cells.map(cell => displaySubject(subjectLabel(subjects, cell.subjectId), cell.subjectId, formalSingular));
   const subject = [...new Set(labels.filter((label): label is string => Boolean(label)))].join(' · ');
   if (group.absenceExplanation) {
     return { subject, details: [{ key: group.cells[0]?.id ?? 'absence', text: group.absenceExplanation }] };
   }
+  const incomplete = group.cells.length > 1 && group.cells.some(cell => !group.glossesByCell[cell.id]?.length);
   const details = group.cells.flatMap((cell, index) => {
     const glosses = group.glossesByCell[cell.id]?.join(' · ');
-    const text = glosses ? (group.cells.length > 1 ? withSubject(labels[index], glosses) : glosses) : '';
+    const text = glosses && incomplete && labels[index] ? `${labels[index]}: ${glosses}` : glosses ?? '';
     return text ? [{ key: cell.id, text }] : [];
   });
   return { subject, details };

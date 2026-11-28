@@ -65,7 +65,8 @@ To regenerate the lean manifests before preparation:
 
 ```sh
 python -m tooling.production.lean_forms
-python -c "from tooling.production.lean import build_full_manifest; build_full_manifest()"
+python -c "from tooling.production.lean import build_representative_manifest; build_representative_manifest()"
+python -c "from pathlib import Path; from tooling.production.lean import build_full_manifest; build_full_manifest(gap_forms_path=Path('corpus/lean/gap-forms.json'))"
 python -m tooling.production.prepare
 ```
 

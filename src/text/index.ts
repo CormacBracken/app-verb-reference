@@ -1,5 +1,5 @@
 const english = {
-  title: 'Spanish Conjugator',
+  title: 'Spanish Conjugator', formalSingular: 'formal singular',
   settings: 'Display settings', profile: 'Spanish variety', tenses: 'Tense filter',
   openSettings: 'Open settings', done: 'Done',
   commonTenses: 'Common learner', allTenses: 'All modern', customTenses: 'Custom',

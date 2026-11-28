@@ -8,7 +8,7 @@ import chunkIndex from '../src/linguistic/production/chunkIndex.json' with { typ
 import { createApplication, groupCells } from '../src/application/index.ts';
 import { defaults, type DeviceAdapter } from '../src/application/preferences.ts';
 import { localizedText } from '../src/text/index.ts';
-import { formsEmptyState } from '../src/ui/presentation.ts';
+import { formsEmptyState, groupPresentation } from '../src/ui/presentation.ts';
 import type { Id, LinguisticData, LoadedVerbRecord } from '../src/linguistic/contracts.ts';
 
 const bundledData = createLinguisticData({
@@ -27,6 +27,22 @@ const bundledData = createLinguisticData({
 function memoryDevice(): DeviceAdapter {
   return { async readPreferences() { return null; }, async writePreferences() {}, locales: () => ['en-GB'] };
 }
+
+test('ir presents concise meanings and distinct glosses for shared forms', async () => {
+  const app = await createApplication(bundledData, memoryDevice(), localizedText);
+  app.setQuery('IR');
+  assert.equal(app.snapshot().entries.find(entry => entry.infinitive === 'ir')?.shortMeaning, 'to go');
+  await app.toggleEntry('es:entry-06269');
+  const groups = app.snapshot().groups;
+  const voy = groups.find(group => group.categoryId === 'es:present' && group.alternatives.includes('voy'));
+  assert.ok(voy);
+  assert.deepEqual(groupPresentation(voy, bundledData.build.subjects).details.map(line => line.text), ['I go']);
+  const va = groups.find(group => group.categoryId === 'es:present' && group.alternatives.includes('va'));
+  assert.ok(va);
+  const presentation = groupPresentation(va, bundledData.build.subjects);
+  assert.equal(presentation.subject, 'él / ella · usted · formal singular');
+  assert.deepEqual(presentation.details.map(line => line.text), ['he/she goes', 'you go']);
+});
 
 test('haber has auxiliary glosses and removed inferred entries are absent', async () => {
   const haber = bundledData.catalogue.find(entry => entry.infinitive === 'haber');
@@ -90,7 +106,7 @@ test('application lookup exposes generated regular and irregular representatives
     cell.categoryId === 'es:preterite' && cell.subjectId === 'es:yo' && cell.profileId === 'es:european');
   assert.ok(preterite);
   assert.deepEqual(preterite.realization, { kind: 'forms', alternatives: ['fui'] });
-  assert.deepEqual(ir.content.cells[preterite.id]?.glosses, ['I went somewhere']);
+  assert.deepEqual(ir.content.cells[preterite.id]?.glosses, ['I went']);
 });
 
 test('application lookup exposes generated pronominal forms and absence without provenance labels', async () => {

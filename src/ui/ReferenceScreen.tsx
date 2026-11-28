@@ -139,7 +139,7 @@ export function ReferenceScreen({ application, build, text }: { application?: Ap
             return groups.length > 0 && <View key={category.id} style={styles.category}>
               <Text accessibilityRole="header" style={styles.heading}>{t(category.headingKey as TextKey)}</Text>
               {groups.map(group => {
-                const presentation = groupPresentation(group, build.subjects);
+                const presentation = groupPresentation(group, build.subjects, t('formalSingular'));
                 return <View key={group.cells[0]?.id} style={[styles.group, { backgroundColor, borderLeftColor }]}>
                   {presentation.subject !== '' && <Text style={styles.subject}>{presentation.subject}</Text>}
                   {group.alternatives.length > 0 && <Text style={styles.form}>{group.alternatives.join(' · ')}</Text>}
