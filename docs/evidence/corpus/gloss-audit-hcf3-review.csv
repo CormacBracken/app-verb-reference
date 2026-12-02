@@ -1,87 +1,83 @@
 verb,displayed entry meaning,why flagged,likely correction
-ser,"to be (identity, classification, characteristics or event time/location); also the passive auxiliary; to be late (impersonal chronological time)","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to be; to exist
+ser,"to be (identity, classification, characteristics or event time/location); also the passive auxiliary; to be late (impersonal chronological time)","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to be
 estar,"to be (state, condition or location); some states are lasting, so this does not simply mean temporary being; to be cloudy (impersonal weather)","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to be; to be located
 poder,"to be able to; can (ability, permission or possibility according to context); to be possible (before a subjectless infinitive, exemplified by impersonal haber)","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to be able to; can; to be possible
-dar,to give something (to someone); to give out,"six or more words; parentheses, brackets or quotation marks",to give; to hand out
+decir,to say or tell something; to state,six or more words,to say; to tell
+dar,to give something (to someone); to give out,"six or more words; parentheses, brackets or quotation marks",to give; to give out
 deber,"must, need to, or have to do something; indicates obligation or requirement",six or more words,must; to have to
 ver,to see; to spot (perceive with the eyes),"six or more words; parentheses, brackets or quotation marks",to see; to spot
+llegar,to arrive (get to),"parentheses, brackets or quotation marks",to arrive
 realizar,to carry out; perform; conduct; implement,six or more words; more than two semicolon-separated alternatives,to carry out; to perform
-dejar,to leave (to place),"parentheses, brackets or quotation marks",
-presentar,"to introduce (someone), to acquaint","parentheses, brackets or quotation marks",to introduce; to acquaint
-contar,to tell (a story); narrate,"parentheses, brackets or quotation marks",to tell; to narrate
-tratar,"to treat (handle, behave toward in a specific way)","six or more words; parentheses, brackets or quotation marks",to treat; to handle
-poner,to put or place something in a position,six or more words,to put; to place
-conocer,to know a person or place; to be familiar or acquainted with someone or something,six or more words,to know; to be familiar with
-tomar,"to take or grab something, often putting it under physical control",six or more words,to take; to grab
+dejar,to leave (to place),"parentheses, brackets or quotation marks",to leave something somewhere
+presentar,"to introduce (someone), to acquaint","parentheses, brackets or quotation marks",to introduce someone
+contar,to tell (a story); narrate,"parentheses, brackets or quotation marks",to tell or narrate a story
+tratar,"to treat (handle, behave toward in a specific way)","six or more words; parentheses, brackets or quotation marks",to treat someone a certain way
+poner,to put or place something in a position,six or more words,to put something somewhere
+conocer,to know a person or place; to be familiar or acquainted with someone or something,six or more words,to know someone; to be familiar with a place
+tomar,"to take or grab something, often putting it under physical control",six or more words,to take something
 considerar,"to consider, regard, view, or see something/someone",six or more words,to consider; to regard
 creer,to believe (accept as true),"parentheses, brackets or quotation marks",to believe
-señalar,"to show, indicate, or point out something",six or more words,to show; to indicate
+señalar,"to show, indicate, or point out something",six or more words,to indicate; to point out
 parecer,to seem (to be something); copulative stative,"six or more words; parentheses, brackets or quotation marks",to seem
 mantener,to keep something in a state or condition,six or more words,to keep; to maintain
-vivir,to live (be alive or reside),"six or more words; parentheses, brackets or quotation marks",
-lograr,"to achieve, manage to, or pull off doing something",six or more words,to live; to reside
-esperar,"to wait, wait (for something/someone)","six or more words; parentheses, brackets or quotation marks",to achieve; to manage
-llamar,to call someone; to summon or telephone someone,six or more words,to wait; to wait for
-salir,"to go out, leave, depart, head out",six or more words,to call; to summon
-volver,to return or go back (to a place or state),"six or more words; parentheses, brackets or quotation marks",to leave; to depart
-ganar,"to win (a game, contest, or prize)","six or more words; parentheses, brackets or quotation marks",to return; to go back
-mostrar,to show (cause someone to see something),"six or more words; parentheses, brackets or quotation marks",to win
-venir,to come (move toward the speaker or a stated destination),"six or more words; parentheses, brackets or quotation marks",to show
-producir,to produce; to occur; to take place; to happen (reflexive),"six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to come
-jugar,to play; to risk; to take a chance; to play (an instrument),"six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to produce; to happen
-incluir,to include; to enclose; to contain,six or more words; more than two semicolon-separated alternatives,to play; to risk
-utilizar,to use or make use of something,six or more words,to include; to contain
-indicar,to indicate; to signal; to designate; to prescribe,six or more words; more than two semicolon-separated alternatives,to use
-ofrecer,to offer; to offer up; to provide; to proffer,six or more words; more than two semicolon-separated alternatives,to indicate; to designate
-convertir,to turn something into something; to cause something to become something (with en),"six or more words; parentheses, brackets or quotation marks",to offer; to provide
-perder,to lose; to lose someone (by death); to waste; to lose; to be defeated; to be losing; to trail; to be down; to get lost; to go missing (reflexive); to miss; to miss out on (reflexive); to get lost; to go away (imperative dismissal),"six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to turn into; to convert
-recordar,"to remember; to recollect; to remember (pronominal, with de); to remind","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",
-empezar,to start or begin (an action or event); to get started,"six or more words; parentheses, brackets or quotation marks",to feel; to regret
-desarrollar,to develop (something),"parentheses, brackets or quotation marks",to start; to begin
-generar,"to generate, produce, or create (something); figuratively, to engender or cause","six or more words; parentheses, brackets or quotation marks",to develop
-destacar,"to emphasize, highlight, stress, point out, or single out",six or more words,to generate; to cause
-terminar,"to finish, end, terminate, or conclude (something or of an event)","six or more words; parentheses, brackets or quotation marks",to take part; to participate
-abrir,to open or open up (something or itself),"six or more words; parentheses, brackets or quotation marks",to finish; to end
-formar,to form or create (something),"parentheses, brackets or quotation marks",to open
-evitar,to avoid (something or doing something),"six or more words; parentheses, brackets or quotation marks",
-resultar,to turn out; to result; to end up,six or more words; more than two semicolon-separated alternatives,to avoid
-cambiar,to change; to shift; to switch; to alter,six or more words; more than two semicolon-separated alternatives,to turn out; to result
-ayudar,to help (someone) (to do something),"six or more words; parentheses, brackets or quotation marks",to change; to alter
-alcanzar,to reach; to get to; to catch up with,six or more words; more than two semicolon-separated alternatives,to help
-decidir,to decide; to make up one's mind; to choose to,six or more words; more than two semicolon-separated alternatives,to reach; to catch up with
-afectar,to affect; to have an effect on; to influence,six or more words; more than two semicolon-separated alternatives,to decide; to choose
-anunciar,to announce; to herald; to proclaim,six or more words; more than two semicolon-separated alternatives,to begin; to initiate
-pagar,to pay (someone or something),"parentheses, brackets or quotation marks",to announce; to proclaim
-servir,to serve food or drink to someone,six or more words,
-intentar,to try or attempt to do something,six or more words,to serve
-nacer,to be born; come into the world,six or more words,
-enfrentar,"to confront or face something (e.g., a problem)","six or more words; parentheses, brackets or quotation marks; colon or sentence-ending punctuation",to be born
-sostener,to hold or support something physically,six or more words,to confront; to face
-añadir,to add something (to something else),"six or more words; parentheses, brackets or quotation marks",to hold; to support
-gustar,"to like someone or something, in the impersonal dative construction where the liked entity is grammatical subject and the liker is indirect object",six or more words,to add
-reducir,"to reduce, lower, cut, or scale back something",six or more words,to like
-superar,"to overcome a difficulty, obstacle, or similar situation",six or more words,to reduce; to lower
-suponer,"to suppose, assume, or guess that something is the case",six or more words,to overcome
-celebrar,"to celebrate an event, occasion, or similar thing",six or more words,to take out; to remove
-caer,"to fall; to come down, drop, or descend",six or more words,to celebrate
-responder,to answer or reply to someone,six or more words,to fall; to drop
-comentar,to comment (make a comment),"parentheses, brackets or quotation marks",
-provocar,to cause or provoke something; to prompt something,six or more words,
-manifestar,"to manifest, reveal, display, or show something",six or more words,to cause; to prompt
-dedicar,to dedicate something; to spend time,six or more words,to reveal; to show
-reunir,"gather, collect, or bring people or things together; assemble",six or more words,to analyze
-apoyar,"support or back someone or something, especially a cause, party, or person",six or more words,to gather; to assemble
-plantear,"raise, pose, suggest, or bring up a question, issue, or idea",six or more words,to support; to back
-funcionar,"to work or function, especially of a machine or system",six or more words,to raise; to pose
-preguntar,ask someone a question; ask someone about something,six or more words,to work; to function
-suceder,"to happen, to befall, to occur",six or more words,to ask
-escuchar,listen to someone or something; hear out,six or more words,to happen; to occur
-acompañar,to accompany or go with someone,six or more words,to listen; to hear out
-apuntar,to note down or write something down,six or more words,
-tocar,to touch (physically),"parentheses, brackets or quotation marks",to note down; to write down
-integrar,to integrate or incorporate something into something,six or more words,to integrate; to incorporate
-preparar,to prepare (something),"parentheses, brackets or quotation marks",
-comprar,to buy something (obtain in exchange for money or goods),"six or more words; parentheses, brackets or quotation marks",to buy
+vivir,to live (be alive or reside),"six or more words; parentheses, brackets or quotation marks",to live; to reside
+lograr,"to achieve, manage to, or pull off doing something",six or more words,to achieve; to manage to do something
+esperar,"to wait, wait (for something/someone)","six or more words; parentheses, brackets or quotation marks",to wait for something
+llamar,to call someone; to summon or telephone someone,six or more words,to call; to summon
+salir,"to go out, leave, depart, head out",six or more words,to leave; to go out
+volver,to return or go back (to a place or state),"six or more words; parentheses, brackets or quotation marks",to return; to go back
+ganar,"to win (a game, contest, or prize)","six or more words; parentheses, brackets or quotation marks",to win
+mostrar,to show (cause someone to see something),"six or more words; parentheses, brackets or quotation marks",to show someone something
+venir,to come (move toward the speaker or a stated destination),"six or more words; parentheses, brackets or quotation marks",to come
+producir,to produce; to occur; to take place; to happen (reflexive),"six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to produce; to happen
+jugar,to play; to risk; to take a chance; to play (an instrument),"six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to play; to risk
+incluir,to include; to enclose; to contain,six or more words; more than two semicolon-separated alternatives,to include; to contain
+indicar,to indicate; to signal; to designate; to prescribe,six or more words; more than two semicolon-separated alternatives,to indicate; to prescribe
+ofrecer,to offer; to offer up; to provide; to proffer,six or more words; more than two semicolon-separated alternatives,to offer; to provide
+convertir,to turn something into something; to cause something to become something (with en),"six or more words; parentheses, brackets or quotation marks",to turn something into something
+perder,to lose; to lose someone (by death); to waste; to lose; to be defeated; to be losing; to trail; to be down; to get lost; to go missing (reflexive); to miss; to miss out on (reflexive); to get lost; to go away (imperative dismissal),"six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to lose; to waste
+recordar,"to remember; to recollect; to remember (pronominal, with de); to remind","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to remember; to remind
+sentir,to feel; to regret; to feel or be sorry; to hear; to feel (an emotion or state; reflexive),"six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to feel; to regret
+empezar,to start or begin (an action or event); to get started,"six or more words; parentheses, brackets or quotation marks",to begin
+desarrollar,to develop (something),"parentheses, brackets or quotation marks",to develop something
+generar,"to generate, produce, or create (something); figuratively, to engender or cause","six or more words; parentheses, brackets or quotation marks",to generate; to cause
+destacar,"to emphasize, highlight, stress, point out, or single out",six or more words,to highlight; to emphasize
+cumplir,"to fulfil or meet a requirement, prerequisite, promise, or vow",six or more words,to fulfill a requirement or promise
+informar,to inform (someone),"parentheses, brackets or quotation marks",to inform someone
+participar,"to participate, take part, or partake (in something)","six or more words; parentheses, brackets or quotation marks",to participate; to take part
+terminar,"to finish, end, terminate, or conclude (something or of an event)","six or more words; parentheses, brackets or quotation marks",to finish; to end
+abrir,to open or open up (something or itself),"six or more words; parentheses, brackets or quotation marks",to open something
+formar,to form or create (something),"parentheses, brackets or quotation marks",to form something
+evitar,to avoid (something or doing something),"six or more words; parentheses, brackets or quotation marks",to avoid something
+resultar,to turn out; to result; to end up,six or more words; more than two semicolon-separated alternatives,to turn out; to result
+cambiar,to change; to shift; to switch; to alter,six or more words; more than two semicolon-separated alternatives,to change; to switch
+ayudar,to help (someone) (to do something),"six or more words; parentheses, brackets or quotation marks",to help someone
+alcanzar,to reach; to get to; to catch up with,six or more words; more than two semicolon-separated alternatives,to reach; to catch up with
+decidir,to decide; to make up one's mind; to choose to,six or more words; more than two semicolon-separated alternatives,to decide; to choose
+afectar,to affect; to have an effect on; to influence,six or more words; more than two semicolon-separated alternatives,to affect; to influence
+aparecer,"to appear, to turn up, to pop up, to come up",six or more words,to appear; to turn up
+iniciar,to begin; to initiate (something),"parentheses, brackets or quotation marks",to begin; to initiate
+anunciar,to announce; to herald; to proclaim,six or more words; more than two semicolon-separated alternatives,to announce; to proclaim
+pagar,to pay (someone or something),"parentheses, brackets or quotation marks",to pay someone
+enfrentar,"to confront or face something (e.g., a problem)","six or more words; parentheses, brackets or quotation marks; colon or sentence-ending punctuation",to confront or face something
+añadir,to add something (to something else),"six or more words; parentheses, brackets or quotation marks",to add something
+gustar,"to like someone or something, in the impersonal dative construction where the liked entity is grammatical subject and the liker is indirect object",six or more words,to like someone or something
+reducir,"to reduce, lower, cut, or scale back something",six or more words,to reduce; to lower
+superar,"to overcome a difficulty, obstacle, or similar situation",six or more words,to overcome something
+suponer,"to suppose, assume, or guess that something is the case",six or more words,to suppose; to assume
+sacar,"to take out, remove, or extract something",six or more words,to take out; to remove
+celebrar,"to celebrate an event, occasion, or similar thing",six or more words,to celebrate something
+caer,"to fall; to come down, drop, or descend",six or more words,to fall; to drop
+comentar,to comment (make a comment),"parentheses, brackets or quotation marks",to comment
+provocar,to cause or provoke something; to prompt something,six or more words,to cause; to prompt
+manifestar,"to manifest, reveal, display, or show something",six or more words,to show; to reveal
+analizar,analyze something; subject something to analysis,six or more words,to analyze something
+reunir,"gather, collect, or bring people or things together; assemble",six or more words,to gather; to assemble
+apoyar,"support or back someone or something, especially a cause, party, or person",six or more words,to support someone or something
+plantear,"raise, pose, suggest, or bring up a question, issue, or idea",six or more words,to raise an issue; to pose a question
+suceder,"to happen, to befall, to occur",six or more words,to happen; to occur
+preparar,to prepare (something),"parentheses, brackets or quotation marks",to prepare something
+comprar,to buy something (obtain in exchange for money or goods),"six or more words; parentheses, brackets or quotation marks",to buy something
 aprender,to learn something; acquire knowledge or an ability,six or more words,to learn
 unir,to unite or join someone/something (with someone/something else),"six or more words; parentheses, brackets or quotation marks",to unite; to join
 mirar,to look at someone/something; to direct one's eyes toward,six or more words,to look at
@@ -89,7 +85,7 @@ soler,to tend to do something; to usually do something (as an auxiliary with an 
 faltar,"to be lacking or not have something, especially a quality or circumstance",six or more words,to lack
 promover,"to promote, advance, foster, or further something",six or more words,to promote; to advance
 traer,to bring something toward the speaker or reference point,six or more words,to bring
-disponer,to have something at one's disposal or available,six or more words,to have at one’s disposal
+disponer,to have something at one's disposal or available,six or more words,to have available
 interpretar,"to interpret, explain, or decipher something",six or more words,to interpret; to decipher
 acudir,to go or come to something; to attend something,six or more words,to attend; to go to
 repetir,to repeat something (do or say again),"six or more words; parentheses, brackets or quotation marks",to repeat
@@ -98,8 +94,8 @@ denunciar,"to report something, such as a crime, to someone",six or more words,t
 ingresar,"to join a group, institution, or organization",six or more words,to join
 recoger,to pick up or collect something previously left behind,six or more words,to pick up; to collect
 rechazar,"to reject, refuse, or turn down something",six or more words,to reject; to refuse
-facilitar,to facilitate or make something easier,six or more words,to facilitate
-meter,to put something in or insert something into something,six or more words,to put in; to insert
+facilitar,to facilitate or make something easier,six or more words,to make easier
+meter,to put something in or insert something into something,six or more words,to put in
 someter,"to subdue, quell, or conquer someone or something",six or more words,to subdue; to conquer
 transmitir,"to transmit or broadcast something, such as a signal or program",six or more words,to transmit; to broadcast
 cobrar,"to charge someone for something, especially money owed",six or more words,to charge
@@ -108,7 +104,8 @@ incrementar,to make something larger in amount or level,six or more words,to inc
 calificar,to grade or mark student work or an exam,six or more words,to grade
 abordar,"to address, broach, or discuss a subject, issue, or topic",six or more words,to address; to discuss
 consumir,"to consume something, such as by using it up or eating/drinking it",six or more words,to consume
-adelantar,to bring something forward in space or time,six or more words,to advance
+adelantar,to bring something forward in space or time,six or more words,to advance something
+cometer,to commit a crime or error,six or more words,to commit
 subrayar,to underline or underscore (text),"parentheses, brackets or quotation marks",to underline
 ampliar,"to extend, expand, or enlarge something",six or more words,to extend; to expand
 durar,to last (for a period of time),"six or more words; parentheses, brackets or quotation marks",to last
@@ -122,13 +119,13 @@ estrenar,to use something for the first time,six or more words,to use for the fi
 padecer,"to suffer something, such as an illness or hardship",six or more words,to suffer
 efectuar,to carry out or realize a plan or task,six or more words,to carry out
 guardar,to save or store something for future use,six or more words,to save; to store
+sentar,to seat someone; to give someone a seat,six or more words,to seat someone
 ejecutar,"to carry out or execute something, such as a plan, order, or task",six or more words,to carry out; to execute
 protagonizar,to star in or be the protagonist in something,six or more words,to star in
-apreciar,to appreciate something (to view as valuable),"six or more words; parentheses, brackets or quotation marks",to appreciate
-cuestionar,to question something (have doubts about it),"six or more words; parentheses, brackets or quotation marks",to question
+apreciar,to appreciate something (to view as valuable),"six or more words; parentheses, brackets or quotation marks",to appreciate; to value
+cuestionar,to question something (have doubts about it),"six or more words; parentheses, brackets or quotation marks",to question; to doubt
 figurar,to appear (be present/listed/feature),"six or more words; parentheses, brackets or quotation marks",to appear; to feature
 denominar,to call/name/designate someone or something as something,six or more words,to call; to name
-arrancar,to start a machine (transitive),"parentheses, brackets or quotation marks",to start
 acumular,to accumulate something (heap up in a mass),"six or more words; parentheses, brackets or quotation marks",to accumulate
 cruzar,"to cross something, such as a street or one's legs",six or more words,to cross
 opinar,to think or be of the opinion that something is the case,six or more words,to think; to believe
@@ -136,155 +133,103 @@ sonar,to sound or ring; to emit a sound,six or more words,to sound; to ring
 amenazar,to threaten someone (make threats),"parentheses, brackets or quotation marks",to threaten
 notar,to note something (make a written record of and/or purposefully commit to memory),"six or more words; parentheses, brackets or quotation marks",to note; to record
 difundir,"to spread or disseminate something (ideas, news, etc.)","six or more words; parentheses, brackets or quotation marks; colon or sentence-ending punctuation",to spread; to disseminate
-traducir,to translate something from one language into another,six or more words,to translate
-liberar,to free or release someone or something,six or more words,to free; to release
+escapar,to escape or get out of a place or situation,six or more words,to escape
 alimentar,to feed someone or something (give food to eat),"six or more words; parentheses, brackets or quotation marks",to feed
 despertar,to wake someone (from sleep),"parentheses, brackets or quotation marks",to wake
-sustituir,to replace or take the place of someone or something,six or more words,to replace
-colaborar,to collaborate with someone on something,six or more words,to collaborate
 confesar,to confess or come clean about something to someone,six or more words,to confess
 amar,to love someone; to have great affection for someone,six or more words,to love
 desconocer,to not know or not be familiar with someone or something,six or more words,to not know
-devolver,to return or give back something to someone,six or more words,to return; to give back
 presidir,to preside over something (e.g. a meeting),"six or more words; parentheses, brackets or quotation marks; colon or sentence-ending punctuation",to preside over
 afrontar,"to face, tackle, or deal with something (e.g. a problem or situation)","six or more words; parentheses, brackets or quotation marks; colon or sentence-ending punctuation",to face; to deal with
 fundar,"to found something, especially an institution or organization",six or more words,to found
 implementar,"to implement something such as a plan, system, or policy",six or more words,to implement
 escoger,"to choose, select, or pick something",six or more words,to choose; to select
-atraer,to attract or lure someone or something,six or more words,to attract; to lure
-atribuir,to attribute or ascribe something to someone or something,six or more words,to attribute; to ascribe
-relatar,to tell or narrate something such as a story or account,six or more words,to tell; to narrate
-renunciar,to renounce or give up something,six or more words,to renounce; to give up
-provenir,to originate or arise from something,six or more words,to originate; to arise
+disparar,to fire a weapon or rocket,six or more words,to fire
+relatar,to tell or narrate something such as a story or account,six or more words,to narrate; to recount
 aspirar,to aspire to or desire to be/do something,six or more words,to aspire to
 pintar,to paint something (apply paint to a surface or object),"six or more words; parentheses, brackets or quotation marks",to paint
 argumentar,to argue for a point of view (make a case for it),"six or more words; parentheses, brackets or quotation marks",to argue for
-perseguir,to pursue or chase someone or something,six or more words,to pursue; to chase
-ceder,to cede or hand something over to someone,six or more words,to cede; to hand over
-habitar,to live in or inhabit a place,six or more words,to live in; to inhabit
-inscribir,"to register, sign up, or enroll someone for something",six or more words,to register; to enroll
-distinguir,to distinguish or discern something from something,six or more words,to distinguish
-fomentar,"to foster, encourage, or promote something",six or more words,to foster; to promote
+inscribir,"to register, sign up, or enroll someone for something",six or more words,to enroll; to register
+fomentar,"to foster, encourage, or promote something",six or more words,to promote; to encourage
 oír,to hear something (passively perceive a sound),"six or more words; parentheses, brackets or quotation marks",to hear
 cargar,"to load something (put a load on or in a vehicle, container, etc.)","six or more words; parentheses, brackets or quotation marks; colon or sentence-ending punctuation",to load
 despedir,to fire someone from a job,six or more words,to fire; to dismiss
-reflexionar,to reflect on or think about something,six or more words,to reflect on; to think about
 capturar,"to catch, trap, or capture someone or something",six or more words,to catch; to capture
 casar,to marry someone to someone; unite two people in wedlock,six or more words,to marry; to wed
-emprender,to undertake or engage in something,six or more words,to undertake; to engage in
+emprender,to undertake or engage in something,six or more words,to undertake
+tardar,to take some amount of time to do something,six or more words,to take time
 gastar,"to spend money, time, or resources",six or more words,to spend
 solucionar,to solve something; to implement a solution,six or more words,to solve
-respaldar,"to support, back up, or stand up for someone/something",six or more words,to support; to defend
-alejar,to move someone/something away; to put farther away,six or more words,to move away; to distance
-retomar,"to resume, restart, or take something up again",six or more words,to resume; to restart
-fallar,to disappoint or let someone down,six or more words,to disappoint; to let down
+respaldar,"to support, back up, or stand up for someone/something",six or more words,to support; to back up
+alejar,to move someone/something away; to put farther away,six or more words,to move away
+retomar,"to resume, restart, or take something up again",six or more words,to resume; to take up again
 evidenciar,to demonstrate something; make something evident,six or more words,to demonstrate; to show
-remitir,to send or transfer something to someone,six or more words,to send; to transfer
-oponer,to set one thing against another; pit something against something,six or more words,to oppose; to pit against
-empatar,to tie or draw a game/match,six or more words,to tie; to draw
-resistir,to tolerate or put up with something,six or more words,to tolerate; to put up with
-juzgar,to judge or adjudicate someone or something,six or more words,to judge; to adjudicate
-concebir,to conceive of or imagine something,six or more words,to conceive; to imagine
-herir,to wound or injure someone physically,six or more words,to wound; to injure
-diferenciar,to differentiate something from something else,six or more words,to differentiate
-anticipar,to bring something forward; to advance something in time,six or more words,to bring forward; to advance
-girar,to turn something; to pivot something,six or more words,to turn; to pivot
-reír,to laugh at or about something,six or more words,to laugh at
+anticipar,to bring something forward; to advance something in time,six or more words,to advance something in time
 pesar,to weigh something (determine its weight),"six or more words; parentheses, brackets or quotation marks",to weigh
-albergar,"to house, shelter, or lodge someone",six or more words,to house; to shelter
-ignorar,to ignore or disregard something deliberately,six or more words,to ignore; to disregard
+albergar,"to house, shelter, or lodge someone",six or more words,to shelter; to house
 regalar,to give something to someone as a present,six or more words,to give as a gift
 dañar,"to damage, harm, hurt, or injure someone/something",six or more words,to damage; to harm
 gritar,"to shout, scream, cry out, or call out at someone",six or more words,to shout; to cry out
-originar,to give rise to or cause something,six or more words,to cause; to give rise to
 acelerar,to accelerate or cause something to move faster,six or more words,to accelerate
-satisfacer,to satisfy or fulfil/fulfill someone/something,six or more words,to satisfy; to fulfill
-propiciar,to bring about or enable something,six or more words,to bring about; to enable
 violar,"to violate something such as a law, rule, right, or agreement",six or more words,to violate
-quejar,"to afflict; to complain, see quejarse",six or more words,to complain
+quejar,"to afflict; to complain, see quejarse",six or more words,
 premiar,to award (give a prize),"parentheses, brackets or quotation marks",to award
-constar,to consist of or be composed of something,six or more words,to consist of; to be composed of
-presionar,"to push, press, hit, or press down (a button, key, pen)","six or more words; parentheses, brackets or quotation marks",to press; to push
+presionar,"to push, press, hit, or press down (a button, key, pen)","six or more words; parentheses, brackets or quotation marks",to press; to push down
 debatirse,to struggle in making a decision,six or more words,to struggle to decide
-equivocar,to make a mistake; to be mistaken,six or more words,to make a mistake
-confundir,to mistake or confuse something with something else (misidentify),"six or more words; parentheses, brackets or quotation marks",to confuse with; to mistake for
-incidir,to affect or have bearing on something,six or more words,to affect; to have an impact on
+confundir,to mistake or confuse something with something else (misidentify),"six or more words; parentheses, brackets or quotation marks",to confuse something with something else; to mistake one thing for another
 impartir,to give or teach a class or lesson,six or more words,to teach; to give a lesson
-perjudicar,"to harm or damage someone or something, especially in a nonphysical sense; make worse or jeopardize",six or more words,to harm; to jeopardize
+perjudicar,"to harm or damage someone or something, especially in a nonphysical sense; make worse or jeopardize",six or more words,to harm; to damage
 conllevar,to entail or involve something; bring something with it,six or more words,to entail; to involve
-transcurrir,to pass by or elapse (of time),"six or more words; parentheses, brackets or quotation marks",to pass; to elapse
 complementar,to complement someone or something; to provide what the other lacks,six or more words,to complement; to supplement
 excluir,"to exclude someone or something (from a group, list, etc.)","six or more words; parentheses, brackets or quotation marks; colon or sentence-ending punctuation",to exclude
 ahorrar,to save money or resources for future use; to put aside,six or more words,to save; to set aside
-empujar,"to push, shove, or jostle someone or something",six or more words,to push or shove someone or something
-rodar,to roll or rotate; to move by turning over and over,six or more words,to roll or rotate
-cancelar,"to cancel or call off something, such as an event or booking",six or more words,to cancel or call off something
-formular,to formulate (something),"parentheses, brackets or quotation marks",to formulate something
-cultivar,"to cultivate or grow (plants, crops, etc.)","six or more words; parentheses, brackets or quotation marks; colon or sentence-ending punctuation",to cultivate or grow plants or crops
-bloquear,to block (something),"parentheses, brackets or quotation marks",to block something
-remontar,to overcome (something),"parentheses, brackets or quotation marks",to overcome something
-aconsejar,to advise (someone),"parentheses, brackets or quotation marks",to advise someone
-multiplicar,to multiply (a number),"parentheses, brackets or quotation marks",to multiply a number
-educar,to educate or instruct (someone),"parentheses, brackets or quotation marks",to educate or instruct someone
-actualizar,to update (something),"parentheses, brackets or quotation marks",to update something
-igualar,to make (something) equal,"parentheses, brackets or quotation marks",to make something equal
-aseverar,to assert something (state positively),"parentheses, brackets or quotation marks",to state something positively
-procurar,to try to do something; to attempt to do something,six or more words,to try or attempt to do something
-agrupar,to group people or things together; to band them together,six or more words,to group people or things together
-castigar,to punish someone (for crime or misconduct),"six or more words; parentheses, brackets or quotation marks",to punish someone for a crime or misconduct
-coger,"to take something; also to catch, hold, get, or seize something",six or more words,to take or seize something
-dotar,to award something to someone; to endow,six or more words,to endow someone or something
-comercializar,"to sell, commercialize, or market something",six or more words,to market or sell something
-desatar,"to untie, undo, or unfasten something",six or more words,to untie or unfasten something
-sembrar,"to plant something, such as a seed or plant, in soil",six or more words,to sow seeds or plant something in soil
-reservar,"to reserve, keep, or save something",six or more words,to reserve or set something aside
-rematar,"to complete, end, or terminate something",six or more words,to finish or bring something to an end
-aguantar,"to put up with, tolerate, bear, endure, handle, take, or stand (someone or something)","six or more words; parentheses, brackets or quotation marks",to tolerate or endure someone or something
-compensar,to compensate for or make up for (something),"six or more words; parentheses, brackets or quotation marks",to compensate for something
-adjudicar,"to assign, award, or grant something to someone",six or more words,to assign or award something to someone
-encender,to turn on or switch on a device or light,six or more words,to turn on a device or light
-instar,"to insist (on something), repeat a plea","six or more words; parentheses, brackets or quotation marks",to urge or insist
-avalar,"to endorse, back, or support something",six or more words,to endorse or support something
-retornar,to return or give something back,six or more words,to return something or give it back
-protestar,to protest against something; to publicly demonstrate against something,six or more words,to object publicly to something
-recrear,to create something anew; to re-create something,six or more words,to create something anew
-pasear,to walk or take a walk; to stroll,six or more words,to stroll
-recaudar,"to collect or raise funds, especially money or taxes",six or more words,to collect money or taxes
-molestar,"to bother, disturb, or inconvenience someone",six or more words,to bother or disturb someone
-trazar,"to draw, plot, or chart something, such as a line or course",six or more words,to draw or plot a line or course
-reivindicar,to stand up for or reassert the value of something,six or more words,to assert or defend the value of something
-reparar,"to repair, mend, or fix something",six or more words,to repair or fix something
-postular,to nominate (someone),"parentheses, brackets or quotation marks",to nominate someone
-batir,to beat or pound someone or something repeatedly,six or more words,to beat or pound someone or something
-equivaler,to correspond to or be equivalent to something,six or more words,
-apagar,to turn or switch something off,six or more words,to explode or burst
-estallar,"to explode, blow up, or burst",six or more words,to explode or burst
-dificultar,"to make something difficult; to hamper, hinder, impede, or complicate something",six or more words,to make something difficult or hinder it
-restringir,to restrict or curtail something; to constrain something,six or more words,to limit or constrain something
-persistir,to persist; to continue or linger,six or more words,to persist or continue
-brillar,"to shine, glow, sparkle, glisten, glitter, or twinkle",six or more words,to shine or sparkle
-promocionar,"to promote, publicise, or plug something",six or more words,to promote or publicize something
-duplicar,to double something; to make twice as much,six or more words,to double something
-extrañar,to miss (someone or something),"parentheses, brackets or quotation marks",to miss someone or something
-remarcar,to stress or emphasize something; to reiterate something,six or more words,to emphasize or reiterate something
-doler,"to hurt or cause pain to someone, often with a body part as subject and a dative experiencer",six or more words,to cause someone pain
-velar,"to look after, watch over, or monitor someone or something, often with por",six or more words,to watch over or care for someone or something
-incentivar,to encourage someone/something; to incentivize someone/something,six or more words,to encourage someone or something
-consagrar,to devote or dedicate something to something,six or more words,to devote something to a cause or purpose
+empujar,"to push, shove, or jostle someone or something",six or more words,to push
+rodar,to roll or rotate; to move by turning over and over,six or more words,to roll; to rotate
+cancelar,"to cancel or call off something, such as an event or booking",six or more words,to cancel; to call off
+cultivar,"to cultivate or grow (plants, crops, etc.)","six or more words; parentheses, brackets or quotation marks; colon or sentence-ending punctuation",to cultivate; to grow plants
+aseverar,to assert something (state positively),"parentheses, brackets or quotation marks",to assert
+castigar,to punish someone (for crime or misconduct),"six or more words; parentheses, brackets or quotation marks",to punish
+coger,"to take something; also to catch, hold, get, or seize something",six or more words,to take; to seize
+comercializar,"to sell, commercialize, or market something",six or more words,to sell; to market
+desatar,"to untie, undo, or unfasten something",six or more words,to untie; to unfasten
+sembrar,"to plant something, such as a seed or plant, in soil",six or more words,to plant
+reservar,"to reserve, keep, or save something",six or more words,to reserve; to save
+rematar,"to complete, end, or terminate something",six or more words,to complete; to end
+aguantar,"to put up with, tolerate, bear, endure, handle, take, or stand (someone or something)","six or more words; parentheses, brackets or quotation marks",to tolerate; to endure
+adjudicar,"to assign, award, or grant something to someone",six or more words,to assign; to award
+encender,to turn on or switch on a device or light,six or more words,to turn on
+instar,"to insist (on something), repeat a plea","six or more words; parentheses, brackets or quotation marks",to insist; to urge
+avalar,"to endorse, back, or support something",six or more words,to endorse; to support
+protestar,to protest against something; to publicly demonstrate against something,six or more words,to protest against
+recrear,to create something anew; to re-create something,six or more words,to create anew
+recaudar,"to collect or raise funds, especially money or taxes",six or more words,to collect; to raise funds
+molestar,"to bother, disturb, or inconvenience someone",six or more words,to bother; to disturb
+trazar,"to draw, plot, or chart something, such as a line or course",six or more words,to draw; to plot
+reivindicar,to stand up for or reassert the value of something,six or more words,
+reparar,"to repair, mend, or fix something",six or more words,to repair; to fix
+estallar,"to explode, blow up, or burst",six or more words,to explode; to burst
+dificultar,"to make something difficult; to hamper, hinder, impede, or complicate something",six or more words,to hinder; to make difficult
+restringir,to restrict or curtail something; to constrain something,six or more words,to restrict; to constrain
+brillar,"to shine, glow, sparkle, glisten, glitter, or twinkle",six or more words,to shine; to sparkle
+promocionar,"to promote, publicise, or plug something",six or more words,to promote; to publicize
+duplicar,to double something; to make twice as much,six or more words,to double
+doler,"to hurt or cause pain to someone, often with a body part as subject and a dative experiencer",six or more words,to hurt; to cause pain
+velar,"to look after, watch over, or monitor someone or something, often with por",six or more words,to watch over; to care for
 internar,to commit or confine someone inside a place or institution,six or more words,to confine someone in an institution
-imitar,"to imitate, mimic, copy, impersonate, or simulate someone or something",six or more words,to imitate or copy someone or something
+imitar,"to imitate, mimic, copy, impersonate, or simulate someone or something",six or more words,to imitate; to mimic
 rezar,"to pray, especially by reciting memorized prayers",six or more words,to pray
-aliviar,"to relieve or alleviate a burden, pain, or problem",six or more words,"to relieve a burden, pain, or problem"
-enmarcar,to frame something physically or in context,six or more words,to frame something
-recortar,to crop or trim something by removing outer parts,six or more words,to crop or trim something
-abrazar,to hug or embrace a person or an animal,six or more words,to hug someone or an animal
-desencadenar,"to unchain, unleash, or release something",six or more words,to unleash or release something
+aliviar,"to relieve or alleviate a burden, pain, or problem",six or more words,to relieve; to alleviate
+enmarcar,to frame something physically or in context,six or more words,to frame; to place in context
+recortar,to crop or trim something by removing outer parts,six or more words,to crop; to trim
+abrazar,to hug or embrace a person or an animal,six or more words,to hug; to embrace
+desencadenar,"to unchain, unleash, or release something",six or more words,to unleash; to release
 fracasar,to fail at something; to flop or lose,six or more words,to fail
-asentar,to settle or set up something,six or more words,to settle something
-infectar,to infect someone or something (with a disease-causing substance),"six or more words; parentheses, brackets or quotation marks",to infect someone or something
+asentar,to settle or set up something,six or more words,to settle; to establish
+infectar,to infect someone or something (with a disease-causing substance),"six or more words; parentheses, brackets or quotation marks",to infect
 cansar,to tire someone; to make someone tired,six or more words,to tire someone
+criar,to rear or raise a child or animal,six or more words,to rear; to raise
 notificar,to notify or inform someone about something,six or more words,notify; inform
-sacudir,"to shake off, dust; to shake; to shake (the head, to give a negative response); to nod (the head, to give a positive response); to jolt; shake off, rid oneself of.","six or more words; parentheses, brackets or quotation marks; colon or sentence-ending punctuation; more than two semicolon-separated alternatives",shake; shake off
+sacudir,"to shake off, dust; to shake; to shake (the head, to give a negative response); to nod (the head, to give a positive response); to jolt; shake off, rid oneself of.","six or more words; parentheses, brackets or quotation marks; colon or sentence-ending punctuation; more than two semicolon-separated alternatives",shake; jolt; remove
 interponer,"to interpose; to file (a lawsuit), lodge (an appeal, a complaint); to intervene; to come (between), to stand (between), to stand (in the way of), to get in the way of (+ en, entre or en el camino de)","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",interpose; file; intervene
 aterrizar,"to land (e.g. an airplane); to come back to reality, to stop dreaming","six or more words; parentheses, brackets or quotation marks; colon or sentence-ending punctuation",land; come back to reality
 encajar,"to insert, put into; to fit, to dovetail; to push in; to make sense, add up, be reasonable; to give; to deliver (a hit, punch, kick etc.); to fit in; to fit; squeeze (into); to pull on; slip on (clothes)","six or more words; parentheses, brackets or quotation marks; colon or sentence-ending punctuation; more than two semicolon-separated alternatives",fit; make sense; insert
@@ -300,17 +245,13 @@ aproximar,to approach something (come near or nearer to it),"six or more words; 
 datar,to date something (assign a date to it),"six or more words; parentheses, brackets or quotation marks",date
 atentar,to carry out a violent or criminal attack; to strike,six or more words,attack; strike
 suscitar,"to elicit or give rise to something (e.g., a question, concern, or support)","six or more words; parentheses, brackets or quotation marks; colon or sentence-ending punctuation",elicit; give rise to
-supervisar,to supervise or superintend someone or something,six or more words,supervise
 sellar,to seal something (close with a seal or hermetically),"six or more words; parentheses, brackets or quotation marks",seal
-sobrar,to have something left over or extra,six or more words,have left over; be extra
 reanudar,to resume or restart an activity after a pause,six or more words,resume; restart
 ensayar,"to rehearse or practice a performance, speech, or lines",six or more words,rehearse; practice
 lidiar,to cope with or deal with a difficult situation or person,six or more words,cope; deal with
-adentrarse,to get into or go into,six or more words,enter; go into
 desafiar,to challenge someone in a competition,six or more words,challenge
 quebrar,to break or shatter something physically,six or more words,break; shatter
-priorizar,to prioritize something; give it high priority,six or more words,prioritize
-visualizar,"to visualize something, especially by forming a mental image",six or more words,to visualize
+visualizar,"to visualize something, especially by forming a mental image",six or more words,visualize
 acentuar,to make something more noticeable or important; accentuate it,six or more words,accentuate; emphasize
 restaurar,to restore or renovate something to a former condition,six or more words,restore; renovate
 nutrir,to provide someone or something with food or nutrients,six or more words,nourish; feed
@@ -321,34 +262,28 @@ acomodar,to accommodate or seat/settle someone,six or more words,accommodate; se
 tramitar,"to deal with something, especially paperwork or an official procedure",six or more words,process
 alargar,to make something longer; lengthen or extend it,six or more words,lengthen; extend
 congelar,to freeze something by lowering its temperature until it freezes; to freeze or suspend an activity or program,six or more words,freeze; suspend
-llover,to rain (subjectless weather use); to fall or arrive abundantly; to shower something down (figurative or literary personal use),"six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",rain; pour; shower
-fundamentar,to build the basis for something,six or more words,found; base
+llover,to rain (subjectless weather use); to fall or arrive abundantly; to shower something down (figurative or literary personal use),"six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",rain; shower
+fundamentar,to build the basis for something,six or more words,base; ground
 mudar,"to change, alter, or vary something",six or more words,change; alter; vary
 aislar,"to isolate, separate, or quarantine someone or something",six or more words,isolate; separate; quarantine
 comparecer,to appear or show up before a court or authority,six or more words,appear; show up
-empeorar,to make something worse; to exacerbate something,six or more words,worsen; exacerbate
-averiguar,to find out or determine something,six or more words,find out; determine
-matizar,to clarify something or make it more specific,six or more words,qualify; nuance
-abonar,to pay an amount of money,six or more words,pay; subscribe
+matizar,to clarify something or make it more specific,six or more words,clarify; qualify
+abonar,to pay an amount of money,six or more words,pay
 accionar,to start something or put it into motion,six or more words,activate; set in motion
-imputar,to impute or attribute something to someone,six or more words,impute; attribute
-cotizar,to quote or set a price for something,six or more words,quote; price
 graduar,to graduate someone (confer a degree on someone),"six or more words; parentheses, brackets or quotation marks",graduate
-respectar,to relate to or concern something,six or more words,concern; relate to
 colar,to strain or filter a liquid or food to remove solids,six or more words,strain; filter
-elogiar,"to praise, commend, or compliment someone or something",six or more words,praise; commend; compliment
-erigir,to build or erect a structure or monument,six or more words,erect; build
+elogiar,"to praise, commend, or compliment someone or something",six or more words,praise; compliment
+erigir,to build or erect a structure or monument,six or more words,build; erect
 empeñar,to pawn or hock something as security for a loan,six or more words,pawn
 despegar,to take off; to leave the ground and begin flight,six or more words,take off
 galardonar,to award a prize or honor to someone,six or more words,award; honor
-revivir,to relive an experience or memory,six or more words,relive; revive
-derribar,to knock down or demolish a structure,six or more words,demolish; knock down
+revivir,to relive an experience or memory,six or more words,relive
+derribar,to knock down or demolish a structure,six or more words,knock down; demolish
 fichar,to sign a player for a team,six or more words,sign; recruit
-exhortar,to exhort someone to do something,six or more words,exhort; urge
-contabilizar,to enter an item or amount into a book or account,six or more words,count; record
-bañar,to bathe someone; to give someone a bath,six or more words,bath; bathe
-impresionar,to impress someone; to make an impression on someone,six or more words,impression; move
-odiar,to hate or loathe someone or something,six or more words,hate; loathe
+exhortar,to exhort someone to do something,six or more words,urge; exhort
+contabilizar,to enter an item or amount into a book or account,six or more words,record; enter
+bañar,to bathe someone; to give someone a bath,six or more words,bathe
+impresionar,to impress someone; to make an impression on someone,six or more words,impress; move
 afianzar,to make something certain; to clinch something,six or more words,secure; clinch
 especializar,to make something distinct or separate; to specialize something,six or more words,specialize
 deducir,"to deduce, deduct, or infer something",six or more words,deduce; infer
@@ -356,28 +291,23 @@ fotografiar,to photograph something or someone; to take a photograph of somethin
 refugiar,to shelter someone; to provide shelter for someone,six or more words,shelter; protect
 oler,to smell something (perceive by scent),"six or more words; parentheses, brackets or quotation marks",smell
 retroceder,"to go back, step back, or retreat",six or more words,retreat; go back
-arrebatar,to snatch or wrest something from someone,six or more words,snatch; wrest
-desembocar,"to flow out (of a river, stream, etc.)","six or more words; parentheses, brackets or quotation marks; colon or sentence-ending punctuation",flow into; empty into
-militar,"to participate actively in a political organization, especially in the military",six or more words,militant; be active in
-congregar,to bring people together; to congregate people,six or more words,to gather; convene
+desembocar,"to flow out (of a river, stream, etc.)","six or more words; parentheses, brackets or quotation marks; colon or sentence-ending punctuation",empty into; flow into
+militar,"to participate actively in a political organization, especially in the military",six or more words,
+congregar,to bring people together; to congregate people,six or more words,gather; convene
 batear,"to bat; to take a turn hitting a ball with a bat in baseball, softball, or cricket",six or more words,bat
 alquilar,to rent (something),"parentheses, brackets or quotation marks",rent; hire
-apoderar,to empower someone (give power or authority),"six or more words; parentheses, brackets or quotation marks",empower; authorize
+apoderar,to empower someone (give power or authority),"six or more words; parentheses, brackets or quotation marks",empower
 forjar,"to forge something (shape or create, especially metal)","six or more words; parentheses, brackets or quotation marks",forge; shape
-topar,to come across or encounter someone or something,six or more words,come across; encounter
 desfilar,to parade (march in a parade),"six or more words; parentheses, brackets or quotation marks",parade; march
 repercutir,to affect or have an impact on someone or something,six or more words,affect; impact
-resguardar,to safeguard or protect someone or something,six or more words,safeguard; protect
-conferir,to bestow or award something on someone,six or more words,bestow; award
-eludir,"to avoid, elude, or evade something",six or more words,avoid; evade
 acertar,"to hit, to hit upon; to be right",six or more words,hit; hit upon; be right
-embarcar,"to embark, to sail, to ship out; to board, to load (persons or cargo); to ship; to embark, go on; to let down someone","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",embark; board; ship
+embarcar,"to embark, to sail, to ship out; to board, to load (persons or cargo); to ship; to embark, go on; to let down someone","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",embark; board; let down
 responsabilizar,to hold responsible; to take responsibility,six or more words,hold responsible; take responsibility
 mitigar,"to mitigate, alleviate, allay, assuage, quench; to soothe",six or more words,mitigate; alleviate; soothe
 reponer,"to replace; to revive; to reinstate, restore; to recover, recuperate",six or more words; more than two semicolon-separated alternatives,replace; revive; restore
-rozar,"to clear or scrape land; to graze, to brush (touch lightly and briefly); to border (on) (be close to)","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",graz e; brush; border
+rozar,"to clear or scrape land; to graze, to brush (touch lightly and briefly); to border (on) (be close to)","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",clear; brush; border
 ultimar,to finalize; to complete; to kill,six or more words; more than two semicolon-separated alternatives,finalize; complete; kill
-deteriorar,"to ruin, spoil; to worsen, deteriorate",six or more words,worsen; deteriorate
+deteriorar,"to ruin, spoil; to worsen, deteriorate",six or more words,ruin; worsen
 despojar,to strip someone of something; despoil,six or more words,strip; deprive
 monitorear,to monitor; to observe and check activity,six or more words,monitor; observe
 gestar,to develop or generate something (often a feeling),"six or more words; parentheses, brackets or quotation marks",develop; generate
@@ -984,91 +914,88 @@ descorrer,"to draw back (curtains); to slide open (a bolt, latch, etc.); to run 
 desnatar,to remove the cream from milk; to remove the best part from something; to remove slag from molten metal; to skim,six or more words; more than two semicolon-separated alternatives,
 rebrotar,to resprout; reappear; to reappear; come up again,six or more words; more than two semicolon-separated alternatives,to resprout; to reappear
 cascar,"to crack, to split; to hit; to wank; to chatter; to snuff it (die); to slap (a fine on someone)","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",
-encalar,"to whitewash (to paint with a lime and water mixture); to throw a ball or other object to a high and hard-to-reach place (roof, balcony, tree) and have it get stuck there","six or more words; parentheses, brackets or quotation marks",
-escriturar,"to legally register; to write up a contract; to sign up (said of various professions, especially theatre artists); to cast","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",
+encalar,"to whitewash (to paint with a lime and water mixture); to throw a ball or other object to a high and hard-to-reach place (roof, balcony, tree) and have it get stuck there","six or more words; parentheses, brackets or quotation marks",to whitewash; to get something stuck in a high place
+escriturar,"to legally register; to write up a contract; to sign up (said of various professions, especially theatre artists); to cast","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to draw up a legal deed or contract
 soliviantar,"to rouse, stir up, incite; to change (someone's) emotional state (in various different ways); to annoy; to irritate; to change (someone's) emotional state (in various different ways); to excite; to change (someone's) emotional state (in","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",
-encrespar,to ripple; to curl (hair); to become agitated,"six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to ripple; to curl
-inadmitir,to hastily turn down; quickly reject; toss out,six or more words; more than two semicolon-separated alternatives,to reject; to turn down
+encrespar,to ripple; to curl (hair); to become agitated,"six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to curl; to agitate
+inadmitir,to hastily turn down; quickly reject; toss out,six or more words; more than two semicolon-separated alternatives,to reject
 trepar,"to clamber, to scramble, to scramble up, to shimmy up (using both hands and feet); to climb over (when meaning climb ""over"", it's usually over something vertical like a wall); to climb, to climb up, to scale; to creep, to climb (e.g. a","six or more words; parentheses, brackets or quotation marks; colon or sentence-ending punctuation; more than two semicolon-separated alternatives",to climb; to clamber
-arriar,"to lower (e.g. a flag); to release, let go, loose (a line, a chain); to flood","six or more words; parentheses, brackets or quotation marks; colon or sentence-ending punctuation; more than two semicolon-separated alternatives",
+arriar,"to lower (e.g. a flag); to release, let go, loose (a line, a chain); to flood","six or more words; parentheses, brackets or quotation marks; colon or sentence-ending punctuation; more than two semicolon-separated alternatives",to lower a flag; to release a line
 desaguar,to drain; to waste; synonym of orinar,six or more words; more than two semicolon-separated alternatives,
-escampar,"to clear (to stop raining); to stop, to cease (doing)","six or more words; parentheses, brackets or quotation marks",to clear up; to stop raining
-resoplar,to exhale sharply; to snort; to puff and pant,six or more words; more than two semicolon-separated alternatives,to snort; to pant
+escampar,"to clear (to stop raining); to stop, to cease (doing)","six or more words; parentheses, brackets or quotation marks",to stop raining; to stop
+resoplar,to exhale sharply; to snort; to puff and pant,six or more words; more than two semicolon-separated alternatives,to snort or pant
 acuartelar,"to quarter, billet, put into one’s lodging","six or more words; parentheses, brackets or quotation marks",to quarter; to billet
 arrumbar,"to set aside, discard (something unused); to neglect, abandon, leave (something unneeded); to take the bearings","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",
-desenfocar,"to unfocus; to twist, to distort (to change the truth or meaning of words)","six or more words; parentheses, brackets or quotation marks",to distort
-enfrascar,"to bottle, (put in a bottle); to be deeply engaged or absorbed in (work, etc.)","six or more words; parentheses, brackets or quotation marks; colon or sentence-ending punctuation",to bottle; to absorb oneself in
-gruñir,"to grunt; to growl; to rumble, growl",six or more words; more than two semicolon-separated alternatives,to grunt; to growl
+desenfocar,"to unfocus; to twist, to distort (to change the truth or meaning of words)","six or more words; parentheses, brackets or quotation marks",to defocus; to distort
+enfrascar,"to bottle, (put in a bottle); to be deeply engaged or absorbed in (work, etc.)","six or more words; parentheses, brackets or quotation marks; colon or sentence-ending punctuation",to bottle something; to become absorbed in something
+gruñir,"to grunt; to growl; to rumble, growl",six or more words; more than two semicolon-separated alternatives,to grunt or growl
 jaquear,"to check; to bother, to molest; to hack; to hack in, hack into",six or more words; more than two semicolon-separated alternatives,
-levar,to raise anchor; to put up; synonym of llevar; synonym of quitar; to be born,six or more words; more than two semicolon-separated alternatives,to raise anchor; to be born
-desfogar,to deflower; to let off steam,six or more words,to tour
-itinerar,to tour or travel from place to place (as a touring exhibition),"six or more words; parentheses, brackets or quotation marks",to make into bread
-panificar,"to panify, to turn into bread",six or more words,to darn; to repair
+levar,to raise anchor; to put up; synonym of llevar; synonym of quitar; to be born,six or more words; more than two semicolon-separated alternatives,to raise anchor; to weigh anchor
+timar,"to hustle, to con, to hoodwink, to swindle, to scam, to grift, to trick, to diddle; to cheat, to rip off, to chisel, to rook, to goldbrick",six or more words,to scam or swindle someone
+desfogar,to deflower; to let off steam,six or more words,
+itinerar,to tour or travel from place to place (as a touring exhibition),"six or more words; parentheses, brackets or quotation marks",to travel from place to place
+panificar,"to panify, to turn into bread",six or more words,to make bread
 zurcir,to darn; to mend (repair by stitching with thread or yarn); to screw,"six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",
-laudar,to rule or deliver a verdict; to laud,six or more words,to mumble
-mascullar,to mumble; to say through one's teeth,six or more words,
 pelotear,"to have an informal game, play for fun; to knock up; to have an informal game, play for fun; to kick a ball about; to twirl around, to swing about; to bicker, argue; to suck up; brown-nose",six or more words; more than two semicolon-separated alternatives,
-revirar,to twist; to turn on (attack); to veer or tack again,"six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to price; to fall out
-tarifar,to price; to fall out (stop being friends),"six or more words; parentheses, brackets or quotation marks",to lodge; to reside
-aposentar,"to lodge, put up; to shack up; to stay as a guest; to lodge; to reside",six or more words; more than two semicolon-separated alternatives,to marry; to get engaged
-desposar,to marry; to be married; to get engaged,six or more words; more than two semicolon-separated alternatives,to punish; to learn a lesson
-escarmentar,"to punish severely, reprimand, rebuke; to learn a lesson",six or more words,to smoke; to steam
-humear,to smoke (to give off smoke); to steam,"six or more words; parentheses, brackets or quotation marks",to thunder; to deafen
-impostar,to project (the voice),"parentheses, brackets or quotation marks",to patch; to fix
-pololear,"to court, woo; to go steady",six or more words,to salivate
-salivar,to salivate (to secrete saliva),"parentheses, brackets or quotation marks",to distress; to grieve
-acongojar,"to cause or inflict suffering; to distress, grieve",six or more words,
+revirar,to twist; to turn on (attack); to veer or tack again,"six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to twist; to turn on someone
+tarifar,to price; to fall out (stop being friends),"six or more words; parentheses, brackets or quotation marks",to set a price; to fall out
+aposentar,"to lodge, put up; to shack up; to stay as a guest; to lodge; to reside",six or more words; more than two semicolon-separated alternatives,to lodge; to put someone up
+desposar,to marry; to be married; to get engaged,six or more words; more than two semicolon-separated alternatives,to marry; to get engaged
+escarmentar,"to punish severely, reprimand, rebuke; to learn a lesson",six or more words,to punish; to learn a lesson
+humear,to smoke (to give off smoke); to steam,"six or more words; parentheses, brackets or quotation marks",to smoke; to steam
+atronar,to thunder; to deafen; stun,more than two semicolon-separated alternatives,to thunder; to deafen
+impostar,to project (the voice),"parentheses, brackets or quotation marks",to project one’s voice
+parchear,to patch; patch up; to touch up; grope; feel up,six or more words; more than two semicolon-separated alternatives,to patch something; to grope someone
+salivar,to salivate (to secrete saliva),"parentheses, brackets or quotation marks",to produce saliva
+acongojar,"to cause or inflict suffering; to distress, grieve",six or more words,to distress; to grieve
 autocensurar,"only used in se ... autocensurar, syntactic variant of autocensurarse",six or more words; colon or sentence-ending punctuation,
-desajustar,"to upset; to disarrange, disorder, clutter; to be out of adjustment, disadjust, misadjust (adjust or set wrongly); to be out of adjustment, go out of adjustment, disadjust, misadjust (lose adjustment)","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to break the bottom of
-desfondar,to break (by causing the bottom of something to come out),"six or more words; parentheses, brackets or quotation marks",
+desajustar,"to upset; to disarrange, disorder, clutter; to be out of adjustment, disadjust, misadjust (adjust or set wrongly); to be out of adjustment, go out of adjustment, disadjust, misadjust (lose adjustment)","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to misadjust; to throw into disorder
+desfondar,to break (by causing the bottom of something to come out),"six or more words; parentheses, brackets or quotation marks",to break through the bottom of something
 fosilizar,"only used in se ... fosilizar, syntactic variant of fosilizarse",six or more words; colon or sentence-ending punctuation,
-lijar,to sand; to regret; to have sex,six or more words; more than two semicolon-separated alternatives,to play; to ring; to strum
-rebalsar,to dam up; to overflow; to pool up; form a pool,six or more words; more than two semicolon-separated alternatives,to yank
-arbolar,to raise or hoist a standard or flag; to plant trees; to rear up,six or more words; more than two semicolon-separated alternatives,to snap; to crack; to laugh
-desinhibir,"to liberate, to free from inhibition",six or more words,to kick; to dismiss
-detraer,"to remove, separate; to denigrate, disparage",six or more words,to abduct
-esnifar,to snort (inhale (usually a drug) through the nose),"six or more words; parentheses, brackets or quotation marks",to dismount; to unseat
-tañer,to play (an instrument); to ring (a bell); to strum; to touch,"six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to fit into place
-tironear,to yank (pull quickly and strongly),"six or more words; parentheses, brackets or quotation marks",to medicalize
-tronchar,"to snap off; to crack, to split; to laugh out loud, to crack up (usually used in the expression troncharse de risa)","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to twinkle; to quiver
-zapatear,to kick; to stomp; to give the boot; to dismiss,six or more words; more than two semicolon-separated alternatives,to squash; to squeeze
+lijar,to sand; to regret; to have sex,six or more words; more than two semicolon-separated alternatives,
+rebalsar,to dam up; to overflow; to pool up; form a pool,six or more words; more than two semicolon-separated alternatives,to overflow; to pool
+arbolar,to raise or hoist a standard or flag; to plant trees; to rear up,six or more words; more than two semicolon-separated alternatives,to raise a flag; to plant trees
+detraer,"to remove, separate; to denigrate, disparage",six or more words,to remove; to disparage
+esnifar,to snort (inhale (usually a drug) through the nose),"six or more words; parentheses, brackets or quotation marks",to snort a drug
+tañer,to play (an instrument); to ring (a bell); to strum; to touch,"six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to play an instrument; to ring a bell
+tironear,to yank (pull quickly and strongly),"six or more words; parentheses, brackets or quotation marks",to yank
+tronchar,"to snap off; to crack, to split; to laugh out loud, to crack up (usually used in the expression troncharse de risa)","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to snap off; to crack up laughing
+zapatear,to kick; to stomp; to give the boot; to dismiss,six or more words; more than two semicolon-separated alternatives,to stomp; to dismiss someone
 abducir,"to abduce, to abduct (draw away from the median axis of the body)","six or more words; parentheses, brackets or quotation marks",
-descabalgar,"to dismount (a horse); to unseat, remove from power","six or more words; parentheses, brackets or quotation marks",to electrify
+descabalgar,"to dismount (a horse); to unseat, remove from power","six or more words; parentheses, brackets or quotation marks",to dismount; to unseat someone
 encolumnar,to fit/slot into place (in an organisation),"six or more words; parentheses, brackets or quotation marks",
-medicalizar,"to make medical (to provide something, such as a means of transport, with what is necessary to offer medical assistance); to medicalize (to make medical; to convert or reduce to a branch of medicine)","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to include; to incorporate
-titilar,to twinkle; to quiver; to titillate,six or more words; more than two semicolon-separated alternatives,to roll up one’s sleeves
-apretujar,"to squash; to scrunch, scrunch up; to squeeze",six or more words; more than two semicolon-separated alternatives,
-celar,"to watch over; to conceal; to be jealous; to conceal, to cover up",six or more words; more than two semicolon-separated alternatives,to snub; to slight
-entibiar,"to heat up, to warm; to cool down, to lessen (emotions, etc.)","six or more words; parentheses, brackets or quotation marks; colon or sentence-ending punctuation",to conceal a problem
-remangar,to roll up (sleeves); to roll up one's sleeves (figurative meaning),"six or more words; parentheses, brackets or quotation marks",to break in; to fire
-desairar,to snub; to slight; to offend,six or more words; more than two semicolon-separated alternatives,to perforate; to sting
-engavetar,to sweep under the rug (to conceal a problem rather than dealing with it),"six or more words; parentheses, brackets or quotation marks",to vulgarize
-descerrajar,"to break in, break into, break through (a locked door); to let off (a firearm)","six or more words; parentheses, brackets or quotation marks",to scald; to chafe
-devanar,"to coil, wind; to throw (something) to the ground","six or more words; parentheses, brackets or quotation marks",to sip; to drink
-punzar,"to perforate, punch; to sting, twinge",six or more words,
-repescar,to give a second chance to,six or more words,to rub; to harp on
-desproveer,to deprive someone of their possessions,six or more words,to sting; to urge
-escaldar,"to scald; to get sore, to chafe, to excoriate",six or more words,to sway; to swing
-pringar,"to drench, dip, or coat in grease or fat; to squeeze a greasy food with bread, as a method of preparing it; to carry out pringue, wherein someone is punished by having boiling grease thrown at them; to denigrate or slander; to place",six or more words; more than two semicolon-separated alternatives,to expurgate; to purify
-refregar,"to rub; to scrub, scour; to harp on, insist on recalling (something unpleasant)","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",
-vehiculizar,to serve as a vehicle to,six or more words,to grumble; to mumble
-aguijonear,"to sting; to urge, spur on (press, push, drive)","six or more words; parentheses, brackets or quotation marks",
-bambolear,"to sway, wobble; to swing, oscillate",six or more words,to embarrass; to overheat
-encomiar,to praise warmly; to commend formally,six or more words,
-refulgir,"to shine, to glean (usually said of moonlight)","six or more words; parentheses, brackets or quotation marks",to idle; to weaken
-refunfuñar,"to grumble; to blather, mumble (speak gibberish)","six or more words; parentheses, brackets or quotation marks",to recess
-abismar,to plunge or sink into; to confuse; to be amazed,six or more words; more than two semicolon-separated alternatives,to heat
-abochornar,to overheat; to embarrass; to cause to blush,six or more words; more than two semicolon-separated alternatives,to stem from; to arise from
-desmadrar,"to separate a baby animal from its mother; to ruin, to mess up, to spoil; to fall apart, to fall to bits",six or more words; more than two semicolon-separated alternatives,to squint; to leave ajar
-enfangar,to cover with mud; to get one's hands dirty,six or more words,to gasp; to pant
-flojear,"to idle, be lazy; to weaken",six or more words,to die; to lose
-recesar,to recess (to take a break),"six or more words; parentheses, brackets or quotation marks",
-calefaccionar,"to heat up, heat (with heating)","six or more words; parentheses, brackets or quotation marks",
-calefactar,"to heat up, heat (with heating)","six or more words; parentheses, brackets or quotation marks",
-dimanar,"to source (of a river, to start); to stem; arise; crop up","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",
-entrecerrar,"to squint (usually followed by los ojos); to close halfway, leave ajar","six or more words; parentheses, brackets or quotation marks",
-jadear,"to gasp, pant, wheeze, puff; heave",six or more words,
-palmar,"to die, kick the bucket; to lose in a game",six or more words,
+medicalizar,"to make medical (to provide something, such as a means of transport, with what is necessary to offer medical assistance); to medicalize (to make medical; to convert or reduce to a branch of medicine)","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to provide medical care; to treat something as a medical issue
+titilar,to twinkle; to quiver; to titillate,six or more words; more than two semicolon-separated alternatives,to twinkle; to titillate
+apretujar,"to squash; to scrunch, scrunch up; to squeeze",six or more words; more than two semicolon-separated alternatives,to squeeze tightly
+celar,"to watch over; to conceal; to be jealous; to conceal, to cover up",six or more words; more than two semicolon-separated alternatives,to watch over; to conceal
+electrizar,"to electrify (to supply electricity to; to charge with electricity); to electrify (to strongly excite, especially by something delightful or inspiring; to thrill)","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to electrify; to excite
+entibiar,"to heat up, to warm; to cool down, to lessen (emotions, etc.)","six or more words; parentheses, brackets or quotation marks; colon or sentence-ending punctuation",to warm; to cool or lessen
+incardinar,to include; to incorporate; to join; to join up,six or more words; more than two semicolon-separated alternatives,to incorporate; to join
+remangar,to roll up (sleeves); to roll up one's sleeves (figurative meaning),"six or more words; parentheses, brackets or quotation marks",to roll up one’s sleeves
+cementar,to cement; synonym of pegar; to carry out the cementation of copper,six or more words; more than two semicolon-separated alternatives,to cement; to lay a foundation
+desairar,to snub; to slight; to offend,six or more words; more than two semicolon-separated alternatives,to snub; to offend
+engavetar,to sweep under the rug (to conceal a problem rather than dealing with it),"six or more words; parentheses, brackets or quotation marks",to conceal a problem
+descerrajar,"to break in, break into, break through (a locked door); to let off (a firearm)","six or more words; parentheses, brackets or quotation marks",to break through a locked door; to fire a gun
+vulgarizar,to vulgarise (to make something vulgar),"six or more words; parentheses, brackets or quotation marks",
+desproveer,to deprive someone of their possessions,six or more words,to deprive someone of something
+escaldar,"to scald; to get sore, to chafe, to excoriate",six or more words,to scald; to chafe
+libar,to swig or sip a beverage (usually implies an alcoholic beverage),"six or more words; parentheses, brackets or quotation marks",to sip a drink
+pringar,"to drench, dip, or coat in grease or fat; to squeeze a greasy food with bread, as a method of preparing it; to carry out pringue, wherein someone is punished by having boiling grease thrown at them; to denigrate or slander; to place",six or more words; more than two semicolon-separated alternatives,
+refregar,"to rub; to scrub, scour; to harp on, insist on recalling (something unpleasant)","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to scrub; to harp on something unpleasant
+aguijonear,"to sting; to urge, spur on (press, push, drive)","six or more words; parentheses, brackets or quotation marks",to sting; to urge someone on
+bambolear,"to sway, wobble; to swing, oscillate",six or more words,to sway; to swing
+expurgar,"to expurgate; to clean, to purify",six or more words,to remove objectionable material
+refulgir,"to shine, to glean (usually said of moonlight)","six or more words; parentheses, brackets or quotation marks",to shine brightly
+refunfuñar,"to grumble; to blather, mumble (speak gibberish)","six or more words; parentheses, brackets or quotation marks",to grumble; to mutter
+abismar,to plunge or sink into; to confuse; to be amazed,six or more words; more than two semicolon-separated alternatives,to plunge into; to confuse; to amaze
+abochornar,to overheat; to embarrass; to cause to blush,six or more words; more than two semicolon-separated alternatives,to overheat; to embarrass
+desmadrar,"to separate a baby animal from its mother; to ruin, to mess up, to spoil; to fall apart, to fall to bits",six or more words; more than two semicolon-separated alternatives,to ruin something; to fall apart
+recesar,to recess (to take a break),"six or more words; parentheses, brackets or quotation marks",to take a break
+calefaccionar,"to heat up, heat (with heating)","six or more words; parentheses, brackets or quotation marks",to heat something
+calefactar,"to heat up, heat (with heating)","six or more words; parentheses, brackets or quotation marks",to heat something
+dimanar,"to source (of a river, to start); to stem; arise; crop up","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to stem from; to arise from
+entrecerrar,"to squint (usually followed by los ojos); to close halfway, leave ajar","six or more words; parentheses, brackets or quotation marks",to half-close one’s eyes; to leave something ajar
+jadear,"to gasp, pant, wheeze, puff; heave",six or more words,to gasp or pant
 trastear,"to move things around, to jumble up things; to play up, play about, misbehave; to manage, cope well; to fiddle with, tinker; to toy with the cape",six or more words; more than two semicolon-separated alternatives,
 abollar,"to dent; to tread, to trample; to emboss",six or more words; more than two semicolon-separated alternatives,dent; trample; emboss
 anillar,to ring (put a ring on e.g. an animal); to put into a ring shape; to ring (carve ring shapes or circular shapes),"six or more words; parentheses, brackets or quotation marks; colon or sentence-ending punctuation; more than two semicolon-separated alternatives",ring; shape into a ring
@@ -1235,92 +1162,100 @@ corresponsabilizar,to make someone jointly responsible; to become jointly respon
 embromar,"to joke (make jokes); to laugh at someone; to tease; to annoy; to entertain, distract; to harm someone","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",
 enconar,"to inflame, anger; to cause to become inflamed",six or more words,inflame; aggravate
 envanecer,to make (someone) proud; to become vain or conceited; to grow proud of,"six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",make proud; become conceited
-espinar,"to sting, to pierce; to cover with thorns or thorny branches; to offend someone with words",six or more words; more than two semicolon-separated alternatives,to sting; to cover with thorns; to offend
-estragar,"to spoil, corrupt; to destroy, raze, ruin, ravage",six or more words,to spoil; to ruin
-locutar,to speak (on the radio or on a recording),"six or more words; parentheses, brackets or quotation marks",to speak on the radio
-tapear,"to have tapas, to dine on tapas, particularly from bar to bar",six or more words,to have tapas
-transbordar,"to transfer; to transfer, to interchange, change (from one means of transport to another)","six or more words; parentheses, brackets or quotation marks",to transfer; to change vehicles
-achicharrar,to scorch; to roast; boil (be very hot),"six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to scorch; to roast; to boil
-africanizar,to Africanize (to make African),"parentheses, brackets or quotation marks",to Africanize
-cortocircuitar,to short circuit (cause a short circuit in); to experience a short circuit; to hamper; to impede; to block,"six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to short-circuit; to hamper; to block
-desguarnecer,"to strip, empty; to unharness (a horse); to strip down; to dismantle","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to strip; to dismantle
-esculcar,"to spy; to investigate; to search, to go through, to rummage through; to frisk",six or more words; more than two semicolon-separated alternatives,to spy; to search; to frisk
-hamacar,to rock (in a hammock); to rock; sway,"six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to rock; to sway
-lloviznar,to lightly rain; to drizzle; to get wet due to light rain,six or more words; more than two semicolon-separated alternatives,to drizzle
-obliterar,"to obliterate, null, erase, annihilate, destroy completely, eradicate",six or more words,to obliterate; to destroy
-pacer,"to graze, to pasture; to put out to pasture; to eat away, to nibble, to gnaw",six or more words; more than two semicolon-separated alternatives,to graze; to nibble
-perorar,to make a speech; to perorate; to talk as if making a speech; to rant; to file (a formal request etc.),"six or more words; parentheses, brackets or quotation marks; colon or sentence-ending punctuation; more than two semicolon-separated alternatives",to make a speech; to rant
-preceptuar,"to lay down, set (rules)","parentheses, brackets or quotation marks",to lay down; to set rules
-salsear,to add sauce to; to sauce up; to gossip,six or more words; more than two semicolon-separated alternatives,to add sauce; to gossip
-solar,to pave; to sole a shoe,six or more words,to pave; to put a sole on a shoe
-asalariar,to salary; put on the payroll,six or more words,to put on the payroll
-cerner,"to sift; to blossom, bud; to circle; to hover; to drizzle",six or more words; more than two semicolon-separated alternatives,to sift; to hover; to drizzle
-desfasar,"to dephase, change the phase; to change the timing of; to freak out, drop out, become a misfit (behave contrary to rules and conventions)","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to change phase; to freak out
-enflaquecer,"to make thin, weaken, emaciate (to cause to become extremely thin or wasted); to thin out, lose weight (to become less heavy or obese); to grow weak (to lose one's physical strength)","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to weaken; to lose weight
-expectorar,to expectorate (to cough up fluid from the lungs),"six or more words; parentheses, brackets or quotation marks",to expectorate
-imprimar,to prime (to apply a coat of primer paint to),"six or more words; parentheses, brackets or quotation marks",to prime
-maliciar,"to suspect; be suspicious of; to think up (something evil); to damage; to suspect, to have suspicions","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to suspect; to damage
-mancomunar,"to pool, combine; to require both sides pay jointly the costs of a lawsuit",six or more words,to pool; to share costs jointly
-maquetar,to lay out; to design the appearance of a document,six or more words,to lay out
-mesurar,"to temper, to restrain; to determine the dimension, to measure",six or more words,to restrain; to measure
-trovar,"to versify, write poetry about something; to misconstrue (figurative use); to find, encounter, come across","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to write poetry; to misconstrue; to find
-abombar,"to stun; to go bad, to spoil; to make round or convex; to bloat; to bulge",six or more words; more than two semicolon-separated alternatives,to stun; to spoil; to bulge
-acaudillar,"to command; to specify, adduce, indicate",six or more words,to command; to indicate
-adocenar,"to conform; to become common; to stagnate, to remain the same",six or more words; more than two semicolon-separated alternatives,to stagnate; to conform
-agostar,to dry out; to parch; burn up; to exhaust; to use up; to graze; to plough,six or more words; more than two semicolon-separated alternatives,to dry out; to exhaust; to graze
-apocar,to shorten; to curtail; to belittle,six or more words; more than two semicolon-separated alternatives,to shorten; to belittle
-balizar,to mark with buoys or beacons,six or more words,to trash
-basurear,to trash (to treat with disrespect),"six or more words; parentheses, brackets or quotation marks",to crush; to study; to hit
-chancar,to crush; to study hard; to hit,six or more words; more than two semicolon-separated alternatives,to speak a language superficially
-chapurrear,to smatter (speak a language superficially),"six or more words; parentheses, brackets or quotation marks",to compliment; to exploit; to ridicule
-chulear,"to compliment, show off; to pimp; to exploit, sponge; to make fun of, ridicule",six or more words; more than two semicolon-separated alternatives,to decaffeinate
-descafeinar,"to decaffeinate (to remove the caffeine from something, especially coffee)","six or more words; parentheses, brackets or quotation marks",to well up; to stop proceedings
-empozar,to drop down a well; to well up; to hit deep; to stop proceedings,six or more words; more than two semicolon-separated alternatives,to undress; to fleece; to shack up
-encuerar,"to undress; to fleece, to make someone leave without money; to live together (as a couple), to shack up","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to energize
-enfervorizar,"to fire up, energize (a crowd, etc)","six or more words; parentheses, brackets or quotation marks",to show off; to look great
-fardar,"to show off, to boast, to brag; to look great",six or more words,
-idiotizar,to idiotize (to make or become idiotic),"six or more words; parentheses, brackets or quotation marks",to idiotize
-machar,"to grind, to pound; (Latin America) to get drunk; to match","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to grind; to get drunk; to match
-mangar,"to nick, pinch, swipe, nab (steal); to scrounge","six or more words; parentheses, brackets or quotation marks",to steal; to scrounge
-mangonear,to be bossy; to loiter; to meddle,six or more words; more than two semicolon-separated alternatives,to meddle; to loiter
-ralear,"to become sparse, to whittle away",six or more words,to become sparse
-recodar,"to support on one's elbows; to curve, to bend",six or more words,to anneal; to boil again
-respingar,"to buck, balk (of an animal); to ride up, hike up (clothes); to dig in one's heels","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to support on one’s elbows; to bend
-tintinear,"to jingle, to tinkle, to ting, to clink",six or more words,to balk; to hike up; to dig in one’s heels
-ulular,to ululate; to wail; to howl; to hoot,six or more words; more than two semicolon-separated alternatives,to jingle; to tinkle
-versear,"to lie, to tell a tall tale",six or more words,to ululate; to wail; to howl
-ahijar,to adopt someone's child; to misattribute credit or blame; to procreate; to sprout,six or more words; more than two semicolon-separated alternatives,
-amortajar,to shroud (a corpse),"parentheses, brackets or quotation marks",
-chapar,"to veneer; to plate (as with metal); to say a hard truth; to grab something quickly; catch; to grab something quickly; catch; to catch (an idea or statement); to swot (study hard); to kiss, smooch; to cram; to toil; to hustle; to close (a","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to cajole; to seduce; to love
-colmatar,"to fill in (land, with mud from the river or sea)","six or more words; parentheses, brackets or quotation marks",to bombard
-derrengar,to bend; twist; to wear out,six or more words; more than two semicolon-separated alternatives,
-desenamorar,"to cause to fall out of love, to disenamour; to fall out of love",six or more words,to veneer; to grab; to kiss
-desmineralizar,to demineralize (to remove minerals or mineral salts from),"six or more words; parentheses, brackets or quotation marks",to fill in land
-empacar,"to pack, pack away, pack up; to bale; to anger; to get together; to save money; to deceive or fool in order to get something belonging to another; to pack up",six or more words; more than two semicolon-separated alternatives,to bend; to wear out
-empolvar,to cover with dust or powder,six or more words,to demineralize
-entronar,to enthrone (give authority or power to),"six or more words; parentheses, brackets or quotation marks",to pack; to bale; to deceive
-escaquear,"to sneak out, slip away, slip out; to squirm (to evade a question, an interviewer etc); to skive, to shirk","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to enthrone
-insubordinar,to make insubordinate; to incite to rebellion; to rebel; rise up,six or more words; more than two semicolon-separated alternatives,to sneak away; to shirk
-reconcentrar,to make more concentrated (a liquid); to bring together; to join together; to unite; to focus (attention); to incite; to rouse (a feeling); to go into,"six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to make insubordinate; to rebel
-ahormar,"to fit, to shape, to mold; to adjust; to break in",six or more words; more than two semicolon-separated alternatives,to arm-wrestle; to struggle for dominance
-alcahuetear,"to act as a go-between, to play Cupid; to gossip",six or more words,to concentrate; to unite; to focus
-apelotonar,"to ball up, to flock together; to pile up, mount",six or more words,to fit; to adjust; to break in
+espinar,"to sting, to pierce; to cover with thorns or thorny branches; to offend someone with words",six or more words; more than two semicolon-separated alternatives,sting; thorn; offend
+estragar,"to spoil, corrupt; to destroy, raze, ruin, ravage",six or more words,spoil; ruin
+locutar,to speak (on the radio or on a recording),"six or more words; parentheses, brackets or quotation marks",speak; broadcast
+tapear,"to have tapas, to dine on tapas, particularly from bar to bar",six or more words,eat tapas
+transbordar,"to transfer; to transfer, to interchange, change (from one means of transport to another)","six or more words; parentheses, brackets or quotation marks",transfer; change vehicles
+achicharrar,to scorch; to roast; boil (be very hot),"six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",scorch; roast; overheat
+africanizar,to Africanize (to make African),"parentheses, brackets or quotation marks",Africanize
+cortocircuitar,to short circuit (cause a short circuit in); to experience a short circuit; to hamper; to impede; to block,"six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",short-circuit; hamper; block
+desguarnecer,"to strip, empty; to unharness (a horse); to strip down; to dismantle","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",strip; dismantle
+esculcar,"to spy; to investigate; to search, to go through, to rummage through; to frisk",six or more words; more than two semicolon-separated alternatives,investigate; search; frisk
+hamacar,to rock (in a hammock); to rock; sway,"six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",rock; sway
+lloviznar,to lightly rain; to drizzle; to get wet due to light rain,six or more words; more than two semicolon-separated alternatives,drizzle
+obliterar,"to obliterate, null, erase, annihilate, destroy completely, eradicate",six or more words,obliterate; eradicate
+pacer,"to graze, to pasture; to put out to pasture; to eat away, to nibble, to gnaw",six or more words; more than two semicolon-separated alternatives,graze; nibble
+perorar,to make a speech; to perorate; to talk as if making a speech; to rant; to file (a formal request etc.),"six or more words; parentheses, brackets or quotation marks; colon or sentence-ending punctuation; more than two semicolon-separated alternatives",make a speech; rant
+preceptuar,"to lay down, set (rules)","parentheses, brackets or quotation marks",prescribe; lay down rules
+salsear,to add sauce to; to sauce up; to gossip,six or more words; more than two semicolon-separated alternatives,sauce; gossip
+solar,to pave; to sole a shoe,six or more words,pave; sole
+anonimizar,to anonymise (to render anonymous),"parentheses, brackets or quotation marks",anonymize
+asalariar,to salary; put on the payroll,six or more words,put on payroll
+cerner,"to sift; to blossom, bud; to circle; to hover; to drizzle",six or more words; more than two semicolon-separated alternatives,sift; hover; drizzle
+desfasar,"to dephase, change the phase; to change the timing of; to freak out, drop out, become a misfit (behave contrary to rules and conventions)","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",change phase; misbehave
+enflaquecer,"to make thin, weaken, emaciate (to cause to become extremely thin or wasted); to thin out, lose weight (to become less heavy or obese); to grow weak (to lose one's physical strength)","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",weaken; thin
+expectorar,to expectorate (to cough up fluid from the lungs),"six or more words; parentheses, brackets or quotation marks",cough up; expectorate
+imprimar,to prime (to apply a coat of primer paint to),"six or more words; parentheses, brackets or quotation marks",prime
+maliciar,"to suspect; be suspicious of; to think up (something evil); to damage; to suspect, to have suspicions","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",suspect; damage
+mancomunar,"to pool, combine; to require both sides pay jointly the costs of a lawsuit",six or more words,pool; share costs
+maquetar,to lay out; to design the appearance of a document,six or more words,lay out; design
+mesurar,"to temper, to restrain; to determine the dimension, to measure",six or more words,moderate; measure
+trovar,"to versify, write poetry about something; to misconstrue (figurative use); to find, encounter, come across","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",write poetry; misconstrue; find
+abombar,"to stun; to go bad, to spoil; to make round or convex; to bloat; to bulge",six or more words; more than two semicolon-separated alternatives,stun; spoil; bulge
+acaudillar,"to command; to specify, adduce, indicate",six or more words,command; indicate
+adocenar,"to conform; to become common; to stagnate, to remain the same",six or more words; more than two semicolon-separated alternatives,conform; stagnate
+agostar,to dry out; to parch; burn up; to exhaust; to use up; to graze; to plough,six or more words; more than two semicolon-separated alternatives,dry out; exhaust; graze
+apocar,to shorten; to curtail; to belittle,six or more words; more than two semicolon-separated alternatives,shorten; belittle
+arrumar,to load (cargo); to pile up; to heap up; to pet; to fondle,"six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",
+balizar,to mark with buoys or beacons,six or more words,mark with buoys; beacon
+basurear,to trash (to treat with disrespect),"six or more words; parentheses, brackets or quotation marks",treat disrespectfully; trash
+chancar,to crush; to study hard; to hit,six or more words; more than two semicolon-separated alternatives,crush; study hard; hit
+chapurrear,to smatter (speak a language superficially),"six or more words; parentheses, brackets or quotation marks",speak superficially
+chulear,"to compliment, show off; to pimp; to exploit, sponge; to make fun of, ridicule",six or more words; more than two semicolon-separated alternatives,compliment; exploit; ridicule
+descafeinar,"to decaffeinate (to remove the caffeine from something, especially coffee)","six or more words; parentheses, brackets or quotation marks",decaffeinate
+empozar,to drop down a well; to well up; to hit deep; to stop proceedings,six or more words; more than two semicolon-separated alternatives,sink; well up; halt proceedings
+encuerar,"to undress; to fleece, to make someone leave without money; to live together (as a couple), to shack up","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",undress; fleece; shack up
+enfervorizar,"to fire up, energize (a crowd, etc)","six or more words; parentheses, brackets or quotation marks",energize; excite
+fardar,"to show off, to boast, to brag; to look great",six or more words,show off; boast
+idiotizar,to idiotize (to make or become idiotic),"six or more words; parentheses, brackets or quotation marks",make idiotic
+machar,"to grind, to pound; (Latin America) to get drunk; to match","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",grind; get drunk; match
+mangar,"to nick, pinch, swipe, nab (steal); to scrounge","six or more words; parentheses, brackets or quotation marks",steal; scrounge
+mangonear,to be bossy; to loiter; to meddle,six or more words; more than two semicolon-separated alternatives,boss; meddle
+ralear,"to become sparse, to whittle away",six or more words,thin; dwindle
+recocer,to anneal; to cook or boil again; to overcook,six or more words; more than two semicolon-separated alternatives,anneal; recook; overcook
+recodar,"to support on one's elbows; to curve, to bend",six or more words,lean; bend
+respingar,"to buck, balk (of an animal); to ride up, hike up (clothes); to dig in one's heels","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",balk; hike up; dig in heels
+tintinear,"to jingle, to tinkle, to ting, to clink",six or more words,jingle; tinkle; clink
+ulular,to ululate; to wail; to howl; to hoot,six or more words; more than two semicolon-separated alternatives,howl; wail; hoot
+versear,"to lie, to tell a tall tale",six or more words,lie; tell tall tales
+ahijar,to adopt someone's child; to misattribute credit or blame; to procreate; to sprout,six or more words; more than two semicolon-separated alternatives,adopt; misattribute; sprout
+camelar,"to cajole, to sweet-talk, to win over; to seduce; to love",six or more words; more than two semicolon-separated alternatives,cajole; seduce; love
+cañonear,"to cannonade, to shell, to bombard",six or more words,cannonade; bombard
+chapar,"to veneer; to plate (as with metal); to say a hard truth; to grab something quickly; catch; to grab something quickly; catch; to catch (an idea or statement); to swot (study hard); to kiss, smooch; to cram; to toil; to hustle; to close (a","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",
+colmatar,"to fill in (land, with mud from the river or sea)","six or more words; parentheses, brackets or quotation marks",fill in land
+derrengar,to bend; twist; to wear out,six or more words; more than two semicolon-separated alternatives,bend; twist; wear out
+desenamorar,"to cause to fall out of love, to disenamour; to fall out of love",six or more words,disenchant; fall out of love
+desmineralizar,to demineralize (to remove minerals or mineral salts from),"six or more words; parentheses, brackets or quotation marks",demineralize
+empacar,"to pack, pack away, pack up; to bale; to anger; to get together; to save money; to deceive or fool in order to get something belonging to another; to pack up",six or more words; more than two semicolon-separated alternatives,pack; bale; deceive
+empolvar,to cover with dust or powder,six or more words,dust; powder
+entronar,to enthrone (give authority or power to),"six or more words; parentheses, brackets or quotation marks",enthrone
+escaquear,"to sneak out, slip away, slip out; to squirm (to evade a question, an interviewer etc); to skive, to shirk","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",sneak away; shirk
+ilegitimar,to ban; outlaw; to disallow,more than two semicolon-separated alternatives,illegitimize; outlaw
+insubordinar,to make insubordinate; to incite to rebellion; to rebel; rise up,six or more words; more than two semicolon-separated alternatives,incite rebellion; rebel
+pulsear,arm-wrestle (to compete in an arm-wrestle); arm-wrestle (to struggle (with) for dominance),"six or more words; parentheses, brackets or quotation marks",
+reconcentrar,to make more concentrated (a liquid); to bring together; to join together; to unite; to focus (attention); to incite; to rouse (a feeling); to go into,"six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",concentrate; unite; focus
+ahormar,"to fit, to shape, to mold; to adjust; to break in",six or more words; more than two semicolon-separated alternatives,fit; shape; adjust
+alcahuetear,"to act as a go-between, to play Cupid; to gossip",six or more words,play go-between; gossip
+apelotonar,"to ball up, to flock together; to pile up, mount",six or more words,cluster; pile up
 bandear,"to rock, sway, move from side to side; to chase someone, wound someone; to change political affiliation; to cross (a body of water); to shift for oneself, manage, get by","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",
-bufar,to snort (to exhale angrily through the nose),"six or more words; parentheses, brackets or quotation marks",to act as a go-between; to gossip
-chorear,"to steal; to bug, to piss off; to tell exaggerated tales",six or more words; more than two semicolon-separated alternatives,to ball up; to pile up
-descabellar,to scalp (something); to slaughter a bull by slitting its throat with a descabello; to mess up,"six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to rock; to chase; to manage
-descarriar,"to mislead, lead astray; to go wrong",six or more words,to snort
-descuadrar,"to unbalance (an account, etc); to put out of square","six or more words; parentheses, brackets or quotation marks",to steal; to annoy; to tell tall tales
-despatarrar,"to amaze, confound; to scare, frighten (to death); to open the legs (wide); to sprawl","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to scalp; to mess up
-discursear,"to speechify, to hold forth (to talk at great length)","six or more words; parentheses, brackets or quotation marks",to mislead; to go wrong
-embolar,to put wooden balls (on the tips of the horns of a bull); to blacken (shoes); to get drunk,"six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to unbalance; to put out of square
-encelar,to reveal; uncover; to make jealous; to go into heat,six or more words; more than two semicolon-separated alternatives,to amaze; to frighten; to sprawl
-explanar,to flatten; level; to explain,more than two semicolon-separated alternatives,to speechify; to hold forth
-hormiguear,to give or provoke pins and needles; to swarm,six or more words,to blacken shoes; to get drunk
-huaquear,to go hunting for pre-Columbian treasure,six or more words,to uncover; to make jealous; to go into heat
-injerir,"meddle, interfere; to insert a graft upon; to interfere in; to insert a word, note, text, etc. into a document; to append; to annotate",six or more words; colon or sentence-ending punctuation; more than two semicolon-separated alternatives,to flatten; to explain
-parlotear,"to babble, prattle, blabber, gab, waffle, jabber, rattle, yap",six or more words,to insert a graft; to interfere; to append
-pirar,"to be uncouth, to lack class; to go away; to shirk",six or more words; more than two semicolon-separated alternatives,to hunt for treasure
+bufar,to snort (to exhale angrily through the nose),"six or more words; parentheses, brackets or quotation marks",snort
+chorear,"to steal; to bug, to piss off; to tell exaggerated tales",six or more words; more than two semicolon-separated alternatives,steal; annoy; exaggerate
+descabellar,to scalp (something); to slaughter a bull by slitting its throat with a descabello; to mess up,"six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",scalp; mess up
+descarriar,"to mislead, lead astray; to go wrong",six or more words,mislead; go astray
+descuadrar,"to unbalance (an account, etc); to put out of square","six or more words; parentheses, brackets or quotation marks",unbalance; throw out of square
+despatarrar,"to amaze, confound; to scare, frighten (to death); to open the legs (wide); to sprawl","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",amaze; frighten; sprawl
+discursear,"to speechify, to hold forth (to talk at great length)","six or more words; parentheses, brackets or quotation marks",speechify; hold forth
+embolar,to put wooden balls (on the tips of the horns of a bull); to blacken (shoes); to get drunk,"six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",
+encelar,to reveal; uncover; to make jealous; to go into heat,six or more words; more than two semicolon-separated alternatives,reveal; make jealous; go into heat
+explanar,to flatten; level; to explain,more than two semicolon-separated alternatives,flatten; explain
+hormiguear,to give or provoke pins and needles; to swarm,six or more words,tingle; swarm
+huaquear,to go hunting for pre-Columbian treasure,six or more words,hunt for treasure
+injerir,"meddle, interfere; to insert a graft upon; to interfere in; to insert a word, note, text, etc. into a document; to append; to annotate",six or more words; colon or sentence-ending punctuation; more than two semicolon-separated alternatives,interfere; insert; append
+machetear,to chop with a machete; to ask for money or food; to cheat on a school assignment or test,six or more words; more than two semicolon-separated alternatives,
+parlotear,"to babble, prattle, blabber, gab, waffle, jabber, rattle, yap",six or more words,babble; prattle
+pichar,to pitch; to ignore; to fuck; to urinate,six or more words; more than two semicolon-separated alternatives,
+pirar,"to be uncouth, to lack class; to go away; to shirk",six or more words; more than two semicolon-separated alternatives,leave; shirk; lack class
 tarar,"to tare (to indicate the weight of the container, wrapping etc. in weighting merchandise)","six or more words; parentheses, brackets or quotation marks; colon or sentence-ending punctuation",tare
 zaherir,"to criticize severely, harshly (to the point of feeling humiliated or mortified)","six or more words; parentheses, brackets or quotation marks",criticize; humiliate
 amistar,to cause (people) to be friends; to friend (add as a friend); to befriend; to make friends (create friendships),"six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",befriend; make friends
@@ -1411,12 +1346,14 @@ descuajar,"to melt away, dissolve; to uproot; to dishearten",six or more words; 
 desplantar,to make or put out of plumb; to cause to lose one's footing; to uproot; to displant,six or more words; more than two semicolon-separated alternatives,to uproot; to unbalance
 empelar,to sprout hair; to have similar colour fur (said of horses),"six or more words; parentheses, brackets or quotation marks",to sprout hair; to have similar-colored fur
 encabritar,"to upset, bug; to rear, prance (said of a horse)","six or more words; parentheses, brackets or quotation marks",to upset; to rear
-enchularse,to become a ruffian; to become someone's bitch,six or more words,to become a ruffian; to become someone’s mistress
+enchularse,to become a ruffian; to become someone's bitch,six or more words,
+escotar,to make low-cut clothing; to pay one's share of the cost,six or more words,to cut low; to pay one's share
 jinetear,to ride; to perform; to break in a horse; to ride horseback,six or more words; more than two semicolon-separated alternatives,to ride; to break in a horse
 malquistar,to cause to become enemies; to drive a wedge between; to start to hate (one another); fall out,"six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to drive apart; to make enemies
 mondar,to peel; (reflexive) to crack up,"six or more words; parentheses, brackets or quotation marks",to peel; to crack up
 morfar,"to gobble, to scoff, to scarf (to eat voraciously); to hog the ball","six or more words; parentheses, brackets or quotation marks",to eat voraciously; to hog the ball
-pirrar,"only used in se ... pirrar, syntactic variant of pirrarse",six or more words; colon or sentence-ending punctuation,to roll into a ball
+pirrar,"only used in se ... pirrar, syntactic variant of pirrarse",six or more words; colon or sentence-ending punctuation,
+recriar,to rear (livestock),"parentheses, brackets or quotation marks",to rear; to raise
 reembarcar,to reembark; to reembark (on),"parentheses, brackets or quotation marks",to reembark
 repelar,to shave; to shave off; to cut off; sever; to clip; shear; chop; to pull (someone's) hair; to moan; grumble,"six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to shave; to cut off; to grumble
 tiznar,"to soil with soot; to blacken, to stain, to smudge; to tarnish, to stain; to get drunk",six or more words; more than two semicolon-separated alternatives,to soil with soot; to tarnish; to get drunk
@@ -1435,23 +1372,23 @@ golfear,to loaf; idle; laze about,more than two semicolon-separated alternatives
 macanear,"to bullshit (all definitions); to bug, to annoy; to punch someone","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to annoy; to punch
 malear,to corrupt; to pervert; to make bad,six or more words; more than two semicolon-separated alternatives,to corrupt; to pervert
 mochar,to headbutt; to lop; to lop off,six or more words; more than two semicolon-separated alternatives,to headbutt; to lop off
-remansar,"only used in se ... remansar, syntactic variant of remansarse",six or more words; colon or sentence-ending punctuation,to syllabify; to enunciate
-silabear,to syllabify; to enunciate each syllable,six or more words,to overcome; to surpass; to outbid
-sobrepujar,to overcome; to surpass; to get over; to outbid,six or more words; more than two semicolon-separated alternatives,to calm down
-tranquilar,"to mark with two lines each of the debit and date items of a commercial book, up to where the account equals; to calm down",six or more words,to shear; to thrash
-tundir,"to shear; to mow; to thrash, beat",six or more words; more than two semicolon-separated alternatives,to vulcanize
-vulcanizar,vulcanize (to harden rubber with heat),"six or more words; parentheses, brackets or quotation marks",to Balkanize
-balcanizar,Balkanize (to break up a region),"six or more words; parentheses, brackets or quotation marks",
+remansar,"only used in se ... remansar, syntactic variant of remansarse",six or more words; colon or sentence-ending punctuation,
+silabear,to syllabify; to enunciate each syllable,six or more words,to syllabify; to enunciate
+sobrepujar,to overcome; to surpass; to get over; to outbid,six or more words; more than two semicolon-separated alternatives,to overcome; to surpass; to outbid
+tranquilar,"to mark with two lines each of the debit and date items of a commercial book, up to where the account equals; to calm down",six or more words,to balance accounts; to calm down
+tundir,"to shear; to mow; to thrash, beat",six or more words; more than two semicolon-separated alternatives,to shear; to mow; to thrash
+vulcanizar,vulcanize (to harden rubber with heat),"six or more words; parentheses, brackets or quotation marks",to vulcanize
+balcanizar,Balkanize (to break up a region),"six or more words; parentheses, brackets or quotation marks",to Balkanize; to fragment
 compungir,"to make remorseful, to arouse feelings of remorse; synonym of punzar",six or more words,to make remorseful; to prick
 culebrear,"to wiggle, slither; to meander; to zigzag",six or more words; more than two semicolon-separated alternatives,to wiggle; to meander; to zigzag
-deshabituar,to get (someone) off (an addiction); dishabituate,"six or more words; parentheses, brackets or quotation marks",to get someone off an addiction
+deshabituar,to get (someone) off (an addiction); dishabituate,"six or more words; parentheses, brackets or quotation marks",to wean off; to dishabituate
 desmonetizar,"to demonetize (to demote (published content, or its creator) so that it is no longer eligible to earn money for its publisher); to demonetize","six or more words; parentheses, brackets or quotation marks",to demonetize
 despercudir,to wash; clean; to wake up; to live up,six or more words; more than two semicolon-separated alternatives,to wash; to clean; to wake up
 emboquillar,to tip (a cigar); to point,"six or more words; parentheses, brackets or quotation marks",to tip a cigar; to point
 embravecer,to make more choppy (a sea),"six or more words; parentheses, brackets or quotation marks",to make a sea choppy
 embuchar,"to stuff with ground or minced meat; to bolt down, to gobble (food); to wolf down; gobble down","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to stuff; to gobble down
 enguantar,to glove (to put a glove on someone or something),"six or more words; parentheses, brackets or quotation marks",to glove
-escamar,to remove the scales from; to make distrustful; to frighten,six or more words; more than two semicolon-separated alternatives,to remove scales; to frighten
+escamar,to remove the scales from; to make distrustful; to frighten,six or more words; more than two semicolon-separated alternatives,to descale; to make wary; to frighten
 granar,to produce or develop grains or seeds; to become rich,six or more words,to produce grain; to become rich
 piantar,to leave; to abandon; to escape,six or more words; more than two semicolon-separated alternatives,to leave; to escape
 refluir,to flow back; synonym of redundar,six or more words,
@@ -1461,26 +1398,26 @@ antropomorfizar,to anthropomorphise (to attribute human qualities),"six or more 
 azufrar,to sulfur (to treat with sulfur); to bleach,"six or more words; parentheses, brackets or quotation marks",to sulfur; to bleach
 bochar,to flunk; to knock away (another bowl),"six or more words; parentheses, brackets or quotation marks",to flunk; to knock away
 bolsear,"to pickpocket; to sponge, scrounge, mooch",six or more words,to pickpocket; to mooch
-boludear,"to lie to, deceive; to lead someone on romantically; to monkey around (have fun etc. in an unproductive manner) or laze around","six or more words; parentheses, brackets or quotation marks; colon or sentence-ending punctuation; more than two semicolon-separated alternatives",to deceive; to monkey around; to condescend
+boludear,"to lie to, deceive; to lead someone on romantically; to monkey around (have fun etc. in an unproductive manner) or laze around","six or more words; parentheses, brackets or quotation marks; colon or sentence-ending punctuation; more than two semicolon-separated alternatives",to deceive; to lead on; to mess around
 chinear,to carry in one's arms; to spoil (someone); to worry,"six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to carry in one’s arms; to spoil; to worry
 demediar,to halve (reduce to half the original amount); to halve (divide into two halves),"six or more words; parentheses, brackets or quotation marks",to halve
 descascarillar,to chip (a surface),"parentheses, brackets or quotation marks",to chip
 desembalar,"to unpack; to open, to unwrap",six or more words,to unpack; to unwrap
 desliar,to undo; untie; to rack,more than two semicolon-separated alternatives,to undo; to untie; to rack
+diluviar,to pour (as with rain),"parentheses, brackets or quotation marks",to pour; to rain heavily
 embragar,"to sling, clutch (car)","parentheses, brackets or quotation marks",to engage a clutch
 emplumar,"to fledge, to grow feathers; to feather; to decorate with feathers; to punish; to slap a punishment on; to run away from",six or more words; more than two semicolon-separated alternatives,to fledge; to feather; to punish
 engallar,"only used in se ... engallar, syntactic variant of engallarse",six or more words; colon or sentence-ending punctuation,
 holgazanear,"to idle, to laze about, to loaf about, to goof off, to loaf, to laze, to lounge, to lie around, to loiter, to slack off, to slack; to veg out, veg; to lounge",six or more words; more than two semicolon-separated alternatives,to laze; to loaf
-huevar,Said of birds: to begin to lay eggs.,six or more words; colon or sentence-ending punctuation,to begin laying eggs
 huevear,"to peeve, annoy, bother; to mess around, have fun, have a good time.; to idle, loaf, waste time.; to fool around; to steal; to treat as dumb, to condescend, to patronize",six or more words; colon or sentence-ending punctuation; more than two semicolon-separated alternatives,
-muñir,to arrange or dispose of a matter of business,six or more words,to arrange a matter of business
+muñir,to arrange or dispose of a matter of business,six or more words,to arrange a matter
 parlar,"to chatter; to talk, to speak; to speak",six or more words; more than two semicolon-separated alternatives,to chatter; to speak
 rechiflar,"to whistle loudly or repeatedly; to go crazy; to get angry, often unexpectedly",six or more words; more than two semicolon-separated alternatives,to whistle; to go crazy; to get angry
 recrecer,"to grow, to increase; to happen again; to reoccur; to cheer up; to keep one's pecker up",six or more words; more than two semicolon-separated alternatives,to grow; to happen again; to cheer up
 reduplicar,"to double, to reduplicate, to double down (to increase something to double what it was before); to repeat (to do or say again (and again)); to reduplicate (to repeat a word or part of a word in order to form a new word or phrase, possibly","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",
-reseguir,to straighten and sharpen a blade,six or more words,to sharpen a blade
+reseguir,to straighten and sharpen a blade,six or more words,to straighten and sharpen
 sutilizar,to thin down; to squabble; to quibble,six or more words; more than two semicolon-separated alternatives,to thin down; to quibble
-tablear,to cut into boards; to pleat; to divide into plots or beds; to level,six or more words; more than two semicolon-separated alternatives,to cut into boards; to pleat; to level
+tablear,to cut into boards; to pleat; to divide into plots or beds; to level,six or more words; more than two semicolon-separated alternatives,to cut into boards; to divide into plots; to level
 tamborilear,to drum (with the fingers),"parentheses, brackets or quotation marks",drum; tap
 varear,to hit with a pole; to measure with a pole; to turn skinny; to become thin as a rake; to exercise a horse using a hot walker,six or more words; more than two semicolon-separated alternatives,
 abigarrar,"to paint in many colors, make colorful paints",six or more words,variegate; make colorful
@@ -1743,76 +1680,88 @@ mantear,"to throw up into the air in a blanket; to give (someone) the bumps (thr
 metalizar,to metallize (make metallic); to metallize (become metallic); to coat with metal,"six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",metallize; coat with metal
 nalguear,to move the buttocks excessively while walking; to spank,six or more words,sway hips; spank
 pandear,to bend; to be inclined; to bulge out,six or more words; more than two semicolon-separated alternatives,bend; slope; bulge
-placear,to destine or allot to be sold at retail price,six or more words,to destine for retail sale; to allot
+placear,to destine or allot to be sold at retail price,six or more words,to earmark for retail sale; to allot
 ranurar,to make a groove; put a slit,six or more words,to groove; to slit
 recovar,to buy to sell at a higher price,six or more words,to buy for resale at a higher price
 refanfinflar,"only used in se ... refanfinflar, syntactic variant of refanfinflarse",six or more words; colon or sentence-ending punctuation,
-rehilar,"to twist hard; to spin too much; to quiver, to tremble; to pronounce some consonants as a postalveolar fricative (as either voiced /ʒ/ or voiceless /ʃ/)","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to quiver; to tremble; to pronounce with a postalveolar fricative
+rehilar,"to twist hard; to spin too much; to quiver, to tremble; to pronounce some consonants as a postalveolar fricative (as either voiced /ʒ/ or voiceless /ʃ/)","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",
 revolar,"to fly again, to refly; to twirl, to spin (in the air); to flee","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to fly again; to twirl; to flee
 sigilar,to stamp; to hush; to silence (keep secret),"six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to stamp; to hush; to silence
-sobreaguar,to overwater; to walk on water,six or more words,to overwater; to walk on water
-taquear,to hit; to hit (in polo); to eat tacos; to stuff; to block up,"six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to hit; to eat tacos; to block up
-venadear,to kill someone like a deer,six or more words,to kill like a hunter kills a deer
+taquear,to hit; to hit (in polo); to eat tacos; to stuff; to block up,"six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to hit; to eat tacos; to block
+venadear,to kill someone like a deer,six or more words,
+ventosear,to fart (break wind),"parentheses, brackets or quotation marks",to fart
 vetear,to make or paint veins or streaks,six or more words,to streak
 yantar,"to lunch, dine (eat lunch); to eat","six or more words; parentheses, brackets or quotation marks",to dine; to eat
-abobar,"to cause to become stupid; to amaze, bewilder",six or more words,to full; to beat; to abase
-abocinar,to shape like trumpet; to flare,six or more words,to stupefy; to bewilder
-acorrer,to help; to go to the aid of; to go to (someplace) running,"six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to help; to run to someone’s aid
+zorrear,"to whore, act like a slut",six or more words,
+abatanar,"to full, mill (clothing); to beat, hit, abase","six or more words; parentheses, brackets or quotation marks",to mill cloth; to beat; to abase
+abobar,"to cause to become stupid; to amaze, bewilder",six or more words,to stupefy; to bewilder
+abocinar,to shape like trumpet; to flare,six or more words,to make funnel-shaped; to flare
+acamar,to flatten (grain); to lie down,"six or more words; parentheses, brackets or quotation marks",to flatten grain; to lie down
+acorrer,to help; to go to the aid of; to go to (someplace) running,"six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to help; to run to someone's aid
 ahitar,"to surfeit, to satiate; to physically mark a boundary",six or more words,to satiate; to mark a boundary
-ajumarse,drinking until the senses become deranged.,six or more words; colon or sentence-ending punctuation,to get fat; to plump up
-alagartarse,to act greedily; take most or all for oneself,six or more words,to get drunk
-alcoholar,to caulk; to kohl; to decorate one's eyes with kohl.,six or more words; colon or sentence-ending punctuation; more than two semicolon-separated alternatives,to act greedily; to take most for oneself
-almendrar,"to decorate something, usually a pastry or confection, with almonds",six or more words,to caulk; to apply kohl
-altear,"to raise, to erect; to tell someone to stop",six or more words,to decorate with almonds
-amartelar,to cause to fall in love; to fall in love; to act in a lovey-dovey way,six or more words; more than two semicolon-separated alternatives,to feminize; to turn gay
-amohinar,"to cause displeasure, sadness, or melancholy; to annoy",six or more words,to make someone fall in love; to fall in love
-amuelar,"To gather the already cleaned wheat in the threshing floor, forming the muelo (a heap of cleaned grain).","six or more words; parentheses, brackets or quotation marks; colon or sentence-ending punctuation",to displease; to annoy
-ancorar,to anchor (secure with an anchor),"six or more words; parentheses, brackets or quotation marks",to heap threshed grain
-apencar,to deal with; put up with; to toil; to slog,six or more words; more than two semicolon-separated alternatives,to mend; to patch
-apendejar,"to frighten (someone); to cower; to become stupid, dumb; to become discouraged; to discourage (someone)","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to cope with; to toil
-arrebolar,to redden; to blush; to put on rouge (makeup),"six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",
-arrecir,"to make something/someone numb with cold; to become numbed by cold, to be numbed by cold",six or more words,to redden; to blush
-arrizar,to lift or bend (something) up,"six or more words; parentheses, brackets or quotation marks",to numb with cold; to become numb from cold
-atortolar,to dazzle; to confound; to fall head over heels in love,six or more words; more than two semicolon-separated alternatives,to lift; to bend up
-atrabajar,to tire out someone with work,six or more words,to dazzle; to confound; to fall in love
+ajamonarse,"to get fat, to run fat, to get plump",six or more words,to get fat; to plump up
+ajumarse,drinking until the senses become deranged.,six or more words; colon or sentence-ending punctuation,to get drunk
+alagartarse,to act greedily; take most or all for oneself,six or more words,to act greedily; to take most for oneself
+alcoholar,to caulk; to kohl; to decorate one's eyes with kohl.,six or more words; colon or sentence-ending punctuation; more than two semicolon-separated alternatives,to caulk; to apply kohl
+almendrar,"to decorate something, usually a pastry or confection, with almonds",six or more words,to decorate with almonds
+amariconar,"to cause to become gay; to cause to become less masculine and/or more feminine, to weaken the masculine spirit of a person, object or activity, to sissify; to turn gay",six or more words; more than two semicolon-separated alternatives,
+amartelar,to cause to fall in love; to fall in love; to act in a lovey-dovey way,six or more words; more than two semicolon-separated alternatives,to cause to fall in love; to fall in love
+amohinar,"to cause displeasure, sadness, or melancholy; to annoy",six or more words,to displease; to annoy
+amuelar,"To gather the already cleaned wheat in the threshing floor, forming the muelo (a heap of cleaned grain).","six or more words; parentheses, brackets or quotation marks; colon or sentence-ending punctuation",to gather threshed grain into a heap
+ancorar,to anchor (secure with an anchor),"six or more words; parentheses, brackets or quotation marks",to anchor
+apedazar,to mend or patch (clothing),"parentheses, brackets or quotation marks",to mend; to patch
+apencar,to deal with; put up with; to toil; to slog,six or more words; more than two semicolon-separated alternatives,to cope with; to toil
+apendejar,"to frighten (someone); to cower; to become stupid, dumb; to become discouraged; to discourage (someone)","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",
+arrebolar,to redden; to blush; to put on rouge (makeup),"six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to redden; to blush; to apply rouge
+arrecir,"to make something/someone numb with cold; to become numbed by cold, to be numbed by cold",six or more words,to numb with cold; to become numb from cold
+arrizar,to lift or bend (something) up,"six or more words; parentheses, brackets or quotation marks",to lift; to bend up
+atortolar,to dazzle; to confound; to fall head over heels in love,six or more words; more than two semicolon-separated alternatives,to dazzle; to confound; to fall in love
+atrabajar,to tire out someone with work,six or more words,to tire someone out with work
 avalorar,to evaluate; to value (set a value); to revalue higher; to value (hold in high regard); to encourage; to spur on,"six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",
-avellanar,"to countersink (create such a conical recess, a countersink); to get wrinkly and old","six or more words; parentheses, brackets or quotation marks",
-ayustar,to splice (rope),"parentheses, brackets or quotation marks",to countersink; to wrinkle with age
-barloventear,to beat (sail close to the wind); to wander (move without purpose or specified destination),"six or more words; parentheses, brackets or quotation marks",to insult; to affront
-bienquerer,"to like, to be fond of someone or something",six or more words,to sail close to the wind; to wander
-camellar,to work continuously and arduously; to work like a mule; to walk a large distance,six or more words; more than two semicolon-separated alternatives,to swap
-cancanear,to dance the cancan; to loaf; to loaf about; to sputter (said of an engine); to stammer,"six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to work hard; to walk long distances
-candar,"to lock; (of a river, stream, or natural or artificial body of water) to freeze, freeze over.","six or more words; parentheses, brackets or quotation marks; colon or sentence-ending punctuation",to dance the cancan; to sputter; to stammer
-carbonear,to make into charcoal; to load (a boat) with charcoal,"six or more words; parentheses, brackets or quotation marks",to lock; to freeze over
-cerotear,To drip wax onto.,colon or sentence-ending punctuation,to make charcoal; to load charcoal onto a boat
-chapalear,to wade (in shallow water); to splash; to clatter,"six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to nibble; to corrode; to oxidize
-chapodar,to trim; to prune; to clear an area of underbrush and scrub with a machete; synonym of cercenar,six or more words; more than two semicolon-separated alternatives,to wade; to splash; to clatter
-chapuzar,"to submerge the head of someone or somebody; to submerge one's own head, to dive in head first",six or more words,to trim; to clear underbrush
-chinchinear,"to entertain (a child) by shaking a rattle (a baby's toy); to shake a rattle (a baby's toy); to pamper, coddle (someone)","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to submerge; to dive in headfirst
-chiscar,to light (a cigar or cigarette),"six or more words; parentheses, brackets or quotation marks",to entertain; to pamper
-chuperretear,to suck something repeatedly and softly a lot,six or more words,
-cintilar,to scintillate; to shine (to reflect light),"six or more words; parentheses, brackets or quotation marks",to suck repeatedly
-circuir,"to surround, to circle, to encircle",six or more words,to scintillate; to shine
-cizallar,to shear; cut with shears or wire cutters,six or more words,to surround; to encircle
-coextruir,to extrude two or more materials together,six or more words,to shear
-crotorar,"to make the sound of a stork, a clattering of the bills",six or more words,to make natural; to grow accustomed
-curucutear,to rummage through; search in a disorderly way,six or more words,to clatter its bill
-descerebrar,to debrain (to remove the brain),"six or more words; parentheses, brackets or quotation marks",to move out; to terminate a rental; to stop renting out
-desembarrancar,to refloat (after being aground); to unstrand,"six or more words; parentheses, brackets or quotation marks",to remove the brain
-desembrollar,"to straighten out, to sort out",six or more words,to refloat; to free from a grounding
-desmedirse,to overstep the mark; to go too far,six or more words,to lose control; to break free
-despelotar,"to deball, emasculate, or cause a fracas; to strip, undress; to strip off, (get undressed)","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to squish; to flummox; to mangle
+avellanar,"to countersink (create such a conical recess, a countersink); to get wrinkly and old","six or more words; parentheses, brackets or quotation marks",to countersink; to wrinkle with age
+ayustar,to splice (rope),"parentheses, brackets or quotation marks",to splice rope
+baldonar,to insult (someone) in their face,"six or more words; parentheses, brackets or quotation marks",to insult someone to their face
+barloventear,to beat (sail close to the wind); to wander (move without purpose or specified destination),"six or more words; parentheses, brackets or quotation marks",to sail close to the wind; to wander
+bienquerer,"to like, to be fond of someone or something",six or more words,to like; to be fond of
+cambalachear,to swap; to do swapsies; to do a switcheroo,six or more words; more than two semicolon-separated alternatives,to swap
+camellar,to work continuously and arduously; to work like a mule; to walk a large distance,six or more words; more than two semicolon-separated alternatives,to work hard; to walk long distances
+cancanear,to dance the cancan; to loaf; to loaf about; to sputter (said of an engine); to stammer,"six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to dance the cancan; to sputter; to stammer
+candar,"to lock; (of a river, stream, or natural or artificial body of water) to freeze, freeze over.","six or more words; parentheses, brackets or quotation marks; colon or sentence-ending punctuation",to lock; to freeze over
+carbonear,to make into charcoal; to load (a boat) with charcoal,"six or more words; parentheses, brackets or quotation marks",to make charcoal; to load a boat with charcoal
+cerotear,To drip wax onto.,colon or sentence-ending punctuation,to drip wax onto
+chacotear,to have fun; to mock; take the mickey (out of),"six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to have fun; to mock
+chancomer,"to nibble; to corrode, to eat away; to oxidize",six or more words; more than two semicolon-separated alternatives,to nibble; to corrode; to oxidize
+chapalear,to wade (in shallow water); to splash; to clatter,"six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to wade; to splash; to clatter
+chapodar,to trim; to prune; to clear an area of underbrush and scrub with a machete; synonym of cercenar,six or more words; more than two semicolon-separated alternatives,to trim; to clear underbrush
+chapuzar,"to submerge the head of someone or somebody; to submerge one's own head, to dive in head first",six or more words,to submerge; to dive in headfirst
+chinchinear,"to entertain (a child) by shaking a rattle (a baby's toy); to shake a rattle (a baby's toy); to pamper, coddle (someone)","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to entertain; to pamper
+chiscar,to light (a cigar or cigarette),"six or more words; parentheses, brackets or quotation marks",to light
+chivear,"to gamble with cards or dices, generally wagering money.; to play darts; to make (someone) embarrassed; to blush; to get embarrassed; to escape","six or more words; parentheses, brackets or quotation marks; colon or sentence-ending punctuation; more than two semicolon-separated alternatives",
+chuperretear,to suck something repeatedly and softly a lot,six or more words,to suck repeatedly
+cintilar,to scintillate; to shine (to reflect light),"six or more words; parentheses, brackets or quotation marks",to scintillate; to shine
+circuir,"to surround, to circle, to encircle",six or more words,to surround; to encircle
+cizallar,to shear; cut with shears or wire cutters,six or more words,to shear
+connaturalizar,to make something inherent or natural; to grow used to,six or more words,to make natural; to grow accustomed
+crotorar,"to make the sound of a stork, a clattering of the bills",six or more words,to clatter its bill
+curucutear,to rummage through; search in a disorderly way,six or more words,to rummage through
+desalquilar,to move out (of rented accommodation); to terminate a rental contract; to stop being rented out,"six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to move out; to end a rental; to stop renting out
+descerebrar,to debrain (to remove the brain),"six or more words; parentheses, brackets or quotation marks",to remove the brain
+desembarrancar,to refloat (after being aground); to unstrand,"six or more words; parentheses, brackets or quotation marks",to refloat; to free from a grounding
+desenfrenar,to unbridle; to lose control; to break free,six or more words; more than two semicolon-separated alternatives,to lose control; to break free
+despachurrar,to squish; to squash; to flummox; to bedazzle (a person); to mangle (a story),"six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to squash; to flummox; to mangle
+despelotar,"to deball, emasculate, or cause a fracas; to strip, undress; to strip off, (get undressed)","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",
 desperecer,to perish; run out; to consume oneself; to be one's own undoing,six or more words; more than two semicolon-separated alternatives,
-despicar,to soothe; to calm down (a person who is angry),"six or more words; parentheses, brackets or quotation marks",
-desprivatizar,to nationalize (to take into public ownership),"six or more words; parentheses, brackets or quotation marks",to soothe; to calm down
-desvainar,to shell (remove the covering of a vegetable),"six or more words; parentheses, brackets or quotation marks",to nationalize
-dragonear,"to pose (as a professional), to pretend; to show off; brag; to flirt; to woo; to eye","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to shell; to pod
-embejucar,to cover with bejuco; to get tangled up,six or more words,
-empedar,to get oneself drunk; to get someone drunk,six or more words,to plaster; to smear
-empuntar,to point (to direct in a particular direction),"six or more words; parentheses, brackets or quotation marks",to cover with lead
-enchachar,to handcuff; to cuff; to clamp (a car),"six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to point
-enchibolar,"to confuse, to puzzle; to confuse oneself",six or more words,to handcuff; to clamp
-encloquecer,"to brood, to hatch, to incubate",six or more words,to get drunk on chicha; to become angry
+despicar,to soothe; to calm down (a person who is angry),"six or more words; parentheses, brackets or quotation marks",to soothe; to calm down
+desprivatizar,to nationalize (to take into public ownership),"six or more words; parentheses, brackets or quotation marks",to nationalize
+desvainar,to shell (remove the covering of a vegetable),"six or more words; parentheses, brackets or quotation marks",to shell
+dragonear,"to pose (as a professional), to pretend; to show off; brag; to flirt; to woo; to eye","six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",
+empañetar,To plaster or smear (a surface),"six or more words; parentheses, brackets or quotation marks",to plaster; to smear
+emplomar,to lead (cover with lead),"parentheses, brackets or quotation marks",to cover with lead
+empuntar,to point (to direct in a particular direction),"six or more words; parentheses, brackets or quotation marks",to point
+enchachar,to handcuff; to cuff; to clamp (a car),"six or more words; parentheses, brackets or quotation marks; more than two semicolon-separated alternatives",to handcuff; to cuff; to clamp
+enchibolar,"to confuse, to puzzle; to confuse oneself",six or more words,to confuse; to puzzle
+enchicharse,(reflexive of enchichar) to get drunk on chicha; to become angry,"six or more words; parentheses, brackets or quotation marks",to get drunk on chicha; to become angry
+encloquecer,"to brood, to hatch, to incubate",six or more words,to brood; to hatch; to incubate
 endrogarse,to drug oneself; to acquire a debt,six or more words,drug oneself; incur debt
 enratonarse,to get sick from overeating mice; to get hungover,six or more words,get sick from mice; get hungover
 enriscar,to put in a high place; to climb (cliffs),"six or more words; parentheses, brackets or quotation marks",place high; climb
