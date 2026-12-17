@@ -272,7 +272,8 @@ test('bundled pronominal table retains clitics, stress and subject meanings in g
   const thirdPerson = shared.cells.find(cell => cell.subjectId === 'es:el')!;
   const formal = shared.cells.find(cell => cell.subjectId === 'es:usted')!;
   assert.ok(shared.glossesByCell[thirdPerson.id]?.some(g => g.includes('he/she')));
-  assert.ok(shared.glossesByCell[formal.id]?.some(g => g.includes('you (formal singular)')));
+  assert.ok(shared.glossesByCell[formal.id]?.some(g => g.includes('you')));
+  assert.ok(shared.glossesByCell[formal.id]?.every(g => !g.includes('(formal singular)')));
 });
 
 test('production bundle loads all included tables in source frequency order offline', async () => {
@@ -334,7 +335,7 @@ test('bundled restricted uses retain weather meanings and explanations on their 
     const cellGlosses: readonly string[] = shared.glossesByCell[cell.id] ?? [];
     if (cell.subjectId === undefined) assert.deepEqual(cellGlosses, ['it rains']);
     if (cell.subjectId === 'es:el') assert.ok(cellGlosses.some(g => g.startsWith('he/she showers … down') && g.includes('Figurative or literary')));
-    if (cell.subjectId === 'es:usted') assert.ok(cellGlosses.some(g => g.startsWith('you (formal singular) shower … down') && g.includes('Figurative or literary')));
+    if (cell.subjectId === 'es:usted') assert.ok(cellGlosses.some(g => g.startsWith('you shower … down') && g.includes('Figurative or literary')));
   }
   const personal = groups.find(g => g.alternatives.includes('lluevo'));
   assert.ok(personal && personal.cells.every(cell => personal.glossesByCell[cell.id]?.every(g => g.includes('first and second persons imply personification or literary transitive use'))));

@@ -107,6 +107,15 @@ def _short_text(values):
     return cut[:boundary if boundary > 0 else MEANING_LIMIT].rstrip(' ;,')
 
 
+def _remove_adjacent_duplicate_alternatives(text):
+    segments = text.split(';')
+    kept = []
+    for segment in segments:
+        if not kept or segment.strip() != kept[-1].strip():
+            kept.append(segment)
+    return ';'.join(kept)
+
+
 def _is_lemma_sense(sense):
     """Reject inflected-form senses; they cannot define the lemma inventory entry."""
     if not isinstance(sense, dict) or sense.get('form_of') or sense.get('alt_of'):
@@ -494,7 +503,8 @@ def _apply_meanings(record, wiki, saved, draft):
         senses, short_source = draft['senses'], 'umans-draft'
     else:
         senses, short_source = [], None
-    short = _short_text([sense['meaning'] for sense in senses])
+    short = _remove_adjacent_duplicate_alternatives(
+        _short_text([sense['meaning'] for sense in senses]))
     if english:
         record['english'] = english
     record['senses'] = senses
