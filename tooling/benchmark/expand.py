@@ -162,14 +162,29 @@ def _glosses(english: dict, category: str, subject: str, templates: dict, weathe
     if not isinstance(english, dict) or any(not english.get(k) for k in needed):
         raise ValueError('English lexical forms incomplete')
     third = subject == 'el' or weather
-    # English be cannot use ordinary lexical templates for its present/past.
-    if english['base'] == 'be' and category in ('present','preterite','imperfect-subjunctive'):
-        raise ValueError('English be needs explicit tense/subject gloss overrides')
     context = dict(english)
     context.update(subject='it' if weather else templates['subjects'].get(subject,''),
                    present=english['third'] if third else english['base'],
                    have='has' if third else 'have',
                    was='was' if subject in ('yo','el') or weather else 'were')
+    if english['base'] == 'be' or english['base'].startswith('be '):
+        suffix = english['base'][2:]
+        context['present'] = ('is' if third else 'am' if subject == 'yo' else 'are') + suffix
+        context['past'] = context['was'] + suffix
+    elif english['base'].startswith('not ') and not third:
+        context['present'] = 'do ' + english['base']
+    if category == 'negative-command' and english['base'].startswith('not '):
+        context['base'] = 'fail to ' + english['base'][4:]
+    if subject or weather:
+        reflexive, possessive = {
+            'yo': ('myself', 'my'), 'el': ('himself/herself', 'his/her'),
+            'nosotros': ('ourselves', 'our'), 'ellos': ('themselves', 'their'),
+            'vosotros': ('yourselves', 'your'), 'ustedes': ('yourselves', 'your'),
+        }.get(subject, ('yourself', 'your'))
+        if weather:
+            reflexive, possessive = 'itself', 'its'
+        for key in ('base', 'third', 'past', 'participle', 'gerund', 'present'):
+            context[key] = context[key].replace('oneself', reflexive).replace("one's", possessive)
     return [t.format(**context) for t in templates['categories'][category]]
 
 

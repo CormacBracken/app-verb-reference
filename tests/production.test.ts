@@ -119,7 +119,7 @@ test('application lookup exposes generated pronominal forms without note-only ce
   const present = state.groups.find(group => group.alternatives.includes('me debato'));
   assert.ok(present);
   assert.deepEqual(present.glossesByCell[present.cells[0]!.id],
-    ['I struggle in making a decision']);
+    ['I struggle']);
   assert.ok(state.groups.some(group => group.alternatives.includes('debatiéndose')));
   assert.ok(state.groups.every(group => !group.absenceExplanation));
   assert.ok(!('provenance' in state));
@@ -334,8 +334,8 @@ test('bundled restricted uses retain weather meanings and explanations on their 
   for (const cell of shared.cells) {
     const cellGlosses: readonly string[] = shared.glossesByCell[cell.id] ?? [];
     if (cell.subjectId === undefined) assert.deepEqual(cellGlosses, ['it rains']);
-    if (cell.subjectId === 'es:el') assert.ok(cellGlosses.some(g => g.startsWith('he/she showers … down') && g.includes('Figurative or literary')));
-    if (cell.subjectId === 'es:usted') assert.ok(cellGlosses.some(g => g.startsWith('you shower … down') && g.includes('Figurative or literary')));
+    if (cell.subjectId === 'es:el') assert.ok(cellGlosses.some(g => g.startsWith('he/she rains') && g.includes('Figurative or literary')));
+    if (cell.subjectId === 'es:usted') assert.ok(cellGlosses.some(g => g.startsWith('you rain') && g.includes('Figurative or literary')));
   }
   const personal = groups.find(g => g.alternatives.includes('lluevo'));
   assert.ok(personal && personal.cells.every(cell => personal.glossesByCell[cell.id]?.every(g => g.includes('first and second persons imply personification or literary transitive use'))));

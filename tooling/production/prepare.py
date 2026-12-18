@@ -16,6 +16,8 @@ DATA_INPUTS = (
     'corpus/lean/preserved.json',
     'corpus/lean/representative.json',
     'corpus/lean/full.json',
+    'corpus/lean/gloss-corrections.json',
+    'docs/evidence/corpus/gloss-audit-hcf3-aligned.csv',
     'corpus/lean/form-only.json',
     'corpus/lean/gap-forms.json',
     'corpus/production/matches.json',

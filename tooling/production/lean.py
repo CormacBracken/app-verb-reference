@@ -6,6 +6,8 @@ import re
 import shutil
 import tempfile
 import json
+import copy
+import hashlib
 
 from tooling.benchmark.runner import mechanical
 from tooling.benchmark.expand import _glosses
@@ -70,12 +72,12 @@ def provenance_marker(record, *, preserved=True):
     meaning = record.get('meaning_provenance')
     if isinstance(meaning, dict):
         compact = {key: bool(meaning.get(key))
-                   for key in ('wiktionary', 'savedDecision', 'umansDraft')}
+                   for key in ('wiktionary', 'savedDecision', 'umansDraft', 'reviewedDecision')}
         for key in ('shortMeaningSource', 'englishSource'):
             value = meaning.get(key)
             if isinstance(value, str) and value.strip():
                 compact[key] = value
-        if any(compact.get(key) for key in ('wiktionary', 'savedDecision', 'umansDraft')):
+        if any(compact.get(key) for key in ('wiktionary', 'savedDecision', 'umansDraft', 'reviewedDecision')):
             marker['meaning'] = compact
     return marker
 
@@ -246,9 +248,13 @@ def _form_only_candidate(record, requirements, templates=None):
         elif templates is not None and isinstance(english, dict):
             try:
                 if category == 'affirmative-command' and subject == 'nosotros':
-                    glosses = ['let us ' + english['base'] + '!']
+                    base = english['base'].replace('oneself', 'ourselves').replace("one's", 'our')
+                    glosses = ['let us ' + base + '!']
                 elif category == 'negative-command' and subject == 'nosotros':
-                    glosses = ['let us not ' + english['base'] + '!']
+                    base = english['base'].replace('oneself', 'ourselves').replace("one's", 'our')
+                    if base.startswith('not '):
+                        base = 'fail to ' + base[4:]
+                    glosses = ['let us not ' + base + '!']
                 else:
                     glosses = _glosses(english, category, subject, templates)
             except (ValueError, KeyError, TypeError, IndexError):
@@ -342,6 +348,74 @@ def _merged_records(lexicon, form_only=None, gap_forms=None):
         require(identity not in records, 'Duplicate inferred gap identity')
         records[identity] = record
     return records
+
+
+def _apply_reviewed_glosses(records, inventory_path, *, allow_missing=False):
+    """Apply the approved lexical decisions without changing source paradigms."""
+    path = Path(inventory_path).parent / 'lean' / 'gloss-corrections.json'
+    if not path.is_file():
+        return records
+    document = read(path)
+    require(isinstance(document, dict) and document.get('schemaVersion') == 1 and
+            isinstance(document.get('entries'), list), 'Invalid reviewed gloss decisions')
+    if 'source' in document:
+        source = Path(inventory_path).parent.parent / document['source']
+        require(source.is_file() and
+                hashlib.sha256(source.read_bytes()).hexdigest() == document.get('sourceSha256'),
+                'Reviewed gloss CSV changed; regenerate the lexical decisions')
+    updated = dict(records)
+    seen = set()
+    for decision in document['entries']:
+        require(isinstance(decision, dict), 'Invalid reviewed gloss decision')
+        identity = decision.get('entry_id')
+        record = records.get(identity)
+        if record is None and allow_missing:
+            continue
+        english = decision.get('english')
+        require(identity not in seen and record is not None and
+                record.get('lemma') == decision.get('lemma') and
+                isinstance(decision.get('short_meaning'), str) and
+                decision['short_meaning'].strip() and isinstance(english, dict) and
+                all(isinstance(english.get(key), str) and english[key].strip()
+                    for key in ('base', 'third', 'past', 'participle', 'gerund')),
+                f'Invalid reviewed gloss decision: {identity}')
+        seen.add(identity)
+        record = copy.deepcopy(record)
+        old_english = record.get('english') or {}
+        record['short_meaning'] = decision['short_meaning']
+        record['english'] = dict(english)
+        meaning_provenance = record.get('meaning_provenance')
+        if not isinstance(meaning_provenance, dict):
+            meaning_provenance = {}
+        meaning_provenance.update({
+            'reviewedDecision': {'file': str(path), 'sourceSha256': document.get('sourceSha256')},
+            'shortMeaningSource': 'reviewed-gloss-audit',
+            'englishSource': 'reviewed-gloss-audit',
+        })
+        record['meaning_provenance'] = meaning_provenance
+        overrides = record.get('gloss_overrides', {})
+        if record['lemma'] == 'llover':
+            overrides.update({'es:use-259': ['to rain'], 'es:use-260': ['raining'],
+                              'es:use-261': ['rained'], 'es:use-262': ['to have rained'],
+                              'es:use-263': ['having rained']})
+        elif record['lemma'] not in ('ser', 'estar', 'poder'):
+            old_base = old_english.get('base')
+            if old_base:
+                new_base = english['base'].replace('oneself', 'ourselves').replace("one's", 'our')
+                for use_id, glosses in overrides.items():
+                    if glosses == ['let us ' + old_base + '!']:
+                        overrides[use_id] = ['let us ' + new_base + '!']
+                    elif glosses == ['let us not ' + old_base + '!']:
+                        negative_base = ('fail to ' + new_base[4:]
+                                         if new_base.startswith('not ') else new_base)
+                        overrides[use_id] = ['let us not ' + negative_base + '!']
+            if record['lemma'] == 'conocer':
+                for use_id, glosses in overrides.items():
+                    overrides[use_id] = [gloss.replace('someone or a place',
+                                                       'someone or somewhere')
+                                         for gloss in glosses]
+        updated[identity] = record
+    return updated
 
 
 def _validate_gap_sources(gap_forms, lexicon, form_only):
@@ -754,7 +828,8 @@ def build_full_manifest(*, inputs=ROOT / 'corpus/production',
     lexicon = read(inputs / 'lexicon.json')['records']
     if gap_forms is not None:
         _validate_gap_sources(gap_forms, lexicon, form_only)
-    records = _merged_records(lexicon, form_only, gap_forms)
+    records = _apply_reviewed_glosses(_merged_records(lexicon, form_only, gap_forms),
+                                      inventory_path)
     pinned = {item['id']: item for item in preserved['entries']}
     registry = {entry['id']: entry for entry in inventory['entries']}
     match_registry = {entry['id']: entry for entry in matches['entries']}
@@ -859,6 +934,9 @@ def build_preserved_manifest(identities, *, inputs=ROOT / 'corpus/production',
     requirements = read(requirements_path)
     records = {record['entry_id']: record for record in read(inputs / 'lexicon.json')['records']
                if isinstance(record, dict) and isinstance(record.get('entry_id'), str)}
+    # Preserved rebuilding sees only production records; other decisions are
+    # applied after all full-corpus sources have been merged.
+    records = _apply_reviewed_glosses(records, inventory_path, allow_missing=True)
     rules, templates = read(inputs / 'rules.json'), read(inputs / 'templates.json')
     selected = set(identities)
     ordered = [entry for entry in inventory['entries'] if entry['id'] in selected]
@@ -1001,7 +1079,8 @@ def bundle_lean(inputs, destination, *, manifest_path=PRESERVED_MANIFEST,
     lexicon_records = read(inputs / 'lexicon.json')['records']
     if gap_forms is not None:
         _validate_gap_sources(gap_forms, lexicon_records, form_only)
-    lexicon = _merged_records(lexicon_records, form_only, gap_forms)
+    lexicon = _apply_reviewed_glosses(_merged_records(lexicon_records, form_only, gap_forms),
+                                      inventory_path)
     rules, templates = read(inputs / 'rules.json'), read(inputs / 'templates.json')
     registry = {entry['id']: entry for entry in inventory['entries']}
     preserved = {item['id']: item for item in manifest['entries']}

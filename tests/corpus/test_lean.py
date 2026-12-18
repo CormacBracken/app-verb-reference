@@ -1,5 +1,6 @@
 """Lean packaging from preserved and representative entries, without review gates."""
 from copy import deepcopy
+import csv
 import gzip
 import hashlib
 import json
@@ -56,6 +57,25 @@ def write_compact_entry(destination, identity, compact):
 
 
 class LeanPackagingTests(unittest.TestCase):
+    def test_reviewed_decisions_match_csv_and_use_first_meaning(self):
+        path = ROOT / 'docs/evidence/corpus/gloss-audit-hcf3-aligned.csv'
+        with path.open(newline='', encoding='utf-8') as stream:
+            rows = {row['verb']: row['likely correction'].strip()
+                    for row in csv.DictReader(stream) if row['likely correction'].strip()}
+        decisions = read(ROOT / 'corpus/lean/gloss-corrections.json')['entries']
+        self.assertEqual(rows, {row['lemma']: row['short_meaning'] for row in decisions})
+        for row in decisions:
+            first = row['short_meaning'].split(';')[0].split(',')[0].strip()
+            expected = 'have to' if first == 'must' else first.removeprefix('to ')
+            self.assertEqual(expected, row['english']['base'], row['lemma'])
+        english = {row['lemma']: row['english'] for row in decisions}
+        self.assertEqual(('rain', 'rains', 'rained', 'rained', 'raining'),
+                         tuple(english['llover'][key] for key in
+                               ('base', 'third', 'past', 'participle', 'gerund')))
+        self.assertEqual('teared up', english['lagrimear']['past'])
+        self.assertEqual('occurred', english['suceder']['past'])
+        self.assertEqual('ringed', english['anillar']['past'])
+
     def corpus(self, root):
         """Copy only canonical expansion inputs; deliberately omit review evidence."""
         production = root / 'corpus/production'
@@ -73,6 +93,12 @@ class LeanPackagingTests(unittest.TestCase):
         (root / 'corpus/lean').mkdir(parents=True)
         shutil.copyfile(ROOT / 'corpus/lean/preserved.json', root / 'corpus/lean/preserved.json')
         shutil.copyfile(ROOT / 'corpus/lean/representative.json', root / 'corpus/lean/representative.json')
+        # This fixture intentionally omits the production review overlay.
+        lean.build_preserved_manifest(
+            PRESERVED_IDS, inputs=production,
+            inventory_path=root / 'corpus/inventory.json',
+            requirements_path=root / 'corpus/requirements.json',
+            path=root / 'corpus/lean/preserved.json')
         return root / 'corpus/lean/preserved.json'
 
     def full_corpus(self, root):
@@ -117,6 +143,116 @@ class LeanPackagingTests(unittest.TestCase):
             preserved_path=manifest_path, form_only_path=form_only_path,
             path=full_path)
         return manifest_path, form_only_path, full_path
+
+    def test_reviewed_meaning_and_english_forms_are_packaged(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            manifest_path, form_only_path, full_path = self.full_corpus(base)
+            entry = next(item for item in read(full_path)['entries']
+                         if item['lemma'] == 'abacorar')
+            write(base / 'corpus/lean/gloss-corrections.json', {
+                'schemaVersion': 1, 'entries': [{
+                    'entry_id': entry['id'], 'lemma': entry['lemma'],
+                    'short_meaning': 'to rain; to shower',
+                    'english': {'base': 'rain', 'third': 'rains', 'past': 'rained',
+                                'participle': 'rained', 'gerund': 'raining'},
+                }],
+            })
+            lean.build_full_manifest(
+                inputs=base / 'corpus/production',
+                inventory_path=base / 'corpus/inventory.json',
+                requirements_path=base / 'corpus/requirements.json',
+                preserved_path=manifest_path, form_only_path=form_only_path,
+                path=full_path)
+            destination = base / 'bundle'
+            catalogue = lean.bundle_lean(
+                base / 'corpus/production', destination, manifest_path=manifest_path,
+                inventory_path=base / 'corpus/inventory.json',
+                requirements_path=base / 'corpus/requirements.json',
+                full_path=full_path, form_only_path=form_only_path)
+            self.assertEqual('to rain; to shower',
+                             next(item['shortMeaning'] for item in catalogue
+                                  if item['id'] == entry['id']))
+            payload = bundle_entry(destination, entry['id'])
+            self.assertTrue(payload['provenance']['meaning']['reviewedDecision'])
+            present = next(cell for cell in payload['detail']['cells']
+                           if cell.get('subjectId', '').endswith(':el') and
+                           cell['categoryId'].endswith(':present'))
+            self.assertEqual(['abacora'], present['realization']['alternatives'])
+            self.assertEqual(['he/she rains'], payload['content']['cells'][present['id']]['glosses'])
+
+    def test_reviewed_be_phrase_agrees_with_subject_and_reflexive(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            manifest_path, form_only_path, full_path = self.full_corpus(base)
+            entry = next(item for item in read(full_path)['entries']
+                         if item['lemma'] == 'abacorar')
+            write(base / 'corpus/lean/gloss-corrections.json', {
+                'schemaVersion': 1, 'entries': [{
+                    'entry_id': entry['id'], 'lemma': entry['lemma'],
+                    'short_meaning': 'to be proud of oneself',
+                    'english': {'base': 'be proud of oneself', 'third': 'is proud of oneself',
+                                'past': 'was proud of oneself',
+                                'participle': 'been proud of oneself',
+                                'gerund': 'being proud of oneself'},
+                }],
+            })
+            lean.build_full_manifest(
+                inputs=base / 'corpus/production',
+                inventory_path=base / 'corpus/inventory.json',
+                requirements_path=base / 'corpus/requirements.json',
+                preserved_path=manifest_path, form_only_path=form_only_path,
+                path=full_path)
+            destination = base / 'bundle'
+            lean.bundle_lean(
+                base / 'corpus/production', destination, manifest_path=manifest_path,
+                inventory_path=base / 'corpus/inventory.json',
+                requirements_path=base / 'corpus/requirements.json',
+                full_path=full_path, form_only_path=form_only_path)
+            payload = bundle_entry(destination, entry['id'])
+            present = next(cell for cell in payload['detail']['cells']
+                           if cell.get('subjectId', '').endswith(':yo') and
+                           cell['categoryId'].endswith(':present'))
+            self.assertEqual(['I am proud of myself'],
+                             payload['content']['cells'][present['id']]['glosses'])
+
+    def test_reviewed_negative_meaning_uses_do_support(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            manifest_path, form_only_path, full_path = self.full_corpus(base)
+            entry = next(item for item in read(full_path)['entries']
+                         if item['lemma'] == 'abacorar')
+            write(base / 'corpus/lean/gloss-corrections.json', {
+                'schemaVersion': 1, 'entries': [{
+                    'entry_id': entry['id'], 'lemma': entry['lemma'],
+                    'short_meaning': 'to not know',
+                    'english': {'base': 'not know', 'third': 'does not know',
+                                'past': 'did not know', 'participle': 'not known',
+                                'gerund': 'not knowing'},
+                }],
+            })
+            lean.build_full_manifest(
+                inputs=base / 'corpus/production', inventory_path=base / 'corpus/inventory.json',
+                requirements_path=base / 'corpus/requirements.json',
+                preserved_path=manifest_path, form_only_path=form_only_path, path=full_path)
+            destination = base / 'bundle'
+            lean.bundle_lean(
+                base / 'corpus/production', destination, manifest_path=manifest_path,
+                inventory_path=base / 'corpus/inventory.json',
+                requirements_path=base / 'corpus/requirements.json',
+                full_path=full_path, form_only_path=form_only_path)
+            payload = bundle_entry(destination, entry['id'])
+            present = next(cell for cell in payload['detail']['cells']
+                           if cell.get('subjectId', '').endswith(':yo') and
+                           cell['categoryId'].endswith(':present'))
+            self.assertEqual(['I do not know'], payload['content']['cells'][present['id']]['glosses'])
+            from tooling.benchmark.expand import _glosses
+            templates = {'subjects': {'tu': 'you'},
+                         'categories': {'negative-command': ['do not {base}!']}}
+            self.assertEqual(['do not fail to know!'], _glosses(
+                {'base': 'not know', 'third': 'does not know', 'past': 'did not know',
+                 'participle': 'not known', 'gerund': 'not knowing'},
+                'negative-command', 'tu', templates))
 
     def test_reviewed_exclusion_is_not_available_in_full_bundle(self):
         with tempfile.TemporaryDirectory() as directory:

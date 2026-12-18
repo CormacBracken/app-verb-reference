@@ -103,7 +103,10 @@ entries without lexicon records and carries source-derived short meanings where
 available. `corpus/lean/full.json` records included identities and measured
 coverage. `corpus/lean/excluded.json` records reviewed exclusions from the
 selectable list; rebuilding the full manifest applies them without removing
-their identities from the frequency inventory. Packaging verifies
+their identities from the frequency inventory. `corpus/lean/gloss-corrections.json`
+records approved entry meanings and English forms; both the full-manifest builder
+and packager apply it after merging the lexical sources. Its pinned CSV is
+checked before use. Packaging verifies
 manifest/loader agreement, stable identity and frequency order, required-use
 references, cell ID derivation, candidate hashes,
 absence/form contradictions and recomputed coverage in a staged directory
