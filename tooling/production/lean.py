@@ -758,12 +758,30 @@ def build_full_manifest(*, inputs=ROOT / 'corpus/production',
     pinned = {item['id']: item for item in preserved['entries']}
     registry = {entry['id']: entry for entry in inventory['entries']}
     match_registry = {entry['id']: entry for entry in matches['entries']}
+    exclusions_path = Path(inventory_path).parent / 'lean' / 'excluded.json'
+    excluded = {}
+    if exclusions_path.is_file():
+        exclusions = read(exclusions_path)
+        require(isinstance(exclusions, dict) and exclusions.get('schemaVersion') == 1 and
+                isinstance(exclusions.get('entries'), list), 'Invalid lean exclusions')
+        for item in exclusions['entries']:
+            require(isinstance(item, dict) and item.get('id') in registry and
+                    item.get('lemma') == registry[item['id']]['lemma'] and
+                    isinstance(item.get('reason'), str) and item['reason'].strip() and
+                    item['id'] not in excluded, 'Invalid lean exclusion entry')
+            excluded[item['id']] = item
     unavailable = {item['id']: item for item in form_only.get('unavailable', [])}
     if gap_forms is not None:
         unavailable.update({item['id']: item for item in gap_forms.get('unavailable', [])})
-    entries, candidates, omitted = [], [], []
+    entries, omitted = [], []
+    measured = Counter({key: value for key, value in _coverage([], []).items()
+                        if isinstance(value, int)})
     for entry in inventory['entries']:
         identity = entry['id']
+        if identity in excluded:
+            require(identity not in pinned, f'Cannot exclude preserved entry: {identity}')
+            omitted.append(dict(excluded[identity]))
+            continue
         record = records.get(identity)
         is_preserved = identity in pinned
         if record is None:
@@ -801,7 +819,8 @@ def build_full_manifest(*, inputs=ROOT / 'corpus/production',
         if short_meaning:
             item['shortMeaning'] = short_meaning
         entries.append(item)
-        candidates.append(candidate)
+        measured.update({key: value for key, value in _coverage([candidate], []).items()
+                         if isinstance(value, int)})
     coverage = {
         'expectedEntries': len(inventory['entries']),
         'expectedCells': len(inventory['entries']) * len(requirements['build']['requiredUses']),
@@ -811,7 +830,9 @@ def build_full_manifest(*, inputs=ROOT / 'corpus/production',
                                for item in entries),
         'gapInferenceEntries': sum(records[item['id']].get('version') == GAP_FORMS_VERSION
                                    for item in entries),
-        **_coverage(candidates, omitted),
+        **measured,
+        'omittedEntries': len(omitted),
+        'omissionReasons': dict(sorted(Counter(item['reason'] for item in omitted).items())),
     }
     document = {
         'schemaVersion': 1, 'reviewScope': FULL_REVIEW_SCOPE,

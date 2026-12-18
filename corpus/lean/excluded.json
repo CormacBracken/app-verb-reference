@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "es:entry-06738",
+      "lemma": "militar",
+      "reason": "excluded by reviewed gloss audit"
+    },
+    {
+      "id": "es:entry-01549",
+      "lemma": "bancar",
+      "reason": "excluded by reviewed gloss audit"
+    },
+    {
+      "id": "es:entry-10117",
+      "lemma": "vehicular",
+      "reason": "excluded by reviewed gloss audit"
+    },
+    {
+      "id": "es:entry-06021",
+      "lemma": "infartar",
+      "reason": "excluded by reviewed gloss audit"
+    },
+    {
+      "id": "es:entry-00602",
+      "lemma": "anatemizar",
+      "reason": "excluded by reviewed gloss audit"
+    },
+    {
+      "id": "es:entry-07356",
+      "lemma": "pirrar",
+      "reason": "excluded by reviewed gloss audit"
+    },
+    {
+      "id": "es:entry-08340",
+      "lemma": "refanfinflar",
+      "reason": "excluded by reviewed gloss audit"
+    },
+    {
+      "id": "es:entry-10281",
+      "lemma": "zorrear",
+      "reason": "excluded by reviewed gloss audit"
+    },
+    {
+      "id": "es:entry-04475",
+      "lemma": "enchicharse",
+      "reason": "excluded by reviewed gloss audit"
+    }
+  ]
+}

@@ -81,7 +81,7 @@ frequency order.
 
 ```bash
 python -m tooling.production.lean_forms
-python -c "from tooling.production.lean import build_full_manifest; build_full_manifest()"
+python -c "from pathlib import Path; from tooling.production.lean import build_full_manifest; build_full_manifest(gap_forms_path=Path('corpus/lean/gap-forms.json'))"
 python -m tooling.production.prepare
 ```
 
@@ -101,8 +101,11 @@ with `Wiktionary meanings archive changed`.
 `corpus/lean/form-only.json` pins exact source forms for matched inventory
 entries without lexicon records and carries source-derived short meanings where
 available. `corpus/lean/full.json` records included identities and measured
-coverage. Packaging verifies manifest/loader agreement, stable identity and
-frequency order, required-use references, cell ID derivation, candidate hashes,
+coverage. `corpus/lean/excluded.json` records reviewed exclusions from the
+selectable list; rebuilding the full manifest applies them without removing
+their identities from the frequency inventory. Packaging verifies
+manifest/loader agreement, stable identity and frequency order, required-use
+references, cell ID derivation, candidate hashes,
 absence/form contradictions and recomputed coverage in a staged directory
 before publishing `src/linguistic/production`. Publication moves the existing
 bundle aside, renames the staged bundle into place, and restores the old bundle

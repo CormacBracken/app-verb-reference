@@ -118,6 +118,34 @@ class LeanPackagingTests(unittest.TestCase):
             path=full_path)
         return manifest_path, form_only_path, full_path
 
+    def test_reviewed_exclusion_is_not_available_in_full_bundle(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            manifest_path, form_only_path, full_path = self.full_corpus(base)
+            entry = next(item for item in read(full_path)['entries']
+                         if item['lemma'] == 'abacorar')
+            write(base / 'corpus/lean/excluded.json', {
+                'schemaVersion': 1,
+                'entries': [{'id': entry['id'], 'lemma': entry['lemma'],
+                             'reason': 'excluded by reviewed gloss audit'}],
+            })
+            full = lean.build_full_manifest(
+                inputs=base / 'corpus/production',
+                inventory_path=base / 'corpus/inventory.json',
+                requirements_path=base / 'corpus/requirements.json',
+                preserved_path=manifest_path, form_only_path=form_only_path,
+                path=full_path)
+            self.assertNotIn(entry['id'], {item['id'] for item in full['entries']})
+            self.assertIn(entry['id'], {item['id'] for item in full['omitted']})
+            destination = base / 'bundle'
+            catalogue = lean.bundle_lean(
+                base / 'corpus/production', destination, manifest_path=manifest_path,
+                inventory_path=base / 'corpus/inventory.json',
+                requirements_path=base / 'corpus/requirements.json',
+                full_path=full_path, form_only_path=form_only_path)
+            self.assertNotIn(entry['id'], {item['id'] for item in catalogue})
+            self.assertNotIn(entry['id'], read(destination / 'chunkIndex.json'))
+
     def test_lean_bundle_uses_preserved_content_in_inventory_order_without_reviews(self):
         with tempfile.TemporaryDirectory() as directory:
             base = Path(directory)
