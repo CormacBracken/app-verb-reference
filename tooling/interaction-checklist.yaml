@@ -1,0 +1,44 @@
+appId: com.verbref.spanish
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "verb-search"
+    timeout: 120000
+- assertVisible: "Spanish Conjugator"
+- assertVisible:
+    id: "current-profile"
+    text: "European Spanish"
+
+# Search ignores trailing spaces and offers a meaningful no-results state.
+- tapOn:
+    id: "verb-search"
+- inputText: "hacer "
+- hideKeyboard
+- assertVisible:
+    id: "entry-es:entry-05700"
+- tapOn:
+    id: "entry-es:entry-05700"
+- extendedWaitUntil:
+    visible: "hago"
+    timeout: 60000
+- assertVisible: "Present indicative"
+- assertVisible: "yo"
+- tapOn:
+    id: "entry-es:entry-05700"
+- assertNotVisible: "hago"
+- tapOn:
+    id: "verb-search"
+- eraseText
+- inputText: "zzzzzzzz"
+- hideKeyboard
+- assertVisible: "No matching verbs"
+
+# Clearing the search restores the frequency list.
+- tapOn:
+    id: "verb-search"
+- eraseText
+- hideKeyboard
+- assertVisible:
+    id: "entry-es:entry-09157"

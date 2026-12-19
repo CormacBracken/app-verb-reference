@@ -43,6 +43,21 @@ test('search ignores surrounding whitespace and keeps a matching expansion', asy
   app.setQuery('   ');
   assert.equal(app.snapshot().entries.length, fixtureData.catalogue.length);
 });
+test('opening another visible entry replaces the expansion and a second tap collapses it', async () => {
+  const app = await createApplication(fixtureData, memoryDevice(), localizedText);
+  await app.toggleEntry('es:hablar');
+  assert.equal(app.snapshot().expandedId, 'es:hablar');
+  assert.ok(app.snapshot().groups.some(group => group.alternatives.includes('hablo')));
+  await app.toggleEntry('es:llover');
+  assert.equal(app.snapshot().expandedId, 'es:llover');
+  assert.ok(app.snapshot().groups.some(group => group.alternatives.includes('llueve')));
+  assert.ok(!app.snapshot().groups.some(group => group.alternatives.includes('hablo')));
+  await app.toggleEntry('es:llover');
+  assert.equal(app.snapshot().expandedId, undefined);
+  assert.deepEqual(app.snapshot().groups, []);
+  app.setQuery('no-such-verb');
+  assert.deepEqual(app.snapshot().entries, []);
+});
 test('grouping retains complete alternatives and never merges partial overlaps or folded forms', async () => {
   const { detail, content } = await fixtureData.loadEntry('es:hablar', 'en');
   const cell = detail.cells[4]!;

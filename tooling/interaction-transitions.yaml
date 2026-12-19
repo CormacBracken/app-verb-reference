@@ -1,0 +1,52 @@
+appId: com.verbref.spanish
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "open-settings"
+    timeout: 120000
+- tapOn:
+    id: "open-settings"
+- tapOn:
+    id: "preset-es:all"
+- tapOn:
+    id: "settings-done"
+- tapOn:
+    id: "verb-search"
+- inputText: "hacer"
+- hideKeyboard
+- tapOn:
+    id: "entry-es:entry-05700"
+- assertVisible: "hago"
+# Reach the end of a long all-forms table.
+- scrollUntilVisible:
+    element:
+      text: "habiendo hecho"
+    direction: DOWN
+    timeout: 120000
+    speed: 80
+- assertVisible: "Compound gerund"
+# Open another entry, then return to the first: it must be collapsed.
+- tapOn:
+    id: "verb-search"
+- eraseText
+- inputText: "er"
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: "entry-es:entry-09157"
+    direction: UP
+    timeout: 120000
+    speed: 80
+- tapOn:
+    id: "entry-es:entry-09157"
+- assertVisible: "soy"
+- tapOn:
+    id: "verb-search"
+- eraseText
+- inputText: "hacer"
+- hideKeyboard
+- assertVisible:
+    id: "entry-es:entry-05700"
+- assertNotVisible: "hago"
