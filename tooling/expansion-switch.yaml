@@ -34,4 +34,5 @@ appId: com.verbref.spanish
     speed: 80
 - assertVisible:
     id: "entry-es:entry-05700"
+    text: 'hacer, to do; to make, \+'
 - assertNotVisible: "hago"
