@@ -9,7 +9,7 @@ Corpus developer tooling reproduces the pinned source inventory and prepares the
 Completed planning and verification artifacts:
 
 - [Specification index and implementation handoff](docs/specification.md) and [acceptance evidence checklist](docs/acceptance.md): confirmed planning handoff.
-- [Physical Pixel 2 connected-device evidence](docs/evidence/physical-pixel2/README.md): partial validation; offline, reboot and performance review remain outstanding.
+- [Physical Pixel 2 evidence](docs/evidence/physical-pixel2/README.md): connected-device checks, user-reported offline and reboot results, and bounded performance observations accepted by the maintainer; complete physical offline coverage and network-state evidence remain outstanding.
 - [Domain glossary](CONTEXT.md)
 - [Interaction prototype](prototypes/verb-reference.html): open directly in a browser; illustrative, unverified fixtures, not the production corpus.
 - [Toolchain research](research/toolchain.md)
