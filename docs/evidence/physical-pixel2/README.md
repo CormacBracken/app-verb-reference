@@ -1,6 +1,6 @@
-# Physical Pixel 2: partial connected-device evidence
+# Physical Pixel 2: partial release evidence
 
-On 19 December 2026 a physical Google Pixel 2 reported Android 11 and ABI list `arm64-v8a,armeabi-v7a,armeabi`. It was connected by Wi-Fi ADB, with both Wi-Fi and cellular networking active. These are **connected-device** results, not the required fully offline or post-reboot evidence. The milestone remains open.
+On 19 December 2026 a physical Google Pixel 2 reported Android 11 and ABI list `arm64-v8a,armeabi-v7a,armeabi`. It was connected by Wi-Fi ADB, with both Wi-Fi and cellular networking active. The automated results below are **connected-device** results; the manual offline and reboot result is reported separately. The milestone remains open.
 
 The tested package was `com.verbref.spanish` 0.1.0, version code 1, built from commit `6506b53aca6d0c2ffb71fde1b55e71c8aa6387a0`. The ARM64-only release APK was 38,079,640 bytes, SHA-256 `e1241f2b490152eece19f09c9d1d7525cf79f423dd9584871bbf5c63d114e015`. It uses the local debug signing key, not production signing. All 75 packaged `.vdata` resource hashes matched the generated corpus chunks. Installation reported `primaryCpuAbi=arm64-v8a`.
 
@@ -19,8 +19,10 @@ The [browse flow](browse.log) passed defaults, search, form display, collapse an
 
 The [same-query expansion switch attempt](expansion-switch-attempt.log) did not complete: after the search field was initially visible, Maestro could not find it to tap. Its captured hierarchy showed the Android keyguard, and the device subsequently reported `isKeyguardShowing=true`. This did not establish a pass or an app regression. After the phone was unlocked, the [retry](expansion-switch.log) passed: opening `deshacer` under the same query collapsed `hacer`.
 
+The maintainer reports that, following the requested airplane-mode check on this installed APK, searching for and expanding `hacer` worked both before and after reboot. This is a user-reported manual result; device network state and a separate force-stop/relaunch were not independently recorded, and the complete offline settings journey was not repeated.
+
 A single `dumpsys meminfo` snapshot during settings showed total PSS 171,579 KiB and RSS 229,300 KiB. This is a point observation, not a peak, performance distribution or review. No usable-list cold-launch, search or expansion timing has been measured for this APK. Android Settings reported app size 43.03 MB, user data 86.02 kB, cache 4.09 MB and total 47.21 MB after the connected-device flows; storage is a point-in-time observation.
 
-Still required: physically offline journeys including force-stop and reboot with network state recorded, representative repeated physical-device timings and worst cases, size and memory review, and maintainer review of the performance tradeoffs. The user chose to continue over Wi-Fi rather than connect USB; disabling Wi-Fi would sever the active ADB transport. Store-specific preparation is deferred by the later [acceptance checklist](../../acceptance.md).
+Still required: the remaining physical offline journeys, including a separate force-stop/relaunch and recorded network state, representative repeated physical-device timings and worst cases, size and memory review, and maintainer review of the performance tradeoffs. The user chose to continue over Wi-Fi rather than connect USB; disabling Wi-Fi would sever the active ADB transport. Store-specific preparation is deferred by the later [acceptance checklist](../../acceptance.md).
 
 Earlier Pixel 2 offline and performance evidence exists for a different APK, as described in [Android 11 observations](../../corpus-pipeline.md#android-11-observations). It does not establish those checks for this APK.
