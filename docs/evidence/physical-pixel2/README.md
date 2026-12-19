@@ -1,0 +1,22 @@
+# Physical Pixel 2: partial connected-device evidence
+
+On 19 December 2026 a physical Google Pixel 2 reported Android 11 and ABI list `arm64-v8a,armeabi-v7a,armeabi`. It was connected by Wi-Fi ADB, with both Wi-Fi and cellular networking active. These are **connected-device** results, not the required fully offline or post-reboot evidence. The milestone remains open.
+
+The tested package was `com.verbref.spanish` 0.1.0, version code 1, built from commit `6506b53aca6d0c2ffb71fde1b55e71c8aa6387a0`. The ARM64-only release APK was 38,079,640 bytes, SHA-256 `e1241f2b490152eece19f09c9d1d7525cf79f423dd9584871bbf5c63d114e015`. It uses the local debug signing key, not production signing. All 75 packaged `.vdata` resource hashes matched the generated corpus chunks. Installation reported `primaryCpuAbi=arm64-v8a`.
+
+Reproduce the build with the local toolchain selected as described in [foundation](../../foundation.md):
+
+```sh
+NODE_ENV=production ./android/gradlew -p android :app:assembleRelease \
+  -PreactNativeArchitectures=arm64-v8a --no-daemon --max-workers=2 --console=plain
+adb -s "$DEVICE" install -r android/app/build/outputs/apk/release/app-release.apk
+maestro --device "$DEVICE" test tooling/interaction-checklist.yaml
+maestro --device "$DEVICE" test tooling/learner-settings.yaml
+maestro --device "$DEVICE" test tooling/interaction-transitions.yaml
+```
+
+The [browse flow](browse.log) passed defaults, search, form display, collapse and no matches. The [settings flow](settings.log) passed settings dismissal, profile and category changes, force-stop/relaunch persistence, empty selection and recovery. The [transition flow](transitions.log) passed the All modern long table and switching entries. All three flows clear app state at the start; the persistence check does not clear it between stop and relaunch. `npm run check` passed typechecking, import lint, six JavaScript test files and 101 corpus tests. The release build succeeded.
+
+A single `dumpsys meminfo` snapshot during settings showed total PSS 171,579 KiB and RSS 229,300 KiB. This is a point observation, not a peak, performance distribution or review. No usable-list cold-launch, search or expansion timing has been measured, and installed size has not been characterized.
+
+Still required: physically offline journeys including force-stop and reboot with network state recorded, representative repeated physical-device timings and worst cases, package and installed size and memory review, and maintainer review of the performance tradeoffs. The user chose to continue over Wi-Fi rather than connect USB; disabling Wi-Fi would sever the active ADB transport. Store-specific preparation is deferred by the later [acceptance checklist](../../acceptance.md).
