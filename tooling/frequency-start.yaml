@@ -1,0 +1,8 @@
+appId: com.verbref.spanish
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "entry-es:entry-09157"
+    timeout: 120000

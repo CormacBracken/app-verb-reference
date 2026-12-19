@@ -1,0 +1,17 @@
+Running on verb_reference_api30
+ > Flow category-persistence
+Launch app "com.verbref.spanish" with clear state... COMPLETED
+Assert that id: open-settings is visible... COMPLETED
+Tap on id: open-settings... COMPLETED
+Scrolling DOWN until id: category-es:present is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Tap on id: category-es:present... COMPLETED
+Tap on id: settings-done... COMPLETED
+Stop com.verbref.spanish... COMPLETED
+Launch app "com.verbref.spanish"... COMPLETED
+Assert that id: verb-search is visible... COMPLETED
+Tap on id: verb-search... COMPLETED
+Input text hacer... COMPLETED
+Hide Keyboard... COMPLETED
+Tap on id: entry-es:entry-05700... COMPLETED
+Assert that "hice" is visible... COMPLETED
+Assert that "hago" is not visible... COMPLETED

@@ -1,0 +1,34 @@
+appId: com.verbref.spanish
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "open-settings"
+    timeout: 120000
+- tapOn:
+    id: "open-settings"
+- scrollUntilVisible:
+    element:
+      id: "category-es:present"
+    direction: DOWN
+- tapOn:
+    id: "category-es:present"
+- tapOn:
+    id: "settings-done"
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible:
+      id: "verb-search"
+    timeout: 120000
+- tapOn:
+    id: "verb-search"
+- inputText: "hacer"
+- hideKeyboard
+- tapOn:
+    id: "entry-es:entry-05700"
+- extendedWaitUntil:
+    visible: "hice"
+    timeout: 60000
+- assertNotVisible: "hago"

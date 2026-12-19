@@ -20,8 +20,8 @@ Remove only the disposable generated release resource directory before rebuildin
 All final journeys below used the APK identified above. The existing interaction flows each clear app data for their own first-run setup. The settings flow then force-stops and relaunches without clearing data to check persistence, query reset and collapsed entries.
 
 - [Browse, search, no matches and expansion](browse.log): passed.
-- [Long table and switching expanded entries](transitions.log): passed.
-- [Profiles, categories, dismissals, persistence and empty selection](settings.log): passed. Glosses are always visible under the later settings decision; the obsolete gloss-toggle criterion does not apply.
+- [Long table and switching expanded entries](transitions.log): passed. The [same-query switch check](expansion-switch.log) separately verifies that opening `deshacer` collapses `hacer` without changing the query.
+- [Profiles, categories, dismissals, persistence and empty selection](settings.log): passed. A [targeted check](category-persistence.log) confirmed that a disabled present tense remains disabled after relaunch while the preterite remains visible. Glosses are always visible under the later settings decision; the obsolete gloss-toggle criterion does not apply.
 - [Offline initial launch](offline-initial.log): passed after force-stop. This initial flow selected the existing Latin American profile; the subsequent flow strengthened this by switching both ways.
 - [Offline after another force-stop](offline-force-stop.log): passed lookup and European-to-Latin-American profile changes.
 - [Offline after reboot](offline-reboot.log): passed the same lookup and profile changes after Android reported boot completion.
@@ -29,3 +29,5 @@ All final journeys below used the APK identified above. The existing interaction
 [Network evidence before](offline-before.txt) and [after reboot](offline-reboot.txt) records airplane mode enabled, no active default network, an empty `adb reverse --list`, and no listener on host port 8081. The emulator was already offline before the runs. The reboot check waited for `sys.boot_completed=1` before launching the app. No Metro-served development bundle was used. Reproduce the final offline flow with `maestro --device emulator-5554 test tooling/packaged-offline-lookup.yaml` after force-stop or reboot and the same offline-state checks; it deliberately does not clear saved app data.
 
 The corpus coverage report for this bundle records 10,278 included entries from 10,291 inventory entries, with nine reviewed exclusions and four without displayable forms. Physical Pixel 2 testing, ARM64 packaging, performance review and store preparation remain separate work.
+
+The [initial UI hierarchy](frequency-hierarchy.xml) showed the first eight catalogue identities in frequency order ([comparison](frequency-order.txt)). Reproduce by running `maestro --device emulator-5554 test tooling/frequency-start.yaml`, then capturing `adb -s emulator-5554 exec-out uiautomator dump /dev/tty` and comparing the displayed `entry-es:` IDs in hierarchy order with the start of `src/linguistic/production/catalogue.json`.
