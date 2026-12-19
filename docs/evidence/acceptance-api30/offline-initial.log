@@ -1,0 +1,15 @@
+Running on verb_reference_api30
+ > Flow packaged-offline-lookup
+Launch app "com.verbref.spanish"... COMPLETED
+Assert that id: verb-search is visible... COMPLETED
+Tap on id: verb-search... COMPLETED
+Input text hacer... COMPLETED
+Hide Keyboard... COMPLETED
+Tap on id: entry-es:entry-05700... COMPLETED
+Assert that "hago" is visible... COMPLETED
+Assert that "I do" is visible... COMPLETED
+Tap on id: open-settings... COMPLETED
+Assert that id: settings-dialog is visible... COMPLETED
+Tap on id: profile-es:latin-american... COMPLETED
+Tap on id: settings-done... COMPLETED
+Assert that "Latin American Spanish", id: current-profile is visible... COMPLETED

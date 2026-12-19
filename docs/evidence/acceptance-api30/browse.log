@@ -1,0 +1,25 @@
+Running on verb_reference_api30
+ > Flow interaction-checklist
+Launch app "com.verbref.spanish" with clear state... COMPLETED
+Assert that id: verb-search is visible... COMPLETED
+Assert that "Spanish Conjugator" is visible... COMPLETED
+Assert that "European Spanish", id: current-profile is visible... COMPLETED
+Tap on id: verb-search... COMPLETED
+Input text hacer ... COMPLETED
+Hide Keyboard... COMPLETED
+Assert that id: entry-es:entry-05700 is visible... COMPLETED
+Tap on id: entry-es:entry-05700... COMPLETED
+Assert that "hago" is visible... COMPLETED
+Assert that "Present indicative" is visible... COMPLETED
+Assert that "yo" is visible... COMPLETED
+Tap on id: entry-es:entry-05700... COMPLETED
+Assert that "hago" is not visible... COMPLETED
+Tap on id: verb-search... COMPLETED
+Erase text... COMPLETED
+Input text zzzzzzzz... COMPLETED
+Hide Keyboard... COMPLETED
+Assert that "No matching verbs" is visible... COMPLETED
+Tap on id: verb-search... COMPLETED
+Erase text... COMPLETED
+Hide Keyboard... COMPLETED
+Assert that id: entry-es:entry-09157 is visible... COMPLETED

@@ -1,0 +1,37 @@
+appId: com.verbref.spanish
+---
+- launchApp
+- extendedWaitUntil:
+    visible:
+      id: "verb-search"
+    timeout: 120000
+- tapOn:
+    id: "verb-search"
+- inputText: "hacer"
+- hideKeyboard
+- tapOn:
+    id: "entry-es:entry-05700"
+- extendedWaitUntil:
+    visible: "hago"
+    timeout: 60000
+- assertVisible: "I do"
+- tapOn:
+    id: "open-settings"
+- assertVisible:
+    id: "settings-dialog"
+- tapOn:
+    id: "profile-es:european"
+- tapOn:
+    id: "settings-done"
+- assertVisible:
+    id: "current-profile"
+    text: "European Spanish"
+- tapOn:
+    id: "open-settings"
+- tapOn:
+    id: "profile-es:latin-american"
+- tapOn:
+    id: "settings-done"
+- assertVisible:
+    id: "current-profile"
+    text: "Latin American Spanish"

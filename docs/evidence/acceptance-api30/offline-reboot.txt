@@ -1,0 +1,6 @@
+2026-12-19T16:16:16+01:00
+1
+
+Active default network: none
+1
+State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
