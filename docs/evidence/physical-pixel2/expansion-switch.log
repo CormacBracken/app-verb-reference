@@ -1,0 +1,15 @@
+Running on <Pixel 2 Wi-Fi ADB>
+ > Flow expansion-switch
+Launch app "com.verbref.spanish" with clear state... COMPLETED
+Assert that id: verb-search is visible... COMPLETED
+Tap on id: verb-search... COMPLETED
+Input text hacer... COMPLETED
+Hide Keyboard... COMPLETED
+Tap on id: entry-es:entry-05700... COMPLETED
+Assert that "hago" is visible... COMPLETED
+Scrolling DOWN until id: entry-es:entry-03494 is visible with speed 80, visibility percentage 100%, timeout 120000 ms, with centering disabled... COMPLETED
+Tap on id: entry-es:entry-03494... COMPLETED
+Assert that "deshago" is visible... COMPLETED
+Scrolling UP until id: entry-es:entry-05700 is visible with speed 80, visibility percentage 100%, timeout 120000 ms, with centering disabled... COMPLETED
+Assert that "hacer, to do; to make, \+", id: entry-es:entry-05700 is visible... COMPLETED
+Assert that "hago" is not visible... COMPLETED
