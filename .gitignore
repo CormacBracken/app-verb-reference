@@ -19,6 +19,7 @@ npm-debug.*
 /input/
 /corpus/work/
 /corpus/releases/
+/corpus/lexicon/
 __pycache__/
 *.pyc
 
